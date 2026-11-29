@@ -213,7 +213,7 @@ def build_home():
     p = Page('')
     cards = ''.join(f'<a class="gcard rv" href="{p.rel(gite_url(g))}"><span class="roman">{g["roman"]}</span><b>{g["nom"]}</b><small>{g["personnes"]} personnes · {g["chambres"]} chambres</small></a>' for g in G)
     body = f'''<section class="hero">
- <picture>{img(p, 'facade-cour', '100vw', eager=True)}</picture>
+ <picture><source media="(max-aspect-ratio: 4/5)" srcset="{srcset(p, 'facade-cour-p')[0]}" sizes="100vw">{img(p, 'facade-cour', '100vw', eager=True)}</picture>
  <div class="wrap hero-in">
   <span class="eyebrow">Ciney · Province de Namur</span>
   <h1 class="display">Une ferme en carré, trois gîtes de caractère.</h1>

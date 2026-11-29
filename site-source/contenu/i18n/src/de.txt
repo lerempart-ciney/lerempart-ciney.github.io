@@ -512,3 +512,5 @@ e6ec8a90	26 Personen · alle 3 Gîtes
 45709a24	An der Avenue de Namur, wie das Anwesen · <a href="#1" rel="noopener" target="_blank">Route</a>
 4cbcbf6f	38 Orte, vom nächsten bis zum entferntesten. Der entfernteste liegt 38 km über die Straße entfernt. Tippen Sie auf einen Ort, um die Details zu sehen. Für Wellness gibt es Hallenbad und Sauna von Gîte 1 vor Ort; unsere Spa-Adressen werden gerade ausgewählt.
 e9608b01	Rund um Le Rempart in Ciney: RAVeL, Wanderungen, die Féeries von Ciney, der Weihnachtsmarkt von Durbuy, Schlösser, Abteien, die Höhlen von Han, Kajak auf der Lesse, Dinant, Namur, Durbuy und Gourmetrestaurants: 38 geprüfte Orte im Umkreis von 50 km.
+a71319a4	Essen und Trinken
+2bb3bd7f	Kulturerbe und Kultur · Essen und Trinken
