@@ -25,7 +25,7 @@
 <script src="assets/photos-gites.js?v=20261129a"></script>
 <script src="assets/messages.js?v=20261129a"></script>
 <script src="assets/luxe.js?v=20261129b"></script>
-<script src="assets/dessins.js?v=20261128c"></script>
+<script src="assets/dessins.js?v=20261129a"></script>
 <script>
 (function(){
 const C = RP.config, Q = new URLSearchParams(location.search);
@@ -179,8 +179,8 @@ const ROMAIN = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
 function vAccueil(){
   const g1 = !G || G === '1';
   const tuiles = [
-    {t:1, img:'assets/img/domaine-7455.jpg', b:L('rSejour'), s:L('rSejourS')},
-    {t:2, img:'assets/img/domaine-7454.jpg', b:L('rExp'), s:L('rExpS')},
+    {t:1, des:'sejour', b:L('rSejour'), s:L('rSejourS')},
+    {t:2, des:'experiences', b:L('rExp'), s:L('rExpS')},
     {t:3, des:g1 ? 'sauna' : 'feu', b:L('rBien'), s:L(g1 ? 'rBienS1' : 'rBienS'), ancre:'bien'},
     {t:3, des:g1 ? 'cafe' : 'cuisine23', b:L('rGuide'), s:L('rGuideS'), ancre:'equip'}
   ];

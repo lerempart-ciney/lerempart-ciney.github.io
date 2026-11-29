@@ -12,6 +12,9 @@ RP.dessins = {
   vapeur: '<rect x="18" y="44" width="84" height="56" rx="2"/><path d="M18 58h84"/><rect x="30" y="66" width="60" height="26" rx="1"/><circle cx="32" cy="51" r="2.5"/><path d="M44 51h32"/><path d="M48 38c-5-6 5-9 0-16M60 36c-5-6 5-9 0-16M72 38c-5-6 5-9 0-16"/>',
   cafe: '<path d="M34 104V22h52v82"/><path d="M28 104h64"/><path d="M34 40h52"/><circle cx="74" cy="31" r="3"/><path d="M46 31h16"/><path d="M52 52h16v8H52z"/><path d="M60 60v8"/><path d="M48 88V74h24v14a6 6 0 0 1-6 6H54a6 6 0 0 1-6-6z"/><path d="M72 78h4a4 4 0 0 1 0 8h-4"/>',
   cuisine23: '<path d="M14 100h92"/><path d="M20 100V60h80v40"/><path d="M20 72h80"/><path d="M60 72v28"/><path d="M38 84h8M74 84h8"/><circle cx="38" cy="52" r="7"/><circle cx="62" cy="52" r="7"/><path d="M26 60V48M86 60V36h10v24"/><path d="M84 30c-3-4 3-6 0-10"/>',
+  // Accueil : « Votre séjour » (clé et étiquette) et « Expériences » (carte pliée et repère).
+  sejour: '<circle cx="40" cy="40" r="18"/><circle cx="40" cy="40" r="6"/><path d="M53 53l42 42"/><path d="M74 74l9-9M82 82l7-7M90 90l9-9"/>',
+  experiences: '<path d="M16 32l28-10 32 10 28-10v70l-28 10-32-10-28 10z"/><path d="M44 22v70M76 32v70"/><path d="M60 50c0-9 14-9 14 0 0 8-7 13-7 20 0-7-7-12-7-20z"/><circle cx="67" cy="50" r="2.2"/><path d="M24 84c5-6 12-8 18-6s12 0 17-6" stroke-dasharray="1 5" stroke-width="2"/>',
   homecinema: '<rect x="14" y="26" width="92" height="56" rx="2"/><path d="M50 82l-6 14M70 82l6 14M38 96h44"/><path d="M52 44v20l18-10z"/>'
 };
 RP.dessin = (k, extra) => RP.dessins[k] ? `<svg class="dessin" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra || ''}>${RP.dessins[k]}</svg>` : '';
