@@ -117,6 +117,9 @@
       var holder = d.createElement('div'); holder.id = 'map'; holder.style.opacity = '0'; box.appendChild(holder);
       var m = L.map('map', { scrollWheelZoom: false }).setView([data.home.lat, data.home.lon], 10);
       var tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; contributeurs OpenStreetMap' }).addTo(m);
+      var wm = function (k) { return L.tileLayer('https://tile.waymarkedtrails.org/' + k + '/{z}/{x}/{y}.png', { maxZoom: 18, opacity: .8, attribution: '<a href="https://waymarkedtrails.org">Waymarked Trails</a> (CC BY-SA)' }); };
+      var cyc = wm('cycling').addTo(m), hik = wm('hiking');
+      L.control.layers(null, { 'RAVeL et vélo': cyc, 'Promenades balisées': hik }, { collapsed: false }).addTo(m);
       tiles.once('tileload', function () { clearTimeout(timer); holder.style.opacity = '1'; var c = box.querySelector('.map-consent'); if (c) c.remove(); var sv = box.querySelector('svg.static'); if (sv) sv.remove(); });
       var icon = function (c) { return L.divIcon({ className: '', html: '<span style="display:block;width:12px;height:12px;border-radius:50%;background:' + c + ';border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)"></span>', iconSize: [12, 12], iconAnchor: [6, 6] }); };
       L.marker([data.home.lat, data.home.lon], { icon: icon('#26352D') }).addTo(m).bindPopup('<b>Le Rempart</b><br>Avenue de Namur 6, Ciney');
@@ -152,7 +155,21 @@
       hint.textContent = g ? 'Capacité : ' + cap + ' personnes.' : '';
       var out = d.getElementById('ext-links'); out.innerHTML = '';
       if (g && cfg.liens[g]) { out.innerHTML = '<a class="link" target="_blank" rel="noopener" href="' + cfg.liens[g] + '">Voir les disponibilités en ligne</a>'; }
+      ageFields(kids);
       return { g: g, cap: cap, adults: adults, kids: kids };
+    }
+    function ageFields(n) {
+      var box = d.getElementById('ages'), wrap = box.querySelector('.ages');
+      box.hidden = !n;
+      var cur = wrap.querySelectorAll('select');
+      for (var i = cur.length; i < n; i++) {
+        var opts = '<option value="">Âge</option><option value="moins de 1 an">Moins de 1 an</option>';
+        for (var y = 1; y <= 17; y++) opts += '<option value="' + y + ' an' + (y > 1 ? 's' : '') + '">' + y + ' an' + (y > 1 ? 's' : '') + '</option>';
+        var l = d.createElement('label'); l.className = 'age';
+        l.innerHTML = '<span>Enfant ' + (i + 1) + '</span><select name="age">' + opts + '</select>';
+        wrap.appendChild(l);
+      }
+      for (var j = cur.length - 1; j >= n; j--) cur[j].parentNode.remove();
     }
     form.addEventListener('change', update); update();
     function build() {
@@ -164,6 +181,8 @@
       else if (s.adults < 1) msg = 'Indiquez au moins un adulte.';
       else if (s.adults + s.kids > s.cap) msg = 'Ce choix accueille ' + s.cap + ' personnes au maximum.';
       else if (!form.nom.value.trim()) msg = 'Indiquez votre nom.';
+      var ages = [].map.call(form.querySelectorAll('select[name="age"]'), function (x) { return x.value; });
+      if (!msg && ages.some(function (v) { return !v; })) msg = 'Indiquez l’âge de chaque enfant.';
       err.textContent = msg;
       if (msg) return null;
       var nuits = Math.round((new Date(dpt) - new Date(a)) / 864e5);
@@ -171,7 +190,8 @@
       return 'Bonjour,\n\nNous souhaiterions séjourner au Rempart.\n\n' +
         'Logement : ' + cfg.noms[s.g] + '\n' +
         'Arrivée : ' + fmt(a) + '\nDépart : ' + fmt(dpt) + ' (' + nuits + ' nuit' + (nuits > 1 ? 's' : '') + ')\n' +
-        'Voyageurs : ' + s.adults + ' adulte' + (s.adults > 1 ? 's' : '') + (s.kids ? ', ' + s.kids + ' enfant' + (s.kids > 1 ? 's' : '') : '') + '\n' +
+        'Voyageurs : ' + s.adults + ' adulte' + (s.adults > 1 ? 's' : '') + (s.kids ? ', ' + s.kids + ' enfant' + (s.kids > 1 ? 's' : '') + ' (' + ages.join(', ') + ')' : '') + '\n' +
+        ((form.ville.value.trim() || form.pays.value.trim()) ? 'Provenance : ' + [form.ville.value.trim(), form.pays.value.trim()].filter(Boolean).join(', ') + '\n' : '') +
         (form.message.value.trim() ? '\n' + form.message.value.trim() + '\n' : '') +
         '\n' + form.nom.value.trim() + (form.tel.value.trim() ? '\n' + form.tel.value.trim() : '') + (form.email.value.trim() ? '\n' + form.email.value.trim() : '');
     }
