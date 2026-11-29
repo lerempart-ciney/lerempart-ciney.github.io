@@ -3,9 +3,14 @@
  "nom": "Le Rempart",
  "sous_titre": "Trois gîtes · Ciney",
  "adresse": "Avenue de Namur 6, 5590 Ciney, Belgique",
- "rue": "Avenue de Namur 6", "cp": "5590", "ville": "Ciney", "pays": "BE",
- "lat": 50.298357, "lon": 5.101378,
- "whatsapp": "+32 475 72 88 67", "whatsapp_num": "32475728867",
+ "rue": "Avenue de Namur 6",
+ "cp": "5590",
+ "ville": "Ciney",
+ "pays": "BE",
+ "lat": 50.298357,
+ "lon": 5.101378,
+ "whatsapp": "+32 475 72 88 67",
+ "whatsapp_num": "32475728867",
  "email": "lerempartciney@gmail.com",
  "url_base": "https://lerempart-ciney.github.io/site",
  "indexable": false,
@@ -17,8 +22,17 @@
   "animaux": "Non admis",
   "stationnement": "Parking pour chaque groupe, avec bornes de recharge pour voitures électriques",
   "tabac": "Non-fumeur à l'intérieur",
-  "domaine_entier": "Les trois gîtes peuvent se louer ensemble, jusqu'à 28 personnes"
+  "domaine_entier": "Les trois gîtes peuvent se louer ensemble, jusqu'à 26 personnes"
  },
- "liens_reservation": {"1": "", "2": "", "3": "", "domaine": ""},
- "exploitant": {"nom": "Le Rempart", "bce": "", "tva": ""}
+ "liens_reservation": {
+  "1": "",
+  "2": "",
+  "3": "",
+  "domaine": ""
+ },
+ "exploitant": {
+  "nom": "Le Rempart",
+  "bce": "",
+  "tva": ""
+ }
 }

@@ -9,21 +9,19 @@
   "chambres": 6,
   "sdb": 6,
   "surface": "",
-  "intro": "La plus grande des trois maisons. Sous les voûtes de brique et les poutres d'origine, une table dressée pour douze, une cuisine ouverte et, plus loin, la piscine intérieure et le sauna.",
+  "intro": "La plus grande des trois maisons. Sous les voûtes de brique et les poutres d'origine, une table dressée pour douze, une cuisine équipée et, plus loin, la piscine intérieure et le sauna.",
   "atmosphere": [
-   "Le gîte 1 est fait pour les familles qui se retrouvent et les amis qui reviennent. On vit autour de la longue table, sous les voûtains de brique, entre la cuisine en îlot et le coin du feu.",
-   "Le soir, l'espace bien-être prend le relais : une piscine intérieure à la lumière douce, un sauna de bois clair. Plus loin, la salle de jeux, son flipper et son kicker."
+   "Le gîte 1 est fait pour les familles qui se retrouvent et les amis qui reviennent. On vit autour de la longue table, sous les voûtains de brique, près du feu de bois. La cuisine est une pièce à part, fermée, avec son îlot.",
+   "Le soir, l'espace bien-être prend le relais : une piscine intérieure à la lumière douce, un sauna de bois clair. Plus loin, la salle de jeux avec flipper et kicker, et la bibliothèque avec son billard. Ces équipements sont réservés aux hôtes du gîte 1."
   ],
   "hero": "gite-1-02",
   "galerie": [
    "gite-1-03",
    "gite-1-02",
    "gite-1-01",
-   "exterieur-03",
    "gite-1-04",
    "gite-1-05",
-   "gite-1-06",
-   "exterieur-01"
+   "gite-1-06"
   ],
   "equipements": {
    "couchages": [
@@ -34,7 +32,7 @@
     "6 salles de bain"
    ],
    "cuisine": [
-    "Cuisine équipée avec îlot",
+    "Cuisine fermée, équipée, avec îlot",
     "Four et four vapeur",
     "Micro-ondes combiné",
     "Machine à café à grains",
@@ -50,10 +48,6 @@
     "Salle de billard",
     "Smart TV",
     "Home cinéma|bientôt"
-   ],
-   "exterieur": [
-    "Cour pavée et jardin du domaine",
-    "Tables et salon de jardin"
    ],
    "confort": [
     "Feu de bois",
@@ -73,18 +67,16 @@
   "chambres": 4,
   "sdb": 4,
   "surface": "",
-  "intro": "Une maison pour huit, ouverte sur la cour. Un grand séjour autour de la cheminée, une table ovale pour les longs déjeuners, une cuisine claire.",
+  "intro": "Une maison pour huit. Un grand séjour autour de la cheminée, une table ovale pour les longs déjeuners, une cuisine claire en îlot.",
   "atmosphere": [
-   "Le gîte 2 réunit deux ou trois familles sans que personne ne manque de place : quatre chambres et quatre salles de bain.",
-   "Les fenêtres donnent sur la verdure du domaine. L'hiver, le feu de bois fait le reste."
+   "Le gîte 2 réunit deux familles sans que personne ne manque de place : quatre chambres et quatre salles de bain.",
+   "L'hiver, le feu de bois fait le reste."
   ],
   "hero": "gite-2-02",
   "galerie": [
    "gite-2-02",
    "gite-2-03",
-   "gite-2-01",
-   "exterieur-02",
-   "cour-7455"
+   "gite-2-01"
   ],
   "equipements": {
    "couchages": [
@@ -102,10 +94,6 @@
    "divertissement": [
     "Smart TV",
     "Bibliothèque"
-   ],
-   "exterieur": [
-    "Cour pavée et jardin du domaine",
-    "Tables de jardin"
    ],
    "confort": [
     "Feu de bois",
@@ -119,41 +107,34 @@
   "slug": "gite-3",
   "roman": "III",
   "nom": "Gîte 3",
-  "signature": "La salle où l'on dînait",
-  "personnes": 8,
-  "chambres": 4,
-  "sdb": 4,
+  "signature": "La maison des retrouvailles",
+  "personnes": 6,
+  "chambres": 3,
+  "sdb": 3,
   "surface": "",
-  "intro": "Installé dans l'ancienne salle du restaurant du domaine, le gîte 3 accueille huit personnes là où l'on servait, hier encore, douze couverts.",
+  "intro": "Une maison pour six : trois chambres, trois salles de bain et un séjour avec feu de bois. Le gîte 3 est en travaux ; ses photographies arriveront à son ouverture.",
   "atmosphere": [
-   "Le gîte 3 occupe la partie de la ferme qui a accueilli un restaurant en 2025. Il garde l'esprit d'une maison où l'on aime recevoir.",
-   "Quatre chambres, quatre salles de bain, un séjour avec feu de bois : les mêmes attentions que dans le gîte 2."
+   "Le gîte 3 accueille une famille ou deux couples d'amis : chacun a sa chambre et sa salle de bain.",
+   "On y trouve les mêmes attentions que dans le gîte 2 : une cuisine équipée, une Smart TV et le feu de bois."
   ],
   "hero": "",
-  "galerie": [
-   "exterieur-04",
-   "cour-7458"
-  ],
+  "galerie": [],
   "equipements": {
    "couchages": [
-    "4 chambres",
-    "Jusqu'à 8 personnes"
+    "3 chambres",
+    "Jusqu'à 6 personnes"
    ],
    "salle_de_bain": [
-    "4 salles de bain"
+    "3 salles de bain"
    ],
    "cuisine": [
     "Cuisine équipée",
     "Four et micro-ondes combinés",
-    "Table pour 8 convives"
+    "Table pour 6 convives"
    ],
    "divertissement": [
     "Smart TV",
     "Bibliothèque"
-   ],
-   "exterieur": [
-    "Cour pavée et jardin du domaine",
-    "Tables de jardin"
    ],
    "confort": [
     "Feu de bois",

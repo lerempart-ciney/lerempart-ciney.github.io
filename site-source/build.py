@@ -14,6 +14,7 @@ PREVIEW = '--preview' in sys.argv
 OUT = os.path.join(HERE, '..', 'site-preview' if PREVIEW else 'site')
 C = lambda f: json.load(open(os.path.join(HERE, 'contenu', f), encoding='utf-8'))
 S, G, R = C('site.json'), C('gites.json'), C('region.json')
+TOT = sum(g['personnes'] for g in G); CH = sum(g['chambres'] for g in G); SDB = sum(g['sdb'] for g in G)
 from urllib.parse import quote as _q
 GUIDE_MSG = _q("Bonjour, je séjourne au Rempart. Pourriez-vous m'envoyer le lien de mon guide du séjour ?\n\nNom de la réservation : \nGîte (1, 2, 3 ou domaine entier) : \nDate d'arrivée : \nDate de départ : \nLangue du guide (FR, NL, EN, DE, ES) : \nMerci !")
 IMG = json.load(open(os.path.join(HERE, 'imgmeta.json')))
@@ -35,17 +36,17 @@ def dessin(k, cls=''):
     return f'<svg class="{cls}" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{DESSINS[k]}</svg>'
 
 CATS_EQ = [('couchages', 'Couchages', 'lit'), ('salle_de_bain', 'Salles de bain', 'bain'), ('cuisine', 'Cuisine', 'cuisine'),
-           ('bien_etre', 'Bien-être', 'sauna'), ('divertissement', 'Divertissement', 'flipper'), ('exterieur', 'Extérieur', 'jardin'), ('confort', 'Confort', 'feu')]
+           ('bien_etre', 'Bien-être', 'sauna'), ('divertissement', 'Divertissement', 'flipper'), ('confort', 'Confort', 'feu')]
 
 ALT = {
- 'cour-7458': "La cour du Rempart : pelouse, allée pavée et façades de pierre",
+ 'cour-7458': "Le Rempart : allée pavée et façades de pierre",
  'cour-7454': "Allée pavée entre les bâtiments de pierre de la ferme",
  'cour-7455': "Façade de pierre aux fenêtres cintrées de brique, le long de l'allée pavée",
- 'cour-7456': "La cour intérieure de la ferme en carré, vue d'ensemble",
- 'cour-7459': "Bâtiments de pierre et table en bois sur les pavés de la cour",
+ 'cour-7456': "La ferme en carré, vue d'ensemble des façades de pierre",
+ 'cour-7459': "Bâtiments de pierre et pavés anciens",
  'exterieur-01': "Terrasse pavée, table et parasol entre les haies de buis",
  'exterieur-02': "Table de bois sur la pelouse, dans l'allée pavée du domaine",
- 'exterieur-03': "Terrasse de pierre avec salon de jardin, au pied d'un talus planté",
+ 'exterieur-03': "Terrasse de pierre au pied d'un talus planté",
  'exterieur-04': "Façade de pierre et grande baie vitrée, pelouse et parasol",
  'gite-1-01': "Gîte 1 : table dressée devant la cuisine, sous les poutres",
  'gite-1-02': "Gîte 1 : longue table dressée pour douze sous les voûtains de brique",
@@ -55,7 +56,7 @@ ALT = {
  'gite-1-06': "Gîte 1 : vitrine éclairée de verres et de tasses",
  'gite-2-01': "Gîte 2 : table ovale et chaises en bouclette devant la cheminée",
  'gite-2-02': "Gîte 2 : salon avec canapé, poufs et cheminée",
- 'gite-2-03': "Gîte 2 : cuisine en îlot face à la grande baie sur le jardin",
+ 'gite-2-03': "Gîte 2 : cuisine en îlot face à la grande baie vitrée",
 }
 
 # Photos des pièces (générées par photos_pieces.py) : légendes et pièces par gîte.
@@ -96,12 +97,16 @@ def todo(label='Photographie à venir', ratio='r-34', cls=''):
 def gite_url(g): return f'gites/{g["slug"]}/'
 
 # ---------- gabarit ----------
-NAV = [('la-demeure/', 'La demeure'), ('gites/', 'Nos gîtes'), ('experiences/', 'Expériences'), ('region/', 'Localisation'), ('reserver/', 'Réservation')]
+NAV = [('la-demeure/', 'La demeure'), ('gites/', 'Nos gîtes'), ('decouvertes/', 'Nature et découvertes'), ('localisation/', 'Localisation'), ('reserver/', 'Réservation')]
 
 def header(p, over):
     cur = ' aria-current="page"'
-    items = ''.join(f'<a href="{p.rel(u)}"{cur if p.path.startswith(u) else ""}>{t}</a>' for u, t in NAV[:4])
-    mitems = ''.join(f'<li><a href="{p.rel(u)}"><span class="num">{i:02d}</span>{t}</a></li>' for i, (u, t) in enumerate([('', 'Accueil')] + NAV, 1))
+    sub = lambda cls: f'<div class="{cls}">' + ''.join(f'<a href="{p.rel(gite_url(g))}"{cur if p.path == gite_url(g) else ""}>{g["nom"]}<small>{g["personnes"]} pers.</small></a>' for g in G) + '</div>'
+    def item(u, t):
+        a = f'<a href="{p.rel(u)}"{cur if p.path.startswith(u) else ""}>{t}</a>'
+        return f'<span class="has-sub">{a}{sub("subnav")}</span>' if u == 'gites/' else a
+    items = ''.join(item(u, t) for u, t in NAV[:4])
+    mitems = ''.join(f'<li><a href="{p.rel(u)}"><span class="num">{i:02d}</span>{t}</a>' + (sub('msub') if u == 'gites/' else '') + '</li>' for i, (u, t) in enumerate([('', 'Accueil')] + NAV, 1))
     return f'''<a class="skip" href="#main">Aller au contenu</a>
 <header class="hd{' over' if over else ''}">
  <div class="wrap">
@@ -121,9 +126,9 @@ def footer(p):
     return f'''<footer class="ft">
  <div class="wrap">
   <div class="ft-grid">
-   <div class="stack"><a class="brand" href="{p.rel('')}"><span class="mono" aria-hidden="true">R</span><span class="wordmark"><b>Le Rempart</b><small>Trois gîtes · Ciney</small></span></a><p style="max-width:22em;color:rgba(247,244,238,.75)">Une ancienne ferme en carré au cœur de Ciney, en province de Namur. Trois maisons autour d'une même cour.</p></div>
-   <div><h4>Les gîtes</h4><ul>{gl}<li><a href="{p.rel('gites/')}">Le domaine entier · 28 personnes</a></li></ul></div>
-   <div><h4>Le domaine</h4><ul><li><a href="{p.rel('la-demeure/')}">La demeure</a></li><li><a href="{p.rel('experiences/')}">Expériences</a></li><li><a href="{p.rel('region/')}">La région</a></li><li><a href="{p.rel('reserver/')}">Réservation</a></li></ul></div>
+   <div class="stack"><a class="brand" href="{p.rel('')}"><span class="mono" aria-hidden="true">R</span><span class="wordmark"><b>Le Rempart</b><small>Trois gîtes · Ciney</small></span></a><p style="max-width:22em;color:rgba(247,244,238,.75)">Une ancienne ferme en carré au cœur de Ciney, en province de Namur. Trois gîtes, chacun avec ses propres équipements.</p></div>
+   <div><h4>Les gîtes</h4><ul>{gl}<li><a href="{p.rel('gites/')}#domaine">Le domaine entier · {TOT} personnes</a></li></ul></div>
+   <div><h4>Le domaine</h4><ul><li><a href="{p.rel('la-demeure/')}">La demeure</a></li><li><a href="{p.rel('decouvertes/')}">Nature et découvertes</a></li><li><a href="{p.rel('localisation/')}">Comment venir</a></li><li><a href="{p.rel('reserver/')}">Réservation</a></li></ul></div>
    <div><h4>Nous écrire</h4><ul><li>{E(S['rue'])}<br>{S['cp']} {S['ville']}</li><li><a href="https://wa.me/{S['whatsapp_num']}">WhatsApp {E(S['whatsapp'])}</a></li><li><a href="mailto:{S['email']}">{S['email']}</a></li><li><a href="{p.rel('contact/')}">Formulaire de contact</a></li></ul></div>
   </div>
   <div class="ft-bottom"><span>© <span id="year">2026</span> Le Rempart · <a href="{p.rel('mentions-legales/')}">Mentions légales</a> · <a href="{p.rel('confidentialite/')}">Confidentialité et cookies</a></span><span><a href="https://wa.me/{S['whatsapp_num']}?text={GUIDE_MSG}" target="_blank" rel="noopener">Vous séjournez chez nous ? Demandez votre guide du séjour</a></span></div>
@@ -201,21 +206,13 @@ def rental_ld(g):
 # =====================================================================
 def build_home():
     p = Page('')
-    houses = ''
-    for i, g in enumerate(G):
-        pic = f'<a class="ph r-32" href="{p.rel(gite_url(g))}" tabindex="-1" aria-hidden="true">{img(p, g["hero"], "(max-width:860px) 100vw, 58vw")}</a>' if g['hero'] else todo("Gîte 3 · en travaux, photographies à son ouverture", "r-32")
-        houses += f'''<article class="house{' rev' if i % 2 else ''} rv">
- {pic}
- <div class="txt"><span class="roman">{g['roman']}</span><span class="eyebrow">{E(g['signature'])}</span><h3 class="h3">{g['nom']}</h3><p class="muted">{E(g['intro'])}</p>
-  <dl><div><dt>Personnes</dt><dd>{g['personnes']}</dd></div><div><dt>Chambres</dt><dd>{g['chambres']}</dd></div><div><dt>Salles de bain</dt><dd>{g['sdb']}</dd></div></dl>
-  <a class="link" href="{p.rel(gite_url(g))}">Découvrir le {g['nom'].lower()}</a></div>
-</article>'''
+    cards = ''.join(f'<a class="gcard rv" href="{p.rel(gite_url(g))}"><span class="roman">{g["roman"]}</span><b>{g["nom"]}</b><small>{g["personnes"]} personnes · {g["chambres"]} chambres</small></a>' for g in G)
     body = f'''<section class="hero">
- <picture><source media="(max-aspect-ratio: 4/5)" srcset="{srcset(p, 'cour-7458')[0]}" sizes="100vw">{img(p, 'exterieur-04', '100vw', eager=True, alt=ALT['cour-7458'])}</picture>
+ <picture><source media="(max-aspect-ratio: 4/5)" srcset="{srcset(p, 'cour-7458')[0]}" sizes="100vw">{img(p, 'exterieur-04', '100vw', eager=True, alt=ALT['exterieur-04'])}</picture>
  <div class="wrap hero-in">
   <span class="eyebrow">Ciney · Province de Namur</span>
-  <h1 class="display">Une ferme en carré, trois maisons, une seule cour.</h1>
-  <div class="hero-cta"><a class="btn light" href="{p.rel('la-demeure/')}">Découvrir la demeure</a><a class="link" href="{p.rel('gites/')}">Nos trois gîtes</a></div>
+  <h1 class="display">Une ferme en carré, trois gîtes de caractère.</h1>
+  <div class="hero-cta"><a class="btn light" href="{p.rel('gites/')}">Découvrir nos gîtes</a><a class="link" href="{p.rel('reserver/')}">Demander un séjour</a></div>
  </div>
  <span class="hero-scroll" aria-hidden="true">Défiler</span>
 </section>
@@ -224,87 +221,30 @@ def build_home():
  <div class="wrap split">
   <div class="c-1-7 stack-l rv">
    <span class="eyebrow">Le domaine</span>
-   <p class="manifesto">Derrière les murs de pierre de l'Avenue de Namur, une ancienne ferme du Condroz s'ouvre sur <em>une cour pavée</em>, une pelouse et des buis taillés. Trois maisons s'y partagent le calme, à quelques minutes à pied du centre de Ciney.</p>
+   <p class="manifesto">Derrière les murs de pierre de l'Avenue de Namur, une ancienne ferme du Condroz abrite <em>trois gîtes</em>, à quelques minutes à pied du centre de Ciney.</p>
   </div>
   <div class="c-9-4 stack rv" style="align-self:end">
-   <p class="muted">Chaque gîte a son entrée, ses chambres et sa cuisine. On peut y venir à huit, à douze, ou réunir les trois maisons pour vingt-huit personnes : une famille entière, des amis de toujours, un anniversaire qui compte.</p>
-   <a class="link" href="{p.rel('la-demeure/')}">L'histoire de la demeure</a>
+   <p class="muted">Chaque gîte a son entrée, ses chambres, ses salles de bain, sa cuisine et ses propres équipements. On peut y venir à six, à huit, à douze, ou réunir les trois gîtes pour {TOT} personnes : une famille entière, des amis de toujours, un anniversaire qui compte.</p>
   </div>
   <div class="c-1-12 rv" style="margin-top:clamp(40px,6vh,80px)">
-   <div class="figs"><div><b>3</b><span>Gîtes</span></div><div><b>28</b><span>Personnes au total</span></div><div><b>14</b><span>Chambres</span></div><div><b>1</b><span>Cour partagée</span></div></div>
+   <div class="figs"><div><b>3</b><span>Gîtes</span></div><div><b>{TOT}</b><span>Personnes au total</span></div><div><b>{CH}</b><span>Chambres</span></div><div><b>{SDB}</b><span>Salles de bain</span></div></div>
   </div>
  </div>
 </section>
 
-<section class="sec tight">
- <div class="wrap">
-  <div class="mosaic">
-   <div class="a ph r-32 rv">{img(p, 'exterieur-04', '(max-width:700px) 100vw, 58vw')}</div>
-   <div class="b ph r-34 rv">{img(p, 'cour-7455', '(max-width:700px) 100vw, 40vw')}</div>
-  </div>
- </div>
-</section>
-
-<section class="sec" id="gites">
- <div class="wrap">
-  <div class="split rv" style="margin-bottom:clamp(56px,10vh,120px)">
-   <div class="c-1-6 stack"><span class="eyebrow">Nos gîtes</span><h2 class="h2">Trois maisons, trois façons de recevoir.</h2></div>
-   <p class="c-8-5 muted" style="align-self:end">Une grande maison pour douze avec piscine intérieure et sauna, deux maisons pour huit autour du feu. Les trois partagent la cour, le jardin et le parking.</p>
-  </div>
-  {houses}
- </div>
-</section>
-
-<section class="band">
- <picture>{img(p, 'gite-2-02', '100vw')}</picture>
- <div class="wrap rv"><span class="eyebrow">Art de vivre</span><blockquote>Le temps d'un bain chaud, d'un feu qui crépite, d'un dîner qui s'étire.</blockquote></div>
+<section class="band pool">
+ <picture>{img(p, 'g1-piscine-01', '100vw', alt="Gîte 1 : la piscine intérieure")}</picture>
+ <div class="wrap rv"><span class="eyebrow">Gîte 1 · Espace bien-être</span><blockquote>Une piscine intérieure et un sauna, rien que pour vous.</blockquote><a class="btn light" href="{p.rel('gites/gite-1/')}">Découvrir le gîte 1</a></div>
 </section>
 
 <section class="sec">
- <div class="wrap split">
-  <div class="c-1-4 stack rv"><span class="eyebrow">Expériences</span><h2 class="h2">Ce que l'on vit au Rempart.</h2><a class="link" href="{p.rel('experiences/')}">Toutes les expériences</a></div>
-  <ol class="moments c-6-7 rv">
-   <li><span class="num">i.</span><h3>La table</h3><p>Une longue table sous les voûtains de brique, une cuisine en îlot : ici, les repas durent. <span class="where">Gîte 1 · douze convives</span></p></li>
-   <li><span class="num">ii.</span><h3>Le bien-être</h3><p>Une piscine intérieure et un sauna, réservés aux hôtes du gîte 1. <span class="where">Gîte 1</span></p></li>
-   <li><span class="num">iii.</span><h3>Le feu de bois</h3><p>Une cheminée dans chacune des trois maisons, pour les soirées d'automne et d'hiver. <span class="where">Les trois gîtes</span></p></li>
-   <li><span class="num">iv.</span><h3>La cour</h3><p>Pavés, pelouse, tables de bois et parasols : l'espace commun du domaine, à l'abri des murs. <span class="where">Tout le domaine</span></p></li>
-  </ol>
- </div>
-</section>
-
-<section class="sec stone">
- <div class="wrap split">
-  <div class="c-1-5 ph r-45 rv">{img(p, 'cour-7456', '(max-width:860px) 100vw, 40vw')}</div>
-  <div class="c-7-6 stack-l rv" style="align-self:center">
-   <span class="eyebrow">La demeure</span>
-   <h2 class="h2">Une ferme du cœur de Ciney, et ses vies successives.</h2>
-   <p class="muted prose">La presse se souvient d'une ferme où l'on venait chercher le lait et les œufs : la ferme Delvaux. En 2012, l'écrivain Martin Gray, auteur d'<i>Au nom de tous les miens</i>, achète une ferme en carré au centre de la ville et s'y installe. Le lieu a depuis accueilli un restaurant, avant de devenir trois gîtes.</p>
-   <a class="link" href="{p.rel('la-demeure/')}">Lire l'histoire de la demeure</a>
-  </div>
- </div>
-</section>
-
-<section class="sec">
- <div class="wrap split">
-  <div class="c-1-5 stack-l rv">
-   <span class="eyebrow">La région</span>
-   <h2 class="h2">Entre Meuse, Lesse et Condroz.</h2>
-   <p class="muted">Dinant est à un quart d'heure, Namur à moins d'une demi-heure. Entre les deux : des châteaux au bord de l'eau, des abbayes, des grottes, et de grandes tables.</p>
-   <a class="link" href="{p.rel('region/')}">À la découverte de la région</a>
-  </div>
-  <div class="c-7-6 rv">
-   <ol class="moments">
-    <li><span class="num">11'</span><h3>Château de Spontin</h3><p>Un château fort au bord du Bocq.</p></li>
-    <li><span class="num">17'</span><h3>Dinant</h3><p>La collégiale et la citadelle au-dessus de la Meuse.</p></li>
-    <li><span class="num">29'</span><h3>Jardins d'Annevoie</h3><p>Des jardins d'eau du XVIIIe siècle.</p></li>
-    <li><span class="num">33'</span><h3>Grottes de Han</h3><p>Les grottes de la Lesse et leur parc animalier.</p></li>
-   </ol>
-   <p class="small muted" style="margin-top:14px">Durées en voiture sans trafic, calculées avec OpenStreetMap.</p>
-  </div>
+ <div class="wrap stack-l">
+  <div class="rv stack"><span class="eyebrow">Nos gîtes</span><h2 class="h2">Choisissez votre maison.</h2></div>
+  <nav class="gcards" aria-label="Nos trois gîtes">{cards}</nav>
  </div>
 </section>
 {cta(p)}'''
-    page(p, 'Le Rempart · Trois gîtes de caractère au cœur de Ciney', "Trois gîtes dans une ancienne ferme en carré au cœur de Ciney, en province de Namur : de 8 à 12 personnes, 28 pour le domaine entier. Piscine intérieure et sauna dans le gîte 1.", body, over=True, jsonld=[lodging_ld()])
+    page(p, 'Le Rempart · Trois gîtes de caractère au cœur de Ciney', f"Trois gîtes dans une ancienne ferme en carré au cœur de Ciney, en province de Namur : de 6 à 12 personnes, {TOT} pour le domaine entier. Piscine intérieure et sauna dans le gîte 1.", body, over=True, jsonld=[lodging_ld()])
 
 # =====================================================================
 # LA DEMEURE
@@ -321,21 +261,18 @@ def src(k):
 
 def build_demeure():
     p = Page('la-demeure/')
-    ok, prob = '<span class="status ok">Confirmé</span>', '<span class="status prob">Probable</span>'
-    unk = '<span class="status">Inconnu</span>'
     body = f'''<section class="pagehead">
  <div class="wrap">
   <nav class="crumbs" aria-label="Fil d'Ariane"><a href="{p.rel('')}">Accueil</a> · La demeure</nav>
   <span class="eyebrow">La demeure</span>
   <h1 class="display">Une ferme en carré, au cœur de Ciney.</h1>
-  <p class="lead">Des murs de calcaire, des fenêtres cintrées de brique, des toits d'ardoise autour d'une cour. Voici ce que l'on sait de cette maison, et ce que l'on cherche encore.</p>
+  <p class="lead">Des murs de calcaire, des fenêtres cintrées de brique, des toits d'ardoise : l'ancienne ferme Delvaux, qui fut la maison de l'écrivain Martin Gray.</p>
  </div>
 </section>
 
 <section class="sec tight">
  <div class="wrap">
   <div class="ph r-219 rv">{img(p, 'cour-7456', '100vw')}</div>
-  <p class="cap">La cour intérieure, aujourd'hui partagée par les trois gîtes.</p>
  </div>
 </section>
 
@@ -343,59 +280,31 @@ def build_demeure():
  <div class="wrap split">
   <div class="c-1-4 stack rv"><span class="eyebrow">Architecture</span><h2 class="h3">Ce que racontent les pierres</h2></div>
   <div class="c-6-7 stack rv prose">
-   <p>Le Rempart est une <b>ferme en carré</b> : des bâtiments disposés autour d'une cour fermée, un plan que l'on retrouve dans de nombreuses fermes du Condroz. Les façades sont en moellons de pierre calcaire ; plusieurs baies sont encadrées d'arcs de brique ; les toitures sont couvertes d'ardoise.</p>
-   <p>À l'intérieur, les voûtains de brique posés sur des poutres, visibles dans le gîte 1, témoignent des anciens usages agricoles du bâtiment. La date de construction de la ferme et le nom de ses bâtisseurs ne sont pas connus à ce jour.</p>
-   <p>La maison n'est pas un monument classé. Elle se trouve à environ cent vingt mètres du seul vestige visible de l'enceinte médiévale de Ciney, la tour d'angle de la rue du Rempart de la Tour, classée en 1982 {src('patrimoine')}. Le nom du domaine vient très probablement de ce voisinage.</p>
+   <p>Le Rempart est une <b>ferme en carré</b> : des bâtiments disposés en carré, un plan que l'on retrouve dans de nombreuses fermes du Condroz. Les façades sont en moellons de pierre calcaire ; plusieurs baies sont encadrées d'arcs de brique ; les toitures sont couvertes d'ardoise.</p>
+   <p>À l'intérieur, les voûtains de brique posés sur des poutres, visibles dans le gîte 1, témoignent des anciens usages agricoles du bâtiment.</p>
+   <p>La maison se trouve à environ cent vingt mètres du seul vestige visible de l'enceinte médiévale de Ciney : la tour d'angle de la rue du Rempart de la Tour, classée en 1982 {src('patrimoine')}.</p>
   </div>
  </div>
 </section>
 
 <section class="sec stone">
- <div class="wrap">
-  <div class="split rv" style="margin-bottom:clamp(48px,8vh,96px)">
-   <div class="c-1-6 stack"><span class="eyebrow">Chronologie</span><h2 class="h2">Les vies de la maison</h2></div>
-   <p class="c-8-5 muted" style="align-self:end">Chaque étape indique son niveau de certitude et sa source. Nous complétons cette histoire au fil de nos recherches dans les archives.</p>
-  </div>
-  <ol class="chrono">
-   <li class="rv"><span class="when">Origines</span><div class="what"><h3>Une ferme du Condroz</h3><p class="muted">On ignore quand la ferme a été bâtie, par qui, et quels en furent les premiers propriétaires. Les archives communales, le cadastre ancien et les actes notariés sont les prochaines pistes.</p>{unk}</div></li>
-   <li class="rv"><span class="when">Avant 2012</span><div class="what"><h3>La ferme Delvaux</h3><p class="muted">Un habitant de Ciney se souvient d'y être venu enfant chercher du lait, des œufs et du beurre : c'était alors « la ferme Delvaux ». Ce témoignage, publié dans la presse en 2025, n'est pas encore appuyé par une archive datée.</p>{ok}<p class="src">Témoignage rapporté {src('libre2025')}</p></div></li>
-   <li class="rv"><span class="when">2012</span><div class="what"><h3>Martin Gray s'installe à Ciney</h3><p class="muted">À quatre-vingt-dix ans, l'écrivain Martin Gray, auteur d'<i>Au nom de tous les miens</i>, achète une ferme en carré au centre de Ciney pour en faire sa résidence. L'agent immobilier le décrit comme « un amoureux de patrimoine », qui pense aussitôt aux améliorations à apporter au bâtiment.</p>{ok}<p class="src">{src('avenir2012')}</p><p class="muted">Que cette ferme soit bien celle de l'Avenue de Namur 6 est très probable : un article de 2025 situe à cette adresse l'ancienne ferme Delvaux devenue la maison de Martin Gray. L'article de 2012 ne cite pas d'adresse.</p>{prob}<p class="src">{src('libre2025')}</p></div></li>
-   <li class="rv"><span class="when">2013</span><div class="what"><h3>Citoyen d'honneur</h3><p class="muted">Martin Gray, installé en Belgique depuis 2001, est fait citoyen d'honneur de Ciney.</p>{ok}<p class="src">{src('rtbf2016')}</p></div></li>
-   <li class="rv"><span class="when">2016</span><div class="what"><h3>Le départ de l'écrivain</h3><p class="muted">Martin Gray s'éteint en avril 2016, à quatre-vingt-treize ans, dans sa maison de Ciney. Le bourgmestre salue alors « un grand humaniste ».</p>{ok}<p class="src">{src('rtbf2016')}</p></div></li>
-   <li class="rv"><span class="when">2016 – 2024</span><div class="what"><h3>De nouvelles mains</h3><p class="muted">La propriété change de propriétaires, et l'on y prépare des projets de réception.</p>{ok}<p class="src">{src('libre2025')}</p></div></li>
-   <li class="rv"><span class="when">2025</span><div class="what"><h3>Une table de douze couverts</h3><p class="muted">La maison accueille un restaurant nommé Le Rempart, conçu comme un hommage à l'histoire de la ferme et à Martin Gray. Cette salle est aujourd'hui devenue le gîte 3.</p>{ok}<p class="src">{src('libre2025')}</p></div></li>
-   <li class="rv"><span class="when">Aujourd'hui</span><div class="what"><h3>Trois gîtes autour de la cour</h3><p class="muted">La ferme est partagée en trois maisons pour huit à douze personnes, avec la cour, le jardin et le parking en commun.</p><a class="link" href="{p.rel('gites/')}">Découvrir les trois gîtes</a></div></li>
-  </ol>
- </div>
-</section>
-
-<section class="sec">
  <div class="wrap split">
   <div class="c-1-5 stack-l rv">
-   <span class="eyebrow">Martin Gray</span>
-   <h2 class="h3">Un écrivain, un témoin</h2>
-   <p class="muted">Né à Varsovie en 1922, Martin Gray a raconté dans <i>Au nom de tous les miens</i> la perte des siens dans les camps nazis, puis dans l'incendie de sa maison du sud de la France. Il a créé la fondation Dina Gray, consacrée à la lutte contre les incendies de forêt et à la protection de l'Homme {src('rtbf2016')}.</p>
-   <p class="muted">Nous évoquons son passage au Rempart avec discrétion, par respect pour sa mémoire et pour sa famille.</p>
+   <span class="eyebrow">La ferme Delvaux</span>
+   <h2 class="h3">Le lait, les œufs et le beurre</h2>
+   <p class="muted">Avant de devenir une maison, la ferme vivait de ses bêtes et de ses produits. Un habitant de Ciney se souvient d'y être venu enfant chercher du lait, des œufs et du beurre : c'était alors « la ferme Delvaux » {src('libre2025')}.</p>
+   <p class="muted">Vous avez connu la ferme, ou vous possédez une photographie ancienne ? <a href="{p.rel('contact/')}">Écrivez-nous</a> : nous serions heureux de compléter cette page.</p>
   </div>
   <div class="c-7-6 ph r-45 rv">{img(p, 'cour-7455', '(max-width:860px) 100vw, 48vw')}</div>
  </div>
 </section>
 
-<section class="sec stone">
+<section class="sec">
  <div class="wrap split">
-  <div class="c-1-4 stack rv"><span class="eyebrow">Ce que nous cherchons</span><h2 class="h3">Une histoire à compléter</h2></div>
-  <div class="c-6-7 stack rv">
-   <div class="ledger-wrap"><table class="ledger">
-    <thead><tr><th scope="col">Question</th><th scope="col">État</th></tr></thead>
-    <tbody>
-     <tr><td>Date de construction de la ferme</td><td>{unk}</td></tr>
-     <tr><td>Bâtisseurs et premiers propriétaires</td><td>{unk}</td></tr>
-     <tr><td>Usages successifs avant la ferme Delvaux</td><td>{unk}</td></tr>
-     <tr><td>Origine du nom « Le Rempart »</td><td>{prob}</td></tr>
-     <tr><td>Photographies anciennes de la cour</td><td>{unk}</td></tr>
-    </tbody>
-   </table></div>
-   <p class="muted">Vous avez connu la ferme, possédez une photographie ancienne ou un souvenir ? <a href="{p.rel('contact/')}">Écrivez-nous</a> : nous serions heureux de compléter cette page, en citant votre contribution.</p>
+  <div class="c-1-4 stack rv"><span class="eyebrow">Martin Gray</span><h2 class="h3">La maison d'un écrivain</h2></div>
+  <div class="c-6-7 stack rv prose">
+   <p>En 2012, l'écrivain Martin Gray, auteur d'<i>Au nom de tous les miens</i>, achète une ferme en carré au centre de Ciney et en fait sa maison {src('avenir2012')}. L'ancienne ferme Delvaux de l'Avenue de Namur est devenue la maison de Martin Gray {src('libre2025')}.</p>
+   <p>Né à Varsovie en 1922, Martin Gray a raconté la perte des siens dans les camps nazis, puis dans l'incendie de sa maison du sud de la France. Il a créé la fondation Dina Gray, consacrée à la lutte contre les incendies de forêt et à la protection de l'Homme. Citoyen d'honneur de Ciney en 2013, il s'éteint dans sa maison de Ciney en 2016 {src('rtbf2016')}.</p>
   </div>
  </div>
 </section>
@@ -404,11 +313,10 @@ def build_demeure():
  <div class="wrap">
   <h2 class="eyebrow" style="margin-bottom:18px">Sources</h2>
   <ol class="src" style="display:grid;gap:8px;padding-left:1.2em">{''.join(f'<li id="source-{i}"><a href="{u}" rel="noopener" target="_blank">{E(t)}</a></li>' for i, (_, t, u) in enumerate(SOURCES, 1))}</ol>
-  <p class="src" style="margin-top:14px">Sources consultées le 28 novembre 2026.</p>
  </div>
 </section>
-{cta(p, "Séjourner dans l'histoire.", "Trois maisons pour huit à douze personnes, autour de la cour de l'ancienne ferme.")}'''
-    page(p, 'La demeure, une ferme en carré au cœur de Ciney', "L'histoire du Rempart à Ciney : une ferme en carré du Condroz, l'ancienne ferme Delvaux, la maison de l'écrivain Martin Gray de 2012 à 2016, puis trois gîtes. Faits sourcés.", body, jsonld=[lodging_ld()], og='cour-7456')
+{cta(p, "Séjourner dans l'histoire.", "Trois gîtes de six à douze personnes, dans l'ancienne ferme Delvaux.")}'''
+    page(p, 'La demeure, une ferme en carré au cœur de Ciney', "L'histoire du Rempart à Ciney : une ferme en carré du Condroz, l'ancienne ferme Delvaux, devenue la maison de l'écrivain Martin Gray. Faits sourcés.", body, jsonld=[lodging_ld()], og='cour-7456')
 
 # =====================================================================
 # NOS GÎTES
@@ -424,14 +332,15 @@ def build_gites():
     rows = [('Personnes', [str(g['personnes']) for g in G]), ('Chambres', [str(g['chambres']) for g in G]), ('Salles de bain', [str(g['sdb']) for g in G]),
             ('Piscine intérieure', [yn(has(g, 'piscine')) for g in G]), ('Sauna', [yn(has(g, 'sauna')) for g in G]),
             ('Feu de bois', [yn(has(g, 'feu de bois')) for g in G]), ('Salle de jeux', [yn(has(g, 'flipper')) for g in G]),
-            ('Lave-linge', [yn(has(g, 'lave-linge')) for g in G])]
+            ('Billard', [yn(has(g, 'billard')) for g in G]), ('Lave-linge', [yn(has(g, 'lave-linge')) for g in G])]
     table = '<thead><tr><td></td>' + ''.join(f'<th scope="col">{g["nom"]}</th>' for g in G) + '</tr></thead><tbody>' + ''.join(f'<tr><th scope="row">{k}</th>' + ''.join(f'<td>{v}</td>' for v in vs) + '</tr>' for k, vs in rows) + '</tbody>'
     body = f'''<section class="pagehead">
  <div class="wrap">
   <nav class="crumbs" aria-label="Fil d'Ariane"><a href="{p.rel('')}">Accueil</a> · Nos gîtes</nav>
   <span class="eyebrow">Nos gîtes</span>
-  <h1 class="display">Trois maisons autour d'une cour.</h1>
-  <p class="lead">Chaque gîte a son entrée, ses chambres et sa cuisine. Ensemble, ils accueillent vingt-huit personnes.</p>
+  <h1 class="display">Trois gîtes, trois façons de recevoir.</h1>
+  <p class="lead">Chaque gîte a son entrée, ses chambres, sa cuisine et ses propres équipements. Ensemble, ils accueillent {TOT} personnes.</p>
+  <nav class="tabs" aria-label="Choisir un gîte">{''.join(f'<a href="{p.rel(gite_url(g))}">{g["nom"]}<small>{g["personnes"]} personnes</small></a>' for g in G)}</nav>
  </div>
 </section>
 <section class="sec tight"><div class="wrap split" style="row-gap:72px">{blocks}</div></section>
@@ -441,19 +350,19 @@ def build_gites():
   <div class="c-5-8 rv"><div class="compare-wrap"><table class="compare">{table}</table></div></div>
  </div>
 </section>
-<section class="sec">
+<section class="sec" id="domaine">
  <div class="wrap split">
   <div class="c-1-6 ph r-32 rv">{img(p, 'cour-7458', '(max-width:860px) 100vw, 50vw')}</div>
   <div class="c-8-5 stack-l rv" style="align-self:center">
    <span class="eyebrow">Le domaine entier</span>
-   <h2 class="h3">Vingt-huit personnes, une seule cour.</h2>
-   <p class="muted">Les trois gîtes peuvent se louer ensemble : quatorze chambres, quatorze salles de bain, et toute la cour pour vous. Pour une réunion de famille, un anniversaire, un week-end entre amis.</p>
+   <h2 class="h3">{TOT} personnes, un seul séjour.</h2>
+   <p class="muted">Les trois gîtes peuvent se louer ensemble : {CH} chambres et {SDB} salles de bain. Chaque groupe garde sa maison et ses équipements. Pour une réunion de famille, un anniversaire, un week-end entre amis.</p>
    <a class="link" href="{p.rel('reserver/')}?gite=domaine">Demander le domaine entier</a>
   </div>
  </div>
 </section>
 {cta(p)}'''
-    page(p, 'Nos gîtes : trois maisons de 8 à 12 personnes', "Les trois gîtes du Rempart à Ciney : gîte 1 pour 12 personnes avec piscine intérieure et sauna, gîtes 2 et 3 pour 8 personnes avec feu de bois. Jusqu'à 28 personnes ensemble.", body, jsonld=[lodging_ld()], og='gite-1-02')
+    page(p, 'Nos gîtes : trois maisons de 6 à 12 personnes', f"Les trois gîtes du Rempart à Ciney : gîte 1 pour 12 personnes avec piscine intérieure et sauna, gîte 2 pour 8 personnes, gîte 3 pour 6 personnes. Jusqu'à {TOT} personnes ensemble.", body, jsonld=[lodging_ld()], og='gite-1-02')
 
 def build_gite(g):
     p = Page(gite_url(g))
@@ -462,7 +371,7 @@ def build_gite(g):
         hero = f'<section class="ghero"><picture>{img(p, g["hero"], "100vw", eager=True)}</picture>'
     else:
         hero = f'<section class="ghero todo-hero">{dessin("ferme", "hero-drawing")}'
-    hero += f'''<div class="wrap"><nav class="crumbs" aria-label="Fil d'Ariane"><a href="{p.rel('')}">Accueil</a> · <a href="{p.rel('gites/')}">Nos gîtes</a> · {g['nom']}</nav><span class="eyebrow" style="color:rgba(255,255,255,.88)">{E(g['signature'])}</span><h1 class="display">{g['nom']}</h1>{'' if g['hero'] else '<p style="max-width:30em;color:rgba(247,244,238,.8)">Le gîte 3 est en travaux. Ses photographies arriveront à son ouverture. Les deux images de la galerie montrent le domaine, pas l’intérieur du gîte 3.</p>'}</div></section>'''
+    hero += f'''<div class="wrap"><nav class="crumbs" aria-label="Fil d'Ariane"><a href="{p.rel('')}">Accueil</a> · <a href="{p.rel('gites/')}">Nos gîtes</a> · {g['nom']}</nav><span class="eyebrow" style="color:rgba(255,255,255,.88)">{E(g['signature'])}</span><h1 class="display">{g['nom']}</h1>{'' if g['hero'] else '<p style="max-width:30em;color:rgba(247,244,238,.8)">Le gîte 3 est en travaux. Ses photographies arriveront à son ouverture.</p>'}</div></section>'''
     # galerie
     gal = ''
     cols = 0
@@ -523,8 +432,10 @@ def build_gite(g):
         ('Domaine entier', clean(pr['domaine_entier'])), ('Tarifs', 'Sur demande, selon les dates et la durée du séjour')])
     surf = f'<div><b>{g["surface"]}</b><span>m²</span></div>' if g['surface'] else ''
     lead_pic = img(p, g['galerie'][1], '(max-width:860px) 100vw, 40vw') if len(g['galerie']) > 1 else ''
+    tabs = ''.join(f'<a href="{p.rel(gite_url(x))}"' + (' aria-current="page"' if x is g else '') + f'>{x["nom"]}<small>{x["personnes"]} personnes</small></a>' for x in G)
     other = ''.join(f'<a class="link" href="{p.rel(gite_url(o))}">{o["nom"]} · {o["personnes"]} personnes</a>' for o in others)
     body = f'''{hero}
+<nav class="tabs gtabs wrap" aria-label="Nos gîtes">{tabs}</nav>
 <section class="sec tight" style="padding-top:0">
  <div class="wrap"><div class="keyfacts rv"><div><b>{g['personnes']}</b><span>Personnes</span></div><div><b>{g['chambres']}</b><span>Chambres</span></div><div><b>{g['sdb']}</b><span>Salles de bain</span></div>{surf}<div><b>15 h</b><span>Arrivée</span></div></div></div>
 </section>
@@ -534,16 +445,9 @@ def build_gite(g):
   <div class="c-8-5 stack rv" style="align-self:end">{''.join(f'<p class="muted">{E(t)}</p>' for t in g['atmosphere'])}<a class="btn" href="{p.rel('reserver/')}?gite={g['id']}" style="justify-self:start;margin-top:12px">Demander ce gîte</a></div>
  </div>
 </section>
-<section class="sec tight" aria-labelledby="galerie-t">
- <div class="wrap stack-l">
-  <div class="split rv"><div class="c-1-6 stack"><span class="eyebrow" id="galerie-t">Galerie</span><h2 class="h3">En images</h2></div><p class="c-8-5 muted small" style="align-self:end">{'Photographies du gîte et du domaine. Les reportages professionnels et les vidéos arriveront ici.' if g['hero'] else 'La cour et la façade du domaine. Le gîte 3 est en travaux : en attendant ses photographies, ces cadres restent vides plutôt que de montrer une autre maison.'}</p></div>
-  <div class="gallery">{gal}</div>
- </div>
-</section>
-{pieces}
 <section class="sec">
  <div class="wrap stack-l">
-  <div class="split rv"><div class="c-1-6 stack"><span class="eyebrow">Équipements</span><h2 class="h3">Ce que vous trouverez</h2></div><p class="c-8-5 muted small" style="align-self:end">Seuls les équipements présents dans le {g['nom'].lower()} sont indiqués.</p></div>
+  <div class="split rv"><div class="c-1-6 stack"><span class="eyebrow">Équipements</span><h2 class="h3">Ce que vous trouverez</h2></div><p class="c-8-5 muted small" style="align-self:end">Ces équipements sont propres au {g['nom'].lower()} et réservés à ses hôtes. Rien n'est partagé avec les autres gîtes.</p></div>
   <div class="amen">{amen}</div>
  </div>
 </section>
@@ -553,72 +457,29 @@ def build_gite(g):
   <dl class="facts c-5-8 rv">{facts}</dl>
  </div>
 </section>
+<section class="sec tight" aria-labelledby="galerie-t">
+ <div class="wrap stack-l">
+  <div class="split rv"><div class="c-1-6 stack"><span class="eyebrow" id="galerie-t">Galerie</span><h2 class="h3">En images</h2></div><p class="c-8-5 muted small" style="align-self:end">{'Photographies du gîte. Les reportages professionnels et les vidéos arriveront ici.' if g['hero'] else 'Le gîte 3 est en travaux : en attendant ses photographies, ces cadres restent vides plutôt que de montrer une autre maison.'}</p></div>
+  <div class="gallery">{gal}</div>
+ </div>
+</section>
+{pieces}
 <section class="sec">
  <div class="wrap split">
   <div class="c-1-6 stack-l rv"><span class="eyebrow">Réserver le {g['nom'].lower()}</span><h2 class="h2">Vos dates, vos invités.</h2><p class="muted prose">Indiquez vos dates et le nombre de voyageurs. Nous vous répondons personnellement, avec la disponibilité et le tarif exacts.</p><a class="btn" href="{p.rel('reserver/')}?gite={g['id']}" style="justify-self:start">Demander ce gîte</a></div>
-  <div class="c-8-5 stack rv" style="align-self:end"><span class="eyebrow">Les autres maisons</span>{other}<a class="link" href="{p.rel('reserver/')}?gite=domaine">Le domaine entier · 28 personnes</a></div>
+  <div class="c-8-5 stack rv" style="align-self:end"><span class="eyebrow">Les autres maisons</span>{other}<a class="link" href="{p.rel('reserver/')}?gite=domaine">Le domaine entier · {TOT} personnes</a></div>
  </div>
 </section>
 <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Galerie"><button class="lb-close" type="button">Fermer</button><button class="lb-prev" type="button" aria-label="Photo précédente">Préc.</button><img alt=""><button class="lb-next" type="button" aria-label="Photo suivante">Suiv.</button><span class="lb-count"></span></div>'''
-    extra = ' Piscine intérieure et sauna.' if g['id'] == '1' else ' Feu de bois, cour et jardin partagés.'
+    extra = ' Piscine intérieure et sauna.' if g['id'] == '1' else ' Feu de bois.'
     title = f"{g['nom']} : gîte de {g['personnes']} personnes à Ciney" + (' avec piscine et sauna' if g['id'] == '1' else '')
     page(p, title, f"{g['nom']} au Rempart, Ciney : {g['personnes']} personnes, {g['chambres']} chambres, {g['sdb']} salles de bain.{extra} Dans une ancienne ferme en carré, province de Namur.", body, over=True, jsonld=[rental_ld(g)], og=g['hero'] or 'cour-7458')
 
 # =====================================================================
-# EXPÉRIENCES
-# =====================================================================
-def build_experiences():
-    p = Page('experiences/')
-    body = f'''<section class="pagehead">
- <div class="wrap">
-  <nav class="crumbs" aria-label="Fil d'Ariane"><a href="{p.rel('')}">Accueil</a> · Expériences</nav>
-  <span class="eyebrow">Expériences</span>
-  <h1 class="display">Prendre le temps.</h1>
-  <p class="lead">Ce que l'on vit au Rempart tient en peu de choses : une grande table, un feu, l'eau chaude, la cour au soleil, et une région à explorer.</p>
- </div>
-</section>
-<section class="sec tight">
- <div class="wrap split">
-  <div class="c-1-7 ph r-32 rv">{img(p, 'gite-1-02', '(max-width:860px) 100vw, 58vw')}</div>
-  <div class="c-9-4 stack rv" style="align-self:end"><span class="num" style="font-size:2rem">i.</span><h2 class="h3">La table</h2><p class="muted">Dans le gîte 1, la table accueille douze convives sous les voûtains de brique. La cuisine en îlot, le four vapeur et la machine à café à grains sont là pour les cuisiniers de la famille.</p><a class="link" href="{p.rel('gites/gite-1/')}">Gîte 1</a></div>
- </div>
-</section>
-<section class="sec">
- <div class="wrap split">
-  <div class="c-1-4 stack rv" style="align-self:center"><span class="num" style="font-size:2rem">ii.</span><h2 class="h3">L'eau et la chaleur</h2><p class="muted">Une piscine intérieure à la lumière tamisée, un sauna de bois clair : un espace bien-être réservé aux hôtes du gîte 1, à toute heure du séjour.</p><a class="link" href="{p.rel('gites/gite-1/')}">Gîte 1</a></div>
-  <div class="c-6-7 mosaic" style="grid-template-columns:repeat(7,minmax(0,1fr))"><div class="ph r-34 rv" style="grid-column:1 / span 4">{img(p, 'gite-1-04', '(max-width:860px) 60vw, 33vw')}</div><div class="ph r-34 rv" style="grid-column:5 / span 3;align-self:end">{img(p, 'gite-1-05', '(max-width:860px) 40vw, 25vw')}</div></div>
- </div>
-</section>
-<section class="band">
- <picture>{img(p, 'exterieur-03', '100vw')}</picture>
- <div class="wrap rv"><span class="eyebrow">iii. · Les trois gîtes</span><blockquote>Une cheminée dans chaque maison, pour les longues soirées.</blockquote></div>
-</section>
-<section class="sec">
- <div class="wrap split">
-  <div class="c-1-5 ph r-45 rv">{img(p, 'exterieur-01', '(max-width:860px) 100vw, 40vw')}</div>
-  <div class="c-7-6 stack-l rv" style="align-self:center"><span class="num" style="font-size:2rem">iv.</span><h2 class="h3">La cour</h2><p class="muted prose">Le cœur de la ferme en carré : des pavés anciens, une pelouse, des haies de buis, des tables de bois et des parasols. Les enfants y jouent à l'abri des murs, les adultes y prennent l'apéritif au soleil du soir.</p></div>
- </div>
-</section>
-<section class="sec stone">
- <div class="wrap split">
-  <div class="c-1-5 stack-l rv"><span class="num" style="font-size:2rem">v.</span><h2 class="h3">Se retrouver à vingt-huit</h2><p class="muted">Réunissez les trois maisons : chacun garde son espace pour dormir et se reposer, et tout le monde se retrouve dans la cour. Une formule pensée pour les réunions de famille et les anniversaires.</p><a class="link" href="{p.rel('reserver/')}?gite=domaine">Demander le domaine entier</a></div>
-  <div class="c-7-6 stack-l rv"><span class="num" style="font-size:2rem">vi.</span><h2 class="h3">Partir à la découverte</h2><p class="muted">Châteaux de la Meuse, kayak sur la Lesse, grottes de Han, abbayes et grandes tables : nous avons rassemblé nos adresses dans un rayon de cinquante kilomètres.</p><a class="link" href="{p.rel('region/')}">Le guide de la région</a></div>
- </div>
-</section>
-<section class="sec">
- <div class="wrap split">
-  <div class="c-1-4 stack rv"><span class="eyebrow">Pendant le séjour</span><h2 class="h3">Un guide dans votre téléphone</h2></div>
-  <p class="c-6-7 muted rv prose">Avant votre arrivée, vous recevez le lien de votre guide de séjour : accès, Wi-Fi, vidéos pour chaque équipement, adresses du quotidien. Sam, qui vous accueille, reste joignable sur WhatsApp pendant tout le séjour.</p>
- </div>
-</section>
-{cta(p)}'''
-    page(p, 'Expériences : table, bien-être, feu de bois et cour', "Ce que l'on vit au Rempart à Ciney : grande table, piscine intérieure et sauna (gîte 1), feu de bois dans les trois gîtes, cour partagée et séjours jusqu'à 28 personnes.", body, jsonld=[lodging_ld()], og='gite-1-04')
-
-# =====================================================================
 # RÉGION
 # =====================================================================
-def build_region():
-    p = Page('region/')
+def build_decouvertes():
+    p = Page('decouvertes/')
     lieux = sorted(R['lieux'], key=lambda l: l['min'])
     used = {c for l in lieux for c in l['cats']}
     cats = {k: v for k, v in R['categories'].items() if k in used}
@@ -647,18 +508,42 @@ def build_region():
     data = {'home': {'lat': S['lat'], 'lon': S['lon']}, 'places': [{'id': l['id'], 'name': l['nom'], 'lat': l['lat'], 'lon': l['lon'], 'cats': l['cats'], 'time': f"{l['min']} min · {l['km']} km"} for l in lieux]}
     body = f'''<section class="pagehead">
  <div class="wrap">
-  <nav class="crumbs" aria-label="Fil d'Ariane"><a href="{p.rel('')}">Accueil</a> · Localisation</nav>
-  <span class="eyebrow">Localisation</span>
+  <nav class="crumbs" aria-label="Fil d'Ariane"><a href="{p.rel('')}">Accueil</a> · Nature et découvertes</nav>
+  <span class="eyebrow">Nature et découvertes</span>
   <h1 class="display">À la découverte de la région.</h1>
-  <p class="lead">Ciney est au cœur du Condroz, entre la Meuse et la Lesse. En moins de quarante minutes : Dinant, Namur, Durbuy, les grottes de Han et une dizaine de châteaux.</p>
+  <p class="lead">Ciney est au cœur du Condroz, entre la Meuse et la Lesse. Pistes cyclables, promenades, châteaux, grottes et marchés de Noël : tout commence à la porte du domaine.</p>
  </div>
 </section>
 <section class="sec tight" style="padding-top:0">
+ <div class="wrap stack">
+  <div class="mapbox">{svgmap}<div class="map-consent" style="align-items:end;justify-items:end;pointer-events:none"><div style="pointer-events:auto"><button class="btn ghost" id="load-map" type="button" style="background:var(--bg)">Carte détaillée · RAVeL et promenades</button></div></div></div>
+  <p class="small muted">Carte schématique : cercles à 10, 20 et 30 km. La carte détaillée affiche aussi les RAVeL, les itinéraires vélo et les sentiers de promenade balisés (OpenStreetMap et Waymarked Trails). Elle se charge seulement si vous la demandez.</p>
+ </div>
+</section>
+<section class="sec stone">
  <div class="wrap split">
-  <div class="c-1-4 stack rv"><span class="eyebrow">Nous trouver</span><p class="lead" style="font-size:1.4rem">{E(S['rue'])}<br>{S['cp']} {S['ville']}</p><p class="muted small">À pied : le centre de Ciney et la collégiale sont à quelques minutes. Gare de Ciney (ligne Bruxelles – Namur – Luxembourg) à proximité.</p><a class="link" href="https://www.openstreetmap.org/?mlat={S['lat']}&mlon={S['lon']}#map=17/{S['lat']}/{S['lon']}" target="_blank" rel="noopener">Ouvrir le plan</a></div>
-  <div class="c-5-8 stack rv">
-   <div class="mapbox">{svgmap}<div class="map-consent" style="align-items:end;justify-items:end;pointer-events:none"><div style="pointer-events:auto"><button class="btn ghost" id="load-map" type="button" style="background:var(--bg)">Carte détaillée</button></div></div></div>
-   <p class="small muted">Carte schématique : cercles à 10, 20 et 30 km. La carte détaillée se charge depuis OpenStreetMap seulement si vous la demandez.</p>
+  <div class="c-1-5 stack-l rv">
+   <span class="eyebrow">À vélo et à pied</span>
+   <h2 class="h2">Le RAVeL et les promenades</h2>
+   <p class="muted">Le RAVeL est le réseau wallon de voies lentes, réservé aux piétons, cyclistes et cavaliers. Il suit souvent d'anciennes voies de chemin de fer : peu de pentes, pas de voitures.</p>
+  </div>
+  <div class="c-7-6 stack rv">
+   <div class="notice"><span class="eyebrow">RAVeL ligne 126 · Ciney – Huy</span><p class="muted">Environ 35 km asphaltés sur l'ancienne ligne de chemin de fer, au départ de Ciney (chemin d'Haljoux) jusqu'à Huy, où il rejoint le RAVeL de la Meuse.</p><a class="link" href="https://ravel.wallonie.be/fr/home/itineraires/local/ligne-126.html" target="_blank" rel="noopener">Voir l'itinéraire officiel</a></div>
+   <div class="notice"><span class="eyebrow">Promenades balisées</span><p class="muted">Les sentiers balisés autour de Ciney et dans le Condroz sont visibles sur la carte détaillée ci-dessus. Le domaine provincial de Chevetogne, à 22 minutes, propose aussi de longues promenades en famille.</p></div>
+   <p class="src">Source : portail RAVeL du Service public de Wallonie, vu le 29/11/2026.</p>
+  </div>
+ </div>
+</section>
+<section class="sec">
+ <div class="wrap split">
+  <div class="c-1-6 stack-l rv">
+   <span class="eyebrow">En décembre</span>
+   <h2 class="h2">Les Féeries de Ciney et le marché de Noël de Durbuy</h2>
+  </div>
+  <div class="c-8-5 stack rv" style="align-self:end">
+   <div class="notice"><span class="eyebrow">À Ciney, à pied</span><p class="muted">Les Féeries de Ciney illuminent la ville en fin d'année : les Féeries du Centre du 27 novembre 2026 au 3 janvier 2027, et le marché de Noël des Féeries du Parc sur trois longs week-ends, du 3 au 7, du 10 au 14 et du 17 au 21 décembre 2026.</p></div>
+   <div class="notice"><span class="eyebrow">Durbuy · environ 35 km</span><p class="muted">Le marché de Noël de Durbuy, dans les ruelles de celle qui se présente comme la plus petite ville du monde, ouvre les week-ends dès le 20 novembre, puis tous les jours en fin d'année jusqu'au 3 janvier 2027. Environ 33 minutes en voiture.</p></div>
+   <p class="src">Dates relevées le 29/11/2026 (info-lux.com, visitwallonia.com). Elles peuvent changer : vérifiez avant de partir.</p>
   </div>
  </div>
 </section>
@@ -676,14 +561,54 @@ def build_region():
   <div class="rv stack"><span class="eyebrow">Des expériences à chaque saison</span><h2 class="h2">Quand venir ?</h2></div>
   <div class="seasons rv">
    <div><h3>Printemps</h3><p class="muted">Les jardins d'eau d'Annevoie et les terrasses de Freÿr reprennent vie. Les villages de pierre, Crupet et Celles, se visitent à pied.</p></div>
-   <div><h3>Été</h3><p class="muted">La descente de la Lesse en kayak, le domaine de Chevetogne pour les enfants, les longues soirées dans la cour.</p></div>
+   <div><h3>Été</h3><p class="muted">La descente de la Lesse en kayak, le domaine de Chevetogne pour les enfants, les longues soirées d'été.</p></div>
    <div><h3>Automne</h3><p class="muted">Les forêts du Condroz et de la Famenne se colorent. C'est la saison des balades, des grottes et du feu de bois.</p></div>
-   <div><h3>Hiver</h3><p class="muted">Les abbayes, la citadelle de Namur, les grandes tables. Et à Ciney Expo, le Winter World, du 11 décembre 2026 au 3 janvier 2027 <span class="small">(cineyexpo.be, vu le 28/11/2026)</span>.</p></div>
+   <div><h3>Hiver</h3><p class="muted">Les Féeries de Ciney, le marché de Noël de Durbuy, les abbayes et les grandes tables. Et à Ciney Expo, le Winter World, du 11 décembre 2026 au 3 janvier 2027 <span class="small">(cineyexpo.be, vu le 28/11/2026)</span>.</p></div>
   </div>
  </div>
 </section>
 {cta(p, 'Prolonger le séjour.', 'Une semaine ne suffit pas toujours. Demandez-nous les dates qui vous conviennent.')}'''
-    page(p, 'Localisation et activités à moins de 50 km de Ciney', "Le Rempart, Avenue de Namur 6 à Ciney. Châteaux, abbayes, grottes de Han, kayak sur la Lesse, Dinant, Namur, Durbuy et tables gastronomiques : 37 adresses vérifiées à moins de 50 km.", body, jsonld=[lodging_ld()], og='cour-7459')
+    page(p, 'Nature et découvertes autour de Ciney', "Autour du Rempart à Ciney : RAVeL, promenades, Féeries de Ciney, marché de Noël de Durbuy, châteaux, abbayes, grottes de Han, kayak sur la Lesse, Dinant, Namur, Durbuy et tables gastronomiques : 37 adresses vérifiées à moins de 50 km.", body, jsonld=[lodging_ld()], og='cour-7459')
+
+
+def build_localisation():
+    p = Page('localisation/')
+    gm = f"https://www.google.com/maps/dir/?api=1&destination={S['lat']},{S['lon']}"
+    rows = ''.join(f'<tr><th scope="row">{a}</th><td>{b}</td></tr>' for a, b in [('Bruxelles', '1 h 15'), ('Luxembourg', '1 h 15'), ('Champagne', '2 h'), ('Côte belge', '2 h 30')])
+    body = f'''<section class="pagehead">
+ <div class="wrap">
+  <nav class="crumbs" aria-label="Fil d'Ariane"><a href="{p.rel('')}">Accueil</a> · Localisation</nav>
+  <span class="eyebrow">Localisation</span>
+  <h1 class="display">Comment venir ?</h1>
+  <p class="lead">Ciney est au centre de la Wallonie, entre Bruxelles et Luxembourg. Le Rempart est en ville, à quelques minutes à pied du centre.</p>
+ </div>
+</section>
+<section class="sec tight" style="padding-top:0">
+ <div class="wrap split">
+  <div class="c-1-5 stack-l rv">
+   <span class="eyebrow">Adresse</span>
+   <p class="lead" style="font-size:1.4rem">{E(S['rue'])}<br>{S['cp']} {S['ville']}, Belgique</p>
+   <div class="notice"><span class="eyebrow">Important · GPS</span><p class="muted">Utilisez <b>Google Maps</b> plutôt que Waze : la position donnée par Waze pour cette adresse n'est pas correcte.</p><a class="btn" href="{gm}" target="_blank" rel="noopener">Itinéraire Google Maps</a></div>
+  </div>
+  <div class="c-7-6 stack rv">
+   <span class="eyebrow">Une situation centrale</span>
+   <div class="compare-wrap"><table class="compare"><thead><tr><th scope="col">Depuis</th><th scope="col">En voiture, environ</th></tr></thead><tbody>{rows}</tbody></table></div>
+   <p class="small muted">Durées indicatives, sans trafic.</p>
+  </div>
+ </div>
+</section>
+<section class="sec stone">
+ <div class="wrap">
+  <div class="seasons rv">
+   <div><h3>En voiture</h3><p class="muted">Par l'autoroute E411 (Bruxelles – Namur – Luxembourg), puis suivez la direction de Ciney. Un parking est prévu pour chaque groupe, avec des bornes de recharge pour voitures électriques.</p></div>
+   <div><h3>En train</h3><p class="muted">La gare de Ciney est sur la ligne Bruxelles – Namur – Luxembourg, avec des trains InterCity directs. La gare est en ville, comme le domaine. Horaires : <a href="https://www.belgiantrain.be" target="_blank" rel="noopener">belgiantrain.be</a>.</p></div>
+   <div><h3>En avion</h3><p class="muted">Les aéroports les plus proches sont ceux de Bruxelles, de Charleroi, de Liège et de Luxembourg. Depuis l'aéroport de Bruxelles, le train relie Ciney via Bruxelles ou Namur.</p></div>
+   <div><h3>Sur place</h3><p class="muted">Le centre de Ciney, ses commerces et ses restaurants sont accessibles à pied. Pour visiter la région, une voiture reste le plus pratique.</p></div>
+  </div>
+ </div>
+</section>
+{cta(p)}'''
+    page(p, 'Localisation : comment venir au Rempart', "Le Rempart, Avenue de Namur 6 à Ciney : en voiture par l'E411, en train par la gare de Ciney (ligne Bruxelles – Namur – Luxembourg). Bruxelles et Luxembourg à environ 1 h 15.", body, jsonld=[lodging_ld()], og='cour-7458')
 
 # =====================================================================
 # RÉSERVATION
@@ -691,13 +616,13 @@ def build_region():
 def booking_config():
     return {'whatsapp': S['whatsapp_num'], 'email': S['email'],
             'capacites': {g['id']: g['personnes'] for g in G} | {'domaine': sum(g['personnes'] for g in G)},
-            'noms': {g['id']: f"{g['nom']} ({g['personnes']} personnes)" for g in G} | {'domaine': 'Le domaine entier (28 personnes)'},
+            'noms': {g['id']: f"{g['nom']} ({g['personnes']} personnes)" for g in G} | {'domaine': f'Le domaine entier ({TOT} personnes)'},
             'liens': {k: v for k, v in S['liens_reservation'].items() if v}}
 
 def build_reserver():
     p = Page('reserver/')
     choices = ''.join(f'<label><input type="radio" name="gite" value="{g["id"]}"><b>{g["nom"]}</b><small>{g["personnes"]} personnes · {g["chambres"]} chambres</small></label>' for g in G)
-    choices += '<label><input type="radio" name="gite" value="domaine"><b>Le domaine</b><small>28 personnes · les 3 gîtes</small></label>'
+    choices += '<label><input type="radio" name="gite" value="domaine"><b>Le domaine</b><small>{TOT} personnes · les 3 gîtes</small></label>'
     body = f'''<section class="pagehead">
  <div class="wrap">
   <nav class="crumbs" aria-label="Fil d'Ariane"><a href="{p.rel('')}">Accueil</a> · Réservation</nav>
@@ -711,10 +636,12 @@ def build_reserver():
   <form class="form c-1-7 rv" id="booking" novalidate>
    <fieldset class="field"><legend>Votre maison</legend><div class="choice">{choices}</div><span class="small muted" id="cap-hint" aria-live="polite"></span></fieldset>
    <div class="row"><div class="field"><label for="arrivee">Arrivée (dès 15 h)</label><input type="date" id="arrivee" name="arrivee" required></div><div class="field"><label for="depart">Départ</label><input type="date" id="depart" name="depart" required></div></div>
-   <div class="row"><div class="field"><label for="adultes">Adultes</label><select id="adultes" name="adultes">{''.join(f'<option{" selected" if n == 2 else ""}>{n}</option>' for n in range(1, 29))}</select></div><div class="field"><label for="enfants">Enfants</label><select id="enfants" name="enfants">{''.join(f'<option>{n}</option>' for n in range(0, 21))}</select></div></div>
+   <div class="row"><div class="field"><label for="adultes">Adultes</label><select id="adultes" name="adultes">{''.join(f'<option{" selected" if n == 2 else ""}>{n}</option>' for n in range(1, TOT + 1))}</select></div><div class="field"><label for="enfants">Enfants</label><select id="enfants" name="enfants">{''.join(f'<option>{n}</option>' for n in range(0, 21))}</select></div></div>
+   <fieldset class="field" id="ages" hidden><legend>Âge des enfants</legend><p class="small muted" style="margin:0">Pour préparer, si besoin, une chaise haute ou une table à langer.</p><div class="ages"></div></fieldset>
    <div class="field"><label for="message">Votre message (occasion, heure d'arrivée, questions)</label><textarea id="message" name="message"></textarea></div>
    <div class="row"><div class="field"><label for="nom">Nom</label><input id="nom" name="nom" autocomplete="name" required></div><div class="field"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel"></div></div>
    <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email"></div>
+   <div class="row"><div class="field"><label for="ville">Ville de provenance</label><input id="ville" name="ville" autocomplete="address-level2"></div><div class="field"><label for="pays">Pays de provenance</label><input id="pays" name="pays" autocomplete="country-name"></div></div>
    <p class="err" id="form-err" role="alert"></p>
    <div class="sendrow"><button class="btn" type="submit">Préparer ma demande</button><span id="ext-links"></span></div>
    <div class="summary" id="summary" aria-live="polite"><span class="eyebrow">Votre demande</span><pre></pre><div class="sendrow"><a class="btn" data-wa target="_blank" rel="noopener" href="#">Envoyer par WhatsApp</a><a class="btn ghost" data-mail href="#">Envoyer par e-mail</a></div><p class="small muted">Le message s'ouvre dans votre application : c'est vous qui l'envoyez. Ce site n'enregistre aucune donnée.</p></div>
@@ -727,7 +654,7 @@ def build_reserver():
  </div>
 </section>
 <script type="application/json" id="booking-config">{json.dumps(booking_config(), ensure_ascii=False)}</script>'''
-    page(p, 'Réservation : demander un séjour', "Demandez votre séjour au Rempart à Ciney : gîte 1 (12 personnes), gîte 2 ou gîte 3 (8 personnes), ou le domaine entier pour 28 personnes. Réponse personnelle.", body, jsonld=[lodging_ld()], og='cour-7458')
+    page(p, 'Réservation : demander un séjour', "Demandez votre séjour au Rempart à Ciney : gîte 1 (12 personnes), gîte 2 (8 personnes), gîte 3 (6 personnes), ou le domaine entier pour 26 personnes. Réponse personnelle.", body, jsonld=[lodging_ld()], og='cour-7458')
 
 def build_contact():
     p = Page('contact/')
@@ -754,7 +681,7 @@ def build_legal():
 <h2>Éditeur du site</h2><p>{E(ex['nom'])}<br>{E(S['adresse'])}<br>Numéro d'entreprise (BCE) : {E(bce)}<br>E-mail : <a href="mailto:{S['email']}">{S['email']}</a> · WhatsApp : {E(S['whatsapp'])}</p>
 <h2>Hébergement</h2><p>GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
 <h2>Propriété intellectuelle</h2><p>Les textes et photographies de ce site appartiennent au Rempart, sauf mention contraire. Toute reproduction demande une autorisation écrite.</p>
-<h2>Sources et histoire</h2><p>Les informations historiques de la page « La demeure » citent leurs sources. Elles sont présentées avec leur niveau de certitude : confirmé, probable ou inconnu. Toute correction est la bienvenue.</p>
+<h2>Sources et histoire</h2><p>Les informations historiques de la page « La demeure » citent leurs sources. Seuls les faits vérifiables sont présentés. Toute correction est la bienvenue.</p>
 <h2>Informations pratiques</h2><p>Les informations sur les lieux de la région (adresses, durées de trajet) sont données à titre indicatif. Les horaires et tarifs des lieux cités ne sont pas reproduits : consultez leur site officiel.</p>
 <h2>Réservations</h2><p>Les demandes de séjour sont confirmées par écrit par le domaine. Aucune réservation n'est conclue par ce site.</p>
 </div></section>'''
@@ -764,7 +691,7 @@ def build_legal():
 <section class="sec tight legal" style="padding-top:0"><div class="wrap">
 <h2>En bref</h2><p>Ce site ne dépose aucun cookie, n'utilise aucun outil de mesure d'audience et n'enregistre aucune donnée personnelle. C'est pourquoi aucun bandeau de cookies ne s'affiche.</p>
 <h2>Formulaires</h2><p>Les formulaires de demande de séjour et de contact préparent un message dans votre propre application (WhatsApp ou messagerie e-mail). Rien n'est envoyé ni stocké tant que vous n'avez pas vous-même envoyé ce message. Les données que vous nous envoyez servent uniquement à répondre à votre demande et à organiser votre séjour.</p>
-<h2>Services externes</h2><ul><li>Polices de caractères : Google Fonts (votre navigateur contacte les serveurs de Google pour les charger).</li><li>Carte détaillée : OpenStreetMap et la bibliothèque Leaflet (cdnjs), chargées seulement si vous cliquez sur « Carte détaillée ».</li><li>Hébergement : GitHub Pages, qui peut enregistrer des journaux techniques (adresse IP) pour la sécurité du service.</li></ul>
+<h2>Services externes</h2><ul><li>Polices de caractères : Google Fonts (votre navigateur contacte les serveurs de Google pour les charger).</li><li>Carte détaillée : OpenStreetMap, Waymarked Trails (itinéraires vélo et promenades) et la bibliothèque Leaflet (cdnjs), chargés seulement si vous cliquez sur « Carte détaillée ».</li><li>Hébergement : GitHub Pages, qui peut enregistrer des journaux techniques (adresse IP) pour la sécurité du service.</li></ul>
 <h2>Vos droits</h2><p>Vous pouvez demander l'accès, la correction ou l'effacement des données que vous nous avez transmises, en écrivant à <a href="mailto:{S['email']}">{S['email']}</a>. Vous pouvez aussi introduire une réclamation auprès de l'Autorité de protection des données (Belgique).</p>
 <p class="muted small">Mis à jour le {date.today().strftime('%d/%m/%Y')}.</p>
 </div></section>'''
@@ -790,7 +717,7 @@ def main():
         shutil.rmtree(keep)
     build_home(); build_demeure(); build_gites()
     for g in G: build_gite(g)
-    build_experiences(); build_region(); build_reserver(); build_contact(); build_legal(); build_404()
+    build_decouvertes(); build_localisation(); build_reserver(); build_contact(); build_legal(); build_404()
     base = S['url_base'].rstrip('/')
     urls = ''.join(f'<url><loc>{base}/{u}</loc><lastmod>{TODAY}</lastmod></url>' for u in PAGES if not u.endswith('.html'))
     open(os.path.join(OUT, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
