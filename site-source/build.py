@@ -51,6 +51,7 @@ ALT = {
  'exterieur-04': "Façade de pierre et grande baie vitrée, pelouse et parasol",
  'gite-1-01': "Gîte 1 : table dressée devant la cuisine, sous les poutres",
  'gite-1-02': "Gîte 1 : longue table dressée pour douze sous les voûtains de brique",
+ 'g1-piscine-01': "Gîte 1 : la piscine intérieure",
  'gite-1-03': "Gîte 1 : salle de jeux voûtée avec flipper et kicker",
  'gite-1-04': "Gîte 1 : piscine intérieure et fauteuils",
  'gite-1-05': "Gîte 1 : sauna en bois clair",
