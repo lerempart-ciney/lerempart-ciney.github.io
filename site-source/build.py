@@ -485,7 +485,7 @@ def build_gite(g):
 # =====================================================================
 def build_decouvertes():
     p = Page('decouvertes/')
-    lieux = sorted(R['lieux'], key=lambda l: l['min'])
+    lieux = sorted(R['lieux'], key=lambda l: (not l.get('premier'), l['min']))
     used = {c for l in lieux for c in l['cats']}
     cats = {k: v for k, v in R['categories'].items() if k in used}
     filt = '<button type="button" data-cat="all" aria-pressed="true">Tout</button>' + ''.join(f'<button type="button" data-cat="{k}" aria-pressed="false">{v}</button>' for k, v in cats.items())
@@ -499,7 +499,7 @@ def build_decouvertes():
     rings = ''.join(f'<circle cx="{W/2}" cy="{H/2}" r="{r*scale}" fill="none" stroke="currentColor" stroke-width=".6" stroke-dasharray="2 5" opacity=".7"/><text x="{W/2 + r*scale*0.707 + 6}" y="{H/2 - r*scale*0.707 - 6}" font-size="12" fill="currentColor" font-family="Jost,sans-serif" letter-spacing="2">{r} KM</text>' for r in (10, 20, 30))
     towns = [('Namur', 50.4669, 4.8675), ('Dinant', 50.2606, 4.9122), ('Rochefort', 50.1631, 5.2219), ('Marche', 50.2270, 5.3420), ('Durbuy', 50.3526, 5.4560)]
     tl = ''.join(f'<text x="{xy(a, b)[0]}" y="{xy(a, b)[1] - 14}" font-size="15" text-anchor="middle" fill="currentColor" font-family="Cormorant Garamond,serif" font-style="italic">{t}</text>' for t, a, b in towns)
-    pins = ''.join(f'<g class="pin" data-target="{l["id"]}" data-cats="{" ".join(l["cats"])}" tabindex="0" role="button" aria-label="{E(l["nom"])}" style="cursor:pointer;transition:opacity .4s"><circle cx="{xy(l["lat"], l["lon"])[0]:.1f}" cy="{xy(l["lat"], l["lon"])[1]:.1f}" r="5" fill="#C6AD83" stroke="var(--bg)" stroke-width="1.5"/><title>{E(l["nom"])} · {l["min"]} min</title></g>' for l in lieux if l['km'] > 0.5)
+    pins = ''.join(f'<g class="pin" data-target="{l["id"]}" data-cats="{" ".join(l["cats"])}" tabindex="0" role="button" aria-label="{E(l["nom"])}" style="cursor:pointer;transition:opacity .4s"><circle cx="{xy(l["lat"], l["lon"])[0]:.1f}" cy="{xy(l["lat"], l["lon"])[1]:.1f}" r="5" fill="#C6AD83" stroke="var(--bg)" stroke-width="1.5"/><title>{E(l["nom"])} · {l["min"]} min</title></g>' for l in lieux if l['lat'] and l['km'] > 0.5)
     home = f'<circle cx="{W/2}" cy="{H/2}" r="7" fill="var(--forest)" stroke="var(--bg)" stroke-width="2"/><text x="{W/2 + 14}" y="{H/2 + 5}" font-size="13" fill="var(--ink)" font-family="Jost,sans-serif" letter-spacing="3">LE REMPART</text>'
     svgmap = f'<svg class="static" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Carte schématique des lieux autour du domaine">{rings}{tl}{pins}{home}</svg>'
     items = ''
@@ -507,10 +507,12 @@ def build_decouvertes():
         tags = ' · '.join(cats[c] for c in l['cats'])
         site = f'<dt>Site</dt><dd><a href="{l["site"]}" target="_blank" rel="noopener">{E(l["site"].replace("https://", "").replace("www.", ""))}</a></dd>' if l['site'] else ''
         info = f'<dt>Pratique</dt><dd>{E(l["info"])}</dd>' if l['info'] else ''
-        maps = f'https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route={S["lat"]}%2C{S["lon"]}%3B{l["lat"]}%2C{l["lon"]}'
-        items += f'''<li class="place" id="{l['id']}" data-cats="{' '.join(l['cats'])}"><button type="button" aria-expanded="false" aria-controls="{l['id']}-d"><span class="num">{i:02d}</span><span><h3>{E(l['nom'])}</h3><span class="tag">{tags}</span></span><span class="meta">{l['min']} min · {str(l['km']).replace('.', ',')} km</span></button>
-<div class="more" id="{l['id']}-d"><p>{E(l['texte'])}</p><dl><dt>Commune</dt><dd>{E(l['commune'])}</dd><dt>Adresse</dt><dd>{E(l['adresse'])}</dd><dt>Trajet</dt><dd>Environ {l['min']} min en voiture, {str(l['km']).replace('.', ',')} km · <a href="{maps}" target="_blank" rel="noopener">Itinéraire</a></dd>{site}{info}</dl></div></li>'''
-    data = {'home': {'lat': S['lat'], 'lon': S['lon']}, 'places': [{'id': l['id'], 'name': l['nom'], 'lat': l['lat'], 'lon': l['lon'], 'cats': l['cats'], 'time': f"{l['min']} min · {l['km']} km"} for l in lieux]}
+        maps = f'https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route={S["lat"]}%2C{S["lon"]}%3B{l["lat"]}%2C{l["lon"]}' if l['lat'] else 'https://www.google.com/maps/search/?api=1&query=' + l['adresse'].replace(' ', '+').replace(',', '%2C')
+        dist = f"{l['min']} min · {str(l['km']).replace('.', ',')} km" if l['km'] else f"{l['min']} min"
+        trajet = f"Environ {l['min']} min en voiture, {str(l['km']).replace('.', ',')} km" if l['km'] else "Sur l'avenue de Namur, comme le domaine"
+        items += f'''<li class="place" id="{l['id']}" data-cats="{' '.join(l['cats'])}"><button type="button" aria-expanded="false" aria-controls="{l['id']}-d"><span class="num">{i:02d}</span><span><h3>{E(l['nom'])}</h3><span class="tag">{tags}</span></span><span class="meta">{dist}</span></button>
+<div class="more" id="{l['id']}-d"><p>{E(l['texte'])}</p><dl><dt>Commune</dt><dd>{E(l['commune'])}</dd><dt>Adresse</dt><dd>{E(l['adresse'])}</dd><dt>Trajet</dt><dd>{trajet} · <a href="{maps}" target="_blank" rel="noopener">Itinéraire</a></dd>{site}{info}</dl></div></li>'''
+    data = {'home': {'lat': S['lat'], 'lon': S['lon']}, 'places': [{'id': l['id'], 'name': l['nom'], 'lat': l['lat'], 'lon': l['lon'], 'cats': l['cats'], 'time': f"{l['min']} min · {l['km']} km"} for l in lieux if l['lat']]}
     body = f'''<section class="pagehead">
  <div class="wrap">
   <nav class="crumbs" aria-label="Fil d'Ariane"><a href="{p.rel('')}">Accueil</a> · Nature et découvertes</nav>
@@ -554,7 +556,7 @@ def build_decouvertes():
 </section>
 <section class="sec">
  <div class="wrap stack-l">
-  <div class="split rv"><div class="c-1-6 stack"><span class="eyebrow">Entre nature, patrimoine et art de vivre</span><h2 class="h2">Nos adresses à moins de 50 km</h2></div><p class="c-8-5 muted small" style="align-self:end">{len(lieux)} lieux, classés du plus proche au plus lointain. Le plus éloigné est à {max(l['km'] for l in lieux):.0f} km par la route. Touchez un lieu pour sa fiche. Pour le bien-être, la piscine intérieure et le sauna du gîte 1 sont sur place ; nos adresses de spas sont en cours de sélection.</p></div>
+  <div class="split rv"><div class="c-1-6 stack"><span class="eyebrow">Entre nature, patrimoine et art de vivre</span><h2 class="h2">Nos adresses à moins de 50 km</h2></div><p class="c-8-5 muted small" style="align-self:end">{len(lieux)} lieux, classés du plus proche au plus lointain. Le plus éloigné est à {max(l['km'] or 0 for l in lieux):.0f} km par la route. Touchez un lieu pour sa fiche. Pour le bien-être, la piscine intérieure et le sauna du gîte 1 sont sur place ; nos adresses de spas sont en cours de sélection.</p></div>
   <div class="filters rv" role="toolbar" aria-label="Filtrer par catégorie">{filt}</div>
   <ol class="places">{items}</ol>
   <p class="src">Lieux vérifiés le {date.fromisoformat(R['verifie_le']).strftime('%d/%m/%Y')}. Adresses et positions : OpenStreetMap. Durées en voiture sans trafic (OSRM), depuis l'entrée du domaine. Horaires, tarifs et périodes d'ouverture changent : consultez toujours le site du lieu. Tables gastronomiques : adresses du livret d'accueil du domaine.</p>
@@ -573,7 +575,7 @@ def build_decouvertes():
  </div>
 </section>
 {cta(p, 'Prolonger le séjour.', 'Une semaine ne suffit pas toujours. Demandez-nous les dates qui vous conviennent.')}'''
-    page(p, 'Nature et découvertes autour de Ciney', "Autour du Rempart à Ciney : RAVeL, promenades, Féeries de Ciney, marché de Noël de Durbuy, châteaux, abbayes, grottes de Han, kayak sur la Lesse, Dinant, Namur, Durbuy et tables gastronomiques : 37 adresses vérifiées à moins de 50 km.", body, jsonld=[lodging_ld()], og='cour-7459')
+    page(p, 'Nature et découvertes autour de Ciney', f"Autour du Rempart à Ciney : RAVeL, promenades, Féeries de Ciney, marché de Noël de Durbuy, châteaux, abbayes, grottes de Han, kayak sur la Lesse, Dinant, Namur, Durbuy et tables gastronomiques : {len(R['lieux'])} adresses vérifiées à moins de 50 km.", body, jsonld=[lodging_ld()], og='cour-7459')
 
 
 def build_localisation():

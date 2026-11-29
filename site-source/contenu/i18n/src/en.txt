@@ -507,3 +507,7 @@ cd305e41	Location: getting to Le Rempart · Le Rempart, Ciney
 b18a3fe9	Le Rempart, Avenue de Namur 6 in Ciney: by car via the E411, by train via Ciney station (Brussels – Namur – Luxembourg line). Brussels and Luxembourg about 1 h 15 away.
 e6ec8a90	26 guests · all 3 gîtes
 4af93ab4	The square farmhouse: stone façades, brick-arched doors and slate roofs
+592e0dd5	Ice cream and pastry shop on the Avenue de Namur, like the estate. Open 7 days a week: a sweet treat at any time during your stay.
+45709a24	On the Avenue de Namur, like the estate · <a href="#1" rel="noopener" target="_blank">Directions</a>
+4cbcbf6f	38 places, from nearest to furthest. The furthest is 38 km by road. Tap a place to see its details. For wellness, the indoor pool and sauna of gîte 1 are on site; our spa addresses are being selected.
+e9608b01	Around Le Rempart in Ciney: RAVeL, walks, the Féeries of Ciney, the Durbuy Christmas market, castles, abbeys, the caves of Han, kayaking on the Lesse, Dinant, Namur, Durbuy and gourmet restaurants: 38 checked places within 50 km.

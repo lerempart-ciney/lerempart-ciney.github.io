@@ -508,3 +508,7 @@ b18a3fe9	Le Rempart, Avenue de Namur 6 in Ciney: mit dem Auto über die E411, mi
 e6ec8a90	26 Personen · alle 3 Gîtes
 5076721c	Luxemburg
 4af93ab4	Der Vierkanthof: Steinfassaden, Türen mit Backsteinbögen und Schieferdächer
+592e0dd5	Eisdiele und Konditorei an der Avenue de Namur, wie das Anwesen. 7 Tage die Woche geöffnet: etwas Süßes zu jeder Zeit Ihres Aufenthalts.
+45709a24	An der Avenue de Namur, wie das Anwesen · <a href="#1" rel="noopener" target="_blank">Route</a>
+4cbcbf6f	38 Orte, vom nächsten bis zum entferntesten. Der entfernteste liegt 38 km über die Straße entfernt. Tippen Sie auf einen Ort, um die Details zu sehen. Für Wellness gibt es Hallenbad und Sauna von Gîte 1 vor Ort; unsere Spa-Adressen werden gerade ausgewählt.
+e9608b01	Rund um Le Rempart in Ciney: RAVeL, Wanderungen, die Féeries von Ciney, der Weihnachtsmarkt von Durbuy, Schlösser, Abteien, die Höhlen von Han, Kajak auf der Lesse, Dinant, Namur, Durbuy und Gourmetrestaurants: 38 geprüfte Orte im Umkreis von 50 km.

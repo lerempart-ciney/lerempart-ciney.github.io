@@ -508,3 +508,7 @@ b18a3fe9	Le Rempart, Avenue de Namur 6 en Ciney: en coche por la E411, en tren p
 e6ec8a90	26 personas · los 3 gîtes
 5076721c	Luxemburgo
 4af93ab4	La granja cuadrada: fachadas de piedra, puertas con arcos de ladrillo y tejados de pizarra
+592e0dd5	Heladería y pastelería en la Avenue de Namur, como la finca. Abierta todos los días: un capricho dulce en cualquier momento de la estancia.
+45709a24	En la Avenue de Namur, como la finca · <a href="#1" rel="noopener" target="_blank">Cómo llegar</a>
+4cbcbf6f	38 lugares, del más cercano al más lejano. El más lejano está a 38 km por carretera. Toque un lugar para ver su ficha. Para el bienestar, la piscina cubierta y la sauna del gîte 1 están en la finca; estamos seleccionando nuestras direcciones de spa.
+e9608b01	Alrededor de Le Rempart en Ciney: RAVeL, paseos, las Féeries de Ciney, el mercado de Navidad de Durbuy, castillos, abadías, las cuevas de Han, kayak en el Lesse, Dinant, Namur, Durbuy y restaurantes gastronómicos: 38 lugares comprobados a menos de 50 km.

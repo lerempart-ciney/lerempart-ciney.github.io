@@ -64,7 +64,7 @@ e0c10711	Le Rempart, accueil
 aa3ac56e	Navigation principale
 6619264a	Langue
 57f5f5ef	Menu
-b253a47d	Façade de pierre et grande baie vitrée, pelouse et parasol
+4af93ab4	La ferme en carré : façades de pierre, portes en arc de briques et toits d'ardoise
 176c2bbe	Gîte 1 : la piscine intérieure
 4aa463d1	Nos trois gîtes
 b3402d55	Trois gîtes dans une ancienne ferme en carré au cœur de Ciney, en province de Namur : de 6 à 12 personnes, 26 pour le domaine entier. Piscine intérieure et sauna dans le gîte 1.
@@ -108,8 +108,9 @@ cf26c588	Demander le domaine entier
 e57ac114	Nos gîtes : trois maisons de 6 à 12 personnes · Le Rempart, Ciney
 938c790b	Fil d'Ariane
 4d735918	Choisir un gîte
-fb7ad8d9	Gîte 1 : longue table dressée pour douze sous les voûtains de brique
-e60be35f	Gîte 2 : salon avec canapé, poufs et cheminée
+42f9f15e	Piscine
+da67ca53	vue d'ensemble
+c504e0dd	Gîte 2 : table ovale et chaises en bouclette devant la cheminée
 db0caa66	Le Rempart : allée pavée et façades de pierre
 3718aa01	Les trois gîtes du Rempart à Ciney : gîte 1 pour 12 personnes avec piscine intérieure et sauna, gîte 2 pour 8 personnes, gîte 3 pour 6 personnes. Jusqu'à 26 personnes ensemble.
 f1b55d38	<a href="#1">Accueil</a> · <a href="#2">Nos gîtes</a> · Gîte 1
@@ -169,7 +170,6 @@ f2105f50	Pièce par pièce
 0ab59cb9	Entrée
 d8ffda54	Séjour et salle à manger
 47ad95a8	Bibliothèque et billard
-42f9f15e	Piscine
 04c581f2	Réserver le gîte 1
 595e2bfd	Vos dates, vos invités.
 331c1d56	Indiquez vos dates et le nombre de voyageurs. Nous vous répondons personnellement, avec la disponibilité et le tarif exacts.
@@ -178,6 +178,7 @@ d8ffda54	Séjour et salle à manger
 284b830f	Suiv.
 7a2c1ade	Gîte 1 : gîte de 12 personnes à Ciney avec piscine et sauna · Le Rempart, Ciney
 b4a59b93	Gîte 1 : salle de jeux voûtée avec flipper et kicker
+fb7ad8d9	Gîte 1 : longue table dressée pour douze sous les voûtains de brique
 bc30d036	Gîte 1 : table dressée devant la cuisine, sous les poutres
 2a7cb644	Gîte 1 : piscine intérieure et fauteuils
 5465b80f	Gîte 1 : sauna en bois clair
@@ -202,7 +203,6 @@ f54a700e	vue escalier
 16f86758	bibliothèque côté gauche
 25d1150f	bibliothèque et billard
 12e94975	vue billard
-da67ca53	vue d'ensemble
 b7adcabd	vue vers les marches
 59ecc127	Chambre 1
 519df5e5	baignoire
@@ -238,8 +238,8 @@ d2287cc1	Bibliothèque
 6e27274c	Dressing
 539d478e	Réserver le gîte 2
 0f95436b	Gîte 2 : gîte de 8 personnes à Ciney · Le Rempart, Ciney
+e60be35f	Gîte 2 : salon avec canapé, poufs et cheminée
 15d81664	Gîte 2 : cuisine en îlot face à la grande baie vitrée
-c504e0dd	Gîte 2 : table ovale et chaises en bouclette devant la cheminée
 352f3958	Pièces du gîte 2
 41e6beab	vue table salon
 c6311579	vue table salle à manger
