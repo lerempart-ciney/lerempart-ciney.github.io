@@ -506,3 +506,4 @@ acf101c4	The centre of Ciney, its shops and its restaurants are within walking d
 cd305e41	Location: getting to Le Rempart · Le Rempart, Ciney
 b18a3fe9	Le Rempart, Avenue de Namur 6 in Ciney: by car via the E411, by train via Ciney station (Brussels – Namur – Luxembourg line). Brussels and Luxembourg about 1 h 15 away.
 e6ec8a90	26 guests · all 3 gîtes
+4af93ab4	The square farmhouse: stone façades, brick-arched doors and slate roofs
