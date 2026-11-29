@@ -47,9 +47,11 @@ ALT = {
  'exterieur-01': "Terrasse pavée, table et parasol entre les haies de buis",
  'exterieur-02': "Table de bois sur la pelouse, dans l'allée pavée du domaine",
  'exterieur-03': "Terrasse de pierre au pied d'un talus planté",
+ 'facade-cour': "La ferme en carré : façades de pierre, portes en arc de briques et toits d'ardoise",
  'exterieur-04': "Façade de pierre et grande baie vitrée, pelouse et parasol",
  'gite-1-01': "Gîte 1 : table dressée devant la cuisine, sous les poutres",
  'gite-1-02': "Gîte 1 : longue table dressée pour douze sous les voûtains de brique",
+ 'g1-piscine-01': "Gîte 1 : la piscine intérieure",
  'gite-1-03': "Gîte 1 : salle de jeux voûtée avec flipper et kicker",
  'gite-1-04': "Gîte 1 : piscine intérieure et fauteuils",
  'gite-1-05': "Gîte 1 : sauna en bois clair",
@@ -211,7 +213,7 @@ def build_home():
     p = Page('')
     cards = ''.join(f'<a class="gcard rv" href="{p.rel(gite_url(g))}"><span class="roman">{g["roman"]}</span><b>{g["nom"]}</b><small>{g["personnes"]} personnes · {g["chambres"]} chambres</small></a>' for g in G)
     body = f'''<section class="hero">
- <picture><source media="(max-aspect-ratio: 4/5)" srcset="{srcset(p, 'cour-7458')[0]}" sizes="100vw">{img(p, 'exterieur-04', '100vw', eager=True, alt=ALT['exterieur-04'])}</picture>
+ <picture>{img(p, 'facade-cour', '100vw', eager=True)}</picture>
  <div class="wrap hero-in">
   <span class="eyebrow">Ciney · Province de Namur</span>
   <h1 class="display">Une ferme en carré, trois gîtes de caractère.</h1>

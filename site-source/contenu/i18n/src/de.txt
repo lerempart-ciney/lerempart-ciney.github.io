@@ -507,3 +507,4 @@ cd305e41	Lage: Anreise zu Le Rempart · Le Rempart, Ciney
 b18a3fe9	Le Rempart, Avenue de Namur 6 in Ciney: mit dem Auto über die E411, mit dem Zug über den Bahnhof Ciney (Strecke Brüssel – Namur – Luxemburg). Brüssel und Luxemburg etwa 1 Std. 15 entfernt.
 e6ec8a90	26 Personen · alle 3 Gîtes
 5076721c	Luxemburg
+4af93ab4	Der Vierkanthof: Steinfassaden, Türen mit Backsteinbögen und Schieferdächer

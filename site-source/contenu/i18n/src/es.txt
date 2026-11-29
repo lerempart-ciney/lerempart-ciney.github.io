@@ -507,3 +507,4 @@ cd305e41	Ubicación: cómo llegar a Le Rempart · Le Rempart, Ciney
 b18a3fe9	Le Rempart, Avenue de Namur 6 en Ciney: en coche por la E411, en tren por la estación de Ciney (línea Bruselas – Namur – Luxemburgo). Bruselas y Luxemburgo a 1 h 15 aproximadamente.
 e6ec8a90	26 personas · los 3 gîtes
 5076721c	Luxemburgo
+4af93ab4	La granja cuadrada: fachadas de piedra, puertas con arcos de ladrillo y tejados de pizarra
