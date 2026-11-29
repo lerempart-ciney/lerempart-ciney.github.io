@@ -21,7 +21,7 @@
   <nav class="tabs" id="tabs" hidden><div class="tabs-in" role="tablist" id="tabsIn"></div></nav>
 </div>
 <script src="assets/qrcode.js?v=20261128a"></script>
-<script src="assets/data.js?v=20261129b"></script>
+<script src="assets/data.js?v=20261129c"></script>
 <script src="assets/photos-gites.js?v=20261129a"></script>
 <script src="assets/messages.js?v=20261128a"></script>
 <script src="assets/luxe.js?v=20261129b"></script>
@@ -182,7 +182,7 @@ function vAccueil(){
   ];
   const lignes = (photosDuGite().length ? [{pg:'photos', b:L('photosTitle'), s:L('photosS')}] : []).concat([
     {pg:'liste', b:L('list'), s:L('listHome')}],
-    S ? [{pg:'album', b:L('album'), s:L('albumTxt')}] : [], [
+    [{pg:'album', b:L('album'), s:L('albIntro')}], [
     {t:4, b:L('rServ'), s:L('rServS')},
     {t:1, b:L('rDep'), s:L('rDepS'), ancre:'depart'}
   ]).concat(S ? [{act:'shop', b:L('shopTitle'), s:L('rShopS')}] : []);
@@ -259,7 +259,7 @@ function vSejour(){
       <div class="sec-h"><span class="num">III.</span><h2>${E(L('extras'))}</h2></div>
       <div class="idx">
         <button data-page="liste"><span class="num">—</span><span><b>${E(L('rList'))}</b><small>${E(L(S ? 'listShared' : 'listTxt'))}</small></span><span class="arrow">→</span></button>
-        ${S ? `<button data-page="album"><span class="num">—</span><span><b>${E(L('album'))}</b><small>${E(L('albumTxt'))}</small></span><span class="arrow">→</span></button>` : ''}
+        ${true ? `<button data-page="album"><span class="num">—</span><span><b>${E(L('album'))}</b><small>${E(L('albumTxt'))}</small></span><span class="arrow">→</span></button>` : ''}
       </div>
       ${inviter()}
     </section>
@@ -468,6 +468,12 @@ function partagerLien(){
   window.open('https://wa.me/?text=' + encodeURIComponent(txt + ' ' + url), '_blank', 'noopener');
 }
 function vAlbum(){
+  if (!S) return `${top()}${retour()}
+    <div class="albhero"><div><div class="eyebrow">${E(lieuNom)}</div><h1>${E(L('album'))}</h1></div></div>
+    <p>${E(L('albIntro'))}</p>
+    <section class="card"><div class="eyebrow">${E(L('albWhat'))}</div><ol class="muted" style="padding-left:20px;display:flex;flex-direction:column;gap:8px;margin:10px 0 0">${L('albDo').map(t=>`<li>${E(t)}</li>`).join('')}</ol></section>
+    <p class="muted">${E(L('albumTxt'))}</p>
+    <div class="lock"><p style="margin:0">${E(L('albHow'))}</p></div>`;
   const fin = depart ? new Date(depart.getFullYear(), depart.getMonth(), depart.getDate()+1) : null;
   const ph = album ? album.photos : null;
   if (etat && !etat.debloque) return `${top()}${retour()}
@@ -814,7 +820,7 @@ document.addEventListener('click', e => {
   if (b.dataset.act === 'casse'){ casse = casseVide(); page = 'casse'; render(); if (!shop) chargerBoutique(); return; }
   if (b.dataset.act === 'casseAgain'){ casse = casseVide(); render(); return; }
   if (b.dataset.act === 'back'){ const p0 = page; page = null; zoom = null; if (p0 === 'liste' || p0 === 'album') ancre = null; render(); return; }
-  if (b.dataset.page){ page = b.dataset.page; render(); if (page === 'liste') chargerListe(); if (page === 'album' && (!etat || etat.debloque)) chargerAlbum(); return; }
+  if (b.dataset.page){ page = b.dataset.page; render(); if (page === 'liste') chargerListe(); if (page === 'album' && S && (!etat || etat.debloque)) chargerAlbum(); return; }
   if (b.dataset.act === 'closeVid'){ video = null; render(true); return; }
   if (b.dataset.del){
     const id = b.dataset.del; /* identifiant texte (UUID) */
@@ -900,7 +906,7 @@ if (S && !termine()) {
   setInterval(() => { if (!document.hidden && tab <= 1 && !page) chargerEtat(); }, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) chargerEtat(); });
   setInterval(() => { if (page === 'liste' && !document.hidden) chargerListe(); }, 20000);
-  setInterval(() => { if (page === 'album' && !document.hidden && !envoi) chargerAlbum(); }, 30 * 60 * 1000); // liens d'images valables 2 h
+  setInterval(() => { if (page === 'album' && S && !document.hidden && !envoi) chargerAlbum(); }, 30 * 60 * 1000); // liens d'images valables 2 h
 }
 })();
 </script>
