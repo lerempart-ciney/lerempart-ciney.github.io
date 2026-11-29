@@ -21,7 +21,7 @@
   <nav class="tabs" id="tabs" hidden><div class="tabs-in" role="tablist" id="tabsIn"></div></nav>
 </div>
 <script src="assets/qrcode.js?v=20261128a"></script>
-<script src="assets/data.js?v=20261129c"></script>
+<script src="assets/data.js?v=20261129d"></script>
 <script src="assets/photos-gites.js?v=20261129a"></script>
 <script src="assets/messages.js?v=20261129a"></script>
 <script src="assets/luxe.js?v=20261129b"></script>
@@ -142,7 +142,8 @@ function acces(){
       ${qr?`<div class="wifi-qr">${qr}</div>`:''}`:`<p class="muted">${E(L('wifiSoon'))}</p>`}
     ${c.portail?`<div class="row"><span>${E(L('gate'))}</span><span class="nw"><b>${E(c.portail)}</b></span></div><p class="muted" style="margin:0">${E(L('gateTip'))}</p>`:''}
     ${c.porte?`<div class="row"><span>${E(L('door'))}</span><span class="nw"><b>${E(c.porte)}</b></span></div>`:''}
-    ${c.sauna?`<div class="row"><span>${E(L('saunaCode'))}</span><span class="nw"><b>${E(c.sauna)}</b></span></div>`:''}
+    ${c.sauna?`<div class="row"><span>${E(L('saunaCode'))}</span><span class="nw"><b>${E(c.sauna)}</b></span></div>`
+      :(etat.gite||G)==='1'?`<div class="row"><span>${E(L('saunaCode'))}</span><span>${E(L('saunaAsk'))}</span></div>`:''}
     <p class="muted">${E(c.portail||c.porte||c.sauna?L('keepCodes'):L('noCodes'))}</p>`;
 }
 /* Le bouton d'arrivée (et donc le Wi-Fi et les codes) n'est disponible qu’à partir de 13 h le jour prévu de l'arrivée.
