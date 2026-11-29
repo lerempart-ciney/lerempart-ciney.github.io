@@ -4,6 +4,28 @@
   var d = document, root = d.documentElement;
   root.classList.remove('noscript');
 
+  /* Textes de l'interface, par langue (attribut lang de la page) */
+  var LG = (root.getAttribute('lang') || 'fr').slice(0, 2);
+  var TX = {
+    fr: { mapFail: 'La carte détaillée ne peut pas s’afficher ici.', osm: 'Ouvrir dans OpenStreetMap', cyc: 'RAVeL et vélo', hik: 'Promenades balisées', see: 'Voir la fiche', cap: 'Capacité : {n} personnes.', avail: 'Voir les disponibilités en ligne', age: 'Âge', under1: 'Moins de 1 an', yr: '{n} an', yrs: '{n} ans', child: 'Enfant {n}',
+      eGite: 'Choisissez un gîte ou le domaine entier.', eDates: 'Indiquez vos dates d’arrivée et de départ.', eOrder: 'La date de départ doit suivre la date d’arrivée.', eAdult: 'Indiquez au moins un adulte.', eCap: 'Ce choix accueille {n} personnes au maximum.', eName: 'Indiquez votre nom.', eAges: 'Indiquez l’âge de chaque enfant.', eContact: 'Indiquez votre nom et votre message.',
+      hello: 'Bonjour,', want: 'Nous souhaiterions séjourner au Rempart.', lodging: 'Logement', arr: 'Arrivée', dep: 'Départ', night: 'nuit', nights: 'nuits', guests: 'Voyageurs', adult: 'adulte', adults: 'adultes', kid: 'enfant', kids: 'enfants', from: 'Provenance', subj: 'Demande de séjour', subjC: 'Message depuis le site', locale: 'fr-BE' },
+    en: { mapFail: 'The detailed map cannot be displayed here.', osm: 'Open in OpenStreetMap', cyc: 'RAVeL and cycling', hik: 'Waymarked walks', see: 'See details', cap: 'Capacity: {n} guests.', avail: 'See availability online', age: 'Age', under1: 'Under 1 year', yr: '{n} year', yrs: '{n} years', child: 'Child {n}',
+      eGite: 'Choose a gîte or the whole estate.', eDates: 'Enter your arrival and departure dates.', eOrder: 'The departure date must be after the arrival date.', eAdult: 'Enter at least one adult.', eCap: 'This choice sleeps {n} guests at most.', eName: 'Enter your name.', eAges: 'Enter the age of each child.', eContact: 'Enter your name and your message.',
+      hello: 'Hello,', want: 'We would like to stay at Le Rempart.', lodging: 'Accommodation', arr: 'Arrival', dep: 'Departure', night: 'night', nights: 'nights', guests: 'Guests', adult: 'adult', adults: 'adults', kid: 'child', kids: 'children', from: 'Coming from', subj: 'Stay request', subjC: 'Message from the website', locale: 'en-GB' },
+    nl: { mapFail: 'De gedetailleerde kaart kan hier niet worden getoond.', osm: 'Openen in OpenStreetMap', cyc: 'RAVeL en fietsroutes', hik: 'Bewegwijzerde wandelingen', see: 'Bekijk de fiche', cap: 'Capaciteit: {n} personen.', avail: 'Bekijk de beschikbaarheid online', age: 'Leeftijd', under1: 'Jonger dan 1 jaar', yr: '{n} jaar', yrs: '{n} jaar', child: 'Kind {n}',
+      eGite: 'Kies een gîte of het hele domein.', eDates: 'Geef uw aankomst- en vertrekdatum op.', eOrder: 'De vertrekdatum moet na de aankomstdatum liggen.', eAdult: 'Geef minstens één volwassene op.', eCap: 'Deze keuze biedt plaats aan maximaal {n} personen.', eName: 'Geef uw naam op.', eAges: 'Geef de leeftijd van elk kind op.', eContact: 'Geef uw naam en uw bericht op.',
+      hello: 'Goedendag,', want: 'Wij zouden graag in Le Rempart verblijven.', lodging: 'Verblijf', arr: 'Aankomst', dep: 'Vertrek', night: 'nacht', nights: 'nachten', guests: 'Reizigers', adult: 'volwassene', adults: 'volwassenen', kid: 'kind', kids: 'kinderen', from: 'Herkomst', subj: 'Verblijfsaanvraag', subjC: 'Bericht via de website', locale: 'nl-BE' },
+    de: { mapFail: 'Die Detailkarte kann hier nicht angezeigt werden.', osm: 'In OpenStreetMap öffnen', cyc: 'RAVeL und Radwege', hik: 'Markierte Wanderwege', see: 'Details ansehen', cap: 'Kapazität: {n} Personen.', avail: 'Verfügbarkeit online ansehen', age: 'Alter', under1: 'Unter 1 Jahr', yr: '{n} Jahr', yrs: '{n} Jahre', child: 'Kind {n}',
+      eGite: 'Wählen Sie ein Gîte oder das ganze Anwesen.', eDates: 'Geben Sie Ihr An- und Abreisedatum ein.', eOrder: 'Das Abreisedatum muss nach dem Anreisedatum liegen.', eAdult: 'Geben Sie mindestens einen Erwachsenen an.', eCap: 'Diese Wahl bietet Platz für höchstens {n} Personen.', eName: 'Geben Sie Ihren Namen ein.', eAges: 'Geben Sie das Alter jedes Kindes an.', eContact: 'Geben Sie Ihren Namen und Ihre Nachricht ein.',
+      hello: 'Guten Tag,', want: 'Wir möchten gerne im Rempart übernachten.', lodging: 'Unterkunft', arr: 'Anreise', dep: 'Abreise', night: 'Nacht', nights: 'Nächte', guests: 'Gäste', adult: 'Erwachsener', adults: 'Erwachsene', kid: 'Kind', kids: 'Kinder', from: 'Herkunft', subj: 'Aufenthaltsanfrage', subjC: 'Nachricht über die Website', locale: 'de-DE' },
+    es: { mapFail: 'El mapa detallado no se puede mostrar aquí.', osm: 'Abrir en OpenStreetMap', cyc: 'RAVeL y bicicleta', hik: 'Paseos señalizados', see: 'Ver la ficha', cap: 'Capacidad: {n} personas.', avail: 'Ver la disponibilidad en línea', age: 'Edad', under1: 'Menos de 1 año', yr: '{n} año', yrs: '{n} años', child: 'Niño {n}',
+      eGite: 'Elija un gîte o la finca entera.', eDates: 'Indique sus fechas de llegada y de salida.', eOrder: 'La fecha de salida debe ser posterior a la de llegada.', eAdult: 'Indique al menos un adulto.', eCap: 'Esta opción admite {n} personas como máximo.', eName: 'Indique su nombre.', eAges: 'Indique la edad de cada niño.', eContact: 'Indique su nombre y su mensaje.',
+      hello: 'Hola:', want: 'Nos gustaría alojarnos en Le Rempart.', lodging: 'Alojamiento', arr: 'Llegada', dep: 'Salida', night: 'noche', nights: 'noches', guests: 'Viajeros', adult: 'adulto', adults: 'adultos', kid: 'niño', kids: 'niños', from: 'Procedencia', subj: 'Solicitud de estancia', subjC: 'Mensaje desde la web', locale: 'es-ES' }
+  };
+  var T = TX[LG] || TX.fr;
+  function t(k, n) { return T[k].replace('{n}', n); }
+
   /* En-tête : fond au défilement, se cache en descendant, revient en remontant */
   var hd = d.querySelector('.hd'), lastY = 0;
   function onScroll() {
@@ -108,7 +130,7 @@
       var data = JSON.parse(d.getElementById('places-data').textContent);
       var c = box.querySelector('.map-consent');
       c.style.pointerEvents = 'auto';
-      c.innerHTML = '<div class="map-fail"><p class="small">La carte détaillée ne peut pas s\u2019afficher ici.</p><a class="btn ghost" style="background:var(--bg)" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=' + data.home.lat + '&mlon=' + data.home.lon + '#map=11/' + data.home.lat + '/' + data.home.lon + '">Ouvrir dans OpenStreetMap</a></div>';
+      c.innerHTML = '<div class="map-fail"><p class="small">' + T.mapFail + '</p><a class="btn ghost" style="background:var(--bg)" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=' + data.home.lat + '&mlon=' + data.home.lon + '#map=11/' + data.home.lat + '/' + data.home.lon + '">' + T.osm + '</a></div>';
     };
     var timer = setTimeout(fail, 8000);
     s.onerror = function () { clearTimeout(timer); fail(); };
@@ -119,13 +141,13 @@
       var tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; contributeurs OpenStreetMap' }).addTo(m);
       var wm = function (k) { return L.tileLayer('https://tile.waymarkedtrails.org/' + k + '/{z}/{x}/{y}.png', { maxZoom: 18, opacity: .8, attribution: '<a href="https://waymarkedtrails.org">Waymarked Trails</a> (CC BY-SA)' }); };
       var cyc = wm('cycling').addTo(m), hik = wm('hiking');
-      L.control.layers(null, { 'RAVeL et vélo': cyc, 'Promenades balisées': hik }, { collapsed: false }).addTo(m);
+      L.control.layers(null, (function () { var o = {}; o[T.cyc] = cyc; o[T.hik] = hik; return o; })(), { collapsed: false }).addTo(m);
       tiles.once('tileload', function () { clearTimeout(timer); holder.style.opacity = '1'; var c = box.querySelector('.map-consent'); if (c) c.remove(); var sv = box.querySelector('svg.static'); if (sv) sv.remove(); });
       var icon = function (c) { return L.divIcon({ className: '', html: '<span style="display:block;width:12px;height:12px;border-radius:50%;background:' + c + ';border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)"></span>', iconSize: [12, 12], iconAnchor: [6, 6] }); };
       L.marker([data.home.lat, data.home.lon], { icon: icon('#26352D') }).addTo(m).bindPopup('<b>Le Rempart</b><br>Avenue de Namur 6, Ciney');
       L.circle([data.home.lat, data.home.lon], { radius: 50000, color: '#C6AD83', weight: 1, fill: false, dashArray: '4 6' }).addTo(m);
       var marks = data.places.map(function (p) {
-        var mk = L.marker([p.lat, p.lon], { icon: icon('#C6AD83') }).bindPopup('<b>' + p.name + '</b><br>' + p.time + '<br><a href="#' + p.id + '">Voir la fiche</a>');
+        var mk = L.marker([p.lat, p.lon], { icon: icon('#C6AD83') }).bindPopup('<b>' + p.name + '</b><br>' + p.time + '<br><a href="#' + p.id + '">' + T.see + '</a>');
         mk.cats = p.cats; mk.addTo(m); return mk;
       });
       window.RMAP = { filter: function (cat) { marks.forEach(function (mk) { var on = cat === 'all' || mk.cats.indexOf(cat) >= 0; if (on) mk.addTo(m); else m.removeLayer(mk); }); } };
@@ -152,9 +174,9 @@
       var g = (form.querySelector('input[name="gite"]:checked') || {}).value;
       var cap = capFor(g), adults = +form.adultes.value || 0, kids = +form.enfants.value || 0;
       var hint = d.getElementById('cap-hint');
-      hint.textContent = g ? 'Capacité : ' + cap + ' personnes.' : '';
+      hint.textContent = g ? t('cap', cap) : '';
       var out = d.getElementById('ext-links'); out.innerHTML = '';
-      if (g && cfg.liens[g]) { out.innerHTML = '<a class="link" target="_blank" rel="noopener" href="' + cfg.liens[g] + '">Voir les disponibilités en ligne</a>'; }
+      if (g && cfg.liens[g]) { out.innerHTML = '<a class="link" target="_blank" rel="noopener" href="' + cfg.liens[g] + '">' + T.avail + '</a>'; }
       ageFields(kids);
       return { g: g, cap: cap, adults: adults, kids: kids };
     }
@@ -163,10 +185,10 @@
       box.hidden = !n;
       var cur = wrap.querySelectorAll('select');
       for (var i = cur.length; i < n; i++) {
-        var opts = '<option value="">Âge</option><option value="moins de 1 an">Moins de 1 an</option>';
-        for (var y = 1; y <= 17; y++) opts += '<option value="' + y + ' an' + (y > 1 ? 's' : '') + '">' + y + ' an' + (y > 1 ? 's' : '') + '</option>';
+        var opts = '<option value="">' + T.age + '</option><option>' + T.under1 + '</option>';
+        for (var y = 1; y <= 17; y++) opts += '<option>' + t(y > 1 ? 'yrs' : 'yr', y) + '</option>';
         var l = d.createElement('label'); l.className = 'age';
-        l.innerHTML = '<span>Enfant ' + (i + 1) + '</span><select name="age">' + opts + '</select>';
+        l.innerHTML = '<span>' + t('child', i + 1) + '</span><select name="age">' + opts + '</select>';
         wrap.appendChild(l);
       }
       for (var j = cur.length - 1; j >= n; j--) cur[j].parentNode.remove();
@@ -175,23 +197,24 @@
     function build() {
       var s = update(), err = d.getElementById('form-err'), msg = '';
       var a = form.arrivee.value, dpt = form.depart.value;
-      if (!s.g) msg = 'Choisissez un gîte ou le domaine entier.';
-      else if (!a || !dpt) msg = 'Indiquez vos dates d’arrivée et de départ.';
-      else if (dpt <= a) msg = 'La date de départ doit suivre la date d’arrivée.';
-      else if (s.adults < 1) msg = 'Indiquez au moins un adulte.';
-      else if (s.adults + s.kids > s.cap) msg = 'Ce choix accueille ' + s.cap + ' personnes au maximum.';
-      else if (!form.nom.value.trim()) msg = 'Indiquez votre nom.';
+      if (!s.g) msg = T.eGite;
+      else if (!a || !dpt) msg = T.eDates;
+      else if (dpt <= a) msg = T.eOrder;
+      else if (s.adults < 1) msg = T.eAdult;
+      else if (s.adults + s.kids > s.cap) msg = t('eCap', s.cap);
+      else if (!form.nom.value.trim()) msg = T.eName;
       var ages = [].map.call(form.querySelectorAll('select[name="age"]'), function (x) { return x.value; });
-      if (!msg && ages.some(function (v) { return !v; })) msg = 'Indiquez l’âge de chaque enfant.';
+      if (!msg && ages.some(function (v) { return !v; })) msg = T.eAges;
       err.textContent = msg;
       if (msg) return null;
       var nuits = Math.round((new Date(dpt) - new Date(a)) / 864e5);
-      var fmt = function (v) { return new Date(v).toLocaleDateString('fr-BE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); };
-      return 'Bonjour,\n\nNous souhaiterions séjourner au Rempart.\n\n' +
-        'Logement : ' + cfg.noms[s.g] + '\n' +
-        'Arrivée : ' + fmt(a) + '\nDépart : ' + fmt(dpt) + ' (' + nuits + ' nuit' + (nuits > 1 ? 's' : '') + ')\n' +
-        'Voyageurs : ' + s.adults + ' adulte' + (s.adults > 1 ? 's' : '') + (s.kids ? ', ' + s.kids + ' enfant' + (s.kids > 1 ? 's' : '') + ' (' + ages.join(', ') + ')' : '') + '\n' +
-        ((form.ville.value.trim() || form.pays.value.trim()) ? 'Provenance : ' + [form.ville.value.trim(), form.pays.value.trim()].filter(Boolean).join(', ') + '\n' : '') +
+      var fmt = function (v) { return new Date(v).toLocaleDateString(T.locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); };
+      var sep = LG === 'fr' ? ' : ' : ': ';
+      return T.hello + '\n\n' + T.want + '\n\n' +
+        T.lodging + sep + cfg.noms[s.g] + '\n' +
+        T.arr + sep + fmt(a) + '\n' + T.dep + sep + fmt(dpt) + ' (' + nuits + ' ' + (nuits > 1 ? T.nights : T.night) + ')\n' +
+        T.guests + sep + s.adults + ' ' + (s.adults > 1 ? T.adults : T.adult) + (s.kids ? ', ' + s.kids + ' ' + (s.kids > 1 ? T.kids : T.kid) + ' (' + ages.join(', ') + ')' : '') + '\n' +
+        ((form.ville.value.trim() || form.pays.value.trim()) ? T.from + sep + [form.ville.value.trim(), form.pays.value.trim()].filter(Boolean).join(', ') + '\n' : '') +
         (form.message.value.trim() ? '\n' + form.message.value.trim() + '\n' : '') +
         '\n' + form.nom.value.trim() + (form.tel.value.trim() ? '\n' + form.tel.value.trim() : '') + (form.email.value.trim() ? '\n' + form.email.value.trim() : '');
     }
@@ -201,7 +224,7 @@
       var t = build(); if (!t) return;
       sum.querySelector('pre').textContent = t;
       sum.querySelector('[data-wa]').href = 'https://wa.me/' + cfg.whatsapp + '?text=' + encodeURIComponent(t);
-      sum.querySelector('[data-mail]').href = 'mailto:' + cfg.email + '?subject=' + encodeURIComponent('Demande de séjour · ' + cfg.noms[update().g]) + '&body=' + encodeURIComponent(t);
+      sum.querySelector('[data-mail]').href = 'mailto:' + cfg.email + '?subject=' + encodeURIComponent(T.subj + ' · ' + cfg.noms[update().g]) + '&body=' + encodeURIComponent(t);
       sum.classList.add('on'); sum.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
   }
@@ -213,10 +236,10 @@
     cf.addEventListener('submit', function (e) {
       e.preventDefault();
       var err = d.getElementById('contact-err');
-      if (!cf.nom.value.trim() || !cf.message.value.trim()) { err.textContent = 'Indiquez votre nom et votre message.'; return; }
+      if (!cf.nom.value.trim() || !cf.message.value.trim()) { err.textContent = T.eContact; return; }
       err.textContent = '';
       var t = cf.message.value.trim() + '\n\n' + cf.nom.value.trim() + (cf.email.value.trim() ? '\n' + cf.email.value.trim() : '');
-      var via = e.submitter && e.submitter.value === 'wa' ? 'https://wa.me/' + cc.whatsapp + '?text=' + encodeURIComponent(t) : 'mailto:' + cc.email + '?subject=' + encodeURIComponent('Message depuis le site') + '&body=' + encodeURIComponent(t);
+      var via = e.submitter && e.submitter.value === 'wa' ? 'https://wa.me/' + cc.whatsapp + '?text=' + encodeURIComponent(t) : 'mailto:' + cc.email + '?subject=' + encodeURIComponent(T.subjC) + '&body=' + encodeURIComponent(t);
       window.location.href = via;
     });
   }

@@ -1,0 +1,649 @@
+ba1ca9d5	Aller au contenu
+f36c94ec	Le Rempart
+3a7bd9b5	Trois gîtes · Ciney
+5fde8a9e	La demeure
+af3687af	Nos gîtes
+1c9f78c4	Gîte 1<small>12 pers.</small>
+62d59972	Gîte 2<small>8 pers.</small>
+b7d41707	Gîte 3<small>6 pers.</small>
+cd934238	Nature et découvertes
+84e3d483	Localisation
+254b0ae1	Réserver
+6d39d5cf	Menu <i></i>
+5ab4ec64	Fermer
+5bea6712	<span class="num">01</span>Accueil
+6b67f1e1	<span class="num">02</span>La demeure
+794f593d	<span class="num">03</span>Nos gîtes
+ef454d63	<span class="num">04</span>Nature et découvertes
+9052c5f5	<span class="num">05</span>Localisation
+9da7620d	<span class="num">06</span>Réservation
+10a16f35	Demander un séjour
+a9cdaab0	Avenue de Namur 6, 5590 Ciney, Belgique<br/><a href="#1">+32 475 72 88 67</a> · <a href="#2">lerempartciney@gmail.com</a>
+f8aed12b	Ciney · Province de Namur
+6d879601	Une ferme en carré, trois gîtes de caractère.
+1455c549	Découvrir nos gîtes
+3a6539a0	Défiler
+803c0587	Le domaine
+44d6ba46	Derrière les murs de pierre de l'Avenue de Namur, une ancienne ferme du Condroz abrite <em>trois gîtes</em>, à quelques minutes à pied du centre de Ciney.
+1c12060c	Chaque gîte a son entrée, ses chambres, ses salles de bain, sa cuisine et ses propres équipements. On peut y venir à six, à huit, à douze, ou réunir les trois gîtes pour 26 personnes : une famille entière, des amis de toujours, un anniversaire qui compte.
+476ba0e7	Gîtes
+48215e6a	Personnes au total
+ed5b95f7	Chambres
+b5331e43	Salles de bain
+45dc63ba	Gîte 1 · Espace bien-être
+6ce3d482	Une piscine intérieure et un sauna, rien que pour vous.
+4214a06b	Découvrir le gîte 1
+03811378	Choisissez votre maison.
+2165eace	Gîte 1
+8ae6d14c	12 personnes · 6 chambres
+e95267a3	II
+e8fc85a4	Gîte 2
+1fd37057	8 personnes · 4 chambres
+a6178c52	III
+a3500f78	Gîte 3
+531f69b8	6 personnes · 3 chambres
+a3deb6de	Réservation
+45d3978c	Votre séjour commence par une date.
+f148edfb	Dites-nous quand vous venez et combien vous serez. Nous vous répondons personnellement.
+57bc7404	Une ancienne ferme en carré au cœur de Ciney, en province de Namur. Trois gîtes, chacun avec ses propres équipements.
+82c206d1	Les gîtes
+71585617	Gîte 1 · 12 personnes
+6cd8a00b	Gîte 2 · 8 personnes
+c77e924b	Gîte 3 · 6 personnes
+71dbd1cd	Le domaine entier · 26 personnes
+0f505348	Comment venir
+331994f8	Nous écrire
+4c8dd1fc	Avenue de Namur 6<br/>5590 Ciney
+c314871e	WhatsApp +32 475 72 88 67
+4dda5562	lerempartciney@gmail.com
+e9e14d1d	Formulaire de contact
+68375c75	© <span id="year">2026</span> Le Rempart · <a href="#1">Mentions légales</a> · <a href="#2">Confidentialité et cookies</a>
+623410cc	Vous séjournez chez nous ? Demandez votre guide du séjour
+df91e168	Le Rempart · Trois gîtes de caractère au cœur de Ciney
+e0c10711	Le Rempart, accueil
+aa3ac56e	Navigation principale
+6619264a	Langue
+57f5f5ef	Menu
+b253a47d	Façade de pierre et grande baie vitrée, pelouse et parasol
+176c2bbe	Gîte 1 : la piscine intérieure
+4aa463d1	Nos trois gîtes
+b3402d55	Trois gîtes dans une ancienne ferme en carré au cœur de Ciney, en province de Namur : de 6 à 12 personnes, 26 pour le domaine entier. Piscine intérieure et sauna dans le gîte 1.
+a7bb42ea	Trois gîtes dans une ancienne ferme en carré au cœur de Ciney, en province de Namur.
+ea1af10d	Bonjour, je séjourne au Rempart. Pourriez-vous m'envoyer le lien de mon guide du séjour ?
+
+Nom de la réservation : 
+Gîte (1, 2, 3 ou domaine entier) : 
+Date d'arrivée : 
+Date de départ : 
+Langue du guide (FR, NL, EN, DE, ES) : 
+Merci !
+5e3104cd	<a href="#1">Accueil</a> · Nos gîtes
+d685e542	Trois gîtes, trois façons de recevoir.
+76e2dd98	Chaque gîte a son entrée, ses chambres, sa cuisine et ses propres équipements. Ensemble, ils accueillent 26 personnes.
+1c015170	Gîte 1<small>12 personnes</small>
+a4b3a978	Gîte 2<small>8 personnes</small>
+d1aa793d	Gîte 3<small>6 personnes</small>
+76695db5	La maison des grandes tablées
+dfecf2f7	La plus grande des trois maisons. Sous les voûtes de brique et les poutres d'origine, une table dressée pour douze, une cuisine équipée et, plus loin, la piscine intérieure et le sauna.
+8969b8d1	Découvrir
+f1a8e385	Autour du feu
+aab3b03b	Une maison pour huit. Un grand séjour autour de la cheminée, une table ovale pour les longs déjeuners, une cuisine claire en îlot.
+f8be5b2b	En travaux · photographies à venir
+0ce72169	La maison des retrouvailles
+c94d7a11	Une maison pour six : trois chambres, trois salles de bain et un séjour avec feu de bois. Le gîte 3 est en travaux ; ses photographies arriveront à son ouverture.
+8fc94e4f	Comparer
+77753d23	En un coup d'œil
+357bf4d8	Personnes
+8e97506a	Piscine intérieure
+eaa02f3f	Oui
+e1e0ea65	Sauna
+36f9e7ae	Feu de bois
+f1129040	Salle de jeux
+f542cf27	Billard
+bfaa5f4c	Lave-linge
+294f031c	Le domaine entier
+8af8bf02	26 personnes, un seul séjour.
+aa12df17	Les trois gîtes peuvent se louer ensemble : 13 chambres et 13 salles de bain. Chaque groupe garde sa maison et ses équipements. Pour une réunion de famille, un anniversaire, un week-end entre amis.
+cf26c588	Demander le domaine entier
+e57ac114	Nos gîtes : trois maisons de 6 à 12 personnes · Le Rempart, Ciney
+938c790b	Fil d'Ariane
+4d735918	Choisir un gîte
+fb7ad8d9	Gîte 1 : longue table dressée pour douze sous les voûtains de brique
+e60be35f	Gîte 2 : salon avec canapé, poufs et cheminée
+db0caa66	Le Rempart : allée pavée et façades de pierre
+3718aa01	Les trois gîtes du Rempart à Ciney : gîte 1 pour 12 personnes avec piscine intérieure et sauna, gîte 2 pour 8 personnes, gîte 3 pour 6 personnes. Jusqu'à 26 personnes ensemble.
+f1b55d38	<a href="#1">Accueil</a> · <a href="#2">Nos gîtes</a> · Gîte 1
+b26bc680	Arrivée
+46906ffe	L'atmosphère
+4f30c5b9	Le gîte 1 est fait pour les familles qui se retrouvent et les amis qui reviennent. On vit autour de la longue table, sous les voûtains de brique, près du feu de bois. La cuisine est une pièce à part, fermée, avec son îlot.
+fa122f11	Le soir, l'espace bien-être prend le relais : une piscine intérieure à la lumière douce, un sauna de bois clair. Plus loin, la salle de jeux avec flipper et kicker, et la bibliothèque avec son billard. Ces équipements sont réservés aux hôtes du gîte 1.
+d3323d60	Demander ce gîte
+f1cb8988	Équipements
+783d645a	Ce que vous trouverez
+336b6fcf	Ces équipements sont propres au gîte 1 et réservés à ses hôtes. Rien n'est partagé avec les autres gîtes.
+824c14d5	Couchages
+39aaf605	6 chambres
+4f20654a	Jusqu'à 12 personnes
+6c123bd5	6 salles de bain
+acef9c91	Cuisine
+ab6200ce	Cuisine fermée, équipée, avec îlot
+af458434	Four et four vapeur
+0a1ba2a6	Micro-ondes combiné
+e0bcb1f1	Machine à café à grains
+17aff9bf	Table pour 12 convives
+29e69c36	Bien-être
+2f922962	Divertissement
+3893ea53	Flipper
+4a31bf61	Kicker
+1eacfb2e	Salle de billard
+b480e24c	Smart TV
+a9f70338	Home cinéma<span class="soon">Bientôt</span>
+745c7b96	Confort
+780ff71c	Wi-Fi
+18f694c4	Lave-linge et sèche-linge
+0268a8d6	Parking et borne de recharge
+0844152f	Informations pratiques
+68da86ad	Avant de venir
+25bc0fbf	Capacité
+4fcf5eb1	12 personnes · 6 chambres · 6 salles de bain
+c85b1df9	À partir de 15 h
+2fb998a9	Départ
+4f77c205	Avant 11 h
+55a89527	Caution
+526595af	Animaux
+72085679	Non admis
+6f149ea0	Stationnement
+1a49054d	Parking pour chaque groupe, avec bornes de recharge pour voitures électriques
+9cc09f43	Tabac
+f1044a5e	Non-fumeur à l'intérieur
+d9da13ef	Domaine entier
+d8b61d60	Les trois gîtes peuvent se louer ensemble, jusqu'à 26 personnes
+b8e3be7a	Tarifs
+f8ddad23	Sur demande, selon les dates et la durée du séjour
+1e88ec32	Galerie
+e1daed04	En images
+0eccd652	Photographies du gîte. Les reportages professionnels et les vidéos arriveront ici.
+f058f389	Visite
+f2105f50	Pièce par pièce
+60fbbeb8	Chaque chambre avec sa salle de bain, puis les pièces à vivre. Touchez une photo pour l'agrandir.
+0ab59cb9	Entrée
+d8ffda54	Séjour et salle à manger
+47ad95a8	Bibliothèque et billard
+42f9f15e	Piscine
+04c581f2	Réserver le gîte 1
+595e2bfd	Vos dates, vos invités.
+331c1d56	Indiquez vos dates et le nombre de voyageurs. Nous vous répondons personnellement, avec la disponibilité et le tarif exacts.
+98d53f54	Les autres maisons
+92be5b53	Préc.
+284b830f	Suiv.
+7a2c1ade	Gîte 1 : gîte de 12 personnes à Ciney avec piscine et sauna · Le Rempart, Ciney
+b4a59b93	Gîte 1 : salle de jeux voûtée avec flipper et kicker
+bc30d036	Gîte 1 : table dressée devant la cuisine, sous les poutres
+2a7cb644	Gîte 1 : piscine intérieure et fauteuils
+5465b80f	Gîte 1 : sauna en bois clair
+00f41e53	Gîte 1 : vitrine éclairée de verres et de tasses
+abdffac0	vue entrée
+3b01da0f	Pièces du gîte 1
+d5fd1612	vue sortie
+27c93444	wc en bas
+c81070ac	vue table et salon
+40156f4a	vue cheminée
+b15c8c47	vue TV et salle à manger
+c9bab685	vue meuble TV
+948209e0	vue réserve bois
+afd313dc	vue table basse
+5f177723	vue fours
+2396ed7c	panneau « La vie »
+3099ee20	vue d'en haut
+afe7230d	vue depuis l'escalier
+f54a700e	vue escalier
+094fd1c3	vue kicker et flipper
+75a64989	bibliothèque côté droite
+16f86758	bibliothèque côté gauche
+25d1150f	bibliothèque et billard
+12e94975	vue billard
+da67ca53	vue d'ensemble
+b7adcabd	vue vers les marches
+59ecc127	Chambre 1
+519df5e5	baignoire
+c382faae	vue douche
+df77b285	vue évier et fenêtre
+8354659a	Chambre 2
+379e0f69	douche
+abbae6b1	mur douche
+146b5dae	wc
+372b3a51	Chambre 3
+6742449f	salle de bain entrée
+e1e2e6e4	salle de bain sortie
+6e45d2e0	Chambre 4
+2d6a049e	vue bureau
+63aafff4	Chambre 5
+e8c39869	Chambre 6
+9f60b3a4	vue meuble café
+8addcb57	Photo précédente
+4759c411	Photo suivante
+6e3515a5	Gîte 1 au Rempart, Ciney : 12 personnes, 6 chambres, 6 salles de bain. Piscine intérieure et sauna. Dans une ancienne ferme en carré, province de Namur.
+4cd41ce0	<a href="#1">Accueil</a> · <a href="#2">Nos gîtes</a> · Gîte 2
+89024420	Le gîte 2 réunit deux familles sans que personne ne manque de place : quatre chambres et quatre salles de bain.
+e16ba1ad	L'hiver, le feu de bois fait le reste.
+09d53271	Ces équipements sont propres au gîte 2 et réservés à ses hôtes. Rien n'est partagé avec les autres gîtes.
+6a0daabe	4 chambres
+024f719c	Jusqu'à 8 personnes
+03156ef6	4 salles de bain
+aadf5b8d	Cuisine équipée
+f503676a	Four et micro-ondes combinés
+11b0bd28	Table pour 8 convives
+d2287cc1	Bibliothèque
+7f4fba9e	8 personnes · 4 chambres · 4 salles de bain
+6e27274c	Dressing
+539d478e	Réserver le gîte 2
+0f95436b	Gîte 2 : gîte de 8 personnes à Ciney · Le Rempart, Ciney
+15d81664	Gîte 2 : cuisine en îlot face à la grande baie vitrée
+c504e0dd	Gîte 2 : table ovale et chaises en bouclette devant la cheminée
+352f3958	Pièces du gîte 2
+41e6beab	vue table salon
+c6311579	vue table salle à manger
+d842da75	vue wc
+e00e2100	vue bibliothèque
+5dc80803	vue filet
+8f706b32	vue dressing
+dab81eba	vue sortie 2
+bcf5b9a2	vue salle de bain douche
+36caee63	vue salle de bain entrée
+6a628a10	vue salle de bain sortie
+b645d800	salle de bain, vue douche
+c89316b8	salle de bain, vue entrée
+cbefbc2f	salle de bain, vue sortie
+bd54d50d	Gîte 2 au Rempart, Ciney : 8 personnes, 4 chambres, 4 salles de bain. Feu de bois. Dans une ancienne ferme en carré, province de Namur.
+3391e0bb	<a href="#1">Accueil</a> · <a href="#2">Nos gîtes</a> · Gîte 3
+c075dce0	Le gîte 3 est en travaux. Ses photographies arriveront à son ouverture.
+8fd1855c	Le gîte 3 accueille une famille ou deux couples d'amis : chacun a sa chambre et sa salle de bain.
+d8d939a1	On y trouve les mêmes attentions que dans le gîte 2 : une cuisine équipée, une Smart TV et le feu de bois.
+3ad0ea48	Ces équipements sont propres au gîte 3 et réservés à ses hôtes. Rien n'est partagé avec les autres gîtes.
+902deca1	3 chambres
+d784a6a6	Jusqu'à 6 personnes
+5e227a91	3 salles de bain
+9e542f2e	Table pour 6 convives
+468d07a0	6 personnes · 3 chambres · 3 salles de bain
+7b3ac36f	Le gîte 3 est en travaux : en attendant ses photographies, ces cadres restent vides plutôt que de montrer une autre maison.
+b71fb907	Chambres · photographie à venir
+d0f8e6ad	Salles de bain · photographie à venir
+f2d597bc	Séjour · photographie à venir
+aa821f1a	Cuisine · photographie à venir
+d6fcdf08	Façade · photographie à venir
+11b89f2f	Vidéo · à venir
+3f374a0a	Réserver le gîte 3
+7cf30da8	Gîte 3 : gîte de 6 personnes à Ciney · Le Rempart, Ciney
+ff92c6de	Gîte 3 au Rempart, Ciney : 6 personnes, 3 chambres, 3 salles de bain. Feu de bois. Dans une ancienne ferme en carré, province de Namur.
+d5f93417	<a href="#1">Accueil</a> · La demeure
+12976398	Une ferme en carré, au cœur de Ciney.
+7276d106	Des murs de calcaire, des fenêtres cintrées de brique, des toits d'ardoise : l'ancienne ferme Delvaux, qui fut la maison de l'écrivain Martin Gray.
+b040b417	Architecture
+4a0f4304	Ce que racontent les pierres
+c188cbb3	Le Rempart est une <b>ferme en carré</b> : des bâtiments disposés en carré, un plan que l'on retrouve dans de nombreuses fermes du Condroz. Les façades sont en moellons de pierre calcaire ; plusieurs baies sont encadrées d'arcs de brique ; les toitures sont couvertes d'ardoise.
+a50389a6	À l'intérieur, les voûtains de brique posés sur des poutres, visibles dans le gîte 1, témoignent des anciens usages agricoles du bâtiment.
+a8135212	La maison se trouve à environ cent vingt mètres du seul vestige visible de l'enceinte médiévale de Ciney : la tour d'angle de la rue du Rempart de la Tour, classée en 1982 <a href="#1">[4]</a>.
+7f3f00fb	La ferme Delvaux
+f38fe8d5	Le lait, les œufs et le beurre
+58bd84eb	Avant de devenir une maison, la ferme vivait de ses bêtes et de ses produits. Un habitant de Ciney se souvient d'y être venu enfant chercher du lait, des œufs et du beurre : c'était alors « la ferme Delvaux » <a href="#1">[3]</a>.
+88560ffe	Vous avez connu la ferme, ou vous possédez une photographie ancienne ? <a href="#1">Écrivez-nous</a> : nous serions heureux de compléter cette page.
+44e076c0	Martin Gray
+fae32eb4	La maison d'un écrivain
+aceefc11	En 2012, l'écrivain Martin Gray, auteur d'<i>Au nom de tous les miens</i>, achète une ferme en carré au centre de Ciney et en fait sa maison <a href="#1">[1]</a>. L'ancienne ferme Delvaux de l'Avenue de Namur est devenue la maison de Martin Gray <a href="#2">[3]</a>.
+231201bd	Né à Varsovie en 1922, Martin Gray a raconté la perte des siens dans les camps nazis, puis dans l'incendie de sa maison du sud de la France. Il a créé la fondation Dina Gray, consacrée à la lutte contre les incendies de forêt et à la protection de l'Homme. Citoyen d'honneur de Ciney en 2013, il s'éteint dans sa maison de Ciney en 2016 <a href="#1">[2]</a>.
+2eb56be3	Sources
+d45a7fa0	L'Avenir, « Martin Gray, second résident "surprise" à Ciney », Emmanuel Wilputte, 20 août 2012
+4fac1e62	RTBF (Belga), « L'écrivain Martin Gray retrouvé mort à son domicile de Ciney », 25 avril 2016
+d1619e6b	La Libre Belgique, « À la découverte du Rempart, à Ciney », Caroline Viatour, 30 mars 2025
+e66ba995	Liste du patrimoine immobilier classé de Ciney (d'après l'Agence wallonne du patrimoine)
+7f4f6b7d	Séjourner dans l'histoire.
+86054417	Trois gîtes de six à douze personnes, dans l'ancienne ferme Delvaux.
+d06fe514	La demeure, une ferme en carré au cœur de Ciney · Le Rempart, Ciney
+9159b86e	La ferme en carré, vue d'ensemble des façades de pierre
+c342beb6	Façade de pierre aux fenêtres cintrées de brique, le long de l'allée pavée
+6ee7c104	L'histoire du Rempart à Ciney : une ferme en carré du Condroz, l'ancienne ferme Delvaux, devenue la maison de l'écrivain Martin Gray. Faits sourcés.
+6d88d26d	<a href="#1">Accueil</a> · Mentions légales
+414291e0	Mentions légales
+40adf5d3	Éditeur du site
+6132f640	Le Rempart<br/>Avenue de Namur 6, 5590 Ciney, Belgique<br/>Numéro d'entreprise (BCE) : à compléter<br/>E-mail : <a href="#1">lerempartciney@gmail.com</a> · WhatsApp : +32 475 72 88 67
+1b476315	Hébergement
+9c8be10c	GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.
+1050b2f5	Propriété intellectuelle
+6a99fc6e	Les textes et photographies de ce site appartiennent au Rempart, sauf mention contraire. Toute reproduction demande une autorisation écrite.
+0f450a80	Sources et histoire
+9f7c405a	Les informations historiques de la page « La demeure » citent leurs sources. Seuls les faits vérifiables sont présentés. Toute correction est la bienvenue.
+58e78d4a	Les informations sur les lieux de la région (adresses, durées de trajet) sont données à titre indicatif. Les horaires et tarifs des lieux cités ne sont pas reproduits : consultez leur site officiel.
+3571ba76	Réservations
+dab32855	Les demandes de séjour sont confirmées par écrit par le domaine. Aucune réservation n'est conclue par ce site.
+0de30f00	Mentions légales · Le Rempart, Ciney
+b7e90140	Mentions légales du site du Rempart, trois gîtes à Ciney.
+459a33c8	<a href="#1">Accueil</a> · Contact
+b37456c4	Contact
+0abf39b9	Nous écrire.
+63f1f56a	Une question sur un gîte, un séjour à préparer, un souvenir de la ferme à partager : nous vous répondons personnellement.
+7ff20370	Nom
+0d01e2e8	E-mail
+68f4145f	Message
+9eb34f3a	Envoyer par e-mail
+3cc7d884	Envoyer par WhatsApp
+19e3c4a7	Le message s'ouvre dans votre application : ce site n'enregistre aucune donnée.
+522e1466	Adresse
+73a20319	Avenue de Namur 6<br/>5590 Ciney, Belgique
+b336fc55	WhatsApp
+5ad79a59	Contact · Le Rempart, Ciney
+1437d14b	Contacter Le Rempart, trois gîtes à Ciney : WhatsApp, e-mail ou formulaire.
+27620046	Gîte 1 (12 personnes)
+449356f2	Gîte 2 (8 personnes)
+684228c2	Gîte 3 (6 personnes)
+8fb583c1	Le domaine entier (26 personnes)
+87581b7e	<a href="#1">Accueil</a> · Réservation
+18167a4f	Demander un séjour.
+fcf8b829	Choisissez votre maison et vos dates. Nous vous répondons personnellement, avec la disponibilité et le tarif exacts.
+3aacef47	Votre maison
+e6ec8a90	26 personnes · les 3 gîtes
+c4093fbd	Arrivée (dès 15 h)
+53396dce	Adultes
+79f94482	Enfants
+0f0d0fe3	Âge des enfants
+7e5c682a	Pour préparer, si besoin, une chaise haute ou une table à langer.
+c7d6fb69	Votre message (occasion, heure d'arrivée, questions)
+d3b023ea	Téléphone
+3790afaf	Ville de provenance
+a7de6fc3	Pays de provenance
+e37f46fe	Préparer ma demande
+afba342f	Votre demande
+d1f37708	Le message s'ouvre dans votre application : c'est vous qui l'envoyez. Ce site n'enregistre aucune donnée.
+d0168876	Comment ça se passe
+bf2a304d	Vous préparez votre demande ici.
+78bf2741	Vous l'envoyez par WhatsApp ou par e-mail.
+4f9651c3	Nous vous répondons avec la disponibilité et le tarif.
+87662611	Votre réservation est confirmée par écrit.
+b3950c31	Bon à savoir
+34a29ca1	Arrivée à partir de 15 h. Animaux non admis. Parking et bornes de recharge sur place. Les trois gîtes se louent aussi ensemble.
+5c4d06f8	Nous joindre
+5a4a6503	Réservation : demander un séjour · Le Rempart, Ciney
+c3db00ca	Demandez votre séjour au Rempart à Ciney : gîte 1 (12 personnes), gîte 2 (8 personnes), gîte 3 (6 personnes), ou le domaine entier pour 26 personnes. Réponse personnelle.
+2bfdc6f9	<a href="#1">Accueil</a> · Nature et découvertes
+79cc4025	À la découverte de la région.
+72775e19	Ciney est au cœur du Condroz, entre la Meuse et la Lesse. Pistes cyclables, promenades, châteaux, grottes et marchés de Noël : tout commence à la porte du domaine.
+629f2344	Carte détaillée · RAVeL et promenades
+4c02b590	Carte schématique : cercles à 10, 20 et 30 km. La carte détaillée affiche aussi les RAVeL, les itinéraires vélo et les sentiers de promenade balisés (OpenStreetMap et Waymarked Trails). Elle se charge seulement si vous la demandez.
+6999e8be	À vélo et à pied
+92e76417	Le RAVeL et les promenades
+0722cfd4	Le RAVeL est le réseau wallon de voies lentes, réservé aux piétons, cyclistes et cavaliers. Il suit souvent d'anciennes voies de chemin de fer : peu de pentes, pas de voitures.
+4ec28b9a	RAVeL ligne 126 · Ciney – Huy
+4159563c	Environ 35 km asphaltés sur l'ancienne ligne de chemin de fer, au départ de Ciney (chemin d'Haljoux) jusqu'à Huy, où il rejoint le RAVeL de la Meuse.
+d56f74ba	Voir l'itinéraire officiel
+aab7dd2b	Promenades balisées
+5d19b2e3	Les sentiers balisés autour de Ciney et dans le Condroz sont visibles sur la carte détaillée ci-dessus. Le domaine provincial de Chevetogne, à 22 minutes, propose aussi de longues promenades en famille.
+27922217	Source : portail RAVeL du Service public de Wallonie, vu le 29/11/2026.
+26f3f1d3	En décembre
+0cfd2b4b	Les Féeries de Ciney et le marché de Noël de Durbuy
+2214d200	À Ciney, à pied · Parc Saint-Roch
+924d7469	Les Féeries du Parc, au parc Saint-Roch, présentées comme le plus grand marché de Noël de Belgique, ont lieu sur trois longs week-ends : du 3 au 7, du 10 au 14 et du 17 au 21 décembre 2026. Les Féeries du Centre illuminent aussi la ville du 27 novembre 2026 au 3 janvier 2027.
+3c15f2c5	Activité d'hiver · Durbuy, environ 35 km
+7ccc9d9d	Le marché de Noël de Durbuy, dans les ruelles de celle qui se présente comme la plus petite ville du monde, ouvre les week-ends dès le 20 novembre, puis tous les jours en fin d'année jusqu'au 3 janvier 2027. Environ 33 minutes en voiture.
+9d7c042e	Dates relevées le 29/11/2026 (info-lux.com, visitwallonia.com). Elles peuvent changer : vérifiez avant de partir.
+45ab7172	Entre nature, patrimoine et art de vivre
+302ba734	Nos adresses à moins de 50 km
+f266a492	37 lieux, classés du plus proche au plus lointain. Le plus éloigné est à 38 km par la route. Touchez un lieu pour sa fiche. Pour le bien-être, la piscine intérieure et le sauna du gîte 1 sont sur place ; nos adresses de spas sont en cours de sélection.
+6b0b09b8	Tout
+6532ee99	Patrimoine et culture
+618c497e	Nature et découverte
+61281052	Gastronomie
+b3953bf7	Activités et loisirs
+24f13b3e	Recto Verso
+3b0aaf08	Une table gastronomique à quelques pas du domaine, sur la même avenue.
+7bc3f5ef	Commune
+c0719fbe	Ciney
+d387147b	Avenue de Namur 29, 5590 Ciney
+ebd02f9f	Trajet
+dc43a8a5	Pratique
+ad7eec96	083 33 00 47 · fermé lundi et mardi (livret du domaine).
+bc78e6e3	Ciney Padel Club
+49203b75	Des terrains de padel à deux minutes du domaine.
+7080ca89	Quai de l'Industrie 29, 5590 Ciney
+1b85f10a	083 21 27 53 (livret du domaine).
+e96a4e81	La Grange d'Hamois
+9c39462c	Une table gastronomique à cinq minutes au nord du domaine.
+b544644f	Emptinne (Hamois)
+acf56610	Chaussée d'Andenne 10A, 5363 Emptinne
+3cf4450e	083 22 05 49 · fermé dimanche et lundi (livret du domaine).
+6fdb0874	Château de Spontin
+a5d3df92	Un château fort entouré d'eau, au bord du Bocq, transformé au fil des siècles. Le plus proche des châteaux de la vallée.
+752c5767	Spontin (Yvoir)
+7a085efe	Chaussée de Dinant 8, 5530 Spontin
+5b6825d3	Site
+e99d823e	chateaudespontin.be
+06e07e30	Vérifiez sur son site les jours de visite.
+7883b6c4	Au Gré des Saisons
+d84cbbbf	Une cuisine de saison dans un village du Condroz.
+88efcbd5	Achet (Hamois)
+1ec08033	Rue d'Achet 70, 5362 Achet
+1593c20f	083 65 75 65 · fermé lundi et mardi (livret du domaine).
+a995ab24	Rocher Bayard
+fe1547d3	Une aiguille de rocher détachée de la falaise, au bord de la Meuse, à l'entrée sud de Dinant.
+5eda54ee	Dinant
+1ff19ae9	Rue Arthur Defoin, 5500 Dinant
+8b0ac424	dinant-tourisme.com
+c6447685	Accès libre, au bord de la route.
+990346d3	Château de Vêves
+0878043e	Un château aux tours coiffées de poivrières, sur un éperon au-dessus du village de Celles. À combiner avec une promenade dans le village.
+5f5a2de3	Celles (Houyet)
+0ba543e4	Rue du Pîrli, 5561 Celles
+c3945517	chateau-de-veves.be
+d7fabd3b	Visites saisonnières : voir le site.
+e2e955b8	Descente de la Lesse en kayak
+451e96c0	Activités et loisirs · Nature et découverte
+5d30664d	La Lesse entre Houyet et Anseremme, au pied des falaises et sous le château de Walzin. L'activité la plus demandée de la région en été.
+06eb562b	Houyet – Anseremme
+7d8a4ccf	Gare de Gendron, 5561 Celles (départ courant)
+6257707d	Saison, loueurs et réservations : voir l'office du tourisme.
+647f58f1	Brasserie du Bocq
+c2939fe6	Une brasserie familiale installée dans la vallée du Bocq. Un arrêt naturel entre deux châteaux.
+e80000f8	Purnode (Yvoir)
+092d32e7	Rue de la Brasserie 4, 5530 Purnode
+d1a53a17	bocq.be
+d9c896d8	Visites guidées selon le calendrier du site.
+c1368ee0	Dinant, la citadelle et la collégiale
+25408a81	La collégiale au bulbe et la citadelle accrochée au rocher, au-dessus de la Meuse. Le centre se parcourt à pied, le long du fleuve.
+bad67cd3	Rue Sous-les-Roches 1, 5500 Dinant
+f90c71bd	citadellededinant.be
+48de113a	Office du tourisme : dinant-tourisme.com.
+1f58612e	Parc de Furfooz
+7ed0262a	Une réserve naturelle sur un promontoire au-dessus de la Lesse, avec ses grottes et ses vestiges anciens.
+47e80c47	Furfooz (Dinant)
+bd8aa737	Rue du Camp Romain 79, 5500 Furfooz
+f5043491	Ouverture saisonnière, à vérifier.
+a0766db9	Crupet
+f29c89a0	Un village de pierre autour d'un donjon entouré d'eau. Le donjon est privé et se regarde depuis le chemin.
+753f6d81	Crupet (Assesse)
+6df0518d	Rue Basse, 5332 Crupet
+f109084d	Promenade libre dans le village.
+40576420	Bouvignes et la Maison du patrimoine médiéval mosan
+664cb0a1	Un ancien bourg médiéval face à Dinant, avec un musée consacré au Moyen Âge en vallée de la Meuse.
+7b5330bd	Bouvignes-sur-Meuse (Dinant)
+7b5eac56	Place du Bailliage 16, 5500 Bouvignes
+7bb4b39c	mpmm.be
+8b20444c	Horaires du musée : voir le site.
+9e084efe	Marche-en-Famenne
+1feed2c1	Une petite ville de Famenne, ses rues piétonnes et ses tables.
+ed19dced	6900 Marche-en-Famenne
+00070140	marche.be
+35fc3821	Karting et arcade (WEX)
+41ef2a1f	Karting et jeux d'arcade, une bonne idée par temps de pluie.
+cf94ac63	Rue des Deux Provinces 1, 6900 Marche-en-Famenne
+772677d6	084 77 02 22 (adresse du livret du domaine).
+2ca8a298	Bistro Blaise
+6a8e1081	Une table gastronomique au cœur de Marche.
+b47f5f21	Rue Porte Haute 5, 6900 Marche-en-Famenne
+6f2be4ab	0470 89 57 12 · fermé dimanche et lundi (livret du domaine).
+99951608	Abbaye Notre-Dame de Leffe
+b3cdc6c1	Patrimoine et culture · Gastronomie
+78de79aa	L'abbaye qui a donné son nom à la bière, au bord de la Meuse, juste au nord de Dinant.
+cb938e24	Rue du Moulin, 5500 Dinant
+7871c1a4	abbaye-de-leffe.be
+d380a2bf	Voir le site pour les visites.
+99760cbf	Ruines de Poilvache
+16014bfb	Patrimoine et culture · Nature et découverte
+ef25c2d6	Les ruines d'une forteresse médiévale sur un plateau au-dessus de la Meuse. Une vue large sur la vallée.
+4b3de6ed	Évrehailles (Yvoir)
+c5b2028a	Chemin de Poilvache, 5530 Yvoir
+f1d51e4c	Site à vérifier avant la visite.
+62eb1750	Trot-e-Fun
+85b9ab1c	Des balades guidées en trottinette électrique tout-terrain sur les hauteurs de Dinant.
+eb54162c	Anseremme (Dinant)
+bf3b27bb	Rue de la Tassenière 67, 5500 Dinant
+01786811	Réservation : 0493 37 76 80 (adresse du livret du domaine).
+1a937299	Garde Manger
+6006af46	Une table gastronomique entre Condroz et vallée du Samson.
+b78e7f9e	Faulx-les-Tombes (Gesves)
+f607d85e	Chaussée de Gramptinne 37, 5340 Faulx-les-Tombes
+948b44e5	083 44 66 31 · fermé mardi et mercredi (livret du domaine).
+c1482aeb	Château de Walzin
+59216081	Un château posé sur une falaise au-dessus de la Lesse. Il est privé : on l'admire depuis la rivière, en kayak, ou depuis les sentiers.
+2c5cb473	Dréhance (Dinant)
+c474ae9e	Rue de Walzin 6, 5500 Dinant
+b065bf3e	Ne se visite pas.
+e41bc01b	Domaine provincial de Chevetogne
+a32eb9a2	Nature et découverte · Activités et loisirs
+c467c7b5	Un grand domaine provincial sur la commune même de Ciney : jardins, étangs, bois et plaines de jeux. Une journée entière pour les familles.
+83bb400b	Chevetogne (Ciney)
+48c5c18a	Domaine provincial, 5590 Chevetogne
+ecee4937	domainedechevetogne.be
+1086f722	Ouverture et activités selon la saison : voir le site.
+441a7e49	Château de Freÿr et ses jardins
+7cb5eaa1	Un château au bord de la Meuse et ses jardins à la française, dessinés en terrasses face aux rochers.
+4ecacbea	Hastière
+fe39e0cd	N96, 5540 Hastière
+f064066c	freyr.be
+bc7285be	Ouvert en saison : voir le site.
+660f3e0b	Abbaye Notre-Dame de Saint-Remy
+34847a53	L'abbaye trappiste où l'on brasse la Rochefort. Les moines y vivent en clôture : on la découvre de l'extérieur.
+0f98c51e	Rochefort
+3e7756a5	Rue de l'Abbaye Saint-Rémy 1, 5580 Rochefort
+567ea565	trappistes-rochefort.com
+2545081a	L'abbaye ne se visite pas.
+3a81ed88	Mona Lisa
+217217d3	Une table au bord de la Meuse, à Yvoir.
+77413f0b	Yvoir
+d972c2f0	Rue Colonel Tachet des Combes 19, 5530 Yvoir
+6756d491	082 71 30 19 · fermé dimanche et lundi (livret du domaine).
+62330c80	Château comtal de Rochefort
+17d7e7e8	Les ruines du château des comtes de Rochefort, au-dessus de la ville.
+bdfca121	Rue Jacquet, 5580 Rochefort
+50d942b9	Ouverture à vérifier auprès de la ville.
+a2a4cced	Grotte de Lorette
+3fbfa102	Une grotte sous la ville de Rochefort, plus intime que celles de Han.
+b093964b	Rue Alphonse Collignon, 5580 Rochefort
+8b827d46	Ouverture à vérifier.
+96ea0bc7	La Roseraie
+1839c83c	Une table gastronomique au nord du Condroz, vers la vallée du Hoyoux.
+a2ca5783	Modave
+389caab4	Route de Limet 80, 4577 Modave
+a446afc8	085 41 13 60 · fermé lundi, mardi et mercredi (livret du domaine).
+5b2350e4	Citadelle de Namur
+c01de2b1	La citadelle au confluent de la Sambre et de la Meuse, ses souterrains et sa vue sur la capitale wallonne.
+d52428ec	Namur
+5683cad8	Route Merveilleuse, 5000 Namur
+afab468f	citadelle.namur.be
+5f96e091	Voir le site.
+ba15a8bb	Musée Félicien Rops
+99bb3812	Le musée consacré au graveur namurois Félicien Rops, dans une maison du vieux Namur.
+877a0e02	Rue Fumal 12, 5000 Namur
+14d4acf8	museerops.be
+83bcf8ff	Horaires : voir le site.
+638fee0c	L'Eau Vive
+41ec902b	Une grande table gastronomique au bord de l'eau, à Arbre.
+24d1c60b	Arbre (Profondeville)
+6cd2a413	Route de Floreffe 37, 5170 Arbre
+36b5871c	081 41 11 51 · fermé mardi et mercredi (livret du domaine).
+32b3e8a0	Jardins d'Annevoie
+613dc21a	Des jardins d'eau du XVIIIe siècle : bassins, cascades et jets d'eau, alimentés par la seule pente du terrain.
+10a93b13	Anhée
+5bccf179	Annevoie-Rouillon, 5537 Anhée
+8e510710	annevoie.be
+509cf6d6	D'avril à novembre selon le site.
+5cc0f35e	Ruines de Montaigle
+fc38b27e	Les ruines d'un château sur un éperon rocheux, dans la vallée de la Molignée.
+70a4864e	Falaën (Onhaye)
+e98e1566	Falaën, 5522 Onhaye
+3631c5bc	montaigle.be
+6fa0155f	Voir le site pour l'accès.
+c135711f	Domaine des Grottes de Han
+8ebc063e	Les grottes creusées par la Lesse et le parc animalier voisin. La sortie classique de la région, à prévoir sur une demi-journée au moins.
+21e8f629	Han-sur-Lesse (Rochefort)
+9f4489f0	Han-sur-Lesse, 5580 Rochefort
+55dc4118	grotte-de-han.be
+6361830c	Réservation et horaires : voir le site.
+5706c0b5	Durbuy et le parc des Topiaires
+bc8a5811	Une petite cité médiévale au bord de l'Ourthe, et son jardin de buis taillés en sculptures.
+66687fe3	Durbuy
+bd43f891	6940 Durbuy
+85bcbd75	durbuy.be
+3cf4d348	Parc des Topiaires : topiaires.be.
+9f8c665f	Abbaye de Maredsous
+3f3f803b	Une abbaye bénédictine du XIXe siècle, dans les bois de la Molignée. On y vient pour l'église, la promenade et les produits de l'abbaye.
+5481b253	Denée (Anhée)
+112e3642	Rue de Maredsous 11, 5537 Denée
+031e8cc7	maredsous.be
+9cc1c4ca	Abbaye de Floreffe
+9a6084d6	Une ancienne abbaye de prémontrés au-dessus de la Sambre, avec son moulin-brasserie.
+314e607f	Floreffe
+36ef880d	Rue du Séminaire, 5150 Floreffe
+6d3d4d7e	abbaye-de-floreffe.be
+36677cf8	Lieux vérifiés le 28/11/2026. Adresses et positions : OpenStreetMap. Durées en voiture sans trafic (OSRM), depuis l'entrée du domaine. Horaires, tarifs et périodes d'ouverture changent : consultez toujours le site du lieu. Tables gastronomiques : adresses du livret d'accueil du domaine.
+93046861	Des expériences à chaque saison
+b00a6d39	Quand venir ?
+f065d3ce	Printemps
+2385d9a2	Les jardins d'eau d'Annevoie et les terrasses de Freÿr reprennent vie. Les villages de pierre, Crupet et Celles, se visitent à pied.
+544cc32b	Été
+a3906552	La descente de la Lesse en kayak, le domaine de Chevetogne pour les enfants, les longues soirées d'été.
+3811da92	Automne
+0ff864ab	Les forêts du Condroz et de la Famenne se colorent. C'est la saison des balades, des grottes et du feu de bois.
+1964e059	Hiver
+07660668	Les Féeries du Parc à Ciney, le marché de Noël de Durbuy, les abbayes et les grandes tables. Et à Ciney Expo, le Winter World, du 11 décembre 2026 au 3 janvier 2027 <span class="small">(cineyexpo.be, vu le 28/11/2026)</span>.
+34141fd5	Prolonger le séjour.
+c1803cc2	Une semaine ne suffit pas toujours. Demandez-nous les dates qui vous conviennent.
+d6ae5c0e	Nature et découvertes autour de Ciney · Le Rempart, Ciney
+bb20bec5	Filtrer par catégorie
+d760ca67	Autour du Rempart à Ciney : RAVeL, promenades, Féeries de Ciney, marché de Noël de Durbuy, châteaux, abbayes, grottes de Han, kayak sur la Lesse, Dinant, Namur, Durbuy et tables gastronomiques : 37 adresses vérifiées à moins de 50 km.
+a7e794b4	<a href="#1">Accueil</a> · Confidentialité
+244b4422	Confidentialité et cookies
+08210e64	En bref
+386611c6	Ce site ne dépose aucun cookie, n'utilise aucun outil de mesure d'audience et n'enregistre aucune donnée personnelle. C'est pourquoi aucun bandeau de cookies ne s'affiche.
+edb3637f	Formulaires
+7488d843	Les formulaires de demande de séjour et de contact préparent un message dans votre propre application (WhatsApp ou messagerie e-mail). Rien n'est envoyé ni stocké tant que vous n'avez pas vous-même envoyé ce message. Les données que vous nous envoyez servent uniquement à répondre à votre demande et à organiser votre séjour.
+4de06f18	Services externes
+65a656f8	Polices de caractères : Google Fonts (votre navigateur contacte les serveurs de Google pour les charger).
+41985e17	Carte détaillée : OpenStreetMap, Waymarked Trails (itinéraires vélo et promenades) et la bibliothèque Leaflet (cdnjs), chargés seulement si vous cliquez sur « Carte détaillée ».
+c4d73786	Hébergement : GitHub Pages, qui peut enregistrer des journaux techniques (adresse IP) pour la sécurité du service.
+a97b2663	Vos droits
+010070e4	Vous pouvez demander l'accès, la correction ou l'effacement des données que vous nous avez transmises, en écrivant à <a href="#1">lerempartciney@gmail.com</a>. Vous pouvez aussi introduire une réclamation auprès de l'Autorité de protection des données (Belgique).
+6913b710	Mis à jour le 29/11/2026.
+3bacc2b3	Confidentialité et cookies · Le Rempart, Ciney
+7da53f00	Politique de confidentialité du site du Rempart : aucun cookie, aucune mesure d'audience, aucune donnée enregistrée.
+e3cb1c26	<a href="#1">Accueil</a> · Localisation
+5655295d	Comment venir ?
+b1b19645	Ciney est au centre de la Wallonie, entre Bruxelles et Luxembourg. Le Rempart est en ville, à quelques minutes à pied du centre.
+d18a7e5e	Important · GPS
+2efef9e6	Utilisez <b>Google Maps</b> plutôt que Waze : la position donnée par Waze pour cette adresse n'est pas correcte.
+5bb585b8	Itinéraire Google Maps
+f0fba83b	Une situation centrale
+a93a213c	Depuis
+61d1424d	En voiture, environ
+b58f5927	Bruxelles
+5076721c	Luxembourg
+3439d576	Champagne
+81b5fb39	Côte belge
+56857519	Durées indicatives, sans trafic.
+9f4ac499	En voiture
+679c0e86	Par l'autoroute E411 (Bruxelles – Namur – Luxembourg), puis suivez la direction de Ciney. Un parking est prévu pour chaque groupe, avec des bornes de recharge pour voitures électriques.
+99c2c8c9	En train
+75bb2b0d	La gare de Ciney est sur la ligne Bruxelles – Namur – Luxembourg, avec des trains InterCity directs. La gare est en ville, comme le domaine. Horaires : <a href="#1" rel="noopener" target="_blank">belgiantrain.be</a>.
+a84af2e7	En avion
+7dc81d98	Les aéroports les plus proches sont ceux de Bruxelles, de Charleroi, de Liège et de Luxembourg. Depuis l'aéroport de Bruxelles, le train relie Ciney via Bruxelles ou Namur.
+40f4d01e	Sur place
+acf101c4	Le centre de Ciney, ses commerces et ses restaurants sont accessibles à pied. Pour visiter la région, une voiture reste le plus pratique.
+cd305e41	Localisation : comment venir au Rempart · Le Rempart, Ciney
+b18a3fe9	Le Rempart, Avenue de Namur 6 à Ciney : en voiture par l'E411, en train par la gare de Ciney (ligne Bruxelles – Namur – Luxembourg). Bruxelles et Luxembourg à environ 1 h 15.
