@@ -174,10 +174,11 @@ Deno.serve(async (req) => {
         return json({ token });
       }
 
+      // Liste de Sam : un séjour disparaît le lendemain du départ (départ le 26 → plus visible le 27).
       if (a === "sejours") {
         const { data } = await db.from("v_sejours")
           .select("token, gite_id, nom, langue, langue_le, arrivee, depart, heure_arrivee, arrivee_annoncee, acces_retire, code_portail, code_porte, code_sauna")
-          .gte("depart", plusJours(aujourdhui(), -1)).eq("demo", false).order("arrivee");
+          .gte("depart", aujourdhui()).eq("demo", false).order("arrivee");
         return json({ sejours: data ?? [] });
       }
 
