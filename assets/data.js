@@ -54,13 +54,13 @@ RP.dansGite = (k, g) => !g || !RP.seulementGite[k] || RP.seulementGite[k].includ
    pluie = idée possible s'il pleut (activité en intérieur).
    mot = texte « Les pépites du Rempart » (5 langues). L'adresse apparaît alors dans les pépites. */
 RP.adresses = [
+ {cat:'pain',  nom:'Le Mont Blanc Cinacien',min:3, adr:'Avenue de Namur 59A, Ciney',             ferme:[],      tel:'083 21 69 30', type:'Glacier · pâtisserie', mot:{fr:"À 3 minutes du gîte et ouvert 7 jours sur 7 : parfait pour une douceur à n’importe quel moment du séjour.", en:"Just 3 minutes from the house and open 7 days a week: perfect for a sweet treat at any time during your stay.", nl:"Op 3 minuten van de gîte en 7 dagen op 7 open: ideaal voor iets lekkers op elk moment van jullie verblijf.", de:"Nur 3 Minuten vom Haus entfernt und 7 Tage die Woche geöffnet: ideal für etwas Süßes zu jeder Zeit Ihres Aufenthalts.", es:"A 3 minutos de la casa y abierto todos los días: perfecto para darse un capricho dulce en cualquier momento de la estancia."}},
  {cat:'pain',  nom:'Vander Cammen',        min:3,  adr:'Rue du Commerce 2, Ciney',               ferme:[4],     tel:'083 21 59 68'},
  {cat:'pain',  nom:'Hennau – Marcin',      min:4,  adr:'Rue du Commerce 144, Ciney',             ferme:[1,2],   tel:'083 21 56 21'},
  {cat:'pain',  nom:'Délices',              min:4,  adr:'Rue de la Croix Limon 2, Ciney',         ferme:[1,2],   tel:'083 61 35 41'},
  {cat:'pain',  nom:'Dechamps & Fille',     min:10, adr:'Chaussée de Dinant 27, Spontin',         ferme:[2,3],   tel:'083 69 97 89'},
  {cat:'pain',  nom:'Nelis & Fils',         min:15, adr:'Place Communale 13, Assesse',            ferme:[],      tel:'083 65 53 37'},
  {cat:'pain',  nom:'Pierson',              min:17, adr:'Chaussée de Luxembourg 7, Courrière',    ferme:[],      tel:'083 65 53 01'},
- {cat:'pain',  nom:'Le Mont Blanc Cinacien',min:3, adr:'Avenue de Namur 59A, Ciney',             ferme:[],      tel:'083 21 69 30', mot:{fr:"À 3 minutes du gîte et ouvert 7 jours sur 7 : parfait pour une douceur à n’importe quel moment du séjour.", en:"Just 3 minutes from the house and open 7 days a week: perfect for a sweet treat at any time during your stay.", nl:"Op 3 minuten van de gîte en 7 dagen op 7 open: ideaal voor iets lekkers op elk moment van jullie verblijf.", de:"Nur 3 Minuten vom Haus entfernt und 7 Tage die Woche geöffnet: ideal für etwas Süßes zu jeder Zeit Ihres Aufenthalts.", es:"A 3 minutos de la casa y abierto todos los días: perfecto para darse un capricho dulce en cualquier momento de la estancia."}},
  {cat:'snack', nom:'La Récré',             min:3,  adr:'Place Monseu 29, Ciney',                 ferme:[],      tel:'0478 24 89 90', type:'Friterie'},
  {cat:'snack', nom:'Pita Turquoise',       min:3,  adr:'Rue du Commerce 81, Ciney',              ferme:[],      tel:'0493 55 51 54', type:'Dürüm, pitas'},
  {cat:'snack', nom:'Zampa',                min:3,  adr:'Rue du Centre 52, Ciney',                ferme:[0,1,2], tel:'083 22 01 05', type:'Pizza'},
@@ -451,6 +451,7 @@ RP.ideePluie = date => {
 };
 /* Types d'adresses à traduire (les autres, comme « Pizza » ou « Michelin ★ », sont compris partout). */
 RP.typesT = {
+ 'Glacier · pâtisserie': {fr:'Glacier · pâtisserie',en:'Ice cream & pastry shop',nl:'IJssalon · patisserie',de:'Eisdiele · Konditorei',es:'Heladería · pastelería'},
  'Friterie': {fr:'Friterie',en:'Chip shop',nl:'Frituur',de:'Pommesbude',es:'Freiduría'},
  'Italien': {fr:'Italien',en:'Italian',nl:'Italiaans',de:'Italienisch',es:'Italiano'},
  'Boucherie': {fr:'Boucherie',en:'Butcher',nl:'Slager',de:'Metzgerei',es:'Carnicería'},

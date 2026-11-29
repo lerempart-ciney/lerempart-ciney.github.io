@@ -10,6 +10,23 @@
  },
  "lieux": [
   {
+   "id": "montblanc",
+   "nom": "Le Mont Blanc Cinacien",
+   "premier": true,
+   "cats": [
+    "gastronomie"
+   ],
+   "commune": "Ciney",
+   "adresse": "Avenue de Namur 59A, 5590 Ciney",
+   "lat": null,
+   "lon": null,
+   "km": null,
+   "min": 3,
+   "site": "",
+   "texte": "Glacier et pâtisserie sur l'avenue de Namur, comme le domaine. Ouvert 7 jours sur 7 : une douceur à tout moment du séjour.",
+   "info": "083 21 69 30"
+  },
+  {
    "id": "spontin",
    "nom": "Château de Spontin",
    "cats": [
