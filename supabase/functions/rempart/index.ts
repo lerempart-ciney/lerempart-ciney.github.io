@@ -62,6 +62,9 @@ const HEURE_OUVERTURE = 13;
 const heureBxl = () =>
   Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Brussels", hour: "2-digit", hourCycle: "h23" }).format(new Date()));
 const peutAnnoncer = (s: any) => aujourdhui() > s.arrivee || (aujourdhui() === s.arrivee && heureBxl() >= HEURE_OUVERTURE);
+// Le jour du départ, à partir de 13 h (heure belge), le Wi-Fi et les codes ne sont plus donnés (l'album reste).
+const HEURE_FIN_CODES = 13;
+const codesFinis = (s: any) => aujourdhui() > s.depart || (aujourdhui() === s.depart && heureBxl() >= HEURE_FIN_CODES);
 
 function nouveauToken() {
   const b = new Uint8Array(18); crypto.getRandomValues(b);
@@ -188,7 +191,7 @@ Deno.serve(async (req) => {
         }
         if ("heure" in b) maj.heure_arrivee = /^\d{2}:\d{2}$/.test(b.heure ?? "") ? b.heure : null;
         if ("langue" in b) { maj.langue = LANGUES[b.langue] ? b.langue : null; maj.langue_le = maj.langue ? new Date().toISOString() : null; }
-        // Frédéric ouvre (true) ou referme (false) l'accès au Wi-Fi, aux codes et à l'album, à tout moment.
+        // Sam ouvre (true) ou referme (false) l'accès au Wi-Fi, aux codes et à l'album, à tout moment.
         if (b.debloquer === true) { maj.arrivee_annoncee = new Date().toISOString(); maj.acces_retire = false; }
         if (b.debloquer === false) { maj.arrivee_annoncee = null; maj.acces_retire = true; }
         const { error } = await db.from("v_sejours").update(maj).eq("token", String(b.token ?? ""));
@@ -217,9 +220,10 @@ Deno.serve(async (req) => {
     if (a === "etat") {
       const r: Record<string, unknown> = {
         gite: sejour.gite_id, arrivee: sejour.arrivee, depart: sejour.depart, langue: sejour.langue,
-        heure: sejour.heure_arrivee, debloque, peutAnnoncer: peutAnnoncer(sejour), retire: !!sejour.acces_retire,
+        heure: sejour.heure_arrivee, debloque, peutAnnoncer: peutAnnoncer(sejour) && !codesFinis(sejour), retire: !!sejour.acces_retire,
+        fini: codesFinis(sejour),
       };
-      if (debloque) {
+      if (debloque && !codesFinis(sejour)) {
         // Séjour de démonstration (présentation) : jamais le vrai Wi-Fi.
         r.wifi = sejour.demo ? { reseau: "Exemple-WiFi", motDePasse: "exemple" }
           : { reseau: await config("wifi_reseau"), motDePasse: await config("wifi_mdp") };
@@ -230,7 +234,7 @@ Deno.serve(async (req) => {
 
     if (a === "langue" && req.method === "POST") {
       if (!LANGUES[corps?.langue]) return erreur("Langue inconnue.");
-      // Seul le premier choix du groupe est enregistré ; Frédéric peut le corriger dans sa page.
+      // Seul le premier choix du groupe est enregistré ; Sam peut le corriger dans sa page.
       if (!sejour.langue_le) {
         await db.from("v_sejours").update({ langue: corps.langue, langue_le: new Date().toISOString() }).eq("token", sejour.token);
       }
@@ -238,9 +242,10 @@ Deno.serve(async (req) => {
     }
 
     if (a === "arrivee" && req.method === "POST") {
+      if (codesFinis(sejour)) return erreur("Séjour terminé : les codes ne sont plus disponibles.", 409);
       if (!peutAnnoncer(sejour)) return erreur("Trop tôt : l'arrivée s'annonce à partir de 13 h le jour prévu de l'arrivée.", 409);
       const heure = /^\d{2}:\d{2}$/.test(corps?.heure ?? "") ? corps.heure : null;
-      // Si Frédéric a retiré les codes, le bouton note l'heure mais ne les rouvre pas.
+      // Si Sam a retiré les codes, le bouton note l'heure mais ne les rouvre pas.
       await db.from("v_sejours").update({
         arrivee_annoncee: sejour.acces_retire ? null : (sejour.arrivee_annoncee ?? new Date().toISOString()),
         heure_arrivee: heure ?? sejour.heure_arrivee,
@@ -281,7 +286,7 @@ Deno.serve(async (req) => {
       const ref = sejour.token.slice(0, 10);
       const { count } = await db.from("inv_docs").select("id", { count: "exact", head: true })
         .eq("col", "anomalies").eq("data->>sejour_ref", ref);
-      if ((count ?? 0) >= MAX_CASSES) return erreur("Trop de signalements pour ce séjour : écrivez à Frédéric sur WhatsApp.", 429);
+      if ((count ?? 0) >= MAX_CASSES) return erreur("Trop de signalements pour ce séjour : écrivez à Sam sur WhatsApp.", 429);
       // La pièce et l'objet doivent appartenir au gîte du séjour.
       const pieceId = txt("piece", 40), objetId = txt("objet", 40);
       let piece: any = null, objet: any = null;
@@ -326,7 +331,7 @@ Deno.serve(async (req) => {
     }
 
     // L'album s'ouvre seulement après l'annonce de l'arrivée.
-    if (a.startsWith("album") && !debloque) return erreur("L'album s'ouvre quand vous prévenez Frédéric de votre arrivée.", 423);
+    if (a.startsWith("album") && !debloque) return erreur("L'album s'ouvre quand vous prévenez Sam de votre arrivée.", 423);
 
     if (a === "album") {
       if (req.method === "POST") {

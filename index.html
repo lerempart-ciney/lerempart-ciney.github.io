@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@300;350;400;500&family=Young+Serif&family=Figtree:wght@400;600&display=swap">
 <link rel="stylesheet" href="assets/style.css?v=20261128a">
-<link rel="stylesheet" href="assets/luxe.css?v=20261129b">
+<link rel="stylesheet" href="assets/luxe.css?v=20261129c">
 </head>
 <body class="lux">
 <div class="splash" aria-hidden="true"><div><span class="mono">R</span><b>Le Rempart</b></div></div>
@@ -23,7 +23,7 @@
 <script src="assets/qrcode.js?v=20261128a"></script>
 <script src="assets/data.js?v=20261129c"></script>
 <script src="assets/photos-gites.js?v=20261129a"></script>
-<script src="assets/messages.js?v=20261128a"></script>
+<script src="assets/messages.js?v=20261129a"></script>
 <script src="assets/luxe.js?v=20261129b"></script>
 <script src="assets/dessins.js?v=20261128c"></script>
 <script>
@@ -49,7 +49,8 @@ if (JETON.test(Q.get('s') || '')) {
     return;
   }
 }
-const arrivee = parseDay(Q.get('a')), depart = parseDay(Q.get('d'));
+/* Dates du lien ; remplacées par les vraies dates du séjour dès que le serveur répond. */
+let arrivee = parseDay(Q.get('a')), depart = parseDay(Q.get('d'));
 /* Numéro du gîte dans Le Rempart (1, 2 ou 3), donné par le lien du séjour. */
 const G = ['1','2','3'].includes(Q.get('g')) ? Q.get('g') : null;
 const lieuNom = 'Le Rempart · ' + (G ? 'Gîte ' + G : 'Ciney');
@@ -132,6 +133,7 @@ function vFin(){
 function acces(){
   if (!S) return `<p class="muted">${E(L('guideOnly'))}</p>`;
   if (!etat) return '';
+  if (etat.fini) return `<div class="lock"><b class="lockt">${ico('lock')} ${E(L('finiTitle'))}</b><p class="muted" style="margin:0">${E(L('finiTxt'))}</p></div>`;
   if (!etat.debloque) return `<div class="lock"><b class="lockt">${ico('lock')} ${E(L('lockTitle'))}</b><p class="muted" style="margin:0">${E(L(etat.retire?'retireTxt':'lockTxt'))}</p></div>`;
   const w = etat.wifi || {}, c = etat.codes || {}, qr = RP.wifiQr(w.reseau ? w : null);
   return `<div class="eyebrow" style="margin-top:6px">${E(L('accessTitle'))}</div>
@@ -156,6 +158,8 @@ async function chargerEtat(){
   const avant = JSON.stringify(etat);
   try {
     etat = await RP.api('etat', S);
+    if (etat.arrivee && parseDay(etat.arrivee)) arrivee = parseDay(etat.arrivee);
+    if (etat.depart && parseDay(etat.depart)) depart = parseDay(etat.depart);
     if (!lang && RP.langues[etat.langue]) { lang = etat.langue; store.set(langKey, lang); }
     else if (lang && !etat.langue && !Q.get('l')) { etat.langue = lang; RP.api('langue', S, {langue: lang}).catch(() => {}); }
   } catch (e) { if (e.status === 403) etat = null; }
@@ -171,7 +175,7 @@ async function annoncerArrivee(heure){
 /* ---------- Accueil : grande photo, mot de Sam, sommaire ---------- */
 const nbNuits = () => arrivee && depart ? Math.round((depart - arrivee) / 864e5) : 0;
 const datesCourtes = () => arrivee && depart ? fmt(arrivee,{day:'numeric',month:'long'}) + ' — ' + fmt(depart,{day:'numeric',month:'long'}) : '';
-const ROMAIN = ['I','II','III','IV','V','VI','VII','VIII'];
+const ROMAIN = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
 function vAccueil(){
   const g1 = !G || G === '1';
   const tuiles = [
@@ -241,7 +245,7 @@ function vSejour(){
     <section class="sec" id="arrivee">
       <div class="sec-h"><span class="num">II.</span><h2>${E(L('arrive'))}</h2></div>
       ${etat&&etat.debloque?`<span class="tag t-ok" style="align-self:flex-start">${E(L('arrDone'))}</span>`:''}
-      <p class="muted">${E(L('arrHint'))}</p>
+      ${etat&&etat.fini?'':`<p class="muted">${E(L('arrHint'))}</p>
       <button class="btn${tropTot()?' wait':''}" data-act="arr" aria-expanded="false" aria-controls="arrBox" ${tropTot()?'disabled':''}>${tropTot()?ico('lock'):''}${E(L('arrBtn'))}</button>
       ${tropTot()?`<p class="muted"><b>${E(L('lockFrom').replace('{d}', fmt(arrivee,{weekday:'long',day:'numeric',month:'long'})))}</b></p>
         <button class="btn ghost" data-act="ics">${E(L('remind'))}</button><p class="muted">${E(L('remindNote'))}</p>`:''}
@@ -252,7 +256,7 @@ function vSejour(){
         <a class="btn" id="arrGo" href="#" target="_blank" rel="noopener">${E(L('arrSend'))}</a>
         <p class="muted">${E(L('arrNote'))}</p>
         ${arrivee?`<button class="btn ghost" data-act="ics">${E(L('remind'))}</button><p class="muted">${E(L('remindNote'))}</p>`:''}
-      </div>
+      </div>`}
       ${acces()}
     </section>
     <section class="sec">
@@ -899,7 +903,7 @@ render();
 if (page && S) chargerBoutique();
 RP.meteo().then(m => { if (m){ meteo = m; if (tab === 2 && !page) render(true); } });
 /* Liste partagée : mise à jour toutes les 20 s quand l'onglet Courses est ouvert. */
-if (S && !termine()) {
+if (S) { /* même si les dates du lien sont passées : le serveur donne les vraies dates */
   chargerEtat();
   chargerListe();
   /* Sam peut ouvrir, fermer ou changer les codes à tout moment : on relit l'état chaque minute. */

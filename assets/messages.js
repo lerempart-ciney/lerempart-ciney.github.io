@@ -74,3 +74,16 @@ RP.dateHeure = (lang, dateStr, heure) => {
 RP.texteMulti = (m, lien) => (lien || '[LIEN DU SÉJOUR]') + '\n\n' +
   ['fr','en','nl','de','es'].map(k => k.toUpperCase() + ' · ' + m[k]).join('\n\n') +
   '\n\nSam · WhatsApp ' + RP.config.whatsapp;
+
+/* Cahier de Sacha (29/11) : conseiller Google Maps plutôt que Waze dans le message « Prévenir 2 h avant l'arrivée »,
+   et dire dès la réservation que les codes s'ouvrent le jour de l'arrivée à partir de 13 h. */
+(() => {
+  const m = RP.messages.find(x => x.id === 'arrivee');
+  if (m) ['fr','en','nl','de','es'].forEach(l => {
+    const i = m[l].lastIndexOf('\n\n');
+    if (i > 0 && RP.t.mapsTip) m[l] = m[l].slice(0, i) + '\n\n' + RP.t.mapsTip[l] + m[l].slice(i);
+  });
+  const r = RP.messages.find(x => x.id === 'reservation');
+  const h = {fr:' (le jour de votre arrivée, à partir de 13 h)', en:' (on your arrival day, from 1 pm)', nl:' (op de dag van aankomst, vanaf 13 uur)', de:' (am Anreisetag, ab 13 Uhr)', es:' (el día de vuestra llegada, a partir de las 13 h)'};
+  if (r) ['fr','en','nl','de','es'].forEach(l => { r[l] = r[l].replace(/\.\s*$/, '') + h[l] + '.'; });
+})();

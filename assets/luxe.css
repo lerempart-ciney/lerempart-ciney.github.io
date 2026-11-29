@@ -299,3 +299,7 @@ body.lux :focus-visible{outline:1px solid var(--champ);outline-offset:3px}
 body:has(.zoom) .tabs,body:has(.zoom) .top{visibility:hidden}
 .lux .rules.open{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin-top:10px}
 .lux .player .tip{margin:10px 0 0;padding:12px 14px;border-left:2px solid var(--champ);background:var(--brass-soft)}
+@media (max-width:400px){.lux .tabs button{letter-spacing:.06em;font-size:.52rem;white-space:nowrap;padding-left:0;padding-right:0}}
+@media (max-width:340px){.lux .tabs button{letter-spacing:.02em;font-size:.5rem}}
+.lux .albhero::before{background:linear-gradient(180deg,rgba(10,10,10,.08) 30%,rgba(10,10,10,.72))}
+.lux .albhero .eyebrow{color:#f3e3bf;text-shadow:0 1px 6px rgba(0,0,0,.5)}
