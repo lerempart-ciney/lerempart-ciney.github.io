@@ -112,13 +112,13 @@ def header(p, over):
  <div class="wrap">
   <a class="brand" href="{p.rel('')}" aria-label="Le Rempart, accueil"><span class="mono" aria-hidden="true">R</span><span class="wordmark"><b>Le Rempart</b><small>Trois gîtes · Ciney</small></span></a>
   <nav class="nav" aria-label="Navigation principale">{items}</nav>
-  <div style="display:flex;align-items:center;gap:18px"><a class="btn book" href="{p.rel('reserver/')}">Réserver</a><button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu <i></i></button></div>
+  <div style="display:flex;align-items:center;gap:18px"><!--LANGS--><a class="btn book" href="{p.rel('reserver/')}">Réserver</a><button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu <i></i></button></div>
  </div>
 </header>
 <div class="menu" id="menu" aria-hidden="true" role="dialog" aria-label="Menu">
  <div class="menu-top"><a class="brand" href="{p.rel('')}"><span class="mono" aria-hidden="true">R</span><span class="wordmark"><b>Le Rempart</b><small>Trois gîtes · Ciney</small></span></a><button class="menu-close" type="button" data-close-menu>Fermer</button></div>
  <ol>{mitems}</ol>
- <div class="menu-foot"><a class="btn" href="{p.rel('reserver/')}">Demander un séjour</a><p>{E(S['adresse'])}<br><a href="https://wa.me/{S['whatsapp_num']}">{E(S['whatsapp'])}</a> · <a href="mailto:{S['email']}">{S['email']}</a></p></div>
+ <div class="menu-foot"><!--LANGS--><a class="btn" href="{p.rel('reserver/')}">Demander un séjour</a><p>{E(S['adresse'])}<br><a href="https://wa.me/{S['whatsapp_num']}">{E(S['whatsapp'])}</a> · <a href="mailto:{S['email']}">{S['email']}</a></p></div>
 </div>'''
 
 def footer(p):
@@ -173,10 +173,13 @@ def page(p, title, desc, body, over=False, jsonld=None, og='cour-7458'):
 </html>'''
     dest = os.path.join(OUT, p.path, 'index.html') if (p.path.endswith('/') or p.path == '') else os.path.join(OUT, p.path)
     os.makedirs(os.path.dirname(dest), exist_ok=True)
-    open(dest, 'w', encoding='utf-8').write(re.sub(r'\n\s*\n', '\n', doc))
+    doc = re.sub(r'\n\s*\n', '\n', doc)
+    open(dest, 'w', encoding='utf-8').write(doc)
     PAGES.append(p.path)
+    DOCS[p.path] = (doc, p.depth)
 
 PAGES = []
+DOCS = {}
 
 def lodging_ld():
     return {"@context": "https://schema.org", "@type": "LodgingBusiness", "name": "Le Rempart",
@@ -622,7 +625,7 @@ def booking_config():
 def build_reserver():
     p = Page('reserver/')
     choices = ''.join(f'<label><input type="radio" name="gite" value="{g["id"]}"><b>{g["nom"]}</b><small>{g["personnes"]} personnes · {g["chambres"]} chambres</small></label>' for g in G)
-    choices += '<label><input type="radio" name="gite" value="domaine"><b>Le domaine</b><small>{TOT} personnes · les 3 gîtes</small></label>'
+    choices += f'<label><input type="radio" name="gite" value="domaine"><b>Le domaine</b><small>{TOT} personnes · les 3 gîtes</small></label>'
     body = f'''<section class="pagehead">
  <div class="wrap">
   <nav class="crumbs" aria-label="Fil d'Ariane"><a href="{p.rel('')}">Accueil</a> · Réservation</nav>
@@ -719,7 +722,24 @@ def main():
     for g in G: build_gite(g)
     build_decouvertes(); build_localisation(); build_reserver(); build_contact(); build_legal(); build_404()
     base = S['url_base'].rstrip('/')
-    urls = ''.join(f'<url><loc>{base}/{u}</loc><lastmod>{TODAY}</lastmod></url>' for u in PAGES if not u.endswith('.html'))
+    # Langues : la page française reçoit le sélecteur, puis chaque traduction est écrite dans <langue>/
+    import i18n
+    missing = {}
+    for path, (doc, depth) in DOCS.items():
+        dest = os.path.join(OUT, path, 'index.html') if (path.endswith('/') or path == '') else os.path.join(OUT, path)
+        if path.endswith('.html'):
+            open(dest, 'w', encoding='utf-8').write(doc.replace('<!--LANGS-->', ''))
+            continue
+        open(dest, 'w', encoding='utf-8').write(i18n.fr_page(doc, path, depth, base, PREVIEW))
+        for lang in i18n.LANGS:
+            d2 = os.path.join(OUT, lang, path, 'index.html')
+            os.makedirs(os.path.dirname(d2), exist_ok=True)
+            open(d2, 'w', encoding='utf-8').write(i18n.translate(doc, lang, path, depth, base, PREVIEW, missing))
+    for lang, ks in missing.items():
+        print(f'  {lang} : {len(ks)} textes encore en français')
+        if len(ks) < 20:
+            for k in ks: print('     ', i18n.hid(k), k[:90])
+    urls = ''.join(f'<url><loc>{base}/{l}{u}</loc><lastmod>{TODAY}</lastmod></url>' for u in PAGES if not u.endswith('.html') for l in [''] + [x + '/' for x in i18n.LANGS])
     open(os.path.join(OUT, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
     open(os.path.join(OUT, 'robots.txt'), 'w').write(('User-agent: *\nAllow: /\n' if S['indexable'] else 'User-agent: *\nDisallow: /\n') + f'Sitemap: {base}/sitemap.xml\n')
     print('OK', len(PAGES), 'pages ->', os.path.abspath(OUT))

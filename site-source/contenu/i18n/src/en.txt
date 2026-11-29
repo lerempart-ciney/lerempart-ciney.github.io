@@ -1,0 +1,508 @@
+_p.enlarge	Enlarge:
+_p.photo	photo
+_p.photos	photos
+_p.room	Bedroom {n}
+_p.drive	About {m} min by car, {k} km · <a href="#1" rel="noopener" target="_blank">Directions</a>
+ba1ca9d5	Skip to content
+3a7bd9b5	Three gîtes · Ciney
+5fde8a9e	The house
+af3687af	Our gîtes
+1c9f78c4	Gîte 1<small>12 guests</small>
+62d59972	Gîte 2<small>8 guests</small>
+b7d41707	Gîte 3<small>6 guests</small>
+cd934238	Nature and discovery
+84e3d483	Location
+254b0ae1	Book
+6d39d5cf	Menu <i></i>
+5ab4ec64	Close
+5bea6712	<span class="num">01</span>Home
+6b67f1e1	<span class="num">02</span>The house
+794f593d	<span class="num">03</span>Our gîtes
+ef454d63	<span class="num">04</span>Nature and discovery
+9052c5f5	<span class="num">05</span>Location
+9da7620d	<span class="num">06</span>Booking
+10a16f35	Request a stay
+a9cdaab0	Avenue de Namur 6, 5590 Ciney, Belgium<br/><a href="#1">+32 475 72 88 67</a> · <a href="#2">lerempartciney@gmail.com</a>
+f8aed12b	Ciney · Province of Namur
+6d879601	A square farmhouse, three gîtes of character.
+1455c549	Discover our gîtes
+3a6539a0	Scroll
+803c0587	The estate
+44d6ba46	Behind the stone walls of the Avenue de Namur, a former Condroz farm houses <em>three gîtes</em>, a few minutes' walk from the centre of Ciney.
+1c12060c	Each gîte has its own entrance, bedrooms, bathrooms, kitchen and facilities. Come as six, eight or twelve, or bring the three gîtes together for 26 guests: a whole family, lifelong friends, a birthday that matters.
+476ba0e7	Gîtes
+48215e6a	Guests in total
+ed5b95f7	Bedrooms
+b5331e43	Bathrooms
+45dc63ba	Gîte 1 · Wellness area
+6ce3d482	An indoor pool and a sauna, just for you.
+4214a06b	Discover gîte 1
+03811378	Choose your house.
+8ae6d14c	12 guests · 6 bedrooms
+1fd37057	8 guests · 4 bedrooms
+531f69b8	6 guests · 3 bedrooms
+a3deb6de	Booking
+45d3978c	Your stay begins with a date.
+f148edfb	Tell us when you are coming and how many you will be. We reply to you personally.
+57bc7404	A former square farmhouse in the heart of Ciney, in the province of Namur. Three gîtes, each with its own facilities.
+82c206d1	The gîtes
+71585617	Gîte 1 · 12 guests
+6cd8a00b	Gîte 2 · 8 guests
+c77e924b	Gîte 3 · 6 guests
+71dbd1cd	The whole estate · 26 guests
+0f505348	Getting here
+331994f8	Write to us
+e9e14d1d	Contact form
+68375c75	© <span id="year">2026</span> Le Rempart · <a href="#1">Legal notice</a> · <a href="#2">Privacy and cookies</a>
+623410cc	Staying with us? Ask for your stay guide
+df91e168	Le Rempart · Three gîtes of character in the heart of Ciney
+e0c10711	Le Rempart, home
+aa3ac56e	Main navigation
+6619264a	Language
+57f5f5ef	Menu
+b253a47d	Stone façade with a large glass bay, lawn and parasol
+176c2bbe	Gîte 1: the indoor pool
+4aa463d1	Our three gîtes
+b3402d55	Three gîtes in a former square farmhouse in the heart of Ciney, province of Namur: from 6 to 12 guests, 26 for the whole estate. Indoor pool and sauna in gîte 1.
+a7bb42ea	Three gîtes in a former square farmhouse in the heart of Ciney, province of Namur.
+ea1af10d	Hello, I am staying at Le Rempart. Could you send me the link to my stay guide?\n\nBooking name: \nGîte (1, 2, 3 or whole estate): \nArrival date: \nDeparture date: \nGuide language (FR, NL, EN, DE, ES): \nThank you!
+5e3104cd	<a href="#1">Home</a> · Our gîtes
+d685e542	Three gîtes, three ways to welcome you.
+76e2dd98	Each gîte has its own entrance, bedrooms, kitchen and facilities. Together they sleep 26 guests.
+1c015170	Gîte 1<small>12 guests</small>
+a4b3a978	Gîte 2<small>8 guests</small>
+d1aa793d	Gîte 3<small>6 guests</small>
+76695db5	The house of long tables
+dfecf2f7	The largest of the three houses. Under brick vaults and original beams: a table laid for twelve, a fitted kitchen and, further on, the indoor pool and the sauna.
+8969b8d1	Discover
+f1a8e385	Around the fire
+aab3b03b	A house for eight. A large living room around the fireplace, an oval table for long lunches, a bright kitchen with an island.
+f8be5b2b	Under renovation · photographs to come
+0ce72169	The house of reunions
+c94d7a11	A house for six: three bedrooms, three bathrooms and a living room with a wood fire. Gîte 3 is under renovation; its photographs will come when it opens.
+8fc94e4f	Compare
+77753d23	At a glance
+357bf4d8	Guests
+8e97506a	Indoor pool
+eaa02f3f	Yes
+36f9e7ae	Wood fire
+f1129040	Games room
+f542cf27	Billiards
+bfaa5f4c	Washing machine
+294f031c	The whole estate
+8af8bf02	26 guests, one single stay.
+aa12df17	The three gîtes can be rented together: 13 bedrooms and 13 bathrooms. Each group keeps its own house and facilities. For a family reunion, a birthday, a weekend with friends.
+cf26c588	Request the whole estate
+e57ac114	Our gîtes: three houses for 6 to 12 guests · Le Rempart, Ciney
+938c790b	Breadcrumb
+4d735918	Choose a gîte
+fb7ad8d9	Gîte 1: long table laid for twelve under the brick vaults
+e60be35f	Gîte 2: lounge with sofa, poufs and fireplace
+db0caa66	Le Rempart: paved path and stone façades
+3718aa01	The three gîtes of Le Rempart in Ciney: gîte 1 for 12 guests with indoor pool and sauna, gîte 2 for 8 guests, gîte 3 for 6 guests. Up to 26 guests together.
+f1b55d38	<a href="#1">Home</a> · <a href="#2">Our gîtes</a> · Gîte 1
+b26bc680	Arrival
+46906ffe	The atmosphere
+4f30c5b9	Gîte 1 is made for families who get together and friends who come back. Life happens around the long table, under the brick vaults, near the wood fire. The kitchen is a separate, closed room with its own island.
+fa122f11	In the evening, the wellness area takes over: an indoor pool in soft light, a sauna in pale wood. Further on, the games room with pinball and table football, and the library with its billiard table. These facilities are reserved for the guests of gîte 1.
+d3323d60	Request this gîte
+f1cb8988	Facilities
+783d645a	What you will find
+336b6fcf	These facilities belong to gîte 1 and are reserved for its guests. Nothing is shared with the other gîtes.
+824c14d5	Sleeping
+39aaf605	6 bedrooms
+4f20654a	Up to 12 guests
+6c123bd5	6 bathrooms
+acef9c91	Kitchen
+ab6200ce	Closed, fitted kitchen with island
+af458434	Oven and steam oven
+0a1ba2a6	Combination microwave
+e0bcb1f1	Bean-to-cup coffee machine
+17aff9bf	Table for 12
+29e69c36	Wellness
+2f922962	Entertainment
+3893ea53	Pinball machine
+4a31bf61	Table football
+1eacfb2e	Billiard room
+a9f70338	Home cinema<span class="soon">Coming soon</span>
+745c7b96	Comfort
+18f694c4	Washing machine and tumble dryer
+0268a8d6	Parking and charging point
+0844152f	Practical information
+68da86ad	Before you come
+25bc0fbf	Capacity
+4fcf5eb1	12 guests · 6 bedrooms · 6 bathrooms
+c85b1df9	From 3 pm
+2fb998a9	Departure
+4f77c205	Before 11 am
+55a89527	Deposit
+526595af	Pets
+72085679	Not allowed
+6f149ea0	Parking
+1a49054d	Parking for each group, with charging points for electric cars
+9cc09f43	Smoking
+f1044a5e	No smoking indoors
+d9da13ef	Whole estate
+d8b61d60	The three gîtes can be rented together, up to 26 guests
+b8e3be7a	Rates
+f8ddad23	On request, depending on dates and length of stay
+1e88ec32	Gallery
+e1daed04	In pictures
+0eccd652	Photographs of the gîte. Professional photo shoots and videos will be added here.
+f058f389	Tour
+f2105f50	Room by room
+60fbbeb8	Each bedroom with its bathroom, then the living areas. Tap a photo to enlarge it.
+0ab59cb9	Entrance
+d8ffda54	Living and dining room
+47ad95a8	Library and billiards
+42f9f15e	Pool
+04c581f2	Book gîte 1
+595e2bfd	Your dates, your guests.
+331c1d56	Give your dates and the number of guests. We reply to you personally, with exact availability and rates.
+98d53f54	The other houses
+92be5b53	Prev.
+284b830f	Next
+7a2c1ade	Gîte 1: gîte for 12 guests in Ciney with pool and sauna · Le Rempart, Ciney
+b4a59b93	Gîte 1: vaulted games room with pinball and table football
+bc30d036	Gîte 1: table laid in front of the kitchen, under the beams
+2a7cb644	Gîte 1: indoor pool and armchairs
+5465b80f	Gîte 1: sauna in pale wood
+00f41e53	Gîte 1: lit display cabinet with glasses and cups
+abdffac0	view from the door
+3b01da0f	Rooms of gîte 1
+d5fd1612	view towards the door
+27c93444	toilet downstairs
+c81070ac	table and lounge
+40156f4a	fireplace
+b15c8c47	TV and dining room
+c9bab685	TV unit
+948209e0	wood store
+afd313dc	coffee table
+5f177723	ovens
+2396ed7c	"La vie" panel
+3099ee20	view from above
+afe7230d	view from the stairs
+f54a700e	stairs
+094fd1c3	table football and pinball
+75a64989	library, right side
+16f86758	library, left side
+25d1150f	library and billiards
+12e94975	billiard table
+da67ca53	overview
+b7adcabd	view towards the steps
+519df5e5	bathtub
+c382faae	shower
+df77b285	washbasin and window
+379e0f69	shower
+abbae6b1	shower wall
+146b5dae	toilet
+6742449f	bathroom, from the door
+e1e2e6e4	bathroom, towards the door
+2d6a049e	desk
+9f60b3a4	coffee corner
+8addcb57	Previous photo
+4759c411	Next photo
+6e3515a5	Gîte 1 at Le Rempart, Ciney: 12 guests, 6 bedrooms, 6 bathrooms. Indoor pool and sauna. In a former square farmhouse, province of Namur.
+4cd41ce0	<a href="#1">Home</a> · <a href="#2">Our gîtes</a> · Gîte 2
+89024420	Gîte 2 brings two families together without anyone short of space: four bedrooms and four bathrooms.
+e16ba1ad	In winter, the wood fire does the rest.
+09d53271	These facilities belong to gîte 2 and are reserved for its guests. Nothing is shared with the other gîtes.
+6a0daabe	4 bedrooms
+024f719c	Up to 8 guests
+03156ef6	4 bathrooms
+aadf5b8d	Fitted kitchen
+f503676a	Oven and combination microwave
+11b0bd28	Table for 8
+d2287cc1	Library
+7f4fba9e	8 guests · 4 bedrooms · 4 bathrooms
+6e27274c	Walk-in wardrobe
+539d478e	Book gîte 2
+0f95436b	Gîte 2: gîte for 8 guests in Ciney · Le Rempart, Ciney
+15d81664	Gîte 2: island kitchen facing the large glass bay
+c504e0dd	Gîte 2: oval table and bouclé chairs in front of the fireplace
+352f3958	Rooms of gîte 2
+41e6beab	lounge table
+c6311579	dining table
+d842da75	toilet
+e00e2100	library
+5dc80803	net
+8f706b32	walk-in wardrobe
+dab81eba	view towards the door 2
+bcf5b9a2	bathroom, shower
+36caee63	bathroom, from the door
+6a628a10	bathroom, towards the door
+b645d800	bathroom, shower
+c89316b8	bathroom, from the door
+cbefbc2f	bathroom, towards the door
+bd54d50d	Gîte 2 at Le Rempart, Ciney: 8 guests, 4 bedrooms, 4 bathrooms. Wood fire. In a former square farmhouse, province of Namur.
+3391e0bb	<a href="#1">Home</a> · <a href="#2">Our gîtes</a> · Gîte 3
+c075dce0	Gîte 3 is under renovation. Its photographs will come when it opens.
+8fd1855c	Gîte 3 welcomes one family or two couples of friends: everyone has their own bedroom and bathroom.
+d8d939a1	You will find the same attentions as in gîte 2: a fitted kitchen, a Smart TV and the wood fire.
+3ad0ea48	These facilities belong to gîte 3 and are reserved for its guests. Nothing is shared with the other gîtes.
+902deca1	3 bedrooms
+d784a6a6	Up to 6 guests
+5e227a91	3 bathrooms
+9e542f2e	Table for 6
+468d07a0	6 guests · 3 bedrooms · 3 bathrooms
+7b3ac36f	Gîte 3 is under renovation: until its photographs arrive, these frames stay empty rather than show another house.
+b71fb907	Bedrooms · photograph to come
+d0f8e6ad	Bathrooms · photograph to come
+f2d597bc	Living room · photograph to come
+aa821f1a	Kitchen · photograph to come
+d6fcdf08	Façade · photograph to come
+11b89f2f	Video · to come
+3f374a0a	Book gîte 3
+7cf30da8	Gîte 3: gîte for 6 guests in Ciney · Le Rempart, Ciney
+ff92c6de	Gîte 3 at Le Rempart, Ciney: 6 guests, 3 bedrooms, 3 bathrooms. Wood fire. In a former square farmhouse, province of Namur.
+d5f93417	<a href="#1">Home</a> · The house
+12976398	A square farmhouse in the heart of Ciney.
+7276d106	Limestone walls, arched brick windows, slate roofs: the former Delvaux farm, once the home of the writer Martin Gray.
+b040b417	Architecture
+4a0f4304	What the stones tell
+c188cbb3	Le Rempart is a <b>square farmhouse</b>: buildings set out in a square, a plan found in many farms of the Condroz. The façades are built of limestone rubble; several openings are framed by brick arches; the roofs are covered with slate.
+a50389a6	Inside, the brick vaults resting on beams, visible in gîte 1, bear witness to the building's former farming uses.
+a8135212	The house stands about one hundred and twenty metres from the only visible remains of Ciney's medieval town wall: the corner tower in the rue du Rempart de la Tour, listed in 1982 <a href="#1">[4]</a>.
+7f3f00fb	The Delvaux farm
+f38fe8d5	Milk, eggs and butter
+58bd84eb	Before it became a house, the farm lived from its animals and its produce. A Ciney resident remembers coming here as a child to fetch milk, eggs and butter: it was then "the Delvaux farm" <a href="#1">[3]</a>.
+88560ffe	Did you know the farm, or do you have an old photograph? <a href="#1">Write to us</a>: we would be glad to complete this page.
+fae32eb4	A writer's home
+aceefc11	In 2012, the writer Martin Gray, author of <i>For Those I Loved</i>, bought a square farmhouse in the centre of Ciney and made it his home <a href="#1">[1]</a>. The former Delvaux farm on the Avenue de Namur became Martin Gray's home <a href="#2">[3]</a>.
+231201bd	Born in Warsaw in 1922, Martin Gray told of losing his family in the Nazi camps, then in the fire at his house in the south of France. He created the Dina Gray foundation, dedicated to fighting forest fires and to the protection of mankind. Made an honorary citizen of Ciney in 2013, he died in his home in Ciney in 2016 <a href="#1">[2]</a>.
+2eb56be3	Sources
+7f4f6b7d	Stay in history.
+86054417	Three gîtes for six to twelve guests, in the former Delvaux farm.
+d06fe514	The house, a square farmhouse in the heart of Ciney · Le Rempart, Ciney
+9159b86e	The square farmhouse, overview of the stone façades
+c342beb6	Stone façade with arched brick windows, along the paved path
+6ee7c104	The history of Le Rempart in Ciney: a square farmhouse of the Condroz, the former Delvaux farm, which became the home of the writer Martin Gray. Sourced facts.
+6d88d26d	<a href="#1">Home</a> · Legal notice
+414291e0	Legal notice
+40adf5d3	Site publisher
+6132f640	Le Rempart<br/>Avenue de Namur 6, 5590 Ciney, Belgium<br/>Company number (BCE): to be completed<br/>E-mail: <a href="#1">lerempartciney@gmail.com</a> · WhatsApp: +32 475 72 88 67
+1b476315	Hosting
+9c8be10c	GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States.
+1050b2f5	Intellectual property
+6a99fc6e	The texts and photographs on this site belong to Le Rempart, unless stated otherwise. Any reproduction requires written permission.
+0f450a80	Sources and history
+9f7c405a	The historical information on the "The house" page cites its sources. Only verifiable facts are presented. Corrections are welcome.
+58e78d4a	Information about places in the region (addresses, travel times) is given as a guide only. Opening hours and prices of the places mentioned are not reproduced: please check their official website.
+3571ba76	Bookings
+dab32855	Stay requests are confirmed in writing by the estate. No booking is concluded through this site.
+0de30f00	Legal notice · Le Rempart, Ciney
+b7e90140	Legal notice of the Le Rempart website, three gîtes in Ciney.
+459a33c8	<a href="#1">Home</a> · Contact
+b37456c4	Contact
+0abf39b9	Write to us.
+63f1f56a	A question about a gîte, a stay to plan, a memory of the farm to share: we reply to you personally.
+7ff20370	Name
+0d01e2e8	E-mail
+68f4145f	Message
+9eb34f3a	Send by e-mail
+3cc7d884	Send by WhatsApp
+19e3c4a7	The message opens in your own app: this site stores no data.
+522e1466	Address
+73a20319	Avenue de Namur 6<br/>5590 Ciney, Belgium
+5ad79a59	Contact · Le Rempart, Ciney
+1437d14b	Contact Le Rempart, three gîtes in Ciney: WhatsApp, e-mail or form.
+27620046	Gîte 1 (12 guests)
+449356f2	Gîte 2 (8 guests)
+684228c2	Gîte 3 (6 guests)
+8fb583c1	The whole estate (26 guests)
+87581b7e	<a href="#1">Home</a> · Booking
+18167a4f	Request a stay.
+fcf8b829	Choose your house and your dates. We reply to you personally, with exact availability and rates.
+3aacef47	Your house
+c4093fbd	Arrival (from 3 pm)
+53396dce	Adults
+79f94482	Children
+0f0d0fe3	Children's ages
+7e5c682a	So we can prepare a high chair or a changing table if needed.
+c7d6fb69	Your message (occasion, arrival time, questions)
+d3b023ea	Phone
+3790afaf	Home town
+a7de6fc3	Home country
+e37f46fe	Prepare my request
+afba342f	Your request
+d1f37708	The message opens in your own app: you are the one who sends it. This site stores no data.
+d0168876	How it works
+bf2a304d	You prepare your request here.
+78bf2741	You send it by WhatsApp or by e-mail.
+4f9651c3	We reply with availability and rates.
+87662611	Your booking is confirmed in writing.
+b3950c31	Good to know
+34a29ca1	Arrival from 3 pm. No pets. Parking and charging points on site. The three gîtes can also be rented together.
+5c4d06f8	Contact us
+5a4a6503	Booking: request a stay · Le Rempart, Ciney
+c3db00ca	Request your stay at Le Rempart in Ciney: gîte 1 (12 guests), gîte 2 (8 guests), gîte 3 (6 guests), or the whole estate for 26 guests. Personal reply.
+2bfdc6f9	<a href="#1">Home</a> · Nature and discovery
+79cc4025	Discover the region.
+72775e19	Ciney lies at the heart of the Condroz, between the Meuse and the Lesse. Cycle paths, walks, castles, caves and Christmas markets: everything starts at the estate's door.
+629f2344	Detailed map · RAVeL and walks
+4c02b590	Schematic map: circles at 10, 20 and 30 km. The detailed map also shows the RAVeL, cycle routes and waymarked walking paths (OpenStreetMap and Waymarked Trails). It only loads if you ask for it.
+6999e8be	By bike and on foot
+92e76417	The RAVeL and walks
+0722cfd4	The RAVeL is the Walloon network of slow ways, reserved for walkers, cyclists and horse riders. It often follows old railway lines: few slopes, no cars.
+4ec28b9a	RAVeL line 126 · Ciney – Huy
+4159563c	About 35 km of asphalt on the old railway line, from Ciney (chemin d'Haljoux) to Huy, where it joins the Meuse RAVeL.
+d56f74ba	See the official route
+aab7dd2b	Waymarked walks
+5d19b2e3	The waymarked paths around Ciney and in the Condroz appear on the detailed map above. The Chevetogne provincial estate, 22 minutes away, also offers long family walks.
+27922217	Source: RAVeL portal of the Walloon Public Service, viewed on 29/11/2026.
+26f3f1d3	In December
+0cfd2b4b	The Féeries of Ciney and the Durbuy Christmas market
+2214d200	In Ciney, on foot · Parc Saint-Roch
+924d7469	The Féeries du Parc, in the Parc Saint-Roch, presented as the largest Christmas market in Belgium, take place over three long weekends: 3 to 7, 10 to 14 and 17 to 21 December 2026. The Féeries du Centre also light up the town from 27 November 2026 to 3 January 2027.
+3c15f2c5	Winter outing · Durbuy, about 35 km
+7ccc9d9d	The Durbuy Christmas market, in the lanes of the town that calls itself the smallest in the world, opens at weekends from 20 November, then every day at the end of the year until 3 January 2027. About 33 minutes by car.
+9d7c042e	Dates noted on 29/11/2026 (info-lux.com, visitwallonia.com). They may change: check before you go.
+45ab7172	Between nature, heritage and the art of living
+302ba734	Our places within 50 km
+f266a492	37 places, from nearest to furthest. The furthest is 38 km by road. Tap a place to see its details. For wellness, the indoor pool and sauna of gîte 1 are on site; our spa addresses are being selected.
+6b0b09b8	All
+6532ee99	Heritage and culture
+618c497e	Nature and discovery
+61281052	Gastronomy
+b3953bf7	Activities and leisure
+3b0aaf08	A gourmet restaurant a few steps from the estate, on the same avenue.
+7bc3f5ef	Municipality
+ebd02f9f	Journey
+dc43a8a5	Practical
+ad7eec96	083 33 00 47 · closed Monday and Tuesday (estate guidebook).
+49203b75	Padel courts two minutes from the estate.
+1b85f10a	083 21 27 53 (estate guidebook).
+9c39462c	A gourmet restaurant five minutes north of the estate.
+3cf4450e	083 22 05 49 · closed Sunday and Monday (estate guidebook).
+a5d3df92	A moated castle on the banks of the Bocq, transformed over the centuries. The nearest of the valley's castles.
+5b6825d3	Website
+06e07e30	Check visiting days on its website.
+d84cbbbf	Seasonal cooking in a Condroz village.
+1593c20f	083 65 75 65 · closed Monday and Tuesday (estate guidebook).
+fe1547d3	A needle of rock detached from the cliff, on the banks of the Meuse, at the southern entrance to Dinant.
+c6447685	Free access, by the road.
+0878043e	A castle with pepper-pot towers, on a spur above the village of Celles. Combine it with a walk in the village.
+d7fabd3b	Seasonal visits: see the website.
+e2e955b8	Kayaking down the Lesse
+451e96c0	Activities and leisure · Nature and discovery
+5d30664d	The Lesse between Houyet and Anseremme, at the foot of the cliffs and below Walzin Castle. The most popular summer activity in the region.
+7d8a4ccf	Gendron station, 5561 Celles (usual starting point)
+6257707d	Season, rental companies and bookings: see the tourist office.
+c2939fe6	A family brewery in the Bocq valley. A natural stop between two castles.
+d9c896d8	Guided tours according to the website calendar.
+c1368ee0	Dinant, the citadel and the collegiate church
+25408a81	The onion-domed collegiate church and the citadel clinging to the rock, above the Meuse. The centre is best explored on foot, along the river.
+48de113a	Tourist office: dinant-tourisme.com.
+7ed0262a	A nature reserve on a promontory above the Lesse, with its caves and ancient remains.
+f5043491	Seasonal opening, to be checked.
+f29c89a0	A stone village around a moated keep. The keep is private and can be seen from the path.
+f109084d	Free walk in the village.
+40576420	Bouvignes and the House of Mosan Medieval Heritage
+664cb0a1	An old medieval town facing Dinant, with a museum devoted to the Middle Ages in the Meuse valley.
+8b20444c	Museum opening hours: see the website.
+1feed2c1	A small town of the Famenne, its pedestrian streets and its restaurants.
+35fc3821	Karting and arcade (WEX)
+41ef2a1f	Karting and arcade games, a good idea on a rainy day.
+772677d6	084 77 02 22 (address from the estate guidebook).
+6a8e1081	A gourmet restaurant in the heart of Marche.
+6f2be4ab	0470 89 57 12 · closed Sunday and Monday (estate guidebook).
+b3cdc6c1	Heritage and culture · Gastronomy
+78de79aa	The abbey that gave its name to the beer, on the banks of the Meuse, just north of Dinant.
+d380a2bf	See the website for visits.
+16014bfb	Heritage and culture · Nature and discovery
+ef25c2d6	The ruins of a medieval fortress on a plateau above the Meuse. A wide view over the valley.
+f1d51e4c	Check the website before visiting.
+85b9ab1c	Guided rides on off-road electric scooters on the heights of Dinant.
+01786811	Booking: 0493 37 76 80 (address from the estate guidebook).
+6006af46	A gourmet restaurant between the Condroz and the Samson valley.
+948b44e5	083 44 66 31 · closed Tuesday and Wednesday (estate guidebook).
+59216081	A castle perched on a cliff above the Lesse. It is private: admire it from the river, by kayak, or from the paths.
+b065bf3e	Not open to visitors.
+a32eb9a2	Nature and discovery · Activities and leisure
+c467c7b5	A large provincial estate in the municipality of Ciney itself: gardens, ponds, woods and playgrounds. A full day out for families.
+1086f722	Opening and activities depend on the season: see the website.
+441a7e49	Freÿr Castle and its gardens
+7cb5eaa1	A castle on the banks of the Meuse and its French formal gardens, laid out in terraces facing the rocks.
+bc7285be	Open in season: see the website.
+34847a53	The Trappist abbey where Rochefort beer is brewed. The monks live in enclosure: it can be seen from the outside.
+2545081a	The abbey is not open to visitors.
+217217d3	A restaurant on the banks of the Meuse, in Yvoir.
+6756d491	082 71 30 19 · closed Sunday and Monday (estate guidebook).
+17d7e7e8	The ruins of the castle of the Counts of Rochefort, above the town.
+50d942b9	Opening to be checked with the town.
+3fbfa102	A cave beneath the town of Rochefort, more intimate than those of Han.
+8b827d46	Opening to be checked.
+1839c83c	A gourmet restaurant in the north of the Condroz, towards the Hoyoux valley.
+a446afc8	085 41 13 60 · closed Monday, Tuesday and Wednesday (estate guidebook).
+5b2350e4	Namur Citadel
+c01de2b1	The citadel at the confluence of the Sambre and the Meuse, its underground passages and its view over the Walloon capital.
+5f96e091	See the website.
+99bb3812	The museum devoted to the Namur engraver Félicien Rops, in a house in old Namur.
+83bcf8ff	Opening hours: see the website.
+41ec902b	A great gourmet restaurant by the water, in Arbre.
+36b5871c	081 41 11 51 · closed Tuesday and Wednesday (estate guidebook).
+613dc21a	18th-century water gardens: pools, cascades and fountains, fed only by the slope of the land.
+509cf6d6	From April to November, according to the website.
+fc38b27e	The ruins of a castle on a rocky spur, in the Molignée valley.
+6fa0155f	See the website for access.
+8ebc063e	The caves carved by the Lesse and the nearby wildlife park. The classic outing of the region; allow at least half a day.
+6361830c	Booking and opening hours: see the website.
+5706c0b5	Durbuy and the Topiary Park
+bc8a5811	A small medieval town on the Ourthe, and its garden of box trees clipped into sculptures.
+3cf4d348	Topiary Park: topiaires.be.
+3f3f803b	A 19th-century Benedictine abbey in the woods of the Molignée. People come for the church, the walk and the abbey's products.
+9a6084d6	A former Premonstratensian abbey above the Sambre, with its mill-brewery.
+36677cf8	Places checked on 28/11/2026. Addresses and positions: OpenStreetMap. Driving times without traffic (OSRM), from the estate entrance. Opening hours, prices and seasons change: always check the place's website. Gourmet restaurants: addresses from the estate's welcome guidebook.
+93046861	Something to enjoy in every season
+b00a6d39	When to come?
+f065d3ce	Spring
+2385d9a2	The water gardens of Annevoie and the terraces of Freÿr come back to life. The stone villages of Crupet and Celles can be explored on foot.
+544cc32b	Summer
+a3906552	Kayaking down the Lesse, the Chevetogne estate for children, long summer evenings.
+3811da92	Autumn
+0ff864ab	The forests of the Condroz and the Famenne change colour. It is the season for walks, caves and wood fires.
+1964e059	Winter
+07660668	The Féeries du Parc in Ciney, the Durbuy Christmas market, the abbeys and the fine restaurants. And at Ciney Expo, Winter World, from 11 December 2026 to 3 January 2027 <span class="small">(cineyexpo.be, viewed on 28/11/2026)</span>.
+34141fd5	Extend your stay.
+c1803cc2	A week is not always enough. Ask us for the dates that suit you.
+d6ae5c0e	Nature and discovery around Ciney · Le Rempart, Ciney
+bb20bec5	Filter by category
+d760ca67	Around Le Rempart in Ciney: RAVeL, walks, the Féeries of Ciney, the Durbuy Christmas market, castles, abbeys, the caves of Han, kayaking on the Lesse, Dinant, Namur, Durbuy and gourmet restaurants: 37 checked places within 50 km.
+a7e794b4	<a href="#1">Home</a> · Privacy
+244b4422	Privacy and cookies
+08210e64	In short
+386611c6	This site sets no cookies, uses no audience measurement tool and stores no personal data. That is why no cookie banner appears.
+edb3637f	Forms
+7488d843	The stay request and contact forms prepare a message in your own app (WhatsApp or e-mail). Nothing is sent or stored until you send that message yourself. The data you send us is used only to answer your request and to organise your stay.
+4de06f18	External services
+65a656f8	Fonts: Google Fonts (your browser contacts Google's servers to load them).
+41985e17	Detailed map: OpenStreetMap, Waymarked Trails (cycle and walking routes) and the Leaflet library (cdnjs), loaded only if you click "Detailed map".
+c4d73786	Hosting: GitHub Pages, which may keep technical logs (IP address) for the security of the service.
+a97b2663	Your rights
+010070e4	You can ask for access to, correction or deletion of the data you have sent us by writing to <a href="#1">lerempartciney@gmail.com</a>. You can also lodge a complaint with the Data Protection Authority (Belgium).
+6913b710	Updated on 29/11/2026.
+3bacc2b3	Privacy and cookies · Le Rempart, Ciney
+7da53f00	Privacy policy of the Le Rempart website: no cookies, no audience measurement, no data stored.
+e3cb1c26	<a href="#1">Home</a> · Location
+5655295d	Getting here
+b1b19645	Ciney lies in the centre of Wallonia, between Brussels and Luxembourg. Le Rempart is in town, a few minutes' walk from the centre.
+d18a7e5e	Important · GPS
+2efef9e6	Use <b>Google Maps</b> rather than Waze: the position Waze gives for this address is not correct.
+5bb585b8	Google Maps directions
+f0fba83b	A central location
+a93a213c	From
+61d1424d	By car, about
+b58f5927	Brussels
+81b5fb39	Belgian coast
+56857519	Approximate times, without traffic.
+9f4ac499	By car
+679c0e86	Take the E411 motorway (Brussels – Namur – Luxembourg), then follow the signs for Ciney. Parking is provided for each group, with charging points for electric cars.
+99c2c8c9	By train
+75bb2b0d	Ciney station is on the Brussels – Namur – Luxembourg line, with direct InterCity trains. The station is in town, like the estate. Timetables: <a href="#1" rel="noopener" target="_blank">belgiantrain.be</a>.
+a84af2e7	By plane
+7dc81d98	The nearest airports are Brussels, Charleroi, Liège and Luxembourg. From Brussels Airport, the train reaches Ciney via Brussels or Namur.
+40f4d01e	On site
+acf101c4	The centre of Ciney, its shops and its restaurants are within walking distance. To visit the region, a car is still the most practical.
+cd305e41	Location: getting to Le Rempart · Le Rempart, Ciney
+b18a3fe9	Le Rempart, Avenue de Namur 6 in Ciney: by car via the E411, by train via Ciney station (Brussels – Namur – Luxembourg line). Brussels and Luxembourg about 1 h 15 away.
+e6ec8a90	26 guests · all 3 gîtes

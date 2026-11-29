@@ -1,0 +1,510 @@
+_p.enlarge	Vergroten:
+_p.photo	foto
+_p.photos	foto's
+_p.room	Slaapkamer {n}
+_p.drive	Ongeveer {m} min met de auto, {k} km · <a href="#1" rel="noopener" target="_blank">Route</a>
+ba1ca9d5	Naar de inhoud
+3a7bd9b5	Drie gîtes · Ciney
+5fde8a9e	Het huis
+af3687af	Onze gîtes
+1c9f78c4	Gîte 1<small>12 personen</small>
+62d59972	Gîte 2<small>8 personen</small>
+b7d41707	Gîte 3<small>6 personen</small>
+cd934238	Natuur en ontdekking
+84e3d483	Ligging
+254b0ae1	Reserveren
+6d39d5cf	Menu <i></i>
+5ab4ec64	Sluiten
+5bea6712	<span class="num">01</span>Home
+6b67f1e1	<span class="num">02</span>Het huis
+794f593d	<span class="num">03</span>Onze gîtes
+ef454d63	<span class="num">04</span>Natuur en ontdekking
+9052c5f5	<span class="num">05</span>Ligging
+9da7620d	<span class="num">06</span>Reserveren
+10a16f35	Verblijf aanvragen
+a9cdaab0	Avenue de Namur 6, 5590 Ciney, België<br/><a href="#1">+32 475 72 88 67</a> · <a href="#2">lerempartciney@gmail.com</a>
+f8aed12b	Ciney · Provincie Namen
+27620046	Gîte 1 (12 personen)
+6d879601	Een vierkantshoeve, drie gîtes met karakter.
+1455c549	Ontdek onze gîtes
+3a6539a0	Scrollen
+803c0587	Het domein
+44d6ba46	Achter de stenen muren van de Avenue de Namur herbergt een oude Condrozische hoeve <em>drie gîtes</em>, op enkele minuten wandelen van het centrum van Ciney.
+1c12060c	Elke gîte heeft een eigen ingang, slaapkamers, badkamers, keuken en voorzieningen. Kom met zes, acht of twaalf, of huur de drie gîtes samen voor 26 personen: een hele familie, vrienden van altijd, een verjaardag die telt.
+476ba0e7	Gîtes
+48215e6a	Personen in totaal
+ed5b95f7	Slaapkamers
+b5331e43	Badkamers
+45dc63ba	Gîte 1 · Wellness
+6ce3d482	Een binnenzwembad en een sauna, alleen voor u.
+4214a06b	Ontdek gîte 1
+03811378	Kies uw huis.
+8ae6d14c	12 personen · 6 slaapkamers
+1fd37057	8 personen · 4 slaapkamers
+531f69b8	6 personen · 3 slaapkamers
+a3deb6de	Reservering
+45d3978c	Uw verblijf begint met een datum.
+f148edfb	Laat ons weten wanneer u komt en met hoeveel u bent. Wij antwoorden u persoonlijk.
+57bc7404	Een oude vierkantshoeve in het hart van Ciney, in de provincie Namen. Drie gîtes, elk met eigen voorzieningen.
+82c206d1	De gîtes
+71585617	Gîte 1 · 12 personen
+6cd8a00b	Gîte 2 · 8 personen
+c77e924b	Gîte 3 · 6 personen
+71dbd1cd	Het hele domein · 26 personen
+0f505348	Hoe komt u hier
+331994f8	Schrijf ons
+e9e14d1d	Contactformulier
+68375c75	© <span id="year">2026</span> Le Rempart · <a href="#1">Wettelijke vermeldingen</a> · <a href="#2">Privacy en cookies</a>
+623410cc	Verblijft u bij ons? Vraag uw verblijfsgids
+df91e168	Le Rempart · Drie gîtes met karakter in het hart van Ciney
+e0c10711	Le Rempart, home
+aa3ac56e	Hoofdnavigatie
+6619264a	Taal
+57f5f5ef	Menu
+b253a47d	Stenen gevel met grote glaspartij, gazon en parasol
+176c2bbe	Gîte 1: het binnenzwembad
+4aa463d1	Onze drie gîtes
+b3402d55	Drie gîtes in een oude vierkantshoeve in het hart van Ciney, provincie Namen: van 6 tot 12 personen, 26 voor het hele domein. Binnenzwembad en sauna in gîte 1.
+a7bb42ea	Drie gîtes in een oude vierkantshoeve in het hart van Ciney, provincie Namen.
+ea1af10d	Hallo, ik verblijf in Le Rempart. Kunt u mij de link naar mijn verblijfsgids sturen?\n\nNaam van de reservering: \nGîte (1, 2, 3 of hele domein): \nAankomstdatum: \nVertrekdatum: \nTaal van de gids (FR, NL, EN, DE, ES): \nBedankt!
+5e3104cd	<a href="#1">Home</a> · Onze gîtes
+d685e542	Drie gîtes, drie manieren om u te ontvangen.
+76e2dd98	Elke gîte heeft een eigen ingang, slaapkamers, keuken en voorzieningen. Samen bieden ze plaats aan 26 personen.
+1c015170	Gîte 1<small>12 personen</small>
+a4b3a978	Gîte 2<small>8 personen</small>
+d1aa793d	Gîte 3<small>6 personen</small>
+76695db5	Het huis van de lange tafels
+dfecf2f7	Het grootste van de drie huizen. Onder bakstenen gewelven en oude balken: een tafel voor twaalf, een ingerichte keuken en, verderop, het binnenzwembad en de sauna.
+8969b8d1	Ontdekken
+f1a8e385	Rond het vuur
+aab3b03b	Een huis voor acht. Een grote woonkamer rond de open haard, een ovale tafel voor lange maaltijden, een lichte keuken met kookeiland.
+f8be5b2b	In renovatie · foto's volgen
+0ce72169	Het huis van de weerzien
+c94d7a11	Een huis voor zes: drie slaapkamers, drie badkamers en een woonkamer met houtvuur. Gîte 3 wordt gerenoveerd; de foto's volgen bij de opening.
+8fc94e4f	Vergelijken
+77753d23	In één oogopslag
+357bf4d8	Personen
+8e97506a	Binnenzwembad
+eaa02f3f	Ja
+36f9e7ae	Houtvuur
+f1129040	Speelzaal
+f542cf27	Biljart
+bfaa5f4c	Wasmachine
+294f031c	Het hele domein
+8af8bf02	26 personen, één verblijf.
+aa12df17	De drie gîtes kunnen samen worden gehuurd: 13 slaapkamers en 13 badkamers. Elke groep houdt zijn eigen huis en voorzieningen. Voor een familiefeest, een verjaardag, een weekend met vrienden.
+cf26c588	Het hele domein aanvragen
+e57ac114	Onze gîtes: drie huizen voor 6 tot 12 personen · Le Rempart, Ciney
+938c790b	Kruimelpad
+4d735918	Kies een gîte
+fb7ad8d9	Gîte 1: lange tafel voor twaalf onder de bakstenen gewelven
+e60be35f	Gîte 2: zithoek met sofa, poefs en open haard
+db0caa66	Le Rempart: geplaveid pad en stenen gevels
+3718aa01	De drie gîtes van Le Rempart in Ciney: gîte 1 voor 12 personen met binnenzwembad en sauna, gîte 2 voor 8 personen, gîte 3 voor 6 personen. Samen tot 26 personen.
+f1b55d38	<a href="#1">Home</a> · <a href="#2">Onze gîtes</a> · Gîte 1
+b26bc680	Aankomst
+46906ffe	De sfeer
+4f30c5b9	Gîte 1 is gemaakt voor families die samenkomen en vrienden die terugkeren. Het leven speelt zich af rond de lange tafel, onder de bakstenen gewelven, bij het houtvuur. De keuken is een aparte, gesloten ruimte met een eigen kookeiland.
+fa122f11	'S Avonds neemt de wellness het over: een binnenzwembad in zacht licht, een sauna in licht hout. Verderop de speelzaal met flipperkast en tafelvoetbal, en de bibliotheek met biljarttafel. Deze voorzieningen zijn voorbehouden aan de gasten van gîte 1.
+d3323d60	Deze gîte aanvragen
+f1cb8988	Voorzieningen
+783d645a	Wat u er vindt
+336b6fcf	Deze voorzieningen horen bij gîte 1 en zijn voorbehouden aan zijn gasten. Niets wordt gedeeld met de andere gîtes.
+824c14d5	Slapen
+39aaf605	6 slaapkamers
+4f20654a	Tot 12 personen
+6c123bd5	6 badkamers
+acef9c91	Keuken
+ab6200ce	Gesloten, ingerichte keuken met kookeiland
+af458434	Oven en stoomoven
+0a1ba2a6	Combi-microgolfoven
+e0bcb1f1	Volautomatische koffiemachine
+17aff9bf	Tafel voor 12
+29e69c36	Wellness
+2f922962	Ontspanning
+3893ea53	Flipperkast
+4a31bf61	Tafelvoetbal
+1eacfb2e	Biljartzaal
+a9f70338	Thuisbioscoop<span class="soon">Binnenkort</span>
+745c7b96	Comfort
+18f694c4	Wasmachine en droogkast
+0268a8d6	Parking en laadpaal
+0844152f	Praktische informatie
+68da86ad	Voor uw komst
+25bc0fbf	Capaciteit
+4fcf5eb1	12 personen · 6 slaapkamers · 6 badkamers
+c85b1df9	Vanaf 15 u
+2fb998a9	Vertrek
+4f77c205	Voor 11 u
+55a89527	Waarborg
+526595af	Huisdieren
+72085679	Niet toegelaten
+6f149ea0	Parking
+1a49054d	Parking voor elke groep, met laadpalen voor elektrische auto's
+9cc09f43	Roken
+f1044a5e	Niet roken binnen
+d9da13ef	Hele domein
+d8b61d60	De drie gîtes kunnen samen worden gehuurd, tot 26 personen
+b8e3be7a	Prijzen
+f8ddad23	Op aanvraag, volgens data en duur van het verblijf
+1e88ec32	Galerij
+e1daed04	In beeld
+0eccd652	Foto's van de gîte. Professionele fotoshoots en video's komen hier.
+f058f389	Rondleiding
+f2105f50	Kamer per kamer
+60fbbeb8	Elke slaapkamer met haar badkamer, daarna de leefruimtes. Tik op een foto om ze te vergroten.
+0ab59cb9	Inkom
+d8ffda54	Woon- en eetkamer
+47ad95a8	Bibliotheek en biljart
+42f9f15e	Zwembad
+04c581f2	Gîte 1 reserveren
+595e2bfd	Uw data, uw gasten.
+331c1d56	Geef uw data en het aantal personen. Wij antwoorden u persoonlijk, met de juiste beschikbaarheid en prijzen.
+98d53f54	De andere huizen
+92be5b53	Vorige
+284b830f	Volgende
+7a2c1ade	Gîte 1: gîte voor 12 personen in Ciney met zwembad en sauna · Le Rempart, Ciney
+b4a59b93	Gîte 1: gewelfde speelzaal met flipperkast en tafelvoetbal
+bc30d036	Gîte 1: gedekte tafel voor de keuken, onder de balken
+2a7cb644	Gîte 1: binnenzwembad en fauteuils
+5465b80f	Gîte 1: sauna in licht hout
+00f41e53	Gîte 1: verlichte vitrinekast met glazen en kopjes
+abdffac0	zicht vanaf de deur
+3b01da0f	Kamers van gîte 1
+d5fd1612	zicht naar de deur
+27c93444	toilet beneden
+c81070ac	tafel en zithoek
+40156f4a	open haard
+b15c8c47	tv en eetkamer
+c9bab685	tv-meubel
+948209e0	houtopslag
+afd313dc	salontafel
+5f177723	ovens
+2396ed7c	paneel "La vie"
+3099ee20	zicht van bovenaf
+afe7230d	zicht vanaf de trap
+f54a700e	trap
+094fd1c3	tafelvoetbal en flipperkast
+75a64989	bibliotheek, rechterkant
+16f86758	bibliotheek, linkerkant
+25d1150f	bibliotheek en biljart
+12e94975	biljarttafel
+da67ca53	overzicht
+b7adcabd	zicht naar de treden
+519df5e5	bad
+c382faae	douche
+df77b285	wastafel en raam
+379e0f69	douche
+abbae6b1	douchewand
+146b5dae	toilet
+6742449f	badkamer, vanaf de deur
+e1e2e6e4	badkamer, naar de deur
+2d6a049e	bureau
+9f60b3a4	koffiehoek
+8addcb57	Vorige foto
+4759c411	Volgende foto
+6e3515a5	Gîte 1 van Le Rempart, Ciney: 12 personen, 6 slaapkamers, 6 badkamers. Binnenzwembad en sauna. In een oude vierkantshoeve, provincie Namen.
+4cd41ce0	<a href="#1">Home</a> · <a href="#2">Onze gîtes</a> · Gîte 2
+89024420	Gîte 2 brengt twee families samen zonder dat iemand plaats tekortkomt: vier slaapkamers en vier badkamers.
+e16ba1ad	In de winter doet het houtvuur de rest.
+09d53271	Deze voorzieningen horen bij gîte 2 en zijn voorbehouden aan zijn gasten. Niets wordt gedeeld met de andere gîtes.
+6a0daabe	4 slaapkamers
+024f719c	Tot 8 personen
+03156ef6	4 badkamers
+aadf5b8d	Ingerichte keuken
+f503676a	Oven en combi-microgolfoven
+11b0bd28	Tafel voor 8
+d2287cc1	Bibliotheek
+7f4fba9e	8 personen · 4 slaapkamers · 4 badkamers
+6e27274c	Dressing
+539d478e	Gîte 2 reserveren
+0f95436b	Gîte 2: gîte voor 8 personen in Ciney · Le Rempart, Ciney
+15d81664	Gîte 2: keuken met kookeiland tegenover de grote glaspartij
+c504e0dd	Gîte 2: ovale tafel en bouclé-stoelen voor de open haard
+352f3958	Kamers van gîte 2
+41e6beab	salontafel
+c6311579	eettafel
+d842da75	toilet
+e00e2100	bibliotheek
+5dc80803	net
+8f706b32	dressing
+dab81eba	zicht naar de deur 2
+bcf5b9a2	badkamer, douche
+36caee63	badkamer, vanaf de deur
+6a628a10	badkamer, naar de deur
+b645d800	badkamer, douche
+c89316b8	badkamer, vanaf de deur
+cbefbc2f	badkamer, naar de deur
+bd54d50d	Gîte 2 van Le Rempart, Ciney: 8 personen, 4 slaapkamers, 4 badkamers. Houtvuur. In een oude vierkantshoeve, provincie Namen.
+3391e0bb	<a href="#1">Home</a> · <a href="#2">Onze gîtes</a> · Gîte 3
+c075dce0	Gîte 3 wordt gerenoveerd. De foto's volgen bij de opening.
+8fd1855c	Gîte 3 ontvangt een gezin of twee bevriende koppels: iedereen heeft een eigen slaapkamer en badkamer.
+d8d939a1	U vindt er dezelfde attenties als in gîte 2: een ingerichte keuken, een Smart TV en het houtvuur.
+3ad0ea48	Deze voorzieningen horen bij gîte 3 en zijn voorbehouden aan zijn gasten. Niets wordt gedeeld met de andere gîtes.
+902deca1	3 slaapkamers
+d784a6a6	Tot 6 personen
+5e227a91	3 badkamers
+9e542f2e	Tafel voor 6
+468d07a0	6 personen · 3 slaapkamers · 3 badkamers
+7b3ac36f	Gîte 3 wordt gerenoveerd: tot de foto's er zijn, blijven deze kaders leeg in plaats van een ander huis te tonen.
+b71fb907	Slaapkamers · foto volgt
+d0f8e6ad	Badkamers · foto volgt
+f2d597bc	Woonkamer · foto volgt
+aa821f1a	Keuken · foto volgt
+d6fcdf08	Gevel · foto volgt
+11b89f2f	Video · volgt
+3f374a0a	Gîte 3 reserveren
+7cf30da8	Gîte 3: gîte voor 6 personen in Ciney · Le Rempart, Ciney
+ff92c6de	Gîte 3 van Le Rempart, Ciney: 6 personen, 3 slaapkamers, 3 badkamers. Houtvuur. In een oude vierkantshoeve, provincie Namen.
+d5f93417	<a href="#1">Home</a> · Het huis
+12976398	Een vierkantshoeve in het hart van Ciney.
+7276d106	Kalkstenen muren, ramen met bakstenen bogen, leien daken: de vroegere hoeve Delvaux, ooit de woning van de schrijver Martin Gray.
+b040b417	Architectuur
+4a0f4304	Wat de stenen vertellen
+c188cbb3	Le Rempart is een <b>vierkantshoeve</b>: gebouwen in een vierkant geplaatst, een indeling die men in veel hoeves van de Condroz terugvindt. De gevels zijn opgetrokken uit kalksteenbreuksteen; verschillende openingen worden omlijst door bakstenen bogen; de daken zijn met leien bedekt.
+a50389a6	Binnen getuigen de bakstenen gewelven op balken, zichtbaar in gîte 1, van het vroegere landbouwgebruik van het gebouw.
+a8135212	Het huis ligt op ongeveer honderdtwintig meter van het enige zichtbare overblijfsel van de middeleeuwse stadsomwalling van Ciney: de hoektoren in de rue du Rempart de la Tour, beschermd in 1982 <a href="#1">[4]</a>.
+7f3f00fb	De hoeve Delvaux
+f38fe8d5	Melk, eieren en boter
+58bd84eb	Voor het een woonhuis werd, leefde de hoeve van haar dieren en haar producten. Een inwoner van Ciney herinnert zich dat hij hier als kind melk, eieren en boter kwam halen: het was toen "de hoeve Delvaux" <a href="#1">[3]</a>.
+88560ffe	Kende u de hoeve of hebt u een oude foto? <a href="#1">Schrijf ons</a>: wij vullen deze pagina graag aan.
+fae32eb4	Het huis van een schrijver
+aceefc11	In 2012 kocht de schrijver Martin Gray, auteur van <i>Au nom de tous les miens</i>, een vierkantshoeve in het centrum van Ciney en maakte er zijn woning van <a href="#1">[1]</a>. De vroegere hoeve Delvaux aan de Avenue de Namur werd het huis van Martin Gray <a href="#2">[3]</a>.
+231201bd	Martin Gray, geboren in Warschau in 1922, vertelde hoe hij zijn familie verloor in de nazikampen, en later bij de brand van zijn huis in Zuid-Frankrijk. Hij richtte de stichting Dina Gray op, gewijd aan de strijd tegen bosbranden en de bescherming van de mens. In 2013 werd hij ereburger van Ciney; hij overleed in 2016 in zijn woning in Ciney <a href="#1">[2]</a>.
+2eb56be3	Bronnen
+7f4f6b7d	Logeer in de geschiedenis.
+86054417	Drie gîtes voor zes tot twaalf personen, in de vroegere hoeve Delvaux.
+d06fe514	Het huis, een vierkantshoeve in het hart van Ciney · Le Rempart, Ciney
+9159b86e	De vierkantshoeve, overzicht van de stenen gevels
+c342beb6	Stenen gevel met ramen met bakstenen bogen, langs het geplaveide pad
+6ee7c104	De geschiedenis van Le Rempart in Ciney: een vierkantshoeve uit de Condroz, de vroegere hoeve Delvaux, die het huis werd van de schrijver Martin Gray. Feiten met bronnen.
+6d88d26d	<a href="#1">Home</a> · Wettelijke vermeldingen
+414291e0	Wettelijke vermeldingen
+40adf5d3	Uitgever van de site
+6132f640	Le Rempart<br/>Avenue de Namur 6, 5590 Ciney, België<br/>Ondernemingsnummer (KBO): aan te vullen<br/>E-mail: <a href="#1">lerempartciney@gmail.com</a> · WhatsApp: +32 475 72 88 67
+1b476315	Hosting
+9c8be10c	GitHub Pages, een dienst van GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, Verenigde Staten.
+1050b2f5	Intellectuele eigendom
+6a99fc6e	De teksten en foto's op deze site behoren toe aan Le Rempart, tenzij anders vermeld. Elke reproductie vereist een schriftelijke toestemming.
+0f450a80	Bronnen en geschiedenis
+9f7c405a	De historische informatie op de pagina "Het huis" vermeldt haar bronnen. Alleen controleerbare feiten worden weergegeven. Verbeteringen zijn welkom.
+58e78d4a	De informatie over plaatsen in de regio (adressen, reistijden) is louter indicatief. Openingsuren en prijzen van de vermelde plaatsen worden niet overgenomen: raadpleeg hun officiële website.
+3571ba76	Reserveringen
+dab32855	Verblijfsaanvragen worden schriftelijk bevestigd door het domein. Via deze site wordt geen enkele reservering afgesloten.
+0de30f00	Wettelijke vermeldingen · Le Rempart, Ciney
+b7e90140	Wettelijke vermeldingen van de website van Le Rempart, drie gîtes in Ciney.
+459a33c8	<a href="#1">Home</a> · Contact
+b37456c4	Contact
+0abf39b9	Schrijf ons.
+63f1f56a	Een vraag over een gîte, een verblijf om te plannen, een herinnering aan de hoeve om te delen: wij antwoorden u persoonlijk.
+7ff20370	Naam
+0d01e2e8	E-mail
+68f4145f	Bericht
+9eb34f3a	Versturen per e-mail
+3cc7d884	Versturen via WhatsApp
+19e3c4a7	Het bericht opent in uw eigen app: deze site bewaart geen gegevens.
+522e1466	Adres
+73a20319	Avenue de Namur 6<br/>5590 Ciney, België
+5ad79a59	Contact · Le Rempart, Ciney
+1437d14b	Neem contact op met Le Rempart, drie gîtes in Ciney: WhatsApp, e-mail of formulier.
+449356f2	Gîte 2 (8 personen)
+684228c2	Gîte 3 (6 personen)
+8fb583c1	Het hele domein (26 personen)
+87581b7e	<a href="#1">Home</a> · Reserveren
+18167a4f	Een verblijf aanvragen.
+fcf8b829	Kies uw huis en uw data. Wij antwoorden u persoonlijk, met de juiste beschikbaarheid en prijzen.
+3aacef47	Uw huis
+c4093fbd	Aankomst (vanaf 15 u)
+53396dce	Volwassenen
+79f94482	Kinderen
+0f0d0fe3	Leeftijd van de kinderen
+7e5c682a	Zodat we indien nodig een kinderstoel of een verzorgingstafel kunnen klaarzetten.
+c7d6fb69	Uw bericht (gelegenheid, aankomstuur, vragen)
+d3b023ea	Telefoon
+3790afaf	Woonplaats
+a7de6fc3	Land
+e37f46fe	Mijn aanvraag voorbereiden
+afba342f	Uw aanvraag
+d1f37708	Het bericht opent in uw eigen app: u verstuurt het zelf. Deze site bewaart geen gegevens.
+d0168876	Hoe werkt het
+bf2a304d	U bereidt hier uw aanvraag voor.
+78bf2741	U verstuurt ze via WhatsApp of per e-mail.
+4f9651c3	Wij antwoorden met de beschikbaarheid en de prijzen.
+87662611	Uw reservering wordt schriftelijk bevestigd.
+b3950c31	Goed om te weten
+34a29ca1	Aankomst vanaf 15 u. Geen huisdieren. Parking en laadpalen ter plaatse. De drie gîtes kunnen ook samen worden gehuurd.
+5c4d06f8	Contacteer ons
+5a4a6503	Reserveren: een verblijf aanvragen · Le Rempart, Ciney
+c3db00ca	Vraag uw verblijf aan in Le Rempart in Ciney: gîte 1 (12 personen), gîte 2 (8 personen), gîte 3 (6 personen), of het hele domein voor 26 personen. Persoonlijk antwoord.
+2bfdc6f9	<a href="#1">Home</a> · Natuur en ontdekking
+79cc4025	Ontdek de regio.
+72775e19	Ciney ligt in het hart van de Condroz, tussen Maas en Lesse. Fietspaden, wandelingen, kastelen, grotten en kerstmarkten: alles begint aan de deur van het domein.
+629f2344	Gedetailleerde kaart · RAVeL en wandelingen
+4c02b590	Schematische kaart: cirkels op 10, 20 en 30 km. De gedetailleerde kaart toont ook de RAVeL, fietsroutes en bewegwijzerde wandelpaden (OpenStreetMap en Waymarked Trails). Ze laadt alleen als u erom vraagt.
+6999e8be	Met de fiets en te voet
+92e76417	De RAVeL en de wandelingen
+0722cfd4	De RAVeL is het Waalse netwerk van trage wegen, voorbehouden aan wandelaars, fietsers en ruiters. Het volgt vaak oude spoorlijnen: weinig hellingen, geen auto's.
+4ec28b9a	RAVeL lijn 126 · Ciney – Hoei
+4159563c	Ongeveer 35 km asfalt op de oude spoorlijn, van Ciney (chemin d'Haljoux) tot Hoei, waar hij aansluit op de RAVeL langs de Maas.
+d56f74ba	Bekijk het officiële traject
+aab7dd2b	Bewegwijzerde wandelingen
+5d19b2e3	De bewegwijzerde paden rond Ciney en in de Condroz staan op de gedetailleerde kaart hierboven. Het provinciaal domein van Chevetogne, op 22 minuten, biedt ook lange gezinswandelingen.
+27922217	Bron: RAVeL-portaal van de Waalse Overheidsdienst, geraadpleegd op 29/11/2026.
+26f3f1d3	In december
+0cfd2b4b	De Féeries van Ciney en de kerstmarkt van Durbuy
+2214d200	In Ciney, te voet · Parc Saint-Roch
+924d7469	De Féeries du Parc, in het Parc Saint-Roch, voorgesteld als de grootste kerstmarkt van België, vinden plaats tijdens drie lange weekends: van 3 tot 7, van 10 tot 14 en van 17 tot 21 december 2026. De Féeries du Centre verlichten ook de stad van 27 november 2026 tot 3 januari 2027.
+3c15f2c5	Winteruitstap · Durbuy, ongeveer 35 km
+7ccc9d9d	De kerstmarkt van Durbuy, in de straatjes van het stadje dat zichzelf het kleinste ter wereld noemt, is open in de weekends vanaf 20 november, en daarna elke dag tijdens de eindejaarsperiode tot 3 januari 2027. Ongeveer 33 minuten met de auto.
+9d7c042e	Data genoteerd op 29/11/2026 (info-lux.com, visitwallonia.com). Ze kunnen wijzigen: controleer voor vertrek.
+45ab7172	Tussen natuur, erfgoed en levenskunst
+302ba734	Onze adressen binnen 50 km
+f266a492	37 plaatsen, van dichtbij tot veraf. De verste ligt op 38 km over de weg. Tik op een plaats voor de details. Voor wellness zijn het binnenzwembad en de sauna van gîte 1 ter plaatse; onze spa-adressen worden geselecteerd.
+6b0b09b8	Alles
+6532ee99	Erfgoed en cultuur
+618c497e	Natuur en ontdekking
+61281052	Gastronomie
+b3953bf7	Activiteiten en vrije tijd
+3b0aaf08	Een gastronomisch restaurant op enkele stappen van het domein, aan dezelfde laan.
+7bc3f5ef	Gemeente
+ebd02f9f	Traject
+dc43a8a5	Praktisch
+ad7eec96	083 33 00 47 · gesloten op maandag en dinsdag (onthaalboekje van het domein).
+49203b75	Padelterreinen op twee minuten van het domein.
+1b85f10a	083 21 27 53 (onthaalboekje van het domein).
+9c39462c	Een gastronomisch restaurant op vijf minuten ten noorden van het domein.
+3cf4450e	083 22 05 49 · gesloten op zondag en maandag (onthaalboekje van het domein).
+a5d3df92	Een waterkasteel aan de oevers van de Bocq, door de eeuwen heen verbouwd. Het dichtstbijzijnde kasteel van de vallei.
+5b6825d3	Website
+06e07e30	Controleer de bezoekdagen op de website.
+d84cbbbf	Seizoenskeuken in een dorp van de Condroz.
+1593c20f	083 65 75 65 · gesloten op maandag en dinsdag (onthaalboekje van het domein).
+fe1547d3	Een rotsnaald, losgekomen van de rotswand, aan de oever van de Maas, aan de zuidelijke toegang tot Dinant.
+c6447685	Vrij toegankelijk, langs de weg.
+0878043e	Een kasteel met peperbustorens, op een uitloper boven het dorp Celles. Te combineren met een wandeling in het dorp.
+d7fabd3b	Bezoeken volgens het seizoen: zie de website.
+e2e955b8	Kajakken op de Lesse
+451e96c0	Activiteiten en vrije tijd · Natuur en ontdekking
+5d30664d	De Lesse tussen Houyet en Anseremme, aan de voet van de rotsen en onder het kasteel van Walzin. De populairste zomeractiviteit van de regio.
+7d8a4ccf	Station van Gendron, 5561 Celles (gebruikelijk vertrekpunt)
+6257707d	Seizoen, verhuurders en reserveringen: zie de dienst voor toerisme.
+c2939fe6	Een familiebrouwerij in de vallei van de Bocq. Een logische stop tussen twee kastelen.
+d9c896d8	Rondleidingen volgens de kalender van de website.
+c1368ee0	Dinant, de citadel en de collegiale kerk
+25408a81	De collegiale kerk met haar uivormige torenspits en de citadel tegen de rots, boven de Maas. Het centrum ontdekt u het best te voet, langs de rivier.
+48de113a	Dienst voor toerisme: dinant-tourisme.com.
+7ed0262a	Een natuurreservaat op een uitloper boven de Lesse, met grotten en eeuwenoude overblijfselen.
+f5043491	Opening volgens het seizoen, te controleren.
+f29c89a0	Een stenen dorp rond een woontoren met slotgracht. De toren is privé en zichtbaar vanaf het pad.
+f109084d	Vrije wandeling in het dorp.
+40576420	Bouvignes en het Maison du patrimoine médiéval mosan
+664cb0a1	Een oud middeleeuws stadje tegenover Dinant, met een museum over de middeleeuwen in het Maasdal.
+8b20444c	Openingsuren van het museum: zie de website.
+1feed2c1	Een stadje in de Famenne, met zijn voetgangersstraten en restaurants.
+35fc3821	Karting en arcade (WEX)
+41ef2a1f	Karting en arcadespellen, een goed idee op een regenachtige dag.
+772677d6	084 77 02 22 (adres uit het onthaalboekje van het domein).
+6a8e1081	Een gastronomisch restaurant in het hart van Marche.
+6f2be4ab	0470 89 57 12 · gesloten op zondag en maandag (onthaalboekje van het domein).
+b3cdc6c1	Erfgoed en cultuur · Gastronomie
+78de79aa	De abdij die haar naam aan het bier gaf, aan de oever van de Maas, net ten noorden van Dinant.
+d380a2bf	Zie de website voor bezoeken.
+16014bfb	Erfgoed en cultuur · Natuur en ontdekking
+ef25c2d6	De ruïnes van een middeleeuwse vesting op een plateau boven de Maas. Een wijds uitzicht over de vallei.
+f1d51e4c	Raadpleeg de website voor uw bezoek.
+85b9ab1c	Begeleide tochten met elektrische offroadsteps op de hoogten van Dinant.
+01786811	Reservering: 0493 37 76 80 (adres uit het onthaalboekje van het domein).
+6006af46	Een gastronomisch restaurant tussen de Condroz en de vallei van de Samson.
+948b44e5	083 44 66 31 · gesloten op dinsdag en woensdag (onthaalboekje van het domein).
+59216081	Een kasteel op een rotswand boven de Lesse. Het is privé: te bewonderen vanaf de rivier, per kajak of vanaf de paden.
+b065bf3e	Niet te bezoeken.
+a32eb9a2	Natuur en ontdekking · Activiteiten en vrije tijd
+c467c7b5	Een groot provinciaal domein in de gemeente Ciney zelf: tuinen, vijvers, bossen en speeltuinen. Een volledige dag voor gezinnen.
+1086f722	Opening en activiteiten volgens het seizoen: zie de website.
+441a7e49	Kasteel van Freÿr en zijn tuinen
+7cb5eaa1	Een kasteel aan de oever van de Maas met zijn Franse tuinen, in terrassen aangelegd tegenover de rotsen.
+bc7285be	Open in het seizoen: zie de website.
+34847a53	De trappistenabdij waar het Rochefort-bier wordt gebrouwen. De monniken leven in afzondering: ze is van buitenaf te zien.
+2545081a	De abdij is niet te bezoeken.
+217217d3	Een restaurant aan de oever van de Maas, in Yvoir.
+6756d491	082 71 30 19 · gesloten op zondag en maandag (onthaalboekje van het domein).
+17d7e7e8	De ruïnes van het kasteel van de graven van Rochefort, boven de stad.
+50d942b9	Opening te controleren bij de stad.
+3fbfa102	Een grot onder de stad Rochefort, intiemer dan die van Han.
+8b827d46	Opening te controleren.
+1839c83c	Een gastronomisch restaurant in het noorden van de Condroz, richting de vallei van de Hoyoux.
+a446afc8	085 41 13 60 · gesloten op maandag, dinsdag en woensdag (onthaalboekje van het domein).
+5b2350e4	Citadel van Namen
+c01de2b1	De citadel aan de samenvloeiing van Samber en Maas, haar onderaardse gangen en haar uitzicht over de Waalse hoofdstad.
+5f96e091	Zie de website.
+99bb3812	Het museum gewijd aan de Naamse graveur Félicien Rops, in een huis in het oude Namen.
+83bcf8ff	Openingsuren: zie de website.
+41ec902b	Een groot gastronomisch restaurant aan het water, in Arbre.
+36b5871c	081 41 11 51 · gesloten op dinsdag en woensdag (onthaalboekje van het domein).
+613dc21a	Watertuinen uit de 18e eeuw: vijvers, watervallen en fonteinen, alleen gevoed door de helling van het terrein.
+509cf6d6	Van april tot november, volgens de website.
+fc38b27e	De ruïnes van een kasteel op een rotsuitloper, in de vallei van de Molignée.
+6fa0155f	Zie de website voor de toegang.
+8ebc063e	De grotten uitgeslepen door de Lesse en het nabijgelegen dierenpark. Het klassieke uitstapje van de regio; reken minstens een halve dag.
+6361830c	Reservering en openingsuren: zie de website.
+5706c0b5	Durbuy en het Topiary Park
+bc8a5811	Een middeleeuws stadje aan de Ourthe, met zijn tuin van in vorm gesnoeide buxus.
+3cf4d348	Topiary Park: topiaires.be.
+3f3f803b	Een benedictijnenabdij uit de 19e eeuw in de bossen van de Molignée. Men komt er voor de kerk, de wandeling en de producten van de abdij.
+9a6084d6	Een voormalige norbertijnenabdij boven de Samber, met haar molen-brouwerij.
+36677cf8	Plaatsen gecontroleerd op 28/11/2026. Adressen en posities: OpenStreetMap. Rijtijden zonder verkeer (OSRM), vanaf de ingang van het domein. Openingsuren, prijzen en seizoenen veranderen: raadpleeg altijd de website van de plaats. Gastronomische restaurants: adressen uit het onthaalboekje van het domein.
+93046861	Elk seizoen zijn genoegens
+b00a6d39	Wanneer komen?
+f065d3ce	Lente
+2385d9a2	De watertuinen van Annevoie en de terrassen van Freÿr komen weer tot leven. De stenen dorpen Crupet en Celles ontdekt u te voet.
+544cc32b	Zomer
+a3906552	Kajakken op de Lesse, het domein van Chevetogne voor de kinderen, lange zomeravonden.
+3811da92	Herfst
+0ff864ab	De bossen van de Condroz en de Famenne kleuren. Het is het seizoen van wandelingen, grotten en houtvuur.
+1964e059	Winter
+07660668	De Féeries du Parc in Ciney, de kerstmarkt van Durbuy, de abdijen en de goede restaurants. En in Ciney Expo, Winter World, van 11 december 2026 tot 3 januari 2027 <span class="small">(cineyexpo.be, geraadpleegd op 28/11/2026)</span>.
+34141fd5	Verleng uw verblijf.
+c1803cc2	Een week is niet altijd genoeg. Vraag ons de data die u passen.
+d6ae5c0e	Natuur en ontdekking rond Ciney · Le Rempart, Ciney
+bb20bec5	Filteren op categorie
+d760ca67	Rond Le Rempart in Ciney: RAVeL, wandelingen, de Féeries van Ciney, de kerstmarkt van Durbuy, kastelen, abdijen, de grotten van Han, kajakken op de Lesse, Dinant, Namen, Durbuy en gastronomische restaurants: 37 gecontroleerde plaatsen binnen 50 km.
+a7e794b4	<a href="#1">Home</a> · Privacy
+244b4422	Privacy en cookies
+08210e64	Kort gezegd
+386611c6	Deze site plaatst geen cookies, gebruikt geen tool voor bezoekersmeting en bewaart geen persoonsgegevens. Daarom verschijnt er geen cookiebanner.
+edb3637f	Formulieren
+7488d843	De formulieren voor verblijfsaanvraag en contact bereiden een bericht voor in uw eigen app (WhatsApp of e-mail). Niets wordt verzonden of bewaard zolang u dat bericht niet zelf verstuurt. De gegevens die u ons stuurt, dienen alleen om uw aanvraag te beantwoorden en uw verblijf te organiseren.
+4de06f18	Externe diensten
+65a656f8	Lettertypen: Google Fonts (uw browser contacteert de servers van Google om ze te laden).
+41985e17	Gedetailleerde kaart: OpenStreetMap, Waymarked Trails (fiets- en wandelroutes) en de bibliotheek Leaflet (cdnjs), alleen geladen als u op "Gedetailleerde kaart" klikt.
+c4d73786	Hosting: GitHub Pages, dat technische logbestanden (IP-adres) kan bijhouden voor de veiligheid van de dienst.
+a97b2663	Uw rechten
+010070e4	U kunt inzage, verbetering of verwijdering vragen van de gegevens die u ons stuurde, door te schrijven naar <a href="#1">lerempartciney@gmail.com</a>. U kunt ook een klacht indienen bij de Gegevensbeschermingsautoriteit (België).
+6913b710	Bijgewerkt op 29/11/2026.
+3bacc2b3	Privacy en cookies · Le Rempart, Ciney
+7da53f00	Privacybeleid van de website van Le Rempart: geen cookies, geen bezoekersmeting, geen bewaarde gegevens.
+e3cb1c26	<a href="#1">Home</a> · Ligging
+5655295d	Hoe komt u hier
+b1b19645	Ciney ligt in het centrum van Wallonië, tussen Brussel en Luxemburg. Le Rempart ligt in de stad, op enkele minuten wandelen van het centrum.
+d18a7e5e	Belangrijk · GPS
+2efef9e6	Gebruik <b>Google Maps</b> in plaats van Waze: de positie die Waze voor dit adres geeft, klopt niet.
+5bb585b8	Route met Google Maps
+f0fba83b	Een centrale ligging
+a93a213c	Vanuit
+61d1424d	Met de auto, ongeveer
+b58f5927	Brussel
+81b5fb39	Belgische kust
+56857519	Tijden bij benadering, zonder verkeer.
+9f4ac499	Met de auto
+679c0e86	Neem de autosnelweg E411 (Brussel – Namen – Luxemburg) en volg daarna Ciney. Er is parking voorzien voor elke groep, met laadpalen voor elektrische auto's.
+99c2c8c9	Met de trein
+75bb2b0d	Het station van Ciney ligt op de lijn Brussel – Namen – Luxemburg, met rechtstreekse IC-treinen. Het station ligt in de stad, net als het domein. Dienstregeling: <a href="#1" rel="noopener" target="_blank">belgiantrain.be</a>.
+a84af2e7	Met het vliegtuig
+7dc81d98	De dichtstbijzijnde luchthavens zijn Brussel, Charleroi, Luik en Luxemburg. Vanaf Brussels Airport bereikt u Ciney met de trein via Brussel of Namen.
+40f4d01e	Ter plaatse
+acf101c4	Het centrum van Ciney, zijn winkels en restaurants zijn te voet bereikbaar. Om de regio te bezoeken, blijft de auto het handigst.
+cd305e41	Ligging: naar Le Rempart komen · Le Rempart, Ciney
+b18a3fe9	Le Rempart, Avenue de Namur 6 in Ciney: met de auto via de E411, met de trein via het station van Ciney (lijn Brussel – Namen – Luxemburg). Brussel en Luxemburg op ongeveer 1 u 15.
+e6ec8a90	26 personen · de 3 gîtes
+5076721c	Luxemburg
+d52428ec	Namen

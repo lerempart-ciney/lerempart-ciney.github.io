@@ -1,0 +1,509 @@
+_p.enlarge	Ampliar:
+_p.photo	foto
+_p.photos	fotos
+_p.room	Dormitorio {n}
+_p.drive	Unos {m} min en coche, {k} km · <a href="#1" rel="noopener" target="_blank">Cómo llegar</a>
+ba1ca9d5	Ir al contenido
+3a7bd9b5	Tres gîtes · Ciney
+5fde8a9e	La casa
+af3687af	Nuestros gîtes
+1c9f78c4	Gîte 1<small>12 personas</small>
+62d59972	Gîte 2<small>8 personas</small>
+b7d41707	Gîte 3<small>6 personas</small>
+cd934238	Naturaleza y descubrimientos
+84e3d483	Ubicación
+254b0ae1	Reservar
+6d39d5cf	Menú <i></i>
+5ab4ec64	Cerrar
+5bea6712	<span class="num">01</span>Inicio
+6b67f1e1	<span class="num">02</span>La casa
+794f593d	<span class="num">03</span>Nuestros gîtes
+ef454d63	<span class="num">04</span>Naturaleza y descubrimientos
+9052c5f5	<span class="num">05</span>Ubicación
+9da7620d	<span class="num">06</span>Reserva
+10a16f35	Solicitar una estancia
+a9cdaab0	Avenue de Namur 6, 5590 Ciney, Bélgica<br/><a href="#1">+32 475 72 88 67</a> · <a href="#2">lerempartciney@gmail.com</a>
+f8aed12b	Ciney · Provincia de Namur
+6d879601	Una granja cuadrada, tres gîtes con carácter.
+1455c549	Descubra nuestros gîtes
+3a6539a0	Desplazar
+803c0587	La finca
+44d6ba46	Tras los muros de piedra de la Avenue de Namur, una antigua granja del Condroz alberga <em>tres gîtes</em>, a pocos minutos a pie del centro de Ciney.
+1c12060c	Cada gîte tiene su propia entrada, dormitorios, baños, cocina y equipamiento. Vengan seis, ocho o doce, o reúnan los tres gîtes para 26 personas: toda una familia, amigos de siempre, un cumpleaños importante.
+476ba0e7	Gîtes
+48215e6a	Personas en total
+ed5b95f7	Dormitorios
+b5331e43	Baños
+45dc63ba	Gîte 1 · Zona de bienestar
+6ce3d482	Una piscina cubierta y una sauna, solo para ustedes.
+4214a06b	Descubrir el gîte 1
+03811378	Elija su casa.
+8ae6d14c	12 personas · 6 dormitorios
+1fd37057	8 personas · 4 dormitorios
+531f69b8	6 personas · 3 dormitorios
+a3deb6de	Reserva
+45d3978c	Su estancia empieza con una fecha.
+f148edfb	Díganos cuándo viene y cuántos serán. Le respondemos personalmente.
+57bc7404	Una antigua granja cuadrada en el corazón de Ciney, en la provincia de Namur. Tres gîtes, cada uno con su propio equipamiento.
+82c206d1	Los gîtes
+71585617	Gîte 1 · 12 personas
+6cd8a00b	Gîte 2 · 8 personas
+c77e924b	Gîte 3 · 6 personas
+71dbd1cd	Toda la finca · 26 personas
+0f505348	Cómo llegar
+331994f8	Escríbanos
+e9e14d1d	Formulario de contacto
+68375c75	© <span id="year">2026</span> Le Rempart · <a href="#1">Aviso legal</a> · <a href="#2">Privacidad y cookies</a>
+623410cc	¿Se aloja con nosotros? Pida su guía de la estancia
+df91e168	Le Rempart · Tres gîtes con carácter en el corazón de Ciney
+e0c10711	Le Rempart, inicio
+aa3ac56e	Navegación principal
+6619264a	Idioma
+57f5f5ef	Menú
+b253a47d	Fachada de piedra con gran ventanal, césped y sombrilla
+176c2bbe	Gîte 1: la piscina cubierta
+4aa463d1	Nuestros tres gîtes
+b3402d55	Tres gîtes en una antigua granja cuadrada en el corazón de Ciney, provincia de Namur: de 6 a 12 personas, 26 para toda la finca. Piscina cubierta y sauna en el gîte 1.
+a7bb42ea	Tres gîtes en una antigua granja cuadrada en el corazón de Ciney, provincia de Namur.
+ea1af10d	Hola, me alojo en Le Rempart. ¿Podrían enviarme el enlace a mi guía de la estancia?\n\nNombre de la reserva: \nGîte (1, 2, 3 o toda la finca): \nFecha de llegada: \nFecha de salida: \nIdioma de la guía (FR, NL, EN, DE, ES): \n¡Gracias!
+5e3104cd	<a href="#1">Inicio</a> · Nuestros gîtes
+d685e542	Tres gîtes, tres maneras de recibirle.
+76e2dd98	Cada gîte tiene su propia entrada, dormitorios, cocina y equipamiento. Juntos acogen a 26 personas.
+1c015170	Gîte 1<small>12 personas</small>
+a4b3a978	Gîte 2<small>8 personas</small>
+d1aa793d	Gîte 3<small>6 personas</small>
+76695db5	La casa de las mesas largas
+dfecf2f7	La más grande de las tres casas. Bajo bóvedas de ladrillo y vigas antiguas: una mesa para doce, una cocina equipada y, más allá, la piscina cubierta y la sauna.
+8969b8d1	Descubrir
+f1a8e385	Alrededor del fuego
+aab3b03b	Una casa para ocho. Un gran salón alrededor de la chimenea, una mesa ovalada para largas comidas, una cocina luminosa con isla.
+f8be5b2b	En obras · fotos próximamente
+0ce72169	La casa de los reencuentros
+c94d7a11	Una casa para seis: tres dormitorios, tres baños y un salón con fuego de leña. El gîte 3 está en obras; sus fotos llegarán con la apertura.
+8fc94e4f	Comparar
+77753d23	De un vistazo
+357bf4d8	Personas
+8e97506a	Piscina cubierta
+eaa02f3f	Sí
+36f9e7ae	Fuego de leña
+f1129040	Sala de juegos
+f542cf27	Billar
+bfaa5f4c	Lavadora
+294f031c	Toda la finca
+8af8bf02	26 personas, una sola estancia.
+aa12df17	Los tres gîtes pueden alquilarse juntos: 13 dormitorios y 13 baños. Cada grupo conserva su casa y su equipamiento. Para una reunión familiar, un cumpleaños, un fin de semana entre amigos.
+cf26c588	Solicitar toda la finca
+e57ac114	Nuestros gîtes: tres casas para 6 a 12 personas · Le Rempart, Ciney
+938c790b	Ruta de navegación
+4d735918	Elegir un gîte
+fb7ad8d9	Gîte 1: mesa larga para doce bajo las bóvedas de ladrillo
+e60be35f	Gîte 2: salón con sofá, pufs y chimenea
+db0caa66	Le Rempart: camino empedrado y fachadas de piedra
+3718aa01	Los tres gîtes de Le Rempart en Ciney: gîte 1 para 12 personas con piscina cubierta y sauna, gîte 2 para 8 personas, gîte 3 para 6 personas. Juntos, hasta 26 personas.
+f1b55d38	<a href="#1">Inicio</a> · <a href="#2">Nuestros gîtes</a> · Gîte 1
+b26bc680	Llegada
+46906ffe	El ambiente
+4f30c5b9	El gîte 1 está pensado para familias que se reúnen y amigos que vuelven. La vida transcurre alrededor de la mesa larga, bajo las bóvedas de ladrillo, junto al fuego de leña. La cocina es una estancia aparte, cerrada, con su propia isla.
+fa122f11	Por la noche, la zona de bienestar toma el relevo: una piscina cubierta con luz suave, una sauna de madera clara. Más allá, la sala de juegos con pinball y futbolín, y la biblioteca con su mesa de billar. Estas instalaciones están reservadas a los huéspedes del gîte 1.
+d3323d60	Solicitar este gîte
+f1cb8988	Equipamiento
+783d645a	Lo que encontrará
+336b6fcf	Este equipamiento pertenece al gîte 1 y está reservado a sus huéspedes. No se comparte nada con los otros gîtes.
+824c14d5	Descanso
+39aaf605	6 dormitorios
+4f20654a	Hasta 12 personas
+6c123bd5	6 baños
+acef9c91	Cocina
+ab6200ce	Cocina cerrada y equipada, con isla
+af458434	Horno y horno de vapor
+0a1ba2a6	Microondas combinado
+e0bcb1f1	Cafetera automática de grano
+17aff9bf	Mesa para 12
+29e69c36	Bienestar
+2f922962	Ocio
+3893ea53	Pinball
+4a31bf61	Futbolín
+1eacfb2e	Sala de billar
+a9f70338	Cine en casa<span class="soon">Próximamente</span>
+745c7b96	Comodidad
+18f694c4	Lavadora y secadora
+0268a8d6	Aparcamiento y punto de carga
+0844152f	Información práctica
+68da86ad	Antes de venir
+25bc0fbf	Capacidad
+4fcf5eb1	12 personas · 6 dormitorios · 6 baños
+c85b1df9	A partir de las 15 h
+2fb998a9	Salida
+4f77c205	Antes de las 11 h
+55a89527	Fianza
+526595af	Animales
+72085679	No admitidos
+6f149ea0	Aparcamiento
+1a49054d	Aparcamiento para cada grupo, con puntos de carga para coches eléctricos
+9cc09f43	Tabaco
+f1044a5e	Prohibido fumar en el interior
+d9da13ef	Toda la finca
+d8b61d60	Los tres gîtes pueden alquilarse juntos, hasta 26 personas
+b8e3be7a	Tarifas
+f8ddad23	A consultar, según las fechas y la duración de la estancia
+1e88ec32	Galería
+e1daed04	En imágenes
+0eccd652	Fotos del gîte. Aquí se añadirán sesiones de fotos profesionales y vídeos.
+f058f389	Recorrido
+f2105f50	Estancia por estancia
+60fbbeb8	Cada dormitorio con su baño, y después las zonas comunes. Toque una foto para ampliarla.
+0ab59cb9	Entrada
+d8ffda54	Salón y comedor
+47ad95a8	Biblioteca y billar
+42f9f15e	Piscina
+04c581f2	Reservar el gîte 1
+595e2bfd	Sus fechas, sus huéspedes.
+331c1d56	Indique sus fechas y el número de personas. Le respondemos personalmente, con la disponibilidad y las tarifas exactas.
+98d53f54	Las otras casas
+92be5b53	Anterior
+284b830f	Siguiente
+7a2c1ade	Gîte 1: gîte para 12 personas en Ciney con piscina y sauna · Le Rempart, Ciney
+b4a59b93	Gîte 1: sala de juegos abovedada con pinball y futbolín
+bc30d036	Gîte 1: mesa puesta delante de la cocina, bajo las vigas
+2a7cb644	Gîte 1: piscina cubierta y sillones
+5465b80f	Gîte 1: sauna de madera clara
+00f41e53	Gîte 1: vitrina iluminada con copas y tazas
+abdffac0	vista desde la puerta
+3b01da0f	Estancias del gîte 1
+d5fd1612	vista hacia la puerta
+27c93444	aseo de la planta baja
+c81070ac	mesa y salón
+40156f4a	chimenea
+b15c8c47	TV y comedor
+c9bab685	mueble de TV
+948209e0	leñero
+afd313dc	mesa baja
+5f177723	hornos
+2396ed7c	panel «La vie»
+3099ee20	vista desde arriba
+afe7230d	vista desde la escalera
+f54a700e	escalera
+094fd1c3	futbolín y pinball
+75a64989	biblioteca, lado derecho
+16f86758	biblioteca, lado izquierdo
+25d1150f	biblioteca y billar
+12e94975	mesa de billar
+da67ca53	vista general
+b7adcabd	vista hacia los escalones
+519df5e5	bañera
+c382faae	ducha
+df77b285	lavabo y ventana
+379e0f69	ducha
+abbae6b1	pared de la ducha
+146b5dae	aseo
+6742449f	baño, desde la puerta
+e1e2e6e4	baño, hacia la puerta
+2d6a049e	escritorio
+9f60b3a4	rincón del café
+8addcb57	Foto anterior
+4759c411	Foto siguiente
+6e3515a5	Gîte 1 de Le Rempart, Ciney: 12 personas, 6 dormitorios, 6 baños. Piscina cubierta y sauna. En una antigua granja cuadrada, provincia de Namur.
+4cd41ce0	<a href="#1">Inicio</a> · <a href="#2">Nuestros gîtes</a> · Gîte 2
+89024420	El gîte 2 reúne a dos familias sin que a nadie le falte espacio: cuatro dormitorios y cuatro baños.
+e16ba1ad	En invierno, el fuego de leña hace el resto.
+09d53271	Este equipamiento pertenece al gîte 2 y está reservado a sus huéspedes. No se comparte nada con los otros gîtes.
+6a0daabe	4 dormitorios
+024f719c	Hasta 8 personas
+03156ef6	4 baños
+aadf5b8d	Cocina equipada
+f503676a	Horno y microondas combinado
+11b0bd28	Mesa para 8
+d2287cc1	Biblioteca
+7f4fba9e	8 personas · 4 dormitorios · 4 baños
+6e27274c	Vestidor
+539d478e	Reservar el gîte 2
+0f95436b	Gîte 2: gîte para 8 personas en Ciney · Le Rempart, Ciney
+15d81664	Gîte 2: cocina con isla frente al gran ventanal
+c504e0dd	Gîte 2: mesa ovalada y sillas de bouclé frente a la chimenea
+352f3958	Estancias del gîte 2
+41e6beab	mesa del salón
+c6311579	mesa de comedor
+d842da75	aseo
+e00e2100	biblioteca
+5dc80803	red
+8f706b32	vestidor
+dab81eba	vista hacia la puerta 2
+bcf5b9a2	baño, ducha
+36caee63	baño, desde la puerta
+6a628a10	baño, hacia la puerta
+b645d800	baño, ducha
+c89316b8	baño, desde la puerta
+cbefbc2f	baño, hacia la puerta
+bd54d50d	Gîte 2 de Le Rempart, Ciney: 8 personas, 4 dormitorios, 4 baños. Fuego de leña. En una antigua granja cuadrada, provincia de Namur.
+3391e0bb	<a href="#1">Inicio</a> · <a href="#2">Nuestros gîtes</a> · Gîte 3
+c075dce0	El gîte 3 está en obras. Sus fotos llegarán con la apertura.
+8fd1855c	El gîte 3 acoge a una familia o a dos parejas de amigos: cada uno tiene su propio dormitorio y baño.
+d8d939a1	Encontrará los mismos detalles que en el gîte 2: una cocina equipada, una Smart TV y el fuego de leña.
+3ad0ea48	Este equipamiento pertenece al gîte 3 y está reservado a sus huéspedes. No se comparte nada con los otros gîtes.
+902deca1	3 dormitorios
+d784a6a6	Hasta 6 personas
+5e227a91	3 baños
+9e542f2e	Mesa para 6
+468d07a0	6 personas · 3 dormitorios · 3 baños
+7b3ac36f	El gîte 3 está en obras: hasta que lleguen sus fotos, estos marcos se quedan vacíos en lugar de mostrar otra casa.
+b71fb907	Dormitorios · foto próximamente
+d0f8e6ad	Baños · foto próximamente
+f2d597bc	Salón · foto próximamente
+aa821f1a	Cocina · foto próximamente
+d6fcdf08	Fachada · foto próximamente
+11b89f2f	Vídeo · próximamente
+3f374a0a	Reservar el gîte 3
+7cf30da8	Gîte 3: gîte para 6 personas en Ciney · Le Rempart, Ciney
+ff92c6de	Gîte 3 de Le Rempart, Ciney: 6 personas, 3 dormitorios, 3 baños. Fuego de leña. En una antigua granja cuadrada, provincia de Namur.
+d5f93417	<a href="#1">Inicio</a> · La casa
+12976398	Una granja cuadrada en el corazón de Ciney.
+7276d106	Muros de caliza, ventanas con arcos de ladrillo, tejados de pizarra: la antigua granja Delvaux, que fue la casa del escritor Martin Gray.
+b040b417	Arquitectura
+4a0f4304	Lo que cuentan las piedras
+c188cbb3	Le Rempart es una <b>granja cuadrada</b>: edificios dispuestos en cuadrado, una planta que se encuentra en muchas granjas del Condroz. Las fachadas son de mampostería de caliza; varias aberturas están enmarcadas por arcos de ladrillo; los tejados están cubiertos de pizarra.
+a50389a6	En el interior, las bóvedas de ladrillo apoyadas en vigas, visibles en el gîte 1, dan testimonio de los antiguos usos agrícolas del edificio.
+a8135212	La casa está a unos ciento veinte metros del único vestigio visible de la muralla medieval de Ciney: la torre de esquina de la rue du Rempart de la Tour, protegida en 1982 <a href="#1">[4]</a>.
+7f3f00fb	La granja Delvaux
+f38fe8d5	Leche, huevos y mantequilla
+58bd84eb	Antes de ser una vivienda, la granja vivía de sus animales y de sus productos. Un vecino de Ciney recuerda venir aquí de niño a buscar leche, huevos y mantequilla: entonces era «la granja Delvaux» <a href="#1">[3]</a>.
+88560ffe	¿Conoció la granja o tiene una foto antigua? <a href="#1">Escríbanos</a>: estaremos encantados de completar esta página.
+fae32eb4	La casa de un escritor
+aceefc11	En 2012, el escritor Martin Gray, autor de <i>En nombre de los míos</i>, compró una granja cuadrada en el centro de Ciney y la convirtió en su casa <a href="#1">[1]</a>. La antigua granja Delvaux de la Avenue de Namur se convirtió en la casa de Martin Gray <a href="#2">[3]</a>.
+231201bd	Nacido en Varsovia en 1922, Martin Gray contó cómo perdió a su familia en los campos nazis y, más tarde, en el incendio de su casa en el sur de Francia. Creó la fundación Dina Gray, dedicada a la lucha contra los incendios forestales y a la protección del ser humano. Nombrado ciudadano de honor de Ciney en 2013, murió en su casa de Ciney en 2016 <a href="#1">[2]</a>.
+2eb56be3	Fuentes
+7f4f6b7d	Alójese en la historia.
+86054417	Tres gîtes para seis a doce personas, en la antigua granja Delvaux.
+d06fe514	La casa, una granja cuadrada en el corazón de Ciney · Le Rempart, Ciney
+9159b86e	La granja cuadrada, vista general de las fachadas de piedra
+c342beb6	Fachada de piedra con ventanas de arcos de ladrillo, a lo largo del camino empedrado
+6ee7c104	La historia de Le Rempart en Ciney: una granja cuadrada del Condroz, la antigua granja Delvaux, que se convirtió en la casa del escritor Martin Gray. Hechos con fuentes.
+6d88d26d	<a href="#1">Inicio</a> · Aviso legal
+414291e0	Aviso legal
+40adf5d3	Editor del sitio
+6132f640	Le Rempart<br/>Avenue de Namur 6, 5590 Ciney, Bélgica<br/>Número de empresa (BCE): por completar<br/>Correo electrónico: <a href="#1">lerempartciney@gmail.com</a> · WhatsApp: +32 475 72 88 67
+1b476315	Alojamiento web
+9c8be10c	GitHub Pages, un servicio de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, Estados Unidos.
+1050b2f5	Propiedad intelectual
+6a99fc6e	Los textos y fotografías de este sitio pertenecen a Le Rempart, salvo indicación contraria. Toda reproducción requiere una autorización por escrito.
+0f450a80	Fuentes e historia
+9f7c405a	La información histórica de la página «La casa» cita sus fuentes. Solo se presentan hechos verificables. Las correcciones son bienvenidas.
+58e78d4a	La información sobre los lugares de la región (direcciones, tiempos de trayecto) es solo orientativa. No se reproducen los horarios ni los precios de los lugares citados: consulte su sitio web oficial.
+3571ba76	Reservas
+dab32855	Las solicitudes de estancia se confirman por escrito por la finca. No se cierra ninguna reserva a través de este sitio.
+0de30f00	Aviso legal · Le Rempart, Ciney
+b7e90140	Aviso legal del sitio web de Le Rempart, tres gîtes en Ciney.
+459a33c8	<a href="#1">Inicio</a> · Contacto
+b37456c4	Contacto
+0abf39b9	Escríbanos.
+63f1f56a	Una pregunta sobre un gîte, una estancia que preparar, un recuerdo de la granja que compartir: le respondemos personalmente.
+7ff20370	Nombre
+0d01e2e8	Correo electrónico
+68f4145f	Mensaje
+9eb34f3a	Enviar por correo
+3cc7d884	Enviar por WhatsApp
+19e3c4a7	El mensaje se abre en su propia aplicación: este sitio no guarda ningún dato.
+522e1466	Dirección
+73a20319	Avenue de Namur 6<br/>5590 Ciney, Bélgica
+5ad79a59	Contacto · Le Rempart, Ciney
+1437d14b	Contacte con Le Rempart, tres gîtes en Ciney: WhatsApp, correo o formulario.
+27620046	Gîte 1 (12 personas)
+449356f2	Gîte 2 (8 personas)
+684228c2	Gîte 3 (6 personas)
+8fb583c1	Toda la finca (26 personas)
+87581b7e	<a href="#1">Inicio</a> · Reserva
+18167a4f	Solicitar una estancia.
+fcf8b829	Elija su casa y sus fechas. Le respondemos personalmente, con la disponibilidad y las tarifas exactas.
+3aacef47	Su casa
+c4093fbd	Llegada (a partir de las 15 h)
+53396dce	Adultos
+79f94482	Niños
+0f0d0fe3	Edad de los niños
+7e5c682a	Para preparar una trona o un cambiador si es necesario.
+c7d6fb69	Su mensaje (ocasión, hora de llegada, preguntas)
+d3b023ea	Teléfono
+3790afaf	Ciudad de residencia
+a7de6fc3	País de residencia
+e37f46fe	Preparar mi solicitud
+afba342f	Su solicitud
+d1f37708	El mensaje se abre en su propia aplicación: usted mismo lo envía. Este sitio no guarda ningún dato.
+d0168876	Cómo funciona
+bf2a304d	Prepara aquí su solicitud.
+78bf2741	La envía por WhatsApp o por correo.
+4f9651c3	Le respondemos con la disponibilidad y las tarifas.
+87662611	Su reserva se confirma por escrito.
+b3950c31	Conviene saber
+34a29ca1	Llegada a partir de las 15 h. No se admiten animales. Aparcamiento y puntos de carga en el lugar. Los tres gîtes también pueden alquilarse juntos.
+5c4d06f8	Contáctenos
+5a4a6503	Reserva: solicitar una estancia · Le Rempart, Ciney
+c3db00ca	Solicite su estancia en Le Rempart, en Ciney: gîte 1 (12 personas), gîte 2 (8 personas), gîte 3 (6 personas) o toda la finca para 26 personas. Respuesta personal.
+2bfdc6f9	<a href="#1">Inicio</a> · Naturaleza y descubrimientos
+79cc4025	Descubra la región.
+72775e19	Ciney está en el corazón del Condroz, entre el Mosa y el Lesse. Carriles bici, paseos, castillos, cuevas y mercados de Navidad: todo empieza en la puerta de la finca.
+629f2344	Mapa detallado · RAVeL y paseos
+4c02b590	Mapa esquemático: círculos a 10, 20 y 30 km. El mapa detallado muestra también el RAVeL, las rutas ciclistas y los senderos señalizados (OpenStreetMap y Waymarked Trails). Solo se carga si usted lo pide.
+6999e8be	En bici y a pie
+92e76417	El RAVeL y los paseos
+0722cfd4	El RAVeL es la red valona de vías lentas, reservada a peatones, ciclistas y jinetes. A menudo sigue antiguas vías de tren: pocas pendientes, sin coches.
+4ec28b9a	Línea RAVeL 126 · Ciney – Huy
+4159563c	Unos 35 km de asfalto por la antigua vía de tren, de Ciney (chemin d'Haljoux) a Huy, donde enlaza con el RAVeL del Mosa.
+d56f74ba	Ver el trazado oficial
+aab7dd2b	Paseos señalizados
+5d19b2e3	Los senderos señalizados alrededor de Ciney y en el Condroz aparecen en el mapa detallado de arriba. El dominio provincial de Chevetogne, a 22 minutos, ofrece también largos paseos en familia.
+27922217	Fuente: portal RAVeL del Servicio Público de Valonia, consultado el 29/11/2026.
+26f3f1d3	En diciembre
+0cfd2b4b	Las Féeries de Ciney y el mercado de Navidad de Durbuy
+2214d200	En Ciney, a pie · Parc Saint-Roch
+924d7469	Las Féeries du Parc, en el Parc Saint-Roch, presentadas como el mayor mercado de Navidad de Bélgica, se celebran durante tres fines de semana largos: del 3 al 7, del 10 al 14 y del 17 al 21 de diciembre de 2026. Las Féeries du Centre iluminan además la ciudad del 27 de noviembre de 2026 al 3 de enero de 2027.
+3c15f2c5	Salida de invierno · Durbuy, a unos 35 km
+7ccc9d9d	El mercado de Navidad de Durbuy, en las callejuelas de la ciudad que se presenta como la más pequeña del mundo, abre los fines de semana desde el 20 de noviembre y luego todos los días en las fiestas de fin de año, hasta el 3 de enero de 2027. Unos 33 minutos en coche.
+9d7c042e	Fechas anotadas el 29/11/2026 (info-lux.com, visitwallonia.com). Pueden cambiar: compruébelas antes de salir.
+45ab7172	Entre naturaleza, patrimonio y arte de vivir
+302ba734	Nuestras direcciones a menos de 50 km
+f266a492	37 lugares, del más cercano al más lejano. El más lejano está a 38 km por carretera. Toque un lugar para ver su ficha. Para el bienestar, la piscina cubierta y la sauna del gîte 1 están en la finca; estamos seleccionando nuestras direcciones de spa.
+6b0b09b8	Todo
+6532ee99	Patrimonio y cultura
+618c497e	Naturaleza y descubrimientos
+61281052	Gastronomía
+b3953bf7	Actividades y ocio
+3b0aaf08	Un restaurante gastronómico a pocos pasos de la finca, en la misma avenida.
+7bc3f5ef	Municipio
+ebd02f9f	Trayecto
+dc43a8a5	Práctico
+ad7eec96	083 33 00 47 · cerrado lunes y martes (guía de bienvenida de la finca).
+49203b75	Pistas de pádel a dos minutos de la finca.
+1b85f10a	083 21 27 53 (guía de bienvenida de la finca).
+9c39462c	Un restaurante gastronómico a cinco minutos al norte de la finca.
+3cf4450e	083 22 05 49 · cerrado domingo y lunes (guía de bienvenida de la finca).
+a5d3df92	Un castillo rodeado de agua a orillas del Bocq, transformado a lo largo de los siglos. El castillo más cercano del valle.
+5b6825d3	Sitio web
+06e07e30	Consulte los días de visita en su sitio web.
+d84cbbbf	Cocina de temporada en un pueblo del Condroz.
+1593c20f	083 65 75 65 · cerrado lunes y martes (guía de bienvenida de la finca).
+fe1547d3	Una aguja de roca separada del acantilado, a orillas del Mosa, a la entrada sur de Dinant.
+c6447685	Acceso libre, junto a la carretera.
+0878043e	Un castillo con torres puntiagudas, sobre un espolón encima del pueblo de Celles. Combínelo con un paseo por el pueblo.
+d7fabd3b	Visitas según la temporada: consulte el sitio web.
+e2e955b8	Bajada del Lesse en kayak
+451e96c0	Actividades y ocio · Naturaleza y descubrimientos
+5d30664d	El Lesse entre Houyet y Anseremme, al pie de los acantilados y bajo el castillo de Walzin. La actividad de verano más popular de la región.
+7d8a4ccf	Estación de Gendron, 5561 Celles (punto de salida habitual)
+6257707d	Temporada, empresas de alquiler y reservas: consulte la oficina de turismo.
+c2939fe6	Una cervecería familiar en el valle del Bocq. Una parada natural entre dos castillos.
+d9c896d8	Visitas guiadas según el calendario del sitio web.
+c1368ee0	Dinant, la ciudadela y la colegiata
+25408a81	La colegiata con su campanario en forma de bulbo y la ciudadela pegada a la roca, sobre el Mosa. El centro se descubre mejor a pie, a lo largo del río.
+48de113a	Oficina de turismo: dinant-tourisme.com.
+7ed0262a	Una reserva natural sobre un promontorio encima del Lesse, con sus cuevas y sus vestigios antiguos.
+f5043491	Apertura según la temporada, por comprobar.
+f29c89a0	Un pueblo de piedra alrededor de una torre rodeada de foso. La torre es privada y se ve desde el camino.
+f109084d	Paseo libre por el pueblo.
+40576420	Bouvignes y la Maison du patrimoine médiéval mosan
+664cb0a1	Una antigua ciudad medieval frente a Dinant, con un museo dedicado a la Edad Media en el valle del Mosa.
+8b20444c	Horarios del museo: consulte el sitio web.
+1feed2c1	Una pequeña ciudad de la Famenne, con sus calles peatonales y sus restaurantes.
+35fc3821	Karting y salón de juegos (WEX)
+41ef2a1f	Karting y juegos de arcade, una buena idea para un día de lluvia.
+772677d6	084 77 02 22 (dirección de la guía de bienvenida de la finca).
+6a8e1081	Un restaurante gastronómico en el corazón de Marche.
+6f2be4ab	0470 89 57 12 · cerrado domingo y lunes (guía de bienvenida de la finca).
+b3cdc6c1	Patrimonio y cultura · Gastronomía
+78de79aa	La abadía que dio su nombre a la cerveza, a orillas del Mosa, justo al norte de Dinant.
+d380a2bf	Visitas: consulte el sitio web.
+16014bfb	Patrimonio y cultura · Naturaleza y descubrimientos
+ef25c2d6	Las ruinas de una fortaleza medieval sobre una meseta encima del Mosa. Una amplia vista sobre el valle.
+f1d51e4c	Consulte el sitio web antes de la visita.
+85b9ab1c	Rutas guiadas en patinete eléctrico todoterreno por las alturas de Dinant.
+01786811	Reserva: 0493 37 76 80 (dirección de la guía de bienvenida de la finca).
+6006af46	Un restaurante gastronómico entre el Condroz y el valle del Samson.
+948b44e5	083 44 66 31 · cerrado martes y miércoles (guía de bienvenida de la finca).
+59216081	Un castillo encaramado en un acantilado sobre el Lesse. Es privado: se admira desde el río, en kayak o desde los senderos.
+b065bf3e	No se visita.
+a32eb9a2	Naturaleza y descubrimientos · Actividades y ocio
+c467c7b5	Un gran dominio provincial en el propio municipio de Ciney: jardines, estanques, bosques y zonas de juegos. Un día completo para las familias.
+1086f722	Apertura y actividades según la temporada: consulte el sitio web.
+441a7e49	Castillo de Freÿr y sus jardines
+7cb5eaa1	Un castillo a orillas del Mosa y sus jardines a la francesa, dispuestos en terrazas frente a las rocas.
+bc7285be	Abierto en temporada: consulte el sitio web.
+34847a53	La abadía trapense donde se elabora la cerveza Rochefort. Los monjes viven en clausura: se ve desde el exterior.
+2545081a	La abadía no se visita.
+217217d3	Un restaurante a orillas del Mosa, en Yvoir.
+6756d491	082 71 30 19 · cerrado domingo y lunes (guía de bienvenida de la finca).
+17d7e7e8	Las ruinas del castillo de los condes de Rochefort, sobre la ciudad.
+50d942b9	Apertura por confirmar con la ciudad.
+3fbfa102	Una cueva bajo la ciudad de Rochefort, más íntima que las de Han.
+8b827d46	Apertura por comprobar.
+1839c83c	Un restaurante gastronómico en el norte del Condroz, hacia el valle del Hoyoux.
+a446afc8	085 41 13 60 · cerrado lunes, martes y miércoles (guía de bienvenida de la finca).
+5b2350e4	Ciudadela de Namur
+c01de2b1	La ciudadela en la confluencia del Sambre y el Mosa, sus subterráneos y su vista sobre la capital valona.
+5f96e091	Consulte el sitio web.
+99bb3812	El museo dedicado al grabador namurense Félicien Rops, en una casa del viejo Namur.
+83bcf8ff	Horarios: consulte el sitio web.
+41ec902b	Un gran restaurante gastronómico junto al agua, en Arbre.
+36b5871c	081 41 11 51 · cerrado martes y miércoles (guía de bienvenida de la finca).
+613dc21a	Jardines de agua del siglo XVIII: estanques, cascadas y fuentes, alimentados solo por la pendiente del terreno.
+509cf6d6	De abril a noviembre, según el sitio web.
+fc38b27e	Las ruinas de un castillo sobre un espolón rocoso, en el valle del Molignée.
+6fa0155f	Acceso: consulte el sitio web.
+8ebc063e	Las cuevas excavadas por el Lesse y el parque de animales cercano. La excursión clásica de la región; cuente al menos media jornada.
+6361830c	Reservas y horarios: consulte el sitio web.
+5706c0b5	Durbuy y el Topiary Park
+bc8a5811	Una pequeña ciudad medieval a orillas del Ourthe, y su jardín de bojes podados en forma de esculturas.
+3cf4d348	Topiary Park: topiaires.be.
+3f3f803b	Una abadía benedictina del siglo XIX en los bosques del Molignée. Se viene por la iglesia, el paseo y los productos de la abadía.
+9a6084d6	Una antigua abadía premonstratense sobre el Sambre, con su molino-cervecería.
+36677cf8	Lugares comprobados el 28/11/2026. Direcciones y posiciones: OpenStreetMap. Tiempos en coche sin tráfico (OSRM), desde la entrada de la finca. Horarios, precios y temporadas cambian: consulte siempre el sitio web del lugar. Restaurantes gastronómicos: direcciones de la guía de bienvenida de la finca.
+93046861	Cada estación tiene sus placeres
+b00a6d39	¿Cuándo venir?
+f065d3ce	Primavera
+2385d9a2	Los jardines de agua de Annevoie y las terrazas de Freÿr vuelven a la vida. Los pueblos de piedra de Crupet y Celles se descubren a pie.
+544cc32b	Verano
+a3906552	El Lesse en kayak, el dominio de Chevetogne para los niños, las largas tardes de verano.
+3811da92	Otoño
+0ff864ab	Los bosques del Condroz y de la Famenne cambian de color. Es la estación de los paseos, las cuevas y el fuego de leña.
+1964e059	Invierno
+07660668	Las Féeries du Parc en Ciney, el mercado de Navidad de Durbuy, las abadías y los buenos restaurantes. Y en Ciney Expo, Winter World, del 11 de diciembre de 2026 al 3 de enero de 2027 <span class="small">(cineyexpo.be, consultado el 28/11/2026)</span>.
+34141fd5	Prolongue su estancia.
+c1803cc2	Una semana no siempre basta. Pídanos las fechas que le convengan.
+d6ae5c0e	Naturaleza y descubrimientos alrededor de Ciney · Le Rempart, Ciney
+bb20bec5	Filtrar por categoría
+d760ca67	Alrededor de Le Rempart en Ciney: RAVeL, paseos, las Féeries de Ciney, el mercado de Navidad de Durbuy, castillos, abadías, las cuevas de Han, kayak en el Lesse, Dinant, Namur, Durbuy y restaurantes gastronómicos: 37 lugares comprobados a menos de 50 km.
+a7e794b4	<a href="#1">Inicio</a> · Privacidad
+244b4422	Privacidad y cookies
+08210e64	En resumen
+386611c6	Este sitio no instala cookies, no utiliza ninguna herramienta de medición de audiencia y no guarda ningún dato personal. Por eso no aparece ningún aviso de cookies.
+edb3637f	Formularios
+7488d843	Los formularios de solicitud de estancia y de contacto preparan un mensaje en su propia aplicación (WhatsApp o correo). No se envía ni se guarda nada mientras usted no envíe ese mensaje. Los datos que nos envía solo sirven para responder a su solicitud y organizar su estancia.
+4de06f18	Servicios externos
+65a656f8	Tipografías: Google Fonts (su navegador contacta con los servidores de Google para cargarlas).
+41985e17	Mapa detallado: OpenStreetMap, Waymarked Trails (rutas ciclistas y de senderismo) y la biblioteca Leaflet (cdnjs), cargados solo si hace clic en «Mapa detallado».
+c4d73786	Alojamiento web: GitHub Pages, que puede conservar registros técnicos (dirección IP) para la seguridad del servicio.
+a97b2663	Sus derechos
+010070e4	Puede solicitar el acceso, la rectificación o la supresión de los datos que nos ha enviado escribiendo a <a href="#1">lerempartciney@gmail.com</a>. También puede presentar una reclamación ante la Autoridad de Protección de Datos (Bélgica).
+6913b710	Actualizado el 29/11/2026.
+3bacc2b3	Privacidad y cookies · Le Rempart, Ciney
+7da53f00	Política de privacidad del sitio web de Le Rempart: sin cookies, sin medición de audiencia, sin datos guardados.
+e3cb1c26	<a href="#1">Inicio</a> · Ubicación
+5655295d	Cómo llegar
+b1b19645	Ciney está en el centro de Valonia, entre Bruselas y Luxemburgo. Le Rempart está en la ciudad, a pocos minutos a pie del centro.
+d18a7e5e	Importante · GPS
+2efef9e6	Use <b>Google Maps</b> en lugar de Waze: la posición que da Waze para esta dirección no es correcta.
+5bb585b8	Ruta con Google Maps
+f0fba83b	Una ubicación central
+a93a213c	Desde
+61d1424d	En coche, unos
+b58f5927	Bruselas
+81b5fb39	Costa belga
+56857519	Tiempos aproximados, sin tráfico.
+9f4ac499	En coche
+679c0e86	Tome la autopista E411 (Bruselas – Namur – Luxemburgo) y siga después la dirección Ciney. Hay aparcamiento para cada grupo, con puntos de carga para coches eléctricos.
+99c2c8c9	En tren
+75bb2b0d	La estación de Ciney está en la línea Bruselas – Namur – Luxemburgo, con trenes InterCity directos. La estación está en la ciudad, como la finca. Horarios: <a href="#1" rel="noopener" target="_blank">belgiantrain.be</a>.
+a84af2e7	En avión
+7dc81d98	Los aeropuertos más cercanos son Bruselas, Charleroi, Lieja y Luxemburgo. Desde Brussels Airport, el tren llega a Ciney vía Bruselas o Namur.
+40f4d01e	En el lugar
+acf101c4	El centro de Ciney, sus tiendas y sus restaurantes están a poca distancia a pie. Para visitar la región, el coche sigue siendo lo más práctico.
+cd305e41	Ubicación: cómo llegar a Le Rempart · Le Rempart, Ciney
+b18a3fe9	Le Rempart, Avenue de Namur 6 en Ciney: en coche por la E411, en tren por la estación de Ciney (línea Bruselas – Namur – Luxemburgo). Bruselas y Luxemburgo a 1 h 15 aproximadamente.
+e6ec8a90	26 personas · los 3 gîtes
+5076721c	Luxemburgo
