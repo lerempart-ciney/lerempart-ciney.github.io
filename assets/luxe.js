@@ -48,7 +48,7 @@ Object.assign(RP.t, {
   depHint:{fr:'Touchez une ligne pour la cocher. Rien n’est envoyé.',en:'Tap a line to tick it. Nothing is sent.',nl:'Tik op een regel om hem aan te vinken. Er wordt niets verstuurd.',de:'Tippen Sie auf eine Zeile, um sie abzuhaken. Es wird nichts gesendet.',es:'Tocad una línea para marcarla. No se envía nada.'},
   depFeedback:{fr:'Dire à Sam ce que vous avez aimé',en:'Tell Sam what you enjoyed',nl:'Vertel Sam wat jullie leuk vonden',de:'Sam sagen, was Ihnen gefallen hat',es:'Contar a Sam lo que os ha gustado'},
   depMsg:{fr:'Bonjour Sam, un petit mot sur notre séjour : ',en:'Hello Sam, a few words about our stay: ',nl:'Hallo Sam, een woordje over ons verblijf: ',de:'Hallo Sam, ein paar Worte zu unserem Aufenthalt: ',es:'Hola Sam, unas palabras sobre nuestra estancia: '},
-  alt:{fr:'La cour pavée du Rempart, ses façades en pierre et sa porte voûtée',en:'The cobbled courtyard of Le Rempart, with its stone façades and arched door',nl:'De gekasseide binnenplaats van Le Rempart, met stenen gevels en gewelfde deur',de:'Der gepflasterte Hof des Le Rempart mit Steinfassaden und gewölbter Tür',es:'El patio empedrado de Le Rempart, con sus fachadas de piedra y su puerta abovedada'},
+  alt:{fr:'Le Rempart, ses façades en pierre et sa porte voûtée',en:'Le Rempart, with its stone façades and arched door',nl:'Le Rempart, met stenen gevels en gewelfde deur',de:'Le Rempart mit Steinfassaden und gewölbter Tür',es:'Le Rempart, con sus fachadas de piedra y su puerta abovedada'},
   min2:{fr:'min',en:'min',nl:'min',de:'Min.',es:'min'}
 });
 

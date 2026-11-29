@@ -297,3 +297,5 @@ body.lux :focus-visible{outline:1px solid var(--champ);outline-offset:3px}
 .zprev{left:10px}.znext{right:10px}
 .zcount{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 14px);left:0;right:0;text-align:center;color:#fff;font-size:.85rem;opacity:.8}
 body:has(.zoom) .tabs,body:has(.zoom) .top{visibility:hidden}
+.lux .rules.open{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin-top:10px}
+.lux .player .tip{margin:10px 0 0;padding:12px 14px;border-left:2px solid var(--champ);background:var(--brass-soft)}

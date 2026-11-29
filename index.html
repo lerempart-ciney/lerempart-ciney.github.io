@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@300;350;400;500&family=Young+Serif&family=Figtree:wght@400;600&display=swap">
 <link rel="stylesheet" href="assets/style.css?v=20261128a">
-<link rel="stylesheet" href="assets/luxe.css?v=20261129a">
+<link rel="stylesheet" href="assets/luxe.css?v=20261129b">
 </head>
 <body class="lux">
 <div class="splash" aria-hidden="true"><div><span class="mono">R</span><b>Le Rempart</b></div></div>
@@ -21,10 +21,10 @@
   <nav class="tabs" id="tabs" hidden><div class="tabs-in" role="tablist" id="tabsIn"></div></nav>
 </div>
 <script src="assets/qrcode.js?v=20261128a"></script>
-<script src="assets/data.js?v=20261129a"></script>
+<script src="assets/data.js?v=20261129b"></script>
 <script src="assets/photos-gites.js?v=20261129a"></script>
 <script src="assets/messages.js?v=20261128a"></script>
-<script src="assets/luxe.js?v=20261128b"></script>
+<script src="assets/luxe.js?v=20261129b"></script>
 <script src="assets/dessins.js?v=20261128c"></script>
 <script>
 (function(){
@@ -138,7 +138,7 @@ function acces(){
     ${w.reseau?`<div class="row"><span>Wi-Fi · ${E(L('network'))}</span><span>${E(w.reseau)}</span></div>
       <div class="row"><span>Wi-Fi · ${E(L('pass'))}</span><span class="nw">${E(w.motDePasse||'')}</span></div>
       ${qr?`<div class="wifi-qr">${qr}</div>`:''}`:`<p class="muted">${E(L('wifiSoon'))}</p>`}
-    ${c.portail?`<div class="row"><span>${E(L('gate'))}</span><span class="nw"><b>${E(c.portail)}</b></span></div>`:''}
+    ${c.portail?`<div class="row"><span>${E(L('gate'))}</span><span class="nw"><b>${E(c.portail)}</b></span></div><p class="muted" style="margin:0">${E(L('gateTip'))}</p>`:''}
     ${c.porte?`<div class="row"><span>${E(L('door'))}</span><span class="nw"><b>${E(c.porte)}</b></span></div>`:''}
     ${c.sauna?`<div class="row"><span>${E(L('saunaCode'))}</span><span class="nw"><b>${E(c.sauna)}</b></span></div>`:''}
     <p class="muted">${E(c.portail||c.porte||c.sauna?L('keepCodes'):L('noCodes'))}</p>`;
@@ -181,6 +181,8 @@ function vAccueil(){
     {t:3, des:g1 ? 'cafe' : 'cuisine23', b:L('rGuide'), s:L('rGuideS'), ancre:'equip'}
   ];
   const lignes = (photosDuGite().length ? [{pg:'photos', b:L('photosTitle'), s:L('photosS')}] : []).concat([
+    {pg:'liste', b:L('list'), s:L('listHome')}],
+    S ? [{pg:'album', b:L('album'), s:L('albumTxt')}] : [], [
     {t:4, b:L('rServ'), s:L('rServS')},
     {t:1, b:L('rDep'), s:L('rDepS'), ancre:'depart'}
   ]).concat(S ? [{act:'shop', b:L('shopTitle'), s:L('rShopS')}] : []);
@@ -234,6 +236,7 @@ function vSejour(){
       <div class="row"><span>${E(L('address'))}</span><span>${E(C.adresse)}</span></div>
       <div class="row"><span>GPS</span><span class="nw">${E(C.gps)}</span></div>
       <a class="btn ghost route" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(C.gps.replace(/\s/g,''))}" target="_blank" rel="noopener">${ico('pin')}${E(L('route'))}</a>
+      <p class="muted" style="margin:0">${E(L('mapsTip'))}</p>
     </section>
     <section class="sec" id="arrivee">
       <div class="sec-h"><span class="num">II.</span><h2>${E(L('arrive'))}</h2></div>
@@ -340,6 +343,7 @@ function carteEquip(k){
   return has ? `<button class="eqc" data-video="${k}" aria-current="${k===video}">${inner}</button>`
              : `<div class="eqc soon">${inner}</div>`;
 }
+function reglePiscine(){ return `<div class="rules open"><div class="eyebrow">${E(L('poolRules'))}</div><ol class="muted" style="padding-left:20px;display:flex;flex-direction:column;gap:8px;margin:8px 0 0">${L('poolTxt').map(t=>`<li>${E(t)}</li>`).join('')}</ol></div>`; }
 function vGuide(){
   const ks = Object.keys(RP.videos).filter(k => RP.dansGite(k, G));
   const bien = ['sauna','piscine','feu'].filter(k => ks.includes(k));
@@ -347,10 +351,10 @@ function vGuide(){
   const src = video && (RP.videos[video][lang] || RP.videos[video].fr);
   return `${top()}
     <header class="pagehead"><div class="eyebrow">${E(L('kicker'))}</div><h1 class="title">${E(L('rGuide'))}</h1><hr class="rule"><p class="muted" style="margin:0">${E(L('guideIntro'))}</p></header>
-    ${video?`<section class="sec player" id="lecteur" style="border-top:0;padding-top:0"><div class="eyebrow">${E(RP.t.eq[video][lang])}</div>${src?`<video src="${E(src)}" controls playsinline autoplay preload="metadata"></video>`:`<p class="muted">${E(L('soon'))}</p>`}<button class="link" data-act="closeVid">${E(L('close'))}</button></section>`:''}
+    ${video?`<section class="sec player" id="lecteur" style="border-top:0;padding-top:0"><div class="eyebrow">${E(RP.t.eq[video][lang])}</div>${src?`<video src="${E(src)}" controls playsinline autoplay preload="metadata"></video>`:`<p class="muted">${E(L('soon'))}</p>`}${video==='acces'?`<p class="tip"><b>${E(L('gateTip'))}</b></p>`:''}${video==='piscine'?reglePiscine():''}<button class="link" data-act="closeVid">${E(L('close'))}</button></section>`:''}
     ${bien.length?`<section class="sec" id="bien"><div class="sec-h"><span class="num">I.</span><h2>${E(L('rBien'))}</h2></div>
       <div class="eqs">${bien.map(carteEquip).join('')}</div>
-      ${RP.dansGite('piscine', G)?`<details class="rules"><summary>${E(L('poolRules'))}</summary><ol class="muted" style="padding-left:20px;display:flex;flex-direction:column;gap:8px">${L('poolTxt').map(t=>`<li>${E(t)}</li>`).join('')}</ol></details>`:''}
+      ${RP.dansGite('piscine', G) && video!=='piscine'?reglePiscine():''}
     </section>`:''}
     <section class="sec" id="equip"><div class="sec-h"><span class="num">${bien.length?'II.':'I.'}</span><h2>${E(L('equip'))}</h2></div>
       <div class="eqs">${autres.map(carteEquip).join('')}</div></section>
