@@ -1,0 +1,650 @@
+{
+ "1": [
+  {
+   "piece": "Entrée",
+   "nom": "Entrée",
+   "slug": "entree",
+   "photos": [
+    {
+     "k": "g1-entree-01",
+     "alt": "Gîte 1 · Entrée : vue entrée",
+     "w": 4032,
+     "h": 3024
+    },
+    {
+     "k": "g1-entree-02",
+     "alt": "Gîte 1 · Entrée : vue sortie",
+     "w": 5712,
+     "h": 4284
+    },
+    {
+     "k": "g1-entree-03",
+     "alt": "Gîte 1 · Entrée : wc en bas",
+     "w": 3024,
+     "h": 4032
+    }
+   ]
+  },
+  {
+   "piece": "Salle à manger et salon",
+   "nom": "Séjour et salle à manger",
+   "slug": "salle-a-manger-et-salon",
+   "photos": [
+    {
+     "k": "g1-salle-a-manger-et-salon-01",
+     "alt": "Gîte 1 · Séjour et salle à manger : vue entrée",
+     "w": 4032,
+     "h": 3024
+    },
+    {
+     "k": "g1-salle-a-manger-et-salon-02",
+     "alt": "Gîte 1 · Séjour et salle à manger : vue table et salon",
+     "w": 5712,
+     "h": 4284
+    },
+    {
+     "k": "g1-salle-a-manger-et-salon-03",
+     "alt": "Gîte 1 · Séjour et salle à manger : vue cheminée",
+     "w": 5712,
+     "h": 4284
+    },
+    {
+     "k": "g1-salle-a-manger-et-salon-04",
+     "alt": "Gîte 1 · Séjour et salle à manger : vue TV et salle à manger",
+     "w": 5712,
+     "h": 4284
+    },
+    {
+     "k": "g1-salle-a-manger-et-salon-05",
+     "alt": "Gîte 1 · Séjour et salle à manger : vue meuble TV",
+     "w": 5712,
+     "h": 4284
+    },
+    {
+     "k": "g1-salle-a-manger-et-salon-06",
+     "alt": "Gîte 1 · Séjour et salle à manger : vue réserve bois",
+     "w": 5712,
+     "h": 4284
+    },
+    {
+     "k": "g1-salle-a-manger-et-salon-07",
+     "alt": "Gîte 1 · Séjour et salle à manger : vue sortie",
+     "w": 4032,
+     "h": 3024
+    },
+    {
+     "k": "g1-salle-a-manger-et-salon-08",
+     "alt": "Gîte 1 · Séjour et salle à manger : vue table basse",
+     "w": 5712,
+     "h": 4284
+    }
+   ]
+  },
+  {
+   "piece": "Cuisine",
+   "nom": "Cuisine",
+   "slug": "cuisine",
+   "photos": [
+    {
+     "k": "g1-cuisine-01",
+     "alt": "Gîte 1 · Cuisine : vue entrée",
+     "w": 5712,
+     "h": 4284
+    },
+    {
+     "k": "g1-cuisine-02",
+     "alt": "Gîte 1 · Cuisine : vue fours",
+     "w": 4032,
+     "h": 3024
+    },
+    {
+     "k": "g1-cuisine-03",
+     "alt": "Gîte 1 · Cuisine : vue sortie",
+     "w": 4032,
+     "h": 3024
+    }
+   ]
+  },
+  {
+   "piece": "Salle de jeux",
+   "nom": "Salle de jeux",
+   "slug": "salle-de-jeux",
+   "photos": [
+    {
+     "k": "g1-salle-de-jeux-01",
+     "alt": "Gîte 1 · Salle de jeux : panneau « La vie »",
+     "w": 5712,
+     "h": 4284
+    },
+    {
+     "k": "g1-salle-de-jeux-02",
+     "alt": "Gîte 1 · Salle de jeux : vue d'en haut",
+     "w": 5712,
+     "h": 4284
+    },
+    {
+     "k": "g1-salle-de-jeux-03",
+     "alt": "Gîte 1 · Salle de jeux : vue depuis l'escalier",
+     "w": 5712,
+     "h": 4284
+    },
+    {
+     "k": "g1-salle-de-jeux-04",
+     "alt": "Gîte 1 · Salle de jeux : vue escalier",
+     "w": 5712,
+     "h": 4284
+    },
+    {
+     "k": "g1-salle-de-jeux-05",
+     "alt": "Gîte 1 · Salle de jeux : vue kicker et flipper",
+     "w": 5712,
+     "h": 4284
+    }
+   ]
+  },
+  {
+   "piece": "Billard",
+   "nom": "Bibliothèque et billard",
+   "slug": "billard",
+   "photos": [
+    {
+     "k": "g1-billard-01",
+     "alt": "Gîte 1 · Bibliothèque et billard : bibliothèque côté droite",
+     "w": 4032,
+     "h": 3024
+    },
+    {
+     "k": "g1-billard-02",
+     "alt": "Gîte 1 · Bibliothèque et billard : bibliothèque côté gauche",
+     "w": 4032,
+     "h": 3024
+    },
+    {
+     "k": "g1-billard-03",
+     "alt": "Gîte 1 · Bibliothèque et billard : bibliothèque et billard",
+     "w": 5712,
+     "h": 4284
+    },
+    {
+     "k": "g1-billard-04",
+     "alt": "Gîte 1 · Bibliothèque et billard : vue billard",
+     "w": 3024,
+     "h": 4032
+    }
+   ]
+  },
+  {
+   "piece": "Piscine",
+   "nom": "Piscine",
+   "slug": "piscine",
+   "photos": [
+    {
+     "k": "g1-piscine-01",
+     "alt": "Gîte 1 · Piscine : vue d'ensemble",
+     "w": 5712,
+     "h": 4284
+    },
+    {
+     "k": "g1-piscine-02",
+     "alt": "Gîte 1 · Piscine : vue vers les marches",
+     "w": 3024,
+     "h": 4032
+    }
+   ]
+  },
+  {
+   "piece": "Chambre 1",
+   "nom": "Chambre 1",
+   "slug": "chambre-1",
+   "photos": [
+    {
+     "k": "g1-chambre-1-01",
+     "alt": "Gîte 1 · Chambre 1 : vue entrée",
+     "w": 5712,
+     "h": 4284
+    },
+    {
+     "k": "g1-chambre-1-02",
+     "alt": "Gîte 1 · Chambre 1 : vue sortie",
+     "w": 5712,
+     "h": 4284
+    },
+    {
+     "k": "g1-chambre-1-03",
+     "alt": "Gîte 1 · Chambre 1 : baignoire",
+     "w": 5712,
+     "h": 4284
+    },
+    {
+     "k": "g1-chambre-1-04",
+     "alt": "Gîte 1 · Chambre 1 : vue douche",
+     "w": 4284,
+     "h": 5712
+    },
+    {
+     "k": "g1-chambre-1-05",
+     "alt": "Gîte 1 · Chambre 1 : vue évier et fenêtre",
+     "w": 5712,
+     "h": 4284
+    }
+   ]
+  },
+  {
+   "piece": "Chambre 2",
+   "nom": "Chambre 2",
+   "slug": "chambre-2",
+   "photos": [
+    {
+     "k": "g1-chambre-2-01",
+     "alt": "Gîte 1 · Chambre 2 : vue entrée",
+     "w": 5712,
+     "h": 4284
+    },
+    {
+     "k": "g1-chambre-2-02",
+     "alt": "Gîte 1 · Chambre 2 : vue sortie",
+     "w": 5712,
+     "h": 4284
+    },
+    {
+     "k": "g1-chambre-2-03",
+     "alt": "Gîte 1 · Chambre 2 : douche",
+     "w": 4032,
+     "h": 3024
+    },
+    {
+     "k": "g1-chambre-2-04",
+     "alt": "Gîte 1 · Chambre 2 : mur douche",
+     "w": 5712,
+     "h": 4284
+    },
+    {
+     "k": "g1-chambre-2-05",
+     "alt": "Gîte 1 · Chambre 2 : wc",
+     "w": 5712,
+     "h": 4284
+    }
+   ]
+  },
+  {
+   "piece": "Chambre 3",
+   "nom": "Chambre 3",
+   "slug": "chambre-3",
+   "photos": [
+    {
+     "k": "g1-chambre-3-01",
+     "alt": "Gîte 1 · Chambre 3 : vue entrée",
+     "w": 4032,
+     "h": 3024
+    },
+    {
+     "k": "g1-chambre-3-02",
+     "alt": "Gîte 1 · Chambre 3 : vue sortie",
+     "w": 3024,
+     "h": 4032
+    },
+    {
+     "k": "g1-chambre-3-03",
+     "alt": "Gîte 1 · Chambre 3 : salle de bain entrée",
+     "w": 3024,
+     "h": 4032
+    },
+    {
+     "k": "g1-chambre-3-04",
+     "alt": "Gîte 1 · Chambre 3 : salle de bain sortie",
+     "w": 3024,
+     "h": 4032
+    }
+   ]
+  },
+  {
+   "piece": "Chambre 4",
+   "nom": "Chambre 4",
+   "slug": "chambre-4",
+   "photos": [
+    {
+     "k": "g1-chambre-4-01",
+     "alt": "Gîte 1 · Chambre 4 : vue entrée",
+     "w": 5712,
+     "h": 4284
+    },
+    {
+     "k": "g1-chambre-4-02",
+     "alt": "Gîte 1 · Chambre 4 : vue bureau",
+     "w": 5712,
+     "h": 4284
+    },
+    {
+     "k": "g1-chambre-4-03",
+     "alt": "Gîte 1 · Chambre 4 : vue sortie",
+     "w": 5712,
+     "h": 4284
+    },
+    {
+     "k": "g1-chambre-4-04",
+     "alt": "Gîte 1 · Chambre 4 : salle de bain entrée",
+     "w": 3024,
+     "h": 4032
+    },
+    {
+     "k": "g1-chambre-4-05",
+     "alt": "Gîte 1 · Chambre 4 : salle de bain sortie",
+     "w": 4032,
+     "h": 3024
+    }
+   ]
+  },
+  {
+   "piece": "Chambre 5",
+   "nom": "Chambre 5",
+   "slug": "chambre-5",
+   "photos": [
+    {
+     "k": "g1-chambre-5-01",
+     "alt": "Gîte 1 · Chambre 5 : vue entrée",
+     "w": 5712,
+     "h": 4284
+    },
+    {
+     "k": "g1-chambre-5-02",
+     "alt": "Gîte 1 · Chambre 5 : vue bureau",
+     "w": 5712,
+     "h": 4284
+    },
+    {
+     "k": "g1-chambre-5-03",
+     "alt": "Gîte 1 · Chambre 5 : vue sortie",
+     "w": 5712,
+     "h": 4284
+    },
+    {
+     "k": "g1-chambre-5-04",
+     "alt": "Gîte 1 · Chambre 5 : salle de bain entrée",
+     "w": 3024,
+     "h": 4032
+    },
+    {
+     "k": "g1-chambre-5-05",
+     "alt": "Gîte 1 · Chambre 5 : salle de bain sortie",
+     "w": 3024,
+     "h": 4032
+    }
+   ]
+  },
+  {
+   "piece": "Chambre 6",
+   "nom": "Chambre 6",
+   "slug": "chambre-6",
+   "photos": [
+    {
+     "k": "g1-chambre-6-01",
+     "alt": "Gîte 1 · Chambre 6 : vue entrée",
+     "w": 4032,
+     "h": 3024
+    },
+    {
+     "k": "g1-chambre-6-02",
+     "alt": "Gîte 1 · Chambre 6 : vue meuble café",
+     "w": 3024,
+     "h": 4032
+    },
+    {
+     "k": "g1-chambre-6-03",
+     "alt": "Gîte 1 · Chambre 6 : vue sortie",
+     "w": 4032,
+     "h": 3024
+    },
+    {
+     "k": "g1-chambre-6-04",
+     "alt": "Gîte 1 · Chambre 6 : salle de bain entrée",
+     "w": 5712,
+     "h": 4284
+    },
+    {
+     "k": "g1-chambre-6-05",
+     "alt": "Gîte 1 · Chambre 6 : salle de bain sortie",
+     "w": 3024,
+     "h": 4032
+    }
+   ]
+  }
+ ],
+ "2": [
+  {
+   "piece": "Salle à manger et salon",
+   "nom": "Séjour et salle à manger",
+   "slug": "salle-a-manger-et-salon",
+   "photos": [
+    {
+     "k": "g2-salle-a-manger-et-salon-01",
+     "alt": "Gîte 2 · Séjour et salle à manger : vue cheminée",
+     "w": 4032,
+     "h": 3024
+    },
+    {
+     "k": "g2-salle-a-manger-et-salon-02",
+     "alt": "Gîte 2 · Séjour et salle à manger : vue meuble TV",
+     "w": 3024,
+     "h": 4032
+    },
+    {
+     "k": "g2-salle-a-manger-et-salon-03",
+     "alt": "Gîte 2 · Séjour et salle à manger : vue table salon",
+     "w": 4284,
+     "h": 5712
+    },
+    {
+     "k": "g2-salle-a-manger-et-salon-04",
+     "alt": "Gîte 2 · Séjour et salle à manger : vue table salle à manger",
+     "w": 3024,
+     "h": 4032
+    }
+   ]
+  },
+  {
+   "piece": "Cuisine",
+   "nom": "Cuisine",
+   "slug": "cuisine",
+   "photos": [
+    {
+     "k": "g2-cuisine-01",
+     "alt": "Gîte 2 · Cuisine : vue entrée",
+     "w": 3024,
+     "h": 4032
+    },
+    {
+     "k": "g2-cuisine-02",
+     "alt": "Gîte 2 · Cuisine : vue sortie",
+     "w": 3024,
+     "h": 4032
+    },
+    {
+     "k": "g2-cuisine-03",
+     "alt": "Gîte 2 · Cuisine : vue wc",
+     "w": 3024,
+     "h": 4032
+    }
+   ]
+  },
+  {
+   "piece": "Bibliothèque",
+   "nom": "Bibliothèque",
+   "slug": "bibliotheque",
+   "photos": [
+    {
+     "k": "g2-bibliotheque-01",
+     "alt": "Gîte 2 · Bibliothèque : vue bibliothèque",
+     "w": 4032,
+     "h": 3024
+    }
+   ]
+  },
+  {
+   "piece": "Dressing",
+   "nom": "Dressing",
+   "slug": "dressing",
+   "photos": [
+    {
+     "k": "g2-dressing-01",
+     "alt": "Gîte 2 · Dressing : vue entrée",
+     "w": 3024,
+     "h": 4032
+    },
+    {
+     "k": "g2-dressing-02",
+     "alt": "Gîte 2 · Dressing : vue filet",
+     "w": 4032,
+     "h": 3024
+    }
+   ]
+  },
+  {
+   "piece": "Chambre 1",
+   "nom": "Chambre 1",
+   "slug": "chambre-1",
+   "photos": [
+    {
+     "k": "g2-chambre-1-01",
+     "alt": "Gîte 2 · Chambre 1 : vue entrée",
+     "w": 3024,
+     "h": 4032
+    },
+    {
+     "k": "g2-chambre-1-02",
+     "alt": "Gîte 2 · Chambre 1 : vue dressing",
+     "w": 4284,
+     "h": 5712
+    },
+    {
+     "k": "g2-chambre-1-03",
+     "alt": "Gîte 2 · Chambre 1 : vue sortie",
+     "w": 4032,
+     "h": 3024
+    },
+    {
+     "k": "g2-chambre-1-04",
+     "alt": "Gîte 2 · Chambre 1 : vue sortie 2",
+     "w": 4032,
+     "h": 3024
+    },
+    {
+     "k": "g2-chambre-1-05",
+     "alt": "Gîte 2 · Chambre 1 : vue salle de bain douche",
+     "w": 5712,
+     "h": 4284
+    },
+    {
+     "k": "g2-chambre-1-06",
+     "alt": "Gîte 2 · Chambre 1 : vue salle de bain entrée",
+     "w": 5712,
+     "h": 4284
+    },
+    {
+     "k": "g2-chambre-1-07",
+     "alt": "Gîte 2 · Chambre 1 : vue salle de bain sortie",
+     "w": 5712,
+     "h": 4284
+    },
+    {
+     "k": "g2-chambre-1-08",
+     "alt": "Gîte 2 · Chambre 1 : vue wc",
+     "w": 4284,
+     "h": 5712
+    }
+   ]
+  },
+  {
+   "piece": "Chambre 2",
+   "nom": "Chambre 2",
+   "slug": "chambre-2",
+   "photos": [
+    {
+     "k": "g2-chambre-2-01",
+     "alt": "Gîte 2 · Chambre 2 : vue entrée",
+     "w": 3024,
+     "h": 4032
+    },
+    {
+     "k": "g2-chambre-2-02",
+     "alt": "Gîte 2 · Chambre 2 : vue sortie",
+     "w": 3024,
+     "h": 4032
+    },
+    {
+     "k": "g2-chambre-2-03",
+     "alt": "Gîte 2 · Chambre 2 : salle de bain, vue douche",
+     "w": 5712,
+     "h": 4284
+    },
+    {
+     "k": "g2-chambre-2-04",
+     "alt": "Gîte 2 · Chambre 2 : salle de bain, vue entrée",
+     "w": 5712,
+     "h": 4284
+    }
+   ]
+  },
+  {
+   "piece": "Chambre 3",
+   "nom": "Chambre 3",
+   "slug": "chambre-3",
+   "photos": [
+    {
+     "k": "g2-chambre-3-01",
+     "alt": "Gîte 2 · Chambre 3 : vue entrée",
+     "w": 3024,
+     "h": 4032
+    },
+    {
+     "k": "g2-chambre-3-02",
+     "alt": "Gîte 2 · Chambre 3 : vue sortie",
+     "w": 4032,
+     "h": 3024
+    },
+    {
+     "k": "g2-chambre-3-03",
+     "alt": "Gîte 2 · Chambre 3 : salle de bain, vue entrée",
+     "w": 3024,
+     "h": 4032
+    },
+    {
+     "k": "g2-chambre-3-04",
+     "alt": "Gîte 2 · Chambre 3 : salle de bain, vue sortie",
+     "w": 4032,
+     "h": 3024
+    }
+   ]
+  },
+  {
+   "piece": "Chambre 4",
+   "nom": "Chambre 4",
+   "slug": "chambre-4",
+   "photos": [
+    {
+     "k": "g2-chambre-4-01",
+     "alt": "Gîte 2 · Chambre 4 : vue entrée",
+     "w": 3024,
+     "h": 4032
+    },
+    {
+     "k": "g2-chambre-4-02",
+     "alt": "Gîte 2 · Chambre 4 : vue sortie",
+     "w": 4032,
+     "h": 3024
+    },
+    {
+     "k": "g2-chambre-4-03",
+     "alt": "Gîte 2 · Chambre 4 : salle de bain, vue entrée",
+     "w": 3024,
+     "h": 4032
+    },
+    {
+     "k": "g2-chambre-4-04",
+     "alt": "Gîte 2 · Chambre 4 : salle de bain, vue sortie",
+     "w": 3024,
+     "h": 4032
+    }
+   ]
+  }
+ ]
+}

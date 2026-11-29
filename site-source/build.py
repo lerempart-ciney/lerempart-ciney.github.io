@@ -58,6 +58,13 @@ ALT = {
  'gite-2-03': "Gîte 2 : cuisine en îlot face à la grande baie sur le jardin",
 }
 
+# Photos des pièces (générées par photos_pieces.py) : légendes et pièces par gîte.
+_ph = os.path.join(HERE, 'contenu', 'photos.json')
+PH = json.load(open(_ph, encoding='utf-8')) if os.path.exists(_ph) else {}
+for _g in PH.values():
+    for _r in _g:
+        for _p in _r['photos']: ALT[_p['k']] = _p['alt']
+
 # ---------- liens et images ----------
 class Page:
     def __init__(self, path):
@@ -196,7 +203,7 @@ def build_home():
     p = Page('')
     houses = ''
     for i, g in enumerate(G):
-        pic = f'<a class="ph r-32" href="{p.rel(gite_url(g))}" tabindex="-1" aria-hidden="true">{img(p, g["hero"], "(max-width:860px) 100vw, 58vw")}</a>' if g['hero'] else todo("Photographies du gîte 3 à venir", "r-32")
+        pic = f'<a class="ph r-32" href="{p.rel(gite_url(g))}" tabindex="-1" aria-hidden="true">{img(p, g["hero"], "(max-width:860px) 100vw, 58vw")}</a>' if g['hero'] else todo("Gîte 3 · en travaux, photographies à son ouverture", "r-32")
         houses += f'''<article class="house{' rev' if i % 2 else ''} rv">
  {pic}
  <div class="txt"><span class="roman">{g['roman']}</span><span class="eyebrow">{E(g['signature'])}</span><h3 class="h3">{g['nom']}</h3><p class="muted">{E(g['intro'])}</p>
@@ -410,7 +417,7 @@ def build_gites():
     p = Page('gites/')
     blocks = ''
     for i, g in enumerate(G):
-        pic = f'<a class="ph r-45" href="{p.rel(gite_url(g))}" tabindex="-1" aria-hidden="true">{img(p, g["hero"], "(max-width:860px) 100vw, 33vw")}</a>' if g['hero'] else f'<a href="{p.rel(gite_url(g))}" tabindex="-1" aria-hidden="true">{todo("Photographies à venir", "r-45")}</a>'
+        pic = f'<a class="ph r-45" href="{p.rel(gite_url(g))}" tabindex="-1" aria-hidden="true">{img(p, g["hero"], "(max-width:860px) 100vw, 33vw")}</a>' if g['hero'] else f'<a href="{p.rel(gite_url(g))}" tabindex="-1" aria-hidden="true">{todo("En travaux · photographies à venir", "r-45")}</a>'
         blocks += f'<article class="stack rv" style="grid-column:span 4">{pic}<span class="roman num" style="font-size:2.6rem;line-height:1">{g["roman"]}</span><span class="eyebrow">{E(g["signature"])}</span><h2 class="h3">{g["nom"]}</h2><p class="muted">{E(g["intro"])}</p><a class="link" href="{p.rel(gite_url(g))}">Découvrir</a></article>'
     has = lambda g, word: any(word.lower() in x.lower() for v in g['equipements'].values() for x in v)
     yn = lambda b: 'Oui' if b else '—'
@@ -455,7 +462,7 @@ def build_gite(g):
         hero = f'<section class="ghero"><picture>{img(p, g["hero"], "100vw", eager=True)}</picture>'
     else:
         hero = f'<section class="ghero todo-hero">{dessin("ferme", "hero-drawing")}'
-    hero += f'''<div class="wrap"><nav class="crumbs" aria-label="Fil d'Ariane"><a href="{p.rel('')}">Accueil</a> · <a href="{p.rel('gites/')}">Nos gîtes</a> · {g['nom']}</nav><span class="eyebrow" style="color:rgba(255,255,255,.88)">{E(g['signature'])}</span><h1 class="display">{g['nom']}</h1>{'' if g['hero'] else '<p style="max-width:30em;color:rgba(247,244,238,.8)">Le reportage photographique de ce gîte est en préparation. Les deux images de la galerie montrent le domaine, pas l’intérieur du gîte 3.</p>'}</div></section>'''
+    hero += f'''<div class="wrap"><nav class="crumbs" aria-label="Fil d'Ariane"><a href="{p.rel('')}">Accueil</a> · <a href="{p.rel('gites/')}">Nos gîtes</a> · {g['nom']}</nav><span class="eyebrow" style="color:rgba(255,255,255,.88)">{E(g['signature'])}</span><h1 class="display">{g['nom']}</h1>{'' if g['hero'] else '<p style="max-width:30em;color:rgba(247,244,238,.8)">Le gîte 3 est en travaux. Ses photographies arriveront à son ouverture. Les deux images de la galerie montrent le domaine, pas l’intérieur du gîte 3.</p>'}</div></section>'''
     # galerie
     gal = ''
     cols = 0
@@ -465,11 +472,41 @@ def build_gite(g):
         cols += 4 if cls == 'g-w' else 2
         big = 2000 if w >= 2000 else (1280 if w >= 1280 else 640)
         gal += f'<button type="button" class="{cls}" data-full="{p.rel(f"assets/img/{k}-{big}.webp")}" aria-label="Agrandir : {E(ALT.get(k, ""))}">{img(p, k, "(max-width:700px) 50vw, 33vw")}</button>'
+    rooms = PH.get(g['id'], [])
+    pool = [r['photos'][0]['k'] for r in rooms if r['photos'] and r['photos'][0]['k'] not in g['galerie']]
+    def bouton(k):
+        w, h = IMG[k]
+        cls = 'g-w' if w > h else 'g-t'
+        big = 2000 if w >= 2000 else (1280 if w >= 1280 else 640)
+        return cls, f'<button type="button" class="{cls}" data-full="{p.rel(f"assets/img/{k}-{big}.webp")}" aria-label="Agrandir : {E(ALT.get(k, ""))}">{img(p, k, "(max-width:700px) 50vw, 33vw")}</button>'
+    while pool and (cols % 6 or cols < 18):
+        k = pool.pop(0)
+        cls, b = bouton(k)
+        if cols % 6 == 4 and cls == 'g-w':
+            alt = next((x for x in pool if IMG[x][0] <= IMG[x][1]), None)
+            if alt: pool.remove(alt); pool.insert(0, k); k = alt; cls, b = bouton(k)
+        gal += b; cols += 4 if cls == 'g-w' else 2
     labels = ['Chambres · photographie à venir', 'Salles de bain · photographie à venir', 'Séjour · photographie à venir', 'Cuisine · photographie à venir', 'Façade · photographie à venir', 'Vidéo · à venir']
     i = 0
     while cols % 6 or cols < 12:
         gal += todo(labels[i % len(labels)], '')
         cols += 2; i += 1
+    # pièce par pièce
+    pieces = ''
+    if rooms:
+        nav = ''.join(f'<a class="chip" href="#piece-{r["slug"]}">{E(r["nom"])}</a>' for r in rooms)
+        blocs = ''
+        for r in rooms:
+            vign = ''.join(f'<button type="button" data-full="{p.rel(f"assets/img/{x["k"]}-2000.webp")}" aria-label="Agrandir : {E(x["alt"])}">{img(p, x["k"], "(max-width:700px) 50vw, 25vw")}</button>' for x in r['photos'])
+            n = len(r['photos'])
+            blocs += f'<section class="piece rv" id="piece-{r["slug"]}"><div class="piece-h"><h3>{E(r["nom"])}</h3><span class="small muted">{n} photo{"s" if n > 1 else ""}</span></div><div class="pieces">{vign}</div></section>'
+        pieces = f'''<section class="sec tight" aria-labelledby="pieces-t">
+ <div class="wrap stack-l">
+  <div class="split rv"><div class="c-1-6 stack"><span class="eyebrow" id="pieces-t">Visite</span><h2 class="h3">Pièce par pièce</h2></div><p class="c-8-5 muted small" style="align-self:end">Chaque chambre avec sa salle de bain, puis les pièces à vivre. Touchez une photo pour l'agrandir.</p></div>
+  <nav class="chips rv" aria-label="Pièces du {g['nom'].lower()}">{nav}</nav>
+  {blocs}
+ </div>
+</section>'''
     # équipements
     amen = ''
     for key, label, ico in CATS_EQ:
@@ -499,10 +536,11 @@ def build_gite(g):
 </section>
 <section class="sec tight" aria-labelledby="galerie-t">
  <div class="wrap stack-l">
-  <div class="split rv"><div class="c-1-6 stack"><span class="eyebrow" id="galerie-t">Galerie</span><h2 class="h3">En images</h2></div><p class="c-8-5 muted small" style="align-self:end">{'Photographies du gîte et du domaine. Les reportages professionnels et les vidéos arriveront ici.' if g['hero'] else 'La cour et la façade du domaine. Le reportage du gîte 3 est prévu : en attendant, ces cadres restent vides plutôt que de montrer une autre maison.'}</p></div>
+  <div class="split rv"><div class="c-1-6 stack"><span class="eyebrow" id="galerie-t">Galerie</span><h2 class="h3">En images</h2></div><p class="c-8-5 muted small" style="align-self:end">{'Photographies du gîte et du domaine. Les reportages professionnels et les vidéos arriveront ici.' if g['hero'] else 'La cour et la façade du domaine. Le gîte 3 est en travaux : en attendant ses photographies, ces cadres restent vides plutôt que de montrer une autre maison.'}</p></div>
   <div class="gallery">{gal}</div>
  </div>
 </section>
+{pieces}
 <section class="sec">
  <div class="wrap stack-l">
   <div class="split rv"><div class="c-1-6 stack"><span class="eyebrow">Équipements</span><h2 class="h3">Ce que vous trouverez</h2></div><p class="c-8-5 muted small" style="align-self:end">Seuls les équipements présents dans le {g['nom'].lower()} sont indiqués.</p></div>

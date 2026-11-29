@@ -185,6 +185,12 @@ RP.t = {
  sos3:{fr:'Pharmacie de garde',en:'Pharmacy on duty',nl:'Apotheek van wacht',de:'Notdienst-Apotheke',es:'Farmacia de guardia'},
  bike:{fr:'Un souci de vélo électrique ?',en:'E-bike trouble?',nl:'Problemen met een e-bike?',de:'Probleme mit dem E-Bike?',es:'¿Problemas con la bici eléctrica?'},
  saunaCode:{fr:'Code du sauna',en:'Sauna code',nl:'Code van de sauna',de:'Sauna-Code',es:'Código de la sauna'},
+ /* Photos des pièces du gîte (fichiers dans site/assets/img, liste dans photos-gites.js) */
+ photosTitle:{fr:'Votre gîte en images',en:'Your gîte in pictures',nl:'Uw gîte in beeld',de:'Ihr Gîte in Bildern',es:'Su gîte en imágenes'},
+ photosS:{fr:'Chaque pièce, chaque chambre et sa salle de bain',en:'Every room, each bedroom with its bathroom',nl:'Elke ruimte, elke slaapkamer met badkamer',de:'Jeder Raum, jedes Schlafzimmer mit Bad',es:'Cada estancia, cada dormitorio con su baño'},
+ photosHint:{fr:'Touchez une photo pour l\'agrandir.',en:'Tap a photo to enlarge it.',nl:'Tik op een foto om ze te vergroten.',de:'Tippen Sie auf ein Foto, um es zu vergrößern.',es:'Toque una foto para ampliarla.'},
+ photosClose:{fr:'Fermer',en:'Close',nl:'Sluiten',de:'Schließen',es:'Cerrar'},
+ photosNb:{fr:['photo','photos'],en:['photo','photos'],nl:['foto','foto\'s'],de:['Foto','Fotos'],es:['foto','fotos']},
  /* Boutique déco (seulement la déco du gîte du séjour) */
  shopTitle:{fr:'La boutique déco',en:'The decor shop',nl:'De decoratiewinkel',de:'Die Deko-Boutique',es:'La tienda de decoración'},
  shopTeaser:{fr:'Les objets de déco de votre gîte sont à vendre. Un coup de cœur ? Il peut repartir avec vous.',en:'The decor pieces in your house are for sale. Fallen for one? It can go home with you.',nl:'De decoratiestukken in jullie gîte zijn te koop. Verliefd op een stuk? Het kan met jullie mee naar huis.',de:'Die Deko-Stücke in Ihrem Gîte sind zu verkaufen. Haben Sie sich verliebt? Es kann mit Ihnen nach Hause reisen.',es:'Las piezas de decoración de vuestra casa están a la venta. ¿Os habéis enamorado de alguna? Puede volver a casa con vosotros.'},
@@ -481,3 +487,15 @@ RP.meteoTxt = {
 /* Code MET Norway (ex. 'lightrainshowers_day') → type d'affichage. */
 RP.meteoType = s => /thunder/.test(s) ? 'orage' : /snow|sleet/.test(s) ? 'neige' : /rain/.test(s) ? 'pluie'
   : /fog/.test(s) ? 'brouillard' : /(clearsky|fair)_night/.test(s) ? 'nuitclaire' : /clearsky|fair/.test(s) ? 'clair' : 'nuage';
+/* Noms des pièces (photos des gîtes), en 5 langues. */
+RP.piecesT = {
+ "Entrée":{fr:"Entrée",en:"Entrance hall",nl:"Inkomhal",de:"Eingangshalle",es:"Entrada"},
+ "Salle à manger et salon":{fr:"Séjour et salle à manger",en:"Living and dining room",nl:"Woon- en eetkamer",de:"Wohn- und Esszimmer",es:"Sal\u00f3n y comedor"},
+ "Cuisine":{fr:"Cuisine",en:"Kitchen",nl:"Keuken",de:"Küche",es:"Cocina"},
+ "Salle de jeux":{fr:"Salle de jeux",en:"Games room",nl:"Speelzaal",de:"Spielzimmer",es:"Sala de juegos"},
+ "Billard":{fr:"Bibliothèque et billard",en:"Library and billiards",nl:"Bibliotheek en biljart",de:"Bibliothek und Billard",es:"Biblioteca y billar"},
+ "Piscine":{fr:"Piscine intérieure",en:"Indoor pool",nl:"Binnenzwembad",de:"Hallenbad",es:"Piscina cubierta"},
+ "Bibliothèque":{fr:"Bibliothèque",en:"Library",nl:"Bibliotheek",de:"Bibliothek",es:"Biblioteca"},
+ "Dressing":{fr:"Dressing",en:"Dressing room",nl:"Dressing",de:"Ankleidezimmer",es:"Vestidor"},
+ chambre:{fr:'Chambre',en:'Bedroom',nl:'Slaapkamer',de:'Schlafzimmer',es:'Dormitorio'}
+};

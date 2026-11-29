@@ -279,3 +279,21 @@ body.lux :focus-visible{outline:1px solid var(--champ);outline-offset:3px}
 .lux .btn.route,.lux .btn.wait{display:flex;align-items:center;justify-content:center;gap:12px;text-decoration:none;margin-top:6px}
 .lux .btn.route svg,.lux .btn.wait svg{width:16px;height:16px;flex:none}
 .lux .btn.wait[disabled]{opacity:1;background:transparent;color:var(--muted);border:1px solid var(--line);cursor:default}
+
+/* Votre gîte en images : pièces, grille de photos, agrandissement */
+.lux .pg-gite{font-size:1.35rem;margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.lux .piece-app{display:block}
+.lux .piece-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:6px 0 8px}
+.lux .piece-h h3{font-size:1.2rem;margin:0}
+.lux .piece-h small{color:var(--muted);font-size:.8rem;white-space:nowrap}
+.lux .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.lux .pgrid button{display:block;padding:0;border:0;background:var(--stone);cursor:zoom-in;overflow:hidden;border-radius:2px}
+.lux .pgrid img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.zoom{position:fixed;inset:0;z-index:1000;background:rgba(10,10,10,.96);display:flex;align-items:center;justify-content:center}
+.zoom img{max-width:100%;max-height:100%;object-fit:contain}
+.zoom button{position:absolute;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.45);color:#fff;font:inherit;cursor:pointer}
+.zclose{top:calc(env(safe-area-inset-top) + 12px);right:12px;padding:8px 14px;border-radius:20px;font-size:.9rem}
+.zprev,.znext{top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;font-size:1.6rem;line-height:1}
+.zprev{left:10px}.znext{right:10px}
+.zcount{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 14px);left:0;right:0;text-align:center;color:#fff;font-size:.85rem;opacity:.8}
+body:has(.zoom) .tabs,body:has(.zoom) .top{visibility:hidden}

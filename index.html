@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@300;350;400;500&family=Young+Serif&family=Figtree:wght@400;600&display=swap">
 <link rel="stylesheet" href="assets/style.css?v=20261128a">
-<link rel="stylesheet" href="assets/luxe.css?v=20261128b">
+<link rel="stylesheet" href="assets/luxe.css?v=20261129a">
 </head>
 <body class="lux">
 <div class="splash" aria-hidden="true"><div><span class="mono">R</span><b>Le Rempart</b></div></div>
@@ -21,7 +21,8 @@
   <nav class="tabs" id="tabs" hidden><div class="tabs-in" role="tablist" id="tabsIn"></div></nav>
 </div>
 <script src="assets/qrcode.js?v=20261128a"></script>
-<script src="assets/data.js?v=20261128a"></script>
+<script src="assets/data.js?v=20261129a"></script>
+<script src="assets/photos-gites.js?v=20261129a"></script>
 <script src="assets/messages.js?v=20261128a"></script>
 <script src="assets/luxe.js?v=20261128b"></script>
 <script src="assets/dessins.js?v=20261128c"></script>
@@ -179,10 +180,10 @@ function vAccueil(){
     {t:3, des:g1 ? 'sauna' : 'feu', b:L('rBien'), s:L(g1 ? 'rBienS1' : 'rBienS'), ancre:'bien'},
     {t:3, des:g1 ? 'cafe' : 'cuisine23', b:L('rGuide'), s:L('rGuideS'), ancre:'equip'}
   ];
-  const lignes = [
+  const lignes = (photosDuGite().length ? [{pg:'photos', b:L('photosTitle'), s:L('photosS')}] : []).concat([
     {t:4, b:L('rServ'), s:L('rServS')},
     {t:1, b:L('rDep'), s:L('rDepS'), ancre:'depart'}
-  ].concat(S ? [{act:'shop', b:L('shopTitle'), s:L('rShopS')}] : []);
+  ]).concat(S ? [{act:'shop', b:L('shopTitle'), s:L('rShopS')}] : []);
   const annonce = S && etat && !etat.debloque && !tropTot();
   return `${top(true)}
     <header class="hero">
@@ -210,7 +211,7 @@ function vAccueil(){
       <div class="tiles">${tuiles.map((x, i) => `<button class="tile" data-tab="${x.t}" ${x.ancre ? `data-ancre="${x.ancre}"` : ''}>
         <span class="ph${x.des ? ' ill' : ''}">${x.des ? RP.dessin(x.des) : `<img src="${x.img}" alt="" loading="lazy">`}</span>
         <span class="num">${ROMAIN[i]}.</span><b>${E(x.b)}</b><span class="s">${E(x.s)}</span></button>`).join('')}</div>
-      <div class="idx">${lignes.map((x, i) => `<button ${x.act ? `data-act="${x.act}"` : `data-tab="${x.t}"`} ${x.ancre ? `data-ancre="${x.ancre}"` : ''}>
+      <div class="idx">${lignes.map((x, i) => `<button ${x.pg ? `data-page="${x.pg}"` : x.act ? `data-act="${x.act}"` : `data-tab="${x.t}"`} ${x.ancre ? `data-ancre="${x.ancre}"` : ''}>
         <span class="num">${ROMAIN[i + tuiles.length]}.</span><span><b>${E(x.b)}</b><small>${E(x.s)}</small></span><span class="arrow">→</span></button>`).join('')}</div>
     </section>
     ${pied()}`;
@@ -718,7 +719,27 @@ async function envoyerCasse(f){
   } catch (e) { c.err = L(e.status === 409 ? 'brkEarly' : 'brkErr'); }
   c.envoi = false; render(true);
 }
-const PAGES = {boutique: vBoutique, casse: vCasse, liste: vCourses, album: vAlbum};
+/* ---------- Photos des pièces : le gîte du séjour (ou les gîtes 1 et 2 sans gîte choisi) ---------- */
+let zoom = null;
+const photosDuGite = () => { const P = RP.photosGites || {}; return G ? (P[G] ? [[G, P[G]]] : []) : Object.keys(P).sort().map(g => [g, P[g]]); };
+const nomPiece = p => { const m = /^Chambre (\d+)$/.exec(p); return m ? RP.piecesT.chambre[lang] + ' ' + m[1] : (RP.piecesT[p] ? RP.piecesT[p][lang] : p); };
+const IMGP = 'site/assets/img/';
+function vPhotos(){
+  const gites = photosDuGite();
+  return `${top()}${retour()}
+    <div><h1 style="font-size:1.6rem">${E(L('photosTitle'))}</h1><p class="muted">${E(L('photosS'))}. ${E(L('photosHint'))}</p></div>
+    ${gites.map(([g, pieces]) => `${gites.length > 1 ? `<h2 class="pg-gite">Gîte ${E(g)}</h2>` : ''}
+      ${pieces.map(r => `<section class="piece-app"><div class="piece-h"><h3>${E(nomPiece(r.p))}</h3><small>${r.f.length} ${E(L('photosNb')[r.f.length > 1 ? 1 : 0])}</small></div>
+        <div class="pgrid">${r.f.map(([k]) => `<button data-zoom="${E(k)}" aria-label="${E(nomPiece(r.p))}"><img src="${IMGP}${E(k)}-640.webp" srcset="${IMGP}${E(k)}-640.webp 640w, ${IMGP}${E(k)}-1280.webp 1280w" sizes="(max-width:600px) 50vw, 300px" alt="${E(nomPiece(r.p))}" loading="lazy" decoding="async"></button>`).join('')}</div></section>`).join('')}`).join('')}
+    ${zoom ? `<div class="zoom" role="dialog" aria-label="${E(L('photosTitle'))}"><img src="${IMGP}${E(zoom)}-2000.webp" alt=""><button class="zclose" data-act="unzoom">${E(L('photosClose'))}</button>${navZoom()}</div>` : ''}`;
+}
+addEventListener('keydown', e => { if (!zoom) return; const l = listeZoom(), i = l.indexOf(zoom), y = scrollY;
+  if (e.key === 'Escape') zoom = null; else if (e.key === 'ArrowRight') zoom = l[(i + 1) % l.length]; else if (e.key === 'ArrowLeft') zoom = l[(i - 1 + l.length) % l.length]; else return;
+  render(); scrollTo(0, y); });
+function listeZoom(){ return photosDuGite().flatMap(([g, ps]) => ps.flatMap(r => r.f.map(x => x[0]))); }
+function navZoom(){ const l = listeZoom(), i = l.indexOf(zoom); return `<button class="zprev" data-zoom="${E(l[(i - 1 + l.length) % l.length])}" aria-label="←">‹</button><button class="znext" data-zoom="${E(l[(i + 1) % l.length])}" aria-label="→">›</button><span class="zcount">${i + 1} / ${l.length}</span>`; }
+
+const PAGES = {boutique: vBoutique, casse: vCasse, liste: vCourses, album: vAlbum, photos: vPhotos};
 
 /* Onglets : 0 Accueil, 1 Séjour, 2 Découvrir, 3 Guide, 4 Services. La liste et l'album sont des pages du Séjour. */
 const VUES = [vAccueil, vSejour, vDecouvrir, vGuide, vServices];
@@ -781,12 +802,14 @@ function majArrivee(){
 document.addEventListener('click', e => {
   if (S && e.target.closest('#arrGo')) { annoncerArrivee((document.getElementById('arrT') || {}).value || ''); }
   if (e.target.closest('#vAcc')) { toucherAccueil(); return; }
-  const b = e.target.closest('[data-lang],[data-tab],[data-page],[data-cat],[data-act],[data-video],[data-del],[data-brk]'); if (!b) return;
+  const b = e.target.closest('[data-lang],[data-tab],[data-page],[data-cat],[data-act],[data-video],[data-del],[data-brk],[data-zoom]'); if (!b) return;
+  if (b.dataset.zoom){ const y = scrollY; zoom = b.dataset.zoom; render(); scrollTo(0, y); return; }
+  if (b.dataset.act === 'unzoom'){ const y = scrollY; zoom = null; render(); scrollTo(0, y); return; }
   if (b.dataset.brk){ casse = casseVide(); casse.objet = b.dataset.brk; page = 'casse'; render(); return; }
   if (b.dataset.act === 'shop'){ page = 'boutique'; render(); if (!shop) chargerBoutique(); return; }
   if (b.dataset.act === 'casse'){ casse = casseVide(); page = 'casse'; render(); if (!shop) chargerBoutique(); return; }
   if (b.dataset.act === 'casseAgain'){ casse = casseVide(); render(); return; }
-  if (b.dataset.act === 'back'){ const p0 = page; page = null; if (p0 === 'liste' || p0 === 'album') ancre = null; render(); return; }
+  if (b.dataset.act === 'back'){ const p0 = page; page = null; zoom = null; if (p0 === 'liste' || p0 === 'album') ancre = null; render(); return; }
   if (b.dataset.page){ page = b.dataset.page; render(); if (page === 'liste') chargerListe(); if (page === 'album' && (!etat || etat.debloque)) chargerAlbum(); return; }
   if (b.dataset.act === 'closeVid'){ video = null; render(true); return; }
   if (b.dataset.del){

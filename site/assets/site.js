@@ -45,7 +45,7 @@
   /* Galerie plein écran */
   var lb = d.getElementById('lightbox');
   if (lb) {
-    var items = Array.prototype.slice.call(d.querySelectorAll('.gallery [data-full]')), cur = 0, img = lb.querySelector('img'), cnt = lb.querySelector('.lb-count'), back = null;
+    var items = Array.prototype.slice.call(d.querySelectorAll('.gallery [data-full], .pieces [data-full]')), cur = 0, img = lb.querySelector('img'), cnt = lb.querySelector('.lb-count'), back = null;
     function show(i) {
       cur = (i + items.length) % items.length;
       var b = items[cur];
