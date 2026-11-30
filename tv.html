@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Le Rempart · Écran TV</title>
+<title>Les Remparts · Écran TV</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap">
@@ -80,7 +80,7 @@ h1,h2{font-family:var(--f-display);font-weight:400;margin:0}
 <body>
 <div class="tvs" id="tv"></div>
 <script src="assets/qrcode.js?v=20261128a"></script>
-<script src="assets/data.js?v=20261130a"></script>
+<script src="assets/data.js?v=20261130c"></script>
 <script>
 /* Paramètres : tv.html?l=fr (une langue) ou tv.html (les 5 langues à tour de rôle, 45 s chacune). */
 (function(){
@@ -104,7 +104,7 @@ function render(){
   const typ = meteo ? meteo.type : null;
   document.documentElement.lang = lang;
   document.getElementById('tv').innerHTML = `
-    <div class="top"><div><div class="eyebrow">Le Rempart · ${G ? 'Gîte ' + G : 'Ciney'}</div><h1>${E(L('welcome'))}</h1></div>
+    <div class="top"><div><div class="eyebrow">Les Remparts · ${G ? 'Gîte ' + G : 'Ciney'}</div><h1>${E(L('welcome'))}</h1></div>
       <div class="right">${meteo?`<div class="wxh"><div class="deg">${meteo.temp}°</div><div class="txt">${E(RP.meteoTxt[typ][lang])} · ${meteo.min}° / ${meteo.max}°${meteo.mm?' · ☂ '+meteo.mm+' mm':''}</div><div class="small">${E(RP.meteoSource)}</div></div>`:''}
       <div class="clock"><div class="t">${E(fmt(d,{hour:'2-digit',minute:'2-digit'}))}</div><div class="d">${E(fmt(d,{weekday:'long',day:'numeric',month:'long'}))}</div></div></div></div>
     <div class="ideas"><h2>${E(L('three'))}</h2>

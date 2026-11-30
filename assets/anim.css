@@ -1,4 +1,4 @@
-/* Le Rempart · mouvements et finitions « palace » de l'appli voyageurs (index.html seulement).
+/* Les Remparts · mouvements et finitions « palace » de l'appli voyageurs (index.html seulement).
    Inspiration : hôtels de luxe éditoriaux (apparitions lentes au défilement, images dévoilées, filets qui se tracent).
    Rien n'est déplacé : ce fichier change seulement l'apparence et les animations. */
 body.lux{--lent:cubic-bezier(.16,1,.3,1)} /* même courbe que le site officiel (--ease-lux) */

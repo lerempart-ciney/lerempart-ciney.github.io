@@ -1,4 +1,4 @@
-/* Le Rempart · textes de la nouvelle présentation de l'appli voyageurs (5 langues).
+/* Les Remparts · textes de la nouvelle présentation de l'appli voyageurs (5 langues).
    Chargé seulement par index.html, après data.js et messages.js. */
 Object.assign(RP.t, {
   nav2:{fr:['Accueil','Séjour','Découvrir','Guide','Services'],en:['Home','Stay','Discover','Guide','Services'],nl:['Welkom','Verblijf','Ontdekken','Gids','Service'],de:['Start','Aufenthalt','Entdecken','Ratgeber','Service'],es:['Inicio','Estancia','Descubrir','Guía','Servicios']},
@@ -43,12 +43,12 @@ Object.assign(RP.t, {
   assist:{fr:'Assistance',en:'Assistance',nl:'Hulp',de:'Hilfe',es:'Asistencia'},
   practical:{fr:'Informations pratiques',en:'Practical information',nl:'Praktische info',de:'Praktische Informationen',es:'Información práctica'},
   emerg:{fr:'Urgences',en:'Emergencies',nl:'Noodgevallen',de:'Notfälle',es:'Urgencias'},
-  depThanks:{fr:'Merci d’avoir choisi Le Rempart. Ce fut un plaisir de vous accueillir.',en:'Thank you for choosing Le Rempart. It was a pleasure to have you.',nl:'Bedankt om voor Le Rempart te kiezen. Het was een plezier om jullie te ontvangen.',de:'Vielen Dank, dass Sie sich für Le Rempart entschieden haben. Es war uns eine Freude.',es:'Gracias por elegir Le Rempart. Ha sido un placer recibiros.'},
+  depThanks:{fr:'Merci d’avoir choisi Les Remparts. Ce fut un plaisir de vous accueillir.',en:'Thank you for choosing Les Remparts. It was a pleasure to have you.',nl:'Bedankt om voor Les Remparts te kiezen. Het was een plezier om jullie te ontvangen.',de:'Vielen Dank, dass Sie sich für Les Remparts entschieden haben. Es war uns eine Freude.',es:'Gracias por elegir Les Remparts. Ha sido un placer recibiros.'},
   depCheck:{fr:'Avant de partir',en:'Before you leave',nl:'Voor jullie vertrekken',de:'Vor der Abreise',es:'Antes de salir'},
   depHint:{fr:'Touchez une ligne pour la cocher. Rien n’est envoyé.',en:'Tap a line to tick it. Nothing is sent.',nl:'Tik op een regel om hem aan te vinken. Er wordt niets verstuurd.',de:'Tippen Sie auf eine Zeile, um sie abzuhaken. Es wird nichts gesendet.',es:'Tocad una línea para marcarla. No se envía nada.'},
   depFeedback:{fr:'Dire à Sam ce que vous avez aimé',en:'Tell Sam what you enjoyed',nl:'Vertel Sam wat jullie leuk vonden',de:'Sam sagen, was Ihnen gefallen hat',es:'Contar a Sam lo que os ha gustado'},
   depMsg:{fr:'Bonjour Sam, un petit mot sur notre séjour : ',en:'Hello Sam, a few words about our stay: ',nl:'Hallo Sam, een woordje over ons verblijf: ',de:'Hallo Sam, ein paar Worte zu unserem Aufenthalt: ',es:'Hola Sam, unas palabras sobre nuestra estancia: '},
-  alt:{fr:'Le Rempart, ses façades en pierre et sa porte voûtée',en:'Le Rempart, with its stone façades and arched door',nl:'Le Rempart, met stenen gevels en gewelfde deur',de:'Le Rempart mit Steinfassaden und gewölbter Tür',es:'Le Rempart, con sus fachadas de piedra y su puerta abovedada'},
+  alt:{fr:'Les Remparts, ses façades en pierre et sa porte voûtée',en:'Les Remparts, with its stone façades and arched door',nl:'Les Remparts, met stenen gevels en gewelfde deur',de:'Les Remparts mit Steinfassaden und gewölbter Tür',es:'Les Remparts, con sus fachadas de piedra y su puerta abovedada'},
   min2:{fr:'min',en:'min',nl:'min',de:'Min.',es:'min'}
 });
 

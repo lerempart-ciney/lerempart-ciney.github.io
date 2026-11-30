@@ -1,7 +1,8 @@
-// Le Rempart · Edge Function unique pour le site voyageurs.
+// Les Remparts · Edge Function unique pour le site voyageurs et le site officiel.
 // Les visiteurs n'ont aucun accès direct à la base : tout passe par ici.
 // Routes (paramètre ?a=) : meteo, purge,
-//   hôte (code HOTE_PIN) : hote_test, sejour, sejours, sejour_maj, wifi_regler,
+//   livre d'or (public) : avis (lecture), avis_ajout (dépôt d'un avis, filtres anti-spam),
+//   hôte (code HOTE_PIN) : hote_test, sejour, sejours, sejour_maj, wifi_regler, avis_hote (liste), avis_maj (afficher/masquer),
 //   voyageur (jeton s) : etat, langue, arrivee, liste, album, album_titre, album_legende, album_suppr,
 //                        boutique (déco à vendre du gîte du séjour), casse (signalement → inventaire).
 // Le Wi-Fi, les codes d'accès (portail, porte, sauna) et l'album ne sont donnés qu'après l'annonce de l'arrivée.
@@ -22,7 +23,7 @@ const erreur = (m: string, s = 400) => json({ erreur: m }, s);
 
 // Coordonnées de Ciney (centre), arrondies : la météo est celle de la commune.
 const LAT = 50.29, LON = 5.1;
-const UA = "le-rempart-guide/1.0 https://lerempart-ciney.github.io/";
+const UA = "les-remparts-guide/1.0 https://lerempart-ciney.github.io/";
 const MAX_ARTICLES = 200, MAX_PHOTOS = 300, MAX_CASSES = 20;
 
 // Numéro du gîte (site voyageurs) → identifiant du gîte dans l'appli inventaire (table inv_docs).
@@ -178,8 +179,40 @@ Deno.serve(async (req) => {
       return json(await purge());
     }
 
+    // ---------- Livre d'or (site officiel, public) ----------
+    if (a === "avis" && req.method === "GET") {
+      const { data } = await db.from("v_avis").select("id, cree_le, nom, gite, note, texte, langue")
+        .eq("publie", true).order("cree_le", { ascending: false }).limit(200);
+      const l = data ?? [];
+      const moyenne = l.length ? Math.round((l.reduce((t, x) => t + x.note, 0) / l.length) * 10) / 10 : null;
+      return json({ avis: l, total: l.length, moyenne });
+    }
+    if (a === "avis_ajout" && req.method === "POST") {
+      const b = await req.json().catch(() => ({}));
+      // Pièges à robots : champ caché rempli, ou formulaire envoyé en moins de 4 secondes.
+      if (String(b.site ?? "") !== "" || !(+b.duree >= 4000)) return json({ ok: true, publie: false });
+      const nom = String(b.nom ?? "").replace(/\s+/g, " ").trim().slice(0, 40);
+      const texte = String(b.texte ?? "").replace(/[ \t]+/g, " ").trim().slice(0, 1000);
+      const note = Math.round(+b.note);
+      const gite = ["1", "2", "3", "domaine"].includes(String(b.gite)) ? String(b.gite) : null;
+      const langue = LANGUES[b.langue] ? b.langue : null;
+      if (nom.length < 2) return erreur("Indiquez votre prénom ou votre nom.");
+      if (!(note >= 1 && note <= 5)) return erreur("Choisissez une note de 1 à 5 étoiles.");
+      if (texte.length < 10) return erreur("Votre avis est trop court.");
+      if (/https?:|www\.|\.(com|net|ru|xyz|top)\b|<[a-z]/i.test(nom + " " + texte)) return erreur("Les liens ne sont pas acceptés dans le livre d'or.");
+      // Limite globale contre les envois en masse : 10 avis par heure, tous visiteurs confondus.
+      const { count } = await db.from("v_avis").select("id", { count: "exact", head: true })
+        .gte("cree_le", new Date(Date.now() - 3600 * 1000).toISOString());
+      if ((count ?? 0) >= 10) return erreur("Beaucoup d'avis en ce moment : réessayez dans une heure.", 429);
+      // Modération : si v_config « avis_moderation » vaut « 1 », l'avis attend la validation de Sam (page hôte).
+      const publie = (await config("avis_moderation")) !== "1";
+      const { error } = await db.from("v_avis").insert({ nom, texte, note, gite, langue, publie });
+      if (error) return erreur(error.message, 500);
+      return json({ ok: true, publie });
+    }
+
     // ---------- Routes de l'hôte (code HOTE_PIN) ----------
-    if (["hote_test", "sejour", "sejours", "sejour_maj", "wifi_regler"].includes(a ?? "") && req.method === "POST") {
+    if (["hote_test", "sejour", "sejours", "sejour_maj", "wifi_regler", "avis_hote", "avis_maj"].includes(a ?? "") && req.method === "POST") {
       if (!Deno.env.get("HOTE_PIN")) return erreur("Le code hôte n'est pas encore réglé dans Supabase.", 503);
       const bloque = await pinBloque();
       if (bloque) return erreur(`Trop de codes faux. Réessaie dans ${bloque} min.`, 429);
@@ -234,6 +267,21 @@ Deno.serve(async (req) => {
         if (b.debloquer === false) { maj.arrivee_annoncee = null; maj.acces_retire = true; }
         const { error } = await db.from("v_sejours").update(maj).eq("token", String(b.token ?? ""));
         if (error) return erreur(error.message, 500);
+        return json({ ok: true });
+      }
+
+      // Livre d'or : Sam voit tous les avis (même masqués) et peut les afficher ou les masquer. Rien n'est effacé.
+      if (a === "avis_hote") {
+        const { data } = await db.from("v_avis").select("id, cree_le, nom, gite, note, texte, publie")
+          .order("cree_le", { ascending: false }).limit(300);
+        return json({ avis: data ?? [], moderation: (await config("avis_moderation")) === "1" });
+      }
+      if (a === "avis_maj") {
+        if ("moderation" in b) await db.from("v_config").upsert({ cle: "avis_moderation", valeur: b.moderation ? "1" : "0" });
+        if (b.id != null) {
+          const { error } = await db.from("v_avis").update({ publie: !!b.publie }).eq("id", +b.id);
+          if (error) return erreur(error.message, 500);
+        }
         return json({ ok: true });
       }
 

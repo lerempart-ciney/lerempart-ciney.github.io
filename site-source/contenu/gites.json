@@ -36,6 +36,7 @@
     "Four et four vapeur",
     "Micro-ondes combiné",
     "Machine à café à grains",
+    "Petit électroménager : grille-pain, bouilloire électrique, appareils à fondue et à raclette, batteur, presse-fruits",
     "Table pour 12 convives"
    ],
    "bien_etre": [
@@ -53,7 +54,10 @@
     "Feu de bois",
     "Wi-Fi",
     "Lave-linge et sèche-linge",
-    "Parking et borne de recharge"
+    "Parking · 2 bornes de recharge sur le domaine"
+   ],
+   "exterieur": [
+    "Cour intérieure centrale, au milieu du domaine, réservée aux hôtes du gîte 1"
    ]
   }
  },
@@ -89,6 +93,7 @@
    "cuisine": [
     "Cuisine équipée",
     "Four et micro-ondes combinés",
+    "Petit électroménager : grille-pain, bouilloire électrique, appareils à fondue et à raclette, batteur, presse-fruits",
     "Table pour 8 convives"
    ],
    "divertissement": [
@@ -98,7 +103,11 @@
    "confort": [
     "Feu de bois",
     "Wi-Fi",
-    "Parking et borne de recharge"
+    "Lave-linge et sèche-linge",
+    "Parking · 2 bornes de recharge sur le domaine"
+   ],
+   "exterieur": [
+    "Espace extérieur à l'arrière, derrière les garages (partie gauche), réservé aux hôtes du gîte 2"
    ]
   }
  },
@@ -130,6 +139,7 @@
    "cuisine": [
     "Cuisine équipée",
     "Four et micro-ondes combinés",
+    "Petit électroménager : grille-pain, bouilloire électrique, appareils à fondue et à raclette, batteur, presse-fruits",
     "Table pour 6 convives"
    ],
    "divertissement": [
@@ -139,7 +149,11 @@
    "confort": [
     "Feu de bois",
     "Wi-Fi",
-    "Parking et borne de recharge"
+    "Lave-linge et sèche-linge",
+    "Parking · 2 bornes de recharge sur le domaine"
+   ],
+   "exterieur": [
+    "Espace extérieur à l'arrière, derrière les garages (partie droite), réservé aux hôtes du gîte 3"
    ]
   }
  }

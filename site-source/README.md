@@ -1,4 +1,4 @@
-# Source du site officiel Le Rempart
+# Source du site officiel Les Remparts
 
 Le site publié est dans `../site/` (généré, ne pas modifier à la main).
 

@@ -6,28 +6,28 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#F7F4EE" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
-<title>Le Rempart · Guide du séjour</title>
+<title>Les Remparts · Guide du séjour</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235f7a5c'/%3E%3Cpath d='M7 25V13l9-6 9 6v12h-6v-7h-6v7z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@300;350;400;500&family=Young+Serif&family=Figtree:wght@400;600&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261130b">
-<link rel="stylesheet" href="assets/luxe.css?v=20261130a">
-<link rel="stylesheet" href="assets/anim.css?v=20261130b">
+<link rel="stylesheet" href="assets/style.css?v=20261130c">
+<link rel="stylesheet" href="assets/luxe.css?v=20261130c">
+<link rel="stylesheet" href="assets/anim.css?v=20261130c">
 </head>
 <body class="lux">
-<div class="splash" aria-hidden="true"><div><span class="mono">R</span><b>Le Rempart</b></div></div>
+<div class="splash" aria-hidden="true"><div><span class="mono">R</span><b>Les Remparts</b></div></div>
 <div class="app">
   <main class="view" id="view" aria-live="polite"></main>
   <nav class="tabs" id="tabs" hidden><div class="tabs-in" role="tablist" id="tabsIn"></div></nav>
 </div>
 <script src="assets/qrcode.js?v=20261128a"></script>
-<script src="assets/data.js?v=20261130b"></script>
+<script src="assets/data.js?v=20261130c"></script>
 <script src="assets/photos-gites.js?v=20261129a"></script>
-<script src="assets/messages.js?v=20261130a"></script>
-<script src="assets/luxe.js?v=20261129b"></script>
-<script src="assets/dessins.js?v=20261129a"></script>
-<script src="assets/anim.js?v=20261130a"></script>
+<script src="assets/messages.js?v=20261130c"></script>
+<script src="assets/luxe.js?v=20261130c"></script>
+<script src="assets/dessins.js?v=20261130c"></script>
+<script src="assets/anim.js?v=20261130c"></script>
 <script>
 (function(){
 const C = RP.config, Q = new URLSearchParams(location.search);
@@ -53,9 +53,9 @@ if (JETON.test(Q.get('s') || '')) {
 }
 /* Dates du lien ; remplacées par les vraies dates du séjour dès que le serveur répond. */
 let arrivee = parseDay(Q.get('a')), depart = parseDay(Q.get('d'));
-/* Numéro du gîte dans Le Rempart (1, 2 ou 3), donné par le lien du séjour. */
+/* Numéro du gîte dans Les Remparts (1, 2 ou 3), donné par le lien du séjour. */
 const G = ['1','2','3'].includes(Q.get('g')) ? Q.get('g') : null;
-const lieuNom = 'Le Rempart · ' + (G ? 'Gîte ' + G : 'Ciney');
+const lieuNom = 'Les Remparts · ' + (G ? 'Gîte ' + G : 'Ciney');
 const sejourId = (G ? 'g' + G + '_' : '') + (arrivee && depart ? Q.get('a') + '_' + Q.get('d') : 'general');
 const listKey = 'rp-liste-' + sejourId;
 /* Jeton du séjour (créé par l'hôte) : active la liste partagée et l'album. */
@@ -110,22 +110,23 @@ const ICONS = {
 const ico = (k, extra='') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${ICONS[k]}</svg>`;
 const fmt = (d,o) => new Intl.DateTimeFormat(RP.langues[lang], o).format(d);
 const wa = text => 'https://wa.me/' + RP.waNumber() + (text ? '?text=' + encodeURIComponent(text) : '');
-const top = over => `<div class="top${over ? ' over' : ''}"><div class="brand"><span class="mono" aria-hidden="true">R</span><span class="wordmark"><b>Le Rempart</b><small>${E(G ? 'Gîte ' + G : 'Ciney')}</small></span></div><button class="langbtn" data-act="lang" aria-label="${E(L('choose'))}">${lang.toUpperCase()}</button></div>`;
+const top = over => `<div class="top${over ? ' over' : ''}"><div class="brand"><span class="mono" aria-hidden="true">R</span><span class="wordmark"><b>Les Remparts</b><small>${E(G ? 'Gîte ' + G : 'Ciney')}</small></span></div><button class="langbtn" data-act="lang" aria-label="${E(L('choose'))}">${lang.toUpperCase()}</button></div>`;
 
 /* ---------- Écrans ---------- */
 function vLangue(){
   return `<div class="center">
-    <div style="display:flex;flex-direction:column;gap:18px;align-items:flex-start"><span class="mono" aria-hidden="true" style="color:var(--champ-ink);width:52px;height:52px;font-size:1.6rem">R</span><div class="eyebrow">Le Rempart · Ciney</div><h1 class="title">Bienvenue<br><i style="font-weight:300">Welcome · Welkom · Willkommen · Bienvenidos</i></h1><hr class="rule"></div>
+    <div style="display:flex;flex-direction:column;gap:18px;align-items:flex-start"><span class="mono" aria-hidden="true" style="color:var(--champ-ink);width:52px;height:52px;font-size:1.6rem">R</span><div class="eyebrow">Les Remparts · Ciney</div><h1 class="title">Bienvenue<br><i style="font-weight:300">Welcome · Welkom · Willkommen · Bienvenidos</i></h1><hr class="rule"></div>
     <div class="langs">${Object.keys(RP.langues).map(k=>`<button data-lang="${k}" lang="${k}"><span>${RP.nomsLangues[k]}</span><small>${k.toUpperCase()}</small></button>`).join('')}</div>
   </div>`;
 }
 
 function vFin(){
   return `<div class="center">
-    <div class="eyebrow">Le Rempart · Ciney</div>
+    <div class="eyebrow">Les Remparts · Ciney</div>
     <h1 class="title">${E(L('ended'))}</h1><hr class="rule">
     <p>${E(L('endedTxt'))}</p>
     <a class="btn" href="${wa('')}" target="_blank" rel="noopener">${E(L('writeWa'))}</a>
+    <a class="link" href="site/${lang && lang!=='fr' ? lang + '/' : ''}livre-dor/" target="_blank" rel="noopener">${E(L('avisLien'))}</a>
     <div class="row"><span>WhatsApp</span><span class="nw">${E(C.whatsapp)}</span></div>
     ${C.email?`<div class="row"><span>E-mail</span><a href="mailto:${E(C.email)}">${E(C.email)}</a></div>`:''}
   </div>`;
@@ -229,7 +230,7 @@ function vAccueil(){
     </section>
     ${pied()}`;
 }
-const pied = () => `<footer class="foot"><span class="mono" aria-hidden="true">R</span><span>Le Rempart · ${E(C.adresse)}</span>${C.email?`<a href="mailto:${E(C.email)}">${E(C.email)}</a>`:''}</footer>`;
+const pied = () => `<footer class="foot"><span class="mono" aria-hidden="true">R</span><span>Les Remparts · ${E(C.adresse)}</span>${C.email?`<a href="mailto:${E(C.email)}">${E(C.email)}</a>`:''}</footer>`;
 
 /* ---------- Séjour : dates, accès, arrivée, liste et album, départ ---------- */
 function vSejour(){
@@ -369,6 +370,8 @@ function vGuide(){
     </section>`:''}
     <section class="sec" id="equip"><div class="sec-h"><span class="num">${bien.length?'II.':'I.'}</span><h2>${E(L('equip'))}</h2></div>
       <div class="eqs">${autres.map(carteEquip).join('')}</div></section>
+    <section class="sec" id="infos"><div class="sec-h"><span class="num">${bien.length?'III.':'II.'}</span><h2>${E(L('infoT'))}</h2></div>
+      <ul class="muted" style="padding-left:20px;display:flex;flex-direction:column;gap:8px;margin:8px 0 0">${[L('infoExt')[G||''] || L('infoExt')['']].concat(L('infoL')).map(t=>`<li>${E(t)}</li>`).join('')}</ul></section>
     <section class="sec"><p class="muted" style="margin:0">${E(L('helpTxt'))}</p><a class="link" href="${wa((G?'[Gîte '+G+'] ':'') + L('askMsgs')[2])}" target="_blank" rel="noopener">${E(L('helpAsk'))}</a></section>
     ${pied()}`;
 }
@@ -423,12 +426,12 @@ function ics(){
   const fin = new Date(debut.getTime() + 15 * 60000);
   const f = d => d.getFullYear() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0') + 'T' + String(d.getHours()).padStart(2,'0') + String(d.getMinutes()).padStart(2,'0') + '00';
   const esc = x => x.replace(/[,;\\]/g, m => '\\' + m);
-  const txt = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Le Rempart//Guide//FR','BEGIN:VEVENT',
-    'UID:rempart-' + f(debut) + '@le-rempart','DTSTAMP:' + f(new Date()),'DTSTART:' + f(debut),'DTEND:' + f(fin),
+  const txt = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Les Remparts//Guide//FR','BEGIN:VEVENT',
+    'UID:rempart-' + f(debut) + '@les-remparts','DTSTAMP:' + f(new Date()),'DTSTART:' + f(debut),'DTEND:' + f(fin),
     'SUMMARY:' + esc(L('remindTitle')),'DESCRIPTION:' + esc('WhatsApp ' + C.whatsapp + ' · ' + wa(L('arrMsg').replace('{t}', t))),
     'LOCATION:' + esc(C.adresse),'GEO:' + C.gps.replace(/\s/g,'').replace(',', ';'),'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:' + esc(L('remindTitle')),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([txt], {type:'text/calendar'})); a.download = 'le-rempart-rappel.ics';
+  a.href = URL.createObjectURL(new Blob([txt], {type:'text/calendar'})); a.download = 'les-remparts-rappel.ics';
   document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 }
 function listeLocale(){ try { return JSON.parse(store.get(listKey)) || []; } catch(e){ return []; } }
@@ -455,7 +458,7 @@ function majVue(){
 function saveListe(l){ store.set(listKey, JSON.stringify(l)); }
 function vCourses(){
   const l = liste(), done = l.some(i=>i.d);
-  const txt = L('list') + ' · Le Rempart\n' + l.filter(i=>!i.d).map(i=>'• '+i.n).join('\n');
+  const txt = L('list') + ' · Les Remparts\n' + l.filter(i=>!i.d).map(i=>'• '+i.n).join('\n');
   return `${top()}${retour()}
     <div><h1 style="font-size:1.6rem">${E(L('list'))}</h1><p class="muted">${E(L(enPartage() ? 'listShared' : 'listTxt'))}</p></div>
     ${enPartage() ? inviter() : ''}
@@ -475,7 +478,7 @@ function vCourses(){
 const inviter = () => S ? `<button class="btn ghost small" data-act="invite" style="align-self:flex-start">${E(L('invite'))}</button>` : '';
 function partagerLien(){
   const txt = L('inviteMsg'), url = location.href.split('#')[0].replace(/([?&])v=[^&]*&?/, '$1');
-  if (navigator.share) { navigator.share({title:'Le Rempart', text:txt, url}).catch(()=>{}); return; }
+  if (navigator.share) { navigator.share({title:'Les Remparts', text:txt, url}).catch(()=>{}); return; }
   window.open('https://wa.me/?text=' + encodeURIComponent(txt + ' ' + url), '_blank', 'noopener');
 }
 function vAlbum(){
@@ -506,14 +509,14 @@ function vAlbum(){
       <p class="muted" style="margin:0">${E(L('albTitreTxt'))}</p>
       ${souv?`<div class="pages">${souv.pages.map((pg,i)=>`<a href="${pg.url}" target="_blank" rel="noopener"><img src="${pg.url}" alt="${E(L('souvenirTitle'))} ${i+1}/${souv.pages.length}"></a>`).join('')}</div>
         <p class="muted" style="margin:0">${E(L('pagesN').replace('{n}', souv.pages.length))}</p>
-        <a class="btn" href="${souv.pdf}" download="album-le-rempart.pdf">${E(L('savePdf'))}</a>
+        <a class="btn" href="${souv.pdf}" download="album-les-remparts.pdf">${E(L('savePdf'))}</a>
         ${navigator.canShare&&navigator.canShare({files:souv.pages.map(p=>p.file)})?`<button class="btn ghost" data-act="souvShare">${E(L('shareImg'))}</button>`:''}`
         :`<button class="btn" data-act="souv" ${souvEnCours?'disabled':''}>${E(souvEnCours?L('making'):L('souvenir'))}</button>`}
       ${souvErr?`<p class="miss">${E(souvErr)}</p>`:''}
       ${fin?`<p class="muted" style="margin:0">${E(L('souvenirBefore').replace('{d}', fmt(fin,{day:'numeric',month:'long'})))}</p>`:''}</section>`:''}
     ${fin?`<p class="muted">${E(L('albumSave').replace('{d}', fmt(fin,{day:'numeric',month:'long'})))}</p>`:''}`;
 }
-/* ---------- Souvenir : image 1080×1350 créée sur le téléphone, signée Le Rempart ---------- */
+/* ---------- Souvenir : image 1080×1350 créée sur le téléphone, signée Les Remparts ---------- */
 function chargerImg(url){
   return new Promise((ok, ko) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => ok(i); i.onerror = ko; i.src = url; });
 }
@@ -529,7 +532,7 @@ function lignes(x, txt, maxW, maxL){
   if (out.length > maxL) { out.length = maxL; out[maxL-1] = out[maxL-1].replace(/\s*\S*$/, '') + '…'; }
   return out;
 }
-/* Album souvenir : couverture (la cour du Rempart), puis pages de photos des voyageurs. Tout est créé sur le téléphone. */
+/* Album souvenir : couverture (la cour des Remparts), puis pages de photos des voyageurs. Tout est créé sur le téléphone. */
 const COUV = 'assets/rempart-cour.jpg', PW = 1080, PH = 1350, MAXP = 40;
 function oublierSouv(){ if (!souv) return; souv.pages.forEach(p => URL.revokeObjectURL(p.url)); URL.revokeObjectURL(souv.pdf); souv = null; }
 function espace(x, txt, X, Y, px){ x.save(); if ('letterSpacing' in x) { x.letterSpacing = px + 'px'; x.fillText(txt, X, Y); } else x.fillText(txt.split('').join(String.fromCharCode(8202)), X, Y); x.restore(); }
@@ -581,7 +584,7 @@ async function creerSouvenir(){
     let g = x.createLinearGradient(0, 0, 0, 700); g.addColorStop(0, 'rgba(247,245,240,.55)'); g.addColorStop(1, 'rgba(247,245,240,0)');
     x.fillStyle = g; x.fillRect(0, 0, PW, 700);
     x.textAlign = 'center'; x.fillStyle = GOLD; x.font = '700 22px Figtree, sans-serif'; espace(x, 'CINEY · BELGIQUE' + (G ? ' · GÎTE ' + G : ''), PW/2, 150, 6);
-    x.fillStyle = INK; x.font = '150px "Young Serif", Georgia, serif'; x.fillText('Le Rempart', PW/2, 300);
+    x.fillStyle = INK; x.font = '150px "Young Serif", Georgia, serif'; x.fillText('Les Remparts', PW/2, 300);
     x.fillStyle = '#3d4741'; x.font = '400 32px Figtree, sans-serif'; x.fillText(L('ourStay') + (dates ? '  ·  ' + dates : ''), PW/2, 362);
     /* Sous-titre de la couverture : le titre choisi par le groupe (rien s'il est vide). */
     const titre = (album.titre || '').trim();
@@ -596,7 +599,7 @@ async function creerSouvenir(){
     tailles.forEach((n, pi) => {
       c = nouvellePage(); x = c.getContext('2d');
       x.fillStyle = '#f7f5f0'; x.fillRect(0, 0, PW, PH);
-      x.textAlign = 'left'; x.fillStyle = INK; x.font = '700 18px Figtree, sans-serif'; espace(x, 'LE REMPART', M, 82, 5);
+      x.textAlign = 'left'; x.fillStyle = INK; x.font = '700 18px Figtree, sans-serif'; espace(x, 'LES REMPARTS', M, 82, 5);
       x.textAlign = 'right'; x.fillStyle = MUTE; x.font = '400 18px Figtree, sans-serif'; x.fillText((pi + 2) + ' / ' + total, PW - M, 82);
       x.fillStyle = '#d9d4c8'; x.fillRect(M, 104, PW - 2*M, 1);
       const cases = grille(n, M, 136, PW - 2*M, PH - 136 - 120, 14, pi % 2);
@@ -622,7 +625,7 @@ async function creerSouvenir(){
     });
     const blobs = await Promise.all(pages.map(enBlob)), pdf = await pdfDepuis(blobs);
     oublierSouv();
-    souv = { pages: blobs.map((b, i) => ({ url: URL.createObjectURL(b), file: new File([b], 'le-rempart-' + String(i + 1).padStart(2, '0') + '.jpg', {type:'image/jpeg'}) })),
+    souv = { pages: blobs.map((b, i) => ({ url: URL.createObjectURL(b), file: new File([b], 'les-remparts-' + String(i + 1).padStart(2, '0') + '.jpg', {type:'image/jpeg'}) })),
              pdf: URL.createObjectURL(pdf) };
   } catch (e) { souvErr = L('souvenirErr'); }
   souvEnCours = false; render(true);

@@ -1,4 +1,4 @@
-/* Le Rempart · site officiel. Petits comportements, sans dépendance. */
+/* Les Remparts · site officiel. Petits comportements, sans dépendance. */
 (function () {
   'use strict';
   var d = document, root = d.documentElement;
@@ -9,19 +9,19 @@
   var TX = {
     fr: { eOld: 'La date d’arrivée est déjà passée.', eMail: 'Vérifiez votre adresse e-mail.', mapFail: 'La carte détaillée ne peut pas s’afficher ici.', osm: 'Ouvrir dans OpenStreetMap', cyc: 'RAVeL et vélo', hik: 'Promenades balisées', see: 'Voir la fiche', cap: 'Capacité : {n} personnes.', avail: 'Voir les disponibilités en ligne', age: 'Âge', under1: 'Moins de 1 an', yr: '{n} an', yrs: '{n} ans', child: 'Enfant {n}',
       eGite: 'Choisissez un gîte ou le domaine entier.', eDates: 'Indiquez vos dates d’arrivée et de départ.', eOrder: 'La date de départ doit suivre la date d’arrivée.', eAdult: 'Indiquez au moins un adulte.', eCap: 'Ce choix accueille {n} personnes au maximum.', eName: 'Indiquez votre nom.', eAges: 'Indiquez l’âge de chaque enfant.', eContact: 'Indiquez votre nom et votre message.',
-      hello: 'Bonjour,', want: 'Nous souhaiterions séjourner au Rempart.', lodging: 'Logement', arr: 'Arrivée', dep: 'Départ', night: 'nuit', nights: 'nuits', guests: 'Voyageurs', adult: 'adulte', adults: 'adultes', kid: 'enfant', kids: 'enfants', from: 'Provenance', subj: 'Demande de séjour', subjC: 'Message depuis le site', locale: 'fr-BE' },
+      hello: 'Bonjour,', want: 'Nous souhaiterions séjourner aux Remparts.', lodging: 'Logement', arr: 'Arrivée', dep: 'Départ', night: 'nuit', nights: 'nuits', guests: 'Voyageurs', adult: 'adulte', adults: 'adultes', kid: 'enfant', kids: 'enfants', from: 'Provenance', subj: 'Demande de séjour', subjC: 'Message depuis le site', locale: 'fr-BE' },
     en: { eOld: 'The arrival date has already passed.', eMail: 'Check your e-mail address.', mapFail: 'The detailed map cannot be displayed here.', osm: 'Open in OpenStreetMap', cyc: 'RAVeL and cycling', hik: 'Waymarked walks', see: 'See details', cap: 'Capacity: {n} guests.', avail: 'See availability online', age: 'Age', under1: 'Under 1 year', yr: '{n} year', yrs: '{n} years', child: 'Child {n}',
       eGite: 'Choose a gîte or the whole estate.', eDates: 'Enter your arrival and departure dates.', eOrder: 'The departure date must be after the arrival date.', eAdult: 'Enter at least one adult.', eCap: 'This choice sleeps {n} guests at most.', eName: 'Enter your name.', eAges: 'Enter the age of each child.', eContact: 'Enter your name and your message.',
-      hello: 'Hello,', want: 'We would like to stay at Le Rempart.', lodging: 'Accommodation', arr: 'Arrival', dep: 'Departure', night: 'night', nights: 'nights', guests: 'Guests', adult: 'adult', adults: 'adults', kid: 'child', kids: 'children', from: 'Coming from', subj: 'Stay request', subjC: 'Message from the website', locale: 'en-GB' },
+      hello: 'Hello,', want: 'We would like to stay at Les Remparts.', lodging: 'Accommodation', arr: 'Arrival', dep: 'Departure', night: 'night', nights: 'nights', guests: 'Guests', adult: 'adult', adults: 'adults', kid: 'child', kids: 'children', from: 'Coming from', subj: 'Stay request', subjC: 'Message from the website', locale: 'en-GB' },
     nl: { eOld: 'De aankomstdatum ligt in het verleden.', eMail: 'Controleer uw e-mailadres.', mapFail: 'De gedetailleerde kaart kan hier niet worden getoond.', osm: 'Openen in OpenStreetMap', cyc: 'RAVeL en fietsroutes', hik: 'Bewegwijzerde wandelingen', see: 'Bekijk de fiche', cap: 'Capaciteit: {n} personen.', avail: 'Bekijk de beschikbaarheid online', age: 'Leeftijd', under1: 'Jonger dan 1 jaar', yr: '{n} jaar', yrs: '{n} jaar', child: 'Kind {n}',
       eGite: 'Kies een gîte of het hele domein.', eDates: 'Geef uw aankomst- en vertrekdatum op.', eOrder: 'De vertrekdatum moet na de aankomstdatum liggen.', eAdult: 'Geef minstens één volwassene op.', eCap: 'Deze keuze biedt plaats aan maximaal {n} personen.', eName: 'Geef uw naam op.', eAges: 'Geef de leeftijd van elk kind op.', eContact: 'Geef uw naam en uw bericht op.',
-      hello: 'Goedendag,', want: 'Wij zouden graag in Le Rempart verblijven.', lodging: 'Verblijf', arr: 'Aankomst', dep: 'Vertrek', night: 'nacht', nights: 'nachten', guests: 'Reizigers', adult: 'volwassene', adults: 'volwassenen', kid: 'kind', kids: 'kinderen', from: 'Herkomst', subj: 'Verblijfsaanvraag', subjC: 'Bericht via de website', locale: 'nl-BE' },
+      hello: 'Goedendag,', want: 'Wij zouden graag in Les Remparts verblijven.', lodging: 'Verblijf', arr: 'Aankomst', dep: 'Vertrek', night: 'nacht', nights: 'nachten', guests: 'Reizigers', adult: 'volwassene', adults: 'volwassenen', kid: 'kind', kids: 'kinderen', from: 'Herkomst', subj: 'Verblijfsaanvraag', subjC: 'Bericht via de website', locale: 'nl-BE' },
     de: { eOld: 'Das Anreisedatum liegt in der Vergangenheit.', eMail: 'Überprüfen Sie Ihre E-Mail-Adresse.', mapFail: 'Die Detailkarte kann hier nicht angezeigt werden.', osm: 'In OpenStreetMap öffnen', cyc: 'RAVeL und Radwege', hik: 'Markierte Wanderwege', see: 'Details ansehen', cap: 'Kapazität: {n} Personen.', avail: 'Verfügbarkeit online ansehen', age: 'Alter', under1: 'Unter 1 Jahr', yr: '{n} Jahr', yrs: '{n} Jahre', child: 'Kind {n}',
       eGite: 'Wählen Sie ein Gîte oder das ganze Anwesen.', eDates: 'Geben Sie Ihr An- und Abreisedatum ein.', eOrder: 'Das Abreisedatum muss nach dem Anreisedatum liegen.', eAdult: 'Geben Sie mindestens einen Erwachsenen an.', eCap: 'Diese Wahl bietet Platz für höchstens {n} Personen.', eName: 'Geben Sie Ihren Namen ein.', eAges: 'Geben Sie das Alter jedes Kindes an.', eContact: 'Geben Sie Ihren Namen und Ihre Nachricht ein.',
-      hello: 'Guten Tag,', want: 'Wir möchten gerne im Rempart übernachten.', lodging: 'Unterkunft', arr: 'Anreise', dep: 'Abreise', night: 'Nacht', nights: 'Nächte', guests: 'Gäste', adult: 'Erwachsener', adults: 'Erwachsene', kid: 'Kind', kids: 'Kinder', from: 'Herkunft', subj: 'Aufenthaltsanfrage', subjC: 'Nachricht über die Website', locale: 'de-DE' },
+      hello: 'Guten Tag,', want: 'Wir möchten gerne in Les Remparts übernachten.', lodging: 'Unterkunft', arr: 'Anreise', dep: 'Abreise', night: 'Nacht', nights: 'Nächte', guests: 'Gäste', adult: 'Erwachsener', adults: 'Erwachsene', kid: 'Kind', kids: 'Kinder', from: 'Herkunft', subj: 'Aufenthaltsanfrage', subjC: 'Nachricht über die Website', locale: 'de-DE' },
     es: { eOld: 'La fecha de llegada ya ha pasado.', eMail: 'Compruebe su dirección de correo electrónico.', mapFail: 'El mapa detallado no se puede mostrar aquí.', osm: 'Abrir en OpenStreetMap', cyc: 'RAVeL y bicicleta', hik: 'Paseos señalizados', see: 'Ver la ficha', cap: 'Capacidad: {n} personas.', avail: 'Ver la disponibilidad en línea', age: 'Edad', under1: 'Menos de 1 año', yr: '{n} año', yrs: '{n} años', child: 'Niño {n}',
       eGite: 'Elija un gîte o la finca entera.', eDates: 'Indique sus fechas de llegada y de salida.', eOrder: 'La fecha de salida debe ser posterior a la de llegada.', eAdult: 'Indique al menos un adulto.', eCap: 'Esta opción admite {n} personas como máximo.', eName: 'Indique su nombre.', eAges: 'Indique la edad de cada niño.', eContact: 'Indique su nombre y su mensaje.',
-      hello: 'Hola:', want: 'Nos gustaría alojarnos en Le Rempart.', lodging: 'Alojamiento', arr: 'Llegada', dep: 'Salida', night: 'noche', nights: 'noches', guests: 'Viajeros', adult: 'adulto', adults: 'adultos', kid: 'niño', kids: 'niños', from: 'Procedencia', subj: 'Solicitud de estancia', subjC: 'Mensaje desde la web', locale: 'es-ES' }
+      hello: 'Hola:', want: 'Nos gustaría alojarnos en Les Remparts.', lodging: 'Alojamiento', arr: 'Llegada', dep: 'Salida', night: 'noche', nights: 'noches', guests: 'Viajeros', adult: 'adulto', adults: 'adultos', kid: 'niño', kids: 'niños', from: 'Procedencia', subj: 'Solicitud de estancia', subjC: 'Mensaje desde la web', locale: 'es-ES' }
   };
   var T = TX[LG] || TX.fr;
   function t(k, n) { return T[k].replace('{n}', n); }
@@ -150,7 +150,7 @@
       L.control.layers(null, (function () { var o = {}; o[T.cyc] = cyc; o[T.hik] = hik; return o; })(), { collapsed: false }).addTo(m);
       tiles.once('tileload', function () { clearTimeout(timer); holder.style.opacity = '1'; var c = box.querySelector('.map-consent'); if (c) c.remove(); var sv = box.querySelector('svg.static'); if (sv) sv.remove(); });
       var icon = function (c) { return L.divIcon({ className: '', html: '<span style="display:block;width:12px;height:12px;border-radius:50%;background:' + c + ';border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)"></span>', iconSize: [12, 12], iconAnchor: [6, 6] }); };
-      L.marker([data.home.lat, data.home.lon], { icon: icon('#26352D') }).addTo(m).bindPopup('<b>Le Rempart</b><br>Avenue de Namur 6, Ciney');
+      L.marker([data.home.lat, data.home.lon], { icon: icon('#26352D') }).addTo(m).bindPopup('<b>Les Remparts</b><br>Avenue de Namur 6, Ciney');
       L.circle([data.home.lat, data.home.lon], { radius: 50000, color: '#C6AD83', weight: 1, fill: false, dashArray: '4 6' }).addTo(m);
       var marks = data.places.map(function (p) {
         var mk = L.marker([p.lat, p.lon], { icon: icon('#C6AD83') }).bindPopup('<b>' + p.name + '</b><br>' + p.time + '<br><a href="#' + p.id + '">' + T.see + '</a>');
@@ -249,6 +249,56 @@
       var t = cf.message.value.trim() + '\n\n' + cf.nom.value.trim() + (cf.email.value.trim() ? '\n' + cf.email.value.trim() : '');
       var via = e.submitter && e.submitter.value === 'wa' ? 'https://wa.me/' + cc.whatsapp + '?text=' + encodeURIComponent(t) : 'mailto:' + cc.email + '?subject=' + encodeURIComponent(T.subjC) + '&body=' + encodeURIComponent(t);
       window.location.href = via;
+    });
+  }
+
+  /* Livre d'or : avis publics avec note (serveur Supabase « gites », route avis) */
+  var af = d.getElementById('avis-form');
+  if (af) {
+    var AV = {
+      fr: { none: 'Aucun avis pour le moment. Soyez le premier à écrire quelques mots !', fail: 'Les avis ne peuvent pas s’afficher pour le moment.', one: 'avis', many: 'avis', dom: 'Domaine entier', eNote: 'Choisissez une note de 1 à 5 étoiles.', eNom: 'Indiquez votre prénom ou votre nom.', eTxt: 'Votre avis est trop court (10 caractères au moins).', eLink: 'Les liens ne sont pas acceptés dans le livre d’or.', eSend: 'L’envoi n’a pas marché. Réessayez dans un moment.', ok: 'Merci ! Votre avis est publié.', wait: 'Merci ! Votre avis apparaîtra après relecture.', of: 'sur 5' },
+      en: { none: 'No reviews yet. Be the first to write a few words!', fail: 'Reviews cannot be displayed at the moment.', one: 'review', many: 'reviews', dom: 'Whole estate', eNote: 'Choose a rating from 1 to 5 stars.', eNom: 'Enter your first name or name.', eTxt: 'Your review is too short (at least 10 characters).', eLink: 'Links are not accepted in the guestbook.', eSend: 'Sending failed. Please try again in a moment.', ok: 'Thank you! Your review is published.', wait: 'Thank you! Your review will appear after it has been read.', of: 'out of 5' },
+      nl: { none: 'Nog geen beoordelingen. Schrijf als eerste een paar woorden!', fail: 'De beoordelingen kunnen nu niet worden getoond.', one: 'beoordeling', many: 'beoordelingen', dom: 'Volledig domein', eNote: 'Kies een score van 1 tot 5 sterren.', eNom: 'Vul uw voornaam of naam in.', eTxt: 'Uw beoordeling is te kort (minstens 10 tekens).', eLink: 'Links zijn niet toegestaan in het gastenboek.', eSend: 'Versturen is mislukt. Probeer het zo meteen opnieuw.', ok: 'Bedankt! Uw beoordeling is gepubliceerd.', wait: 'Bedankt! Uw beoordeling verschijnt na nalezing.', of: 'op 5' },
+      de: { none: 'Noch keine Bewertungen. Schreiben Sie als Erste oder Erster ein paar Worte!', fail: 'Die Bewertungen können gerade nicht angezeigt werden.', one: 'Bewertung', many: 'Bewertungen', dom: 'Ganzes Anwesen', eNote: 'Wählen Sie 1 bis 5 Sterne.', eNom: 'Geben Sie Ihren Vornamen oder Namen ein.', eTxt: 'Ihre Bewertung ist zu kurz (mindestens 10 Zeichen).', eLink: 'Links sind im Gästebuch nicht erlaubt.', eSend: 'Das Senden hat nicht geklappt. Bitte versuchen Sie es gleich noch einmal.', ok: 'Danke! Ihre Bewertung ist veröffentlicht.', wait: 'Danke! Ihre Bewertung erscheint nach dem Lesen.', of: 'von 5' },
+      es: { none: 'Todavía no hay opiniones. ¡Sea el primero en escribir unas palabras!', fail: 'Las opiniones no se pueden mostrar en este momento.', one: 'opinión', many: 'opiniones', dom: 'Finca entera', eNote: 'Elija una nota de 1 a 5 estrellas.', eNom: 'Indique su nombre.', eTxt: 'Su opinión es demasiado corta (10 caracteres como mínimo).', eLink: 'No se aceptan enlaces en el libro de visitas.', eSend: 'El envío ha fallado. Inténtelo de nuevo dentro de un momento.', ok: '¡Gracias! Su opinión está publicada.', wait: '¡Gracias! Su opinión aparecerá después de leerla.', of: 'sobre 5' }
+    };
+    var A = AV[LG] || AV.fr, acfg = JSON.parse(d.getElementById('avis-config').textContent), t0 = Date.now();
+    var liste = d.getElementById('avis-liste');
+    var etoiles = function (n) { var r = ''; for (var i = 1; i <= 5; i++) r += i <= Math.round(n) ? '★' : '☆'; return r; };
+    var esc = function (x) { var e = d.createElement('i'); e.textContent = x; return e.innerHTML; };
+    var charger = function () {
+      fetch(acfg.api + '?a=avis').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+        var l = j.avis || [];
+        if (!l.length) { liste.innerHTML = '<p class="muted">' + A.none + '</p>'; return; }
+        d.getElementById('avis-resume').hidden = false;
+        d.getElementById('avis-moy').textContent = String(j.moyenne).replace('.', LG === 'en' ? '.' : ',');
+        d.getElementById('avis-et').textContent = etoiles(j.moyenne);
+        d.getElementById('avis-nb').textContent = A.of + ' · ' + l.length + ' ' + (l.length > 1 ? A.many : A.one);
+        liste.innerHTML = l.map(function (a) {
+          var g = a.gite === 'domaine' ? A.dom : (acfg.gites[a.gite] || '');
+          var dt = new Date(a.cree_le).toLocaleDateString(LG, { month: 'long', year: 'numeric' });
+          return '<article class="avis"><div class="avis-h"><span class="avis-etoiles" role="img" aria-label="' + a.note + ' ' + A.of + '">' + etoiles(a.note) + '</span><span class="small muted">' + esc(dt) + (g ? ' · ' + esc(g) : '') + '</span></div><p>' + esc(a.texte).replace(/\n/g, '<br>') + '</p><b class="avis-nom">' + esc(a.nom) + '</b></article>';
+        }).join('');
+      }).catch(function () { liste.innerHTML = '<p class="muted">' + A.fail + '</p>'; });
+    };
+    charger();
+    af.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var err = d.getElementById('avis-err'), ok = d.getElementById('avis-ok'), n = af.querySelector('input[name=note]:checked');
+      var nom = af.nom.value.trim(), txt = af.texte.value.trim();
+      ok.textContent = '';
+      if (!n) { err.textContent = A.eNote; return; }
+      if (nom.length < 2) { err.textContent = A.eNom; return; }
+      if (txt.length < 10) { err.textContent = A.eTxt; return; }
+      if (/https?:|www\./i.test(nom + ' ' + txt)) { err.textContent = A.eLink; return; }
+      err.textContent = '';
+      var btn = af.querySelector('button[type=submit]'); btn.disabled = true;
+      fetch(acfg.api + '?a=avis_ajout', { method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ nom: nom, texte: txt, note: +n.value, gite: af.gite.value, langue: LG, site: af.site.value, duree: Date.now() - t0 }) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw j; return j; }); })
+        .then(function (j) { af.reset(); ok.textContent = j.publie ? A.ok : A.wait; charger(); })
+        .catch(function (j) { err.textContent = (LG === 'fr' && j && j.erreur) || A.eSend; })
+        .then(function () { btn.disabled = false; });
     });
   }
 
