@@ -8,10 +8,12 @@ body.lux{--lent:cubic-bezier(.16,1,.3,1)} /* même courbe que le site officiel (
 .lux .rv.in{opacity:1;transform:none;transition:opacity 1.2s var(--lent) var(--d,0s),transform 1.4s var(--lent) var(--d,0s)}
 
 /* Images dévoilées de bas en haut, avec un léger recul. */
-.lux .rv .ph,.lux .pgrid .rv,.lux .rv.ph{clip-path:inset(0 0 100% 0)}
-.lux .rv.in .ph,.lux .pgrid .rv.in,.lux .rv.in.ph{clip-path:inset(0 0 0 0);transition:clip-path 1.5s var(--lent) calc(var(--d,0s) + .1s)}
+/* Le clip-path va sur l'enfant, jamais sur l'élément observé : sinon il a une surface nulle et ne s'affiche jamais. */
+.lux .rv .ph,.lux .pgrid .rv img{clip-path:inset(0 0 100% 0)}
+.lux .rv.in .ph{clip-path:inset(0 0 0 0);transition:clip-path 1.5s var(--lent) calc(var(--d,0s) + .1s)}
 .lux .rv .ph img,.lux .rv .ph svg,.lux .pgrid .rv img{transform:scale(1.08)}
 .lux .rv.in .ph img,.lux .rv.in .ph svg,.lux .pgrid .rv.in img{transform:none;transition:transform 2.2s var(--lent) var(--d,0s)}
+.lux .pgrid .rv.in img{clip-path:inset(0 0 0 0);transition:clip-path 1.5s var(--lent) calc(var(--d,0s) + .1s),transform 2.2s var(--lent) var(--d,0s)}
 
 /* Titres de page : montent avec un léger flou qui disparaît. */
 .lux .rv .title,.lux .rv h1,.lux .rv .sec-h h2{filter:blur(5px)}
@@ -71,7 +73,7 @@ body.lux .title,body.lux .sec-h h2,body.lux .pagehead h1{font-weight:300;letter-
 
 /* Mouvement réduit demandé par le téléphone : tout apparaît sans animation. */
 @media (prefers-reduced-motion:reduce){
-  .lux .rv,.lux .rv .ph,.lux .pgrid .rv,.lux .rv .rule,.lux .rv .ph img,.lux .rv .ph svg{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}
+  .lux .rv,.lux .rv .ph,.lux .pgrid .rv img,.lux .rv .rule,.lux .rv .ph img,.lux .rv .ph svg{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}
   .hero-in > *,.hero img,.zoom,.zoom img,.lux .tabs button::before{animation:none!important}
 }
 .tile .ph.ill::before{border-radius:999px 999px 0 0}
