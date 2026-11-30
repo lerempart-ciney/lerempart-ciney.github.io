@@ -182,6 +182,7 @@ def page(p, title, desc, body, over=False, jsonld=None, og='cour-7458'):
     DOCS[p.path] = (doc, p.depth)
 
 PAGES = []
+API = 'https://pnqhxoemzprhcnomlkyk.supabase.co/functions/v1/rempart'  # serveur Supabase « gites » (livre d'or)
 DOCS = {}
 
 def lodging_ld():
@@ -247,6 +248,13 @@ def build_home():
  <div class="wrap stack-l">
   <div class="rv stack"><span class="eyebrow">Nos gîtes</span><h2 class="h2">Choisissez votre maison.</h2></div>
   <nav class="gcards" aria-label="Nos trois gîtes">{cards}</nav>
+ </div>
+</section>
+<section class="sec tight" aria-labelledby="avis-t">
+ <div class="wrap stack-l">
+  <div class="split rv"><div class="c-1-6 stack"><span class="eyebrow" id="avis-t">Livre d'or</span><h2 class="h2">Ils ont séjourné ici.</h2></div><p class="c-8-5 muted small" style="align-self:end" id="avis-resume-acc" hidden></p></div>
+  <div class="avis-accueil" id="avis-accueil" data-api="{API}" hidden></div>
+  <div class="notice rv avis-invite"><p>Vous avez séjourné chez nous ? Votre avis compte : c'est ici que vous pouvez le laisser.</p><a class="btn" href="{p.rel('livre-dor/')}">Laisser mon avis</a></div>
  </div>
 </section>
 {cta(p)}'''
@@ -679,7 +687,6 @@ def build_reserver():
 # =====================================================================
 # LIVRE D'OR (avis publics avec note, enregistrés dans Supabase « gites », table v_avis)
 # =====================================================================
-API = 'https://pnqhxoemzprhcnomlkyk.supabase.co/functions/v1/rempart'
 
 def build_livre():
     p = Page('livre-dor/')

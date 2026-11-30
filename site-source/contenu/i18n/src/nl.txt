@@ -597,3 +597,5 @@ bf7025aa	Avenue de Namur 6, 5590 Ciney, België<br/><a href="#1">+32 475 72 88 6
 01c4a9dc	Les Remparts<br/>Avenue de Namur 6, 5590 Ciney, België<br/>Ondernemingsnummer (KBO): aan te vullen<br/>E-mail: <a href="#1">lesrempartsciney@gmail.com</a> · WhatsApp: +32 475 72 88 67
 b24268a6	U kunt inzage, verbetering of verwijdering vragen van de gegevens die u ons stuurde, door te schrijven naar <a href="#1">lesrempartsciney@gmail.com</a>. U kunt ook een klacht indienen bij de Gegevensbeschermingsautoriteit (België).
 38020b41	<span class="num">07</span>Reserveren
+86f3a5cf	Mijn beoordeling achterlaten
+9c40e1dc	Verbleef u bij ons? Uw beoordeling telt: hier kunt u ze achterlaten.
