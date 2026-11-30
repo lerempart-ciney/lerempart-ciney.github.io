@@ -57,6 +57,12 @@
 
   /* Apparitions douces */
   var rv = d.querySelectorAll('.rv');
+  /* Cascade : les blocs voisins apparaissent l'un après l'autre (90 ms) */
+  rv.forEach(function (el) {
+    var i = 0, s = el.previousElementSibling;
+    while (s) { if (s.classList.contains('rv')) i++; s = s.previousElementSibling; }
+    if (i) el.style.transitionDelay = Math.min(i, 5) * 90 + 'ms';
+  });
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });

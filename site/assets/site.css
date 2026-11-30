@@ -441,3 +441,65 @@ fieldset.field{border:0;margin:0;padding:0}
 .age{display:block;min-width:0;font-size:.72rem;color:var(--muted)}
 .age span{display:block;margin-bottom:4px}
 .age select{display:block;width:100%;min-width:140px;min-height:44px;cursor:pointer}
+
+/* =====================================================================
+   Couche « luxe » (30/11) : style et animations seulement.
+   Aucun changement de mise en page, de contenu ni d'ordre des onglets.
+   ===================================================================== */
+:root{--ease-lux:cubic-bezier(.16,1,.3,1)}
+
+/* Apparitions plus lentes et plus douces */
+.rv{transform:translateY(26px);transition:opacity 1.5s var(--ease-lux),transform 1.7s var(--ease-lux)}
+.rv h1,.rv h2,.rv blockquote{filter:blur(6px);transition:filter 1.6s var(--ease-lux)}
+.rv.in h1,.rv.in h2,.rv.in blockquote{filter:none}
+
+/* Photos qui se dévoilent de bas en haut, avec un léger recul */
+.ph.rv,.rv > a.ph{opacity:1;transform:none;clip-path:inset(100% 0 0 0);transition:clip-path 1.7s var(--ease-lux)}
+.ph.rv.in,.rv.in > a.ph{clip-path:inset(0 0 0 0)}
+.ph.rv img,.rv > a.ph img{transform:scale(1.08);transition:transform 2.4s var(--ease-lux)}
+.ph.rv.in img,.rv.in > a.ph img{transform:none}
+.rv.in > a.ph:hover img{transform:scale(1.035);transition-duration:1.6s}
+
+/* Arche douce sur les photos des gîtes (page « Nos gîtes ») */
+article.rv > a.ph,article.rv > a > .ph{border-radius:50% 50% 0 0 / 20% 20% 0 0}
+article.rv > a.ph{clip-path:none;opacity:0;transition:opacity 1.6s var(--ease-lux)}
+article.rv.in > a.ph{opacity:1}
+
+/* Filet champagne qui se dessine */
+.rv .rule{transform:scaleX(0);transform-origin:left;transition:transform 1.4s var(--ease-lux) .35s}
+.rv.in .rule{transform:none}
+
+/* Accueil : entrée en cascade du titre */
+.hero-in > *{animation:luxUp 1.8s var(--ease-lux) both}
+.hero-in > :nth-child(1){animation-delay:.35s}
+.hero-in > :nth-child(2){animation-delay:.6s}
+.hero-in > :nth-child(3){animation-delay:.9s}
+.hero-scroll{animation:luxFade 2s var(--ease-lux) 1.4s both}
+.hero img{animation-duration:18s}
+@keyframes luxUp{from{opacity:0;transform:translateY(22px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes luxFade{from{opacity:0}to{opacity:1}}
+
+/* Boutons : remplissage qui glisse de gauche à droite */
+.btn{position:relative;overflow:hidden;isolation:isolate;transition:color .6s var(--ease-lux),border-color .6s var(--ease-lux)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--forest);transform:scaleX(0);transform-origin:right;transition:transform .8s var(--ease-lux)}
+.btn:hover::before,.btn:focus-visible::before{transform:scaleX(1);transform-origin:left}
+.btn:hover{background:var(--ink)}
+.btn.ghost::before{background:var(--ink)}
+.btn.ghost:hover{background:transparent}
+.btn.light::before,.hd.over:not(.solid) .btn.book::before{background:#fff}
+.btn.light:hover,.hd.over:not(.solid) .btn.book:hover{background:transparent}
+
+/* Soulignés plus lents */
+.link::after{transition:width .9s var(--ease-lux)}
+
+@media (prefers-reduced-motion: reduce){
+  .rv h1,.rv h2,.rv blockquote{filter:none}
+  .ph.rv,.rv > a.ph{clip-path:none}
+  .ph.rv img,.rv > a.ph img,.rv .rule{transform:none}
+  article.rv > a.ph{opacity:1}
+  .hero-in > *,.hero-scroll{animation:none}
+}
+.noscript .rv h1,.noscript .rv h2,.noscript .rv blockquote{filter:none}
+.noscript .ph.rv,.noscript .rv > a.ph{clip-path:none}
+.noscript .ph.rv img,.noscript .rv > a.ph img,.noscript .rv .rule{transform:none}
+.noscript article.rv > a.ph{opacity:1}

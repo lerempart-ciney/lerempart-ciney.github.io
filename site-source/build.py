@@ -700,7 +700,7 @@ def build_legal():
 <h2>Formulaires</h2><p>Les formulaires de demande de séjour et de contact préparent un message dans votre propre application (WhatsApp ou messagerie e-mail). Rien n'est envoyé ni stocké tant que vous n'avez pas vous-même envoyé ce message. Les données que vous nous envoyez servent uniquement à répondre à votre demande et à organiser votre séjour.</p>
 <h2>Services externes</h2><ul><li>Polices de caractères : Google Fonts (votre navigateur contacte les serveurs de Google pour les charger).</li><li>Carte détaillée : OpenStreetMap, Waymarked Trails (itinéraires vélo et promenades) et la bibliothèque Leaflet (cdnjs), chargés seulement si vous cliquez sur « Carte détaillée ».</li><li>Hébergement : GitHub Pages, qui peut enregistrer des journaux techniques (adresse IP) pour la sécurité du service.</li></ul>
 <h2>Vos droits</h2><p>Vous pouvez demander l'accès, la correction ou l'effacement des données que vous nous avez transmises, en écrivant à <a href="mailto:{S['email']}">{S['email']}</a>. Vous pouvez aussi introduire une réclamation auprès de l'Autorité de protection des données (Belgique).</p>
-<p class="muted small">Mis à jour le {date.today().strftime('%d/%m/%Y')}.</p>
+<p class="muted small">Mis à jour le 29/11/2026.</p>
 </div></section>'''
     page(p, 'Confidentialité et cookies', "Politique de confidentialité du site du Rempart : aucun cookie, aucune mesure d'audience, aucune donnée enregistrée.", body)
 
