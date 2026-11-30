@@ -102,8 +102,8 @@ label.f input,label.f select{border:1px solid var(--line);border-radius:10px;pad
   <p class="muted">Écran TV : <a href="tv.html" target="_blank" rel="noopener">tv.html</a> (5 langues à tour de rôle) ou <a href="tv.html?l=fr" target="_blank" rel="noopener">tv.html?l=fr</a> (une seule langue). Ajoute <code>&amp;g=1</code>, <code>&amp;g=2</code> ou <code>&amp;g=3</code> pour afficher le numéro du gîte, par exemple <code>tv.html?g=2</code>. Étiquettes QR des appareils : <a href="qr.html" target="_blank" rel="noopener">qr.html</a>.</p>
 </div>
 <script src="assets/qrcode.js?v=20261128a"></script>
-<script src="assets/data.js?v=20261129c"></script>
-<script src="assets/messages.js?v=20261129a"></script>
+<script src="assets/data.js?v=20261130a"></script>
+<script src="assets/messages.js?v=20261130a"></script>
 <script>
 (function(){
 const $ = id => document.getElementById(id), E = RP.esc;
@@ -212,7 +212,7 @@ function rendreMsgs(){
   if (!langueTouchee) $('lang').value = s.langue || 'multi';
   const l = $('lang').value, v = valeurs(s, l === 'multi' ? 'fr' : l), url = lienDe(s);
   $('msgOpts').hidden = false;
-  $('msgInfo').innerHTML = `Gîte ${E(s.gite_id)}${s.nom?' · '+E(s.nom):''}, du ${E(jour(s.arrivee))} au ${E(jour(s.depart))}. `
+  $('msgInfo').innerHTML = `Gîte ${E(s.gite_id)}${s.nom?' · '+E(s.nom):''}, du ${E(jour(s.arrivee))} au ${E(jour(s.depart)).replace(/\.$/, '')}. `
     + (s.langue ? `Langue choisie par le voyageur : <b>${E(LANG_FR[s.langue])}</b>. ` : 'Le voyageur n’a pas encore choisi sa langue. ')
     + (l === 'multi' ? 'Messages affichés : <b>les 5 langues ensemble</b>.' : `Messages affichés : <b>${E(LANG_FR[l])}</b> seulement.`)
     + ' Change la langue ci-dessous si besoin. Les messages partent exactement comme affichés.';
@@ -263,6 +263,7 @@ $('creer').addEventListener('click', async () => {
   if (!pin()) { $('creerInfo').innerHTML = '<span class="miss">Tape d’abord ton code hôte (étape 1).</span>'; return; }
   if (!$('gite').value) { $('creerInfo').innerHTML = '<span class="miss">Choisis le gîte (1, 2 ou 3).</span>'; return; }
   if (!a || !d || d < a) { $('creerInfo').innerHTML = '<span class="miss">Vérifie les dates d’arrivée et de départ.</span>'; return; }
+  if (d < new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Brussels'}).format(new Date())) { $('creerInfo').innerHTML = '<span class="miss">Ce départ est déjà passé : vérifie l’année et les dates.</span>'; return; }
   b.disabled = true; b.textContent = 'Création…';
   try {
     const j = await hote('sejour', {gite: $('gite').value, nom: $('nom').value, arrivee: a, depart: d, heure: $('h').value, code_portail: $('cp').value, code_porte: $('cd').value, code_sauna: $('cs').value});
@@ -277,6 +278,8 @@ $('creer').addEventListener('click', async () => {
 
 $('wifiOk').addEventListener('click', async () => {
   if (!pin()) { $('wifiInfo').innerHTML = '<span class="miss">Tape d’abord ton code hôte (étape 1).</span>'; return; }
+  /* Jamais de Wi-Fi vide : sinon les 3 gîtes perdraient le Wi-Fi dans l'appli. */
+  if (!$('wr').value.trim() || !$('wp').value.trim()) { $('wifiInfo').innerHTML = '<span class="miss">Remplis le nom du réseau et le mot de passe (ou appuie d’abord sur « Ouvrir mes séjours » pour les voir).</span>'; return; }
   try { await hote('wifi_regler', {reseau: $('wr').value, motDePasse: $('wp').value}); $('wifiInfo').innerHTML = '<span class="okc">✓ Wi-Fi enregistré.</span>'; }
   catch (e) { $('wifiInfo').innerHTML = '<span class="miss">' + E(e.message || 'Pas de connexion.') + '</span>'; }
 });
@@ -304,6 +307,8 @@ document.addEventListener('click', e => {
 });
 $('lang').addEventListener('change', () => { langueTouchee = true; rendreMsgs(); });
 $('tel').addEventListener('input', rendreMsgs);
+/* WhatsApp demande le numéro avec l’indicatif du pays (+32, +31, +49…). */
+$('tel').addEventListener('change', () => { const v = $('tel').value.trim(); let w = $('telInfo'); if (!w) { w = document.createElement('p'); w.id = 'telInfo'; w.className = 'miss'; $('msgOpts').after(w); } w.textContent = /^0[1-9]/.test(v) ? 'Ajoute l’indicatif du pays au début (ex. +32 475 …), sinon WhatsApp ne trouve pas le numéro.' : ''; });
 if (pin()) charger();
 })();
 </script>
