@@ -453,16 +453,18 @@ fieldset.field{border:0;margin:0;padding:0}
 .rv h1,.rv h2,.rv blockquote{filter:blur(6px);transition:filter 1.6s var(--ease-lux)}
 .rv.in h1,.rv.in h2,.rv.in blockquote{filter:none}
 
-/* Photos qui se dévoilent de bas en haut, avec un léger recul */
-.ph.rv,.rv > a.ph{opacity:1;transform:none;clip-path:inset(100% 0 0 0);transition:clip-path 1.7s var(--ease-lux)}
-.ph.rv.in,.rv.in > a.ph{clip-path:inset(0 0 0 0)}
-.ph.rv img,.rv > a.ph img{transform:scale(1.08);transition:transform 2.4s var(--ease-lux)}
-.ph.rv.in img,.rv.in > a.ph img{transform:none}
+/* Photos qui se dévoilent de bas en haut, avec un léger recul.
+   Le découpage est sur l'image, jamais sur le bloc observé : un bloc découpé
+   à zéro n'est pas « vu » par le navigateur et la photo resterait cachée. */
+.ph.rv,.rv > a.ph{opacity:1;transform:none;background:transparent}
+.ph.rv img,.rv > a.ph img{clip-path:inset(100% 0 0 0);transform:scale(1.08);transition:clip-path 1.7s var(--ease-lux),transform 2.4s var(--ease-lux)}
+.ph.rv.in img,.rv.in > a.ph img{clip-path:inset(0 0 0 0);transform:none}
 .rv.in > a.ph:hover img{transform:scale(1.035);transition-duration:1.6s}
 
 /* Arche douce sur les photos des gîtes (page « Nos gîtes ») */
 article.rv > a.ph,article.rv > a > .ph{border-radius:50% 50% 0 0 / 20% 20% 0 0}
-article.rv > a.ph{clip-path:none;opacity:0;transition:opacity 1.6s var(--ease-lux)}
+article.rv > a.ph{opacity:0;transition:opacity 1.6s var(--ease-lux)}
+article.rv > a.ph img{clip-path:none}
 article.rv.in > a.ph{opacity:1}
 
 /* Filet champagne qui se dessine */
@@ -494,12 +496,12 @@ article.rv.in > a.ph{opacity:1}
 
 @media (prefers-reduced-motion: reduce){
   .rv h1,.rv h2,.rv blockquote{filter:none}
-  .ph.rv,.rv > a.ph{clip-path:none}
+  .ph.rv img,.rv > a.ph img{clip-path:none}
   .ph.rv img,.rv > a.ph img,.rv .rule{transform:none}
   article.rv > a.ph{opacity:1}
   .hero-in > *,.hero-scroll{animation:none}
 }
 .noscript .rv h1,.noscript .rv h2,.noscript .rv blockquote{filter:none}
-.noscript .ph.rv,.noscript .rv > a.ph{clip-path:none}
+.noscript .ph.rv img,.noscript .rv > a.ph img{clip-path:none}
 .noscript .ph.rv img,.noscript .rv > a.ph img,.noscript .rv .rule{transform:none}
 .noscript article.rv > a.ph{opacity:1}
