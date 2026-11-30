@@ -1,4 +1,4 @@
-"""Le Rempart · traduction des pages générées (FR -> EN, NL, DE, ES).
+"""Les Remparts · traduction des pages générées (FR -> EN, NL, DE, ES).
 
 Principe : le site est d'abord généré en français. Ensuite, chaque page est
 relue : chaque « unité » de texte (contenu d'un élément qui porte du texte,

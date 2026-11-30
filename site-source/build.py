@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Le Rempart · générateur du site officiel.
+"""Les Remparts · générateur du site officiel.
 
 Lit contenu/*.json et écrit des pages HTML statiques dans ../out (ou un dossier donné).
     python3 build.py            -> out/ (adresses propres : /gites/gite-1/)
@@ -16,7 +16,7 @@ C = lambda f: json.load(open(os.path.join(HERE, 'contenu', f), encoding='utf-8')
 S, G, R = C('site.json'), C('gites.json'), C('region.json')
 TOT = sum(g['personnes'] for g in G); CH = sum(g['chambres'] for g in G); SDB = sum(g['sdb'] for g in G)
 from urllib.parse import quote as _q
-GUIDE_MSG = _q("Bonjour, je séjourne au Rempart. Pourriez-vous m'envoyer le lien de mon guide du séjour ?\n\nNom de la réservation : \nGîte (1, 2, 3 ou domaine entier) : \nDate d'arrivée : \nDate de départ : \nLangue du guide (FR, NL, EN, DE, ES) : \nMerci !")
+GUIDE_MSG = _q("Bonjour, je séjourne aux Remparts. Pourriez-vous m'envoyer le lien de mon guide du séjour ?\n\nNom de la réservation : \nGîte (1, 2, 3 ou domaine entier) : \nDate d'arrivée : \nDate de départ : \nLangue du guide (FR, NL, EN, DE, ES) : \nMerci !")
 IMG = json.load(open(os.path.join(HERE, 'imgmeta.json')))
 E = html.escape
 TODAY = date.today().isoformat()
@@ -36,10 +36,11 @@ def dessin(k, cls=''):
     return f'<svg class="{cls}" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{DESSINS[k]}</svg>'
 
 CATS_EQ = [('couchages', 'Couchages', 'lit'), ('salle_de_bain', 'Salles de bain', 'bain'), ('cuisine', 'Cuisine', 'cuisine'),
-           ('bien_etre', 'Bien-être', 'sauna'), ('divertissement', 'Divertissement', 'flipper'), ('confort', 'Confort', 'feu')]
+           ('bien_etre', 'Bien-être', 'sauna'), ('divertissement', 'Divertissement', 'flipper'), ('confort', 'Confort', 'feu'),
+           ('exterieur', 'Extérieur', 'jardin')]
 
 ALT = {
- 'cour-7458': "Le Rempart : allée pavée et façades de pierre",
+ 'cour-7458': "Les Remparts : allée pavée et façades de pierre",
  'cour-7454': "Allée pavée entre les bâtiments de pierre de la ferme",
  'cour-7455': "Façade de pierre aux fenêtres cintrées de brique, le long de l'allée pavée",
  'cour-7456': "La ferme en carré, vue d'ensemble des façades de pierre",
@@ -99,7 +100,7 @@ def todo(label='Photographie à venir', ratio='r-34', cls=''):
 def gite_url(g): return f'gites/{g["slug"]}/'
 
 # ---------- gabarit ----------
-NAV = [('la-demeure/', 'La demeure'), ('gites/', 'Nos gîtes'), ('decouvertes/', 'Nature et découvertes'), ('localisation/', 'Localisation'), ('reserver/', 'Réservation')]
+NAV = [('la-demeure/', 'La demeure'), ('gites/', 'Nos gîtes'), ('decouvertes/', 'Nature et découvertes'), ('localisation/', 'Localisation'), ('livre-dor/', "Livre d'or"), ('reserver/', 'Réservation')]
 
 def header(p, over):
     cur = ' aria-current="page"'
@@ -112,13 +113,13 @@ def header(p, over):
     return f'''<a class="skip" href="#main">Aller au contenu</a>
 <header class="hd{' over' if over else ''}">
  <div class="wrap">
-  <a class="brand" href="{p.rel('')}" aria-label="Le Rempart, accueil"><span class="mono" aria-hidden="true">R</span><span class="wordmark"><b>Le Rempart</b><small>Trois gîtes · Ciney</small></span></a>
+  <a class="brand" href="{p.rel('')}" aria-label="Les Remparts, accueil"><span class="mono" aria-hidden="true">R</span><span class="wordmark"><b>Les Remparts</b><small>Trois gîtes · Ciney</small></span></a>
   <nav class="nav" aria-label="Navigation principale">{items}</nav>
   <div style="display:flex;align-items:center;gap:18px"><!--LANGS--><a class="btn book" href="{p.rel('reserver/')}">Réserver</a><button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu <i></i></button></div>
  </div>
 </header>
 <div class="menu" id="menu" aria-hidden="true" role="dialog" aria-label="Menu">
- <div class="menu-top"><a class="brand" href="{p.rel('')}"><span class="mono" aria-hidden="true">R</span><span class="wordmark"><b>Le Rempart</b><small>Trois gîtes · Ciney</small></span></a><button class="menu-close" type="button" data-close-menu>Fermer</button></div>
+ <div class="menu-top"><a class="brand" href="{p.rel('')}"><span class="mono" aria-hidden="true">R</span><span class="wordmark"><b>Les Remparts</b><small>Trois gîtes · Ciney</small></span></a><button class="menu-close" type="button" data-close-menu>Fermer</button></div>
  <ol>{mitems}</ol>
  <div class="menu-foot"><!--LANGS--><a class="btn" href="{p.rel('reserver/')}">Demander un séjour</a><p>{E(S['adresse'])}<br><a href="https://wa.me/{S['whatsapp_num']}">{E(S['whatsapp'])}</a> · <a href="mailto:{S['email']}">{S['email']}</a></p></div>
 </div>'''
@@ -128,12 +129,12 @@ def footer(p):
     return f'''<footer class="ft">
  <div class="wrap">
   <div class="ft-grid">
-   <div class="stack"><a class="brand" href="{p.rel('')}"><span class="mono" aria-hidden="true">R</span><span class="wordmark"><b>Le Rempart</b><small>Trois gîtes · Ciney</small></span></a><p style="max-width:22em;color:rgba(247,244,238,.75)">Une ancienne ferme en carré au cœur de Ciney, en province de Namur. Trois gîtes, chacun avec ses propres équipements.</p></div>
+   <div class="stack"><a class="brand" href="{p.rel('')}"><span class="mono" aria-hidden="true">R</span><span class="wordmark"><b>Les Remparts</b><small>Trois gîtes · Ciney</small></span></a><p style="max-width:22em;color:rgba(247,244,238,.75)">Une ancienne ferme en carré au cœur de Ciney, en province de Namur. Trois gîtes, chacun avec ses propres équipements.</p></div>
    <div><h4>Les gîtes</h4><ul>{gl}<li><a href="{p.rel('gites/')}#domaine">Le domaine entier · {TOT} personnes</a></li></ul></div>
-   <div><h4>Le domaine</h4><ul><li><a href="{p.rel('la-demeure/')}">La demeure</a></li><li><a href="{p.rel('decouvertes/')}">Nature et découvertes</a></li><li><a href="{p.rel('localisation/')}">Comment venir</a></li><li><a href="{p.rel('reserver/')}">Réservation</a></li></ul></div>
+   <div><h4>Le domaine</h4><ul><li><a href="{p.rel('la-demeure/')}">La demeure</a></li><li><a href="{p.rel('decouvertes/')}">Nature et découvertes</a></li><li><a href="{p.rel('localisation/')}">Comment venir</a></li><li><a href="{p.rel('livre-dor/')}">Livre d'or</a></li><li><a href="{p.rel('reserver/')}">Réservation</a></li></ul></div>
    <div><h4>Nous écrire</h4><ul><li>{E(S['rue'])}<br>{S['cp']} {S['ville']}</li><li><a href="https://wa.me/{S['whatsapp_num']}">WhatsApp {E(S['whatsapp'])}</a></li><li><a href="mailto:{S['email']}">{S['email']}</a></li><li><a href="{p.rel('contact/')}">Formulaire de contact</a></li></ul></div>
   </div>
-  <div class="ft-bottom"><span>© <span id="year">2026</span> Le Rempart · <a href="{p.rel('mentions-legales/')}">Mentions légales</a> · <a href="{p.rel('confidentialite/')}">Confidentialité et cookies</a></span><span><a href="https://wa.me/{S['whatsapp_num']}?text={GUIDE_MSG}" target="_blank" rel="noopener">Vous séjournez chez nous ? Demandez votre guide du séjour</a></span></div>
+  <div class="ft-bottom"><span>© <span id="year">2026</span> Les Remparts · <a href="{p.rel('mentions-legales/')}">Mentions légales</a> · <a href="{p.rel('confidentialite/')}">Confidentialité et cookies</a></span><span><a href="https://wa.me/{S['whatsapp_num']}?text={GUIDE_MSG}" target="_blank" rel="noopener">Vous séjournez chez nous ? Demandez votre guide du séjour</a></span></div>
  </div>
 </footer>'''
 
@@ -144,7 +145,7 @@ def page(p, title, desc, body, over=False, jsonld=None, og='cour-7458'):
     canon = S['url_base'].rstrip('/') + '/' + p.path
     robots = '' if S['indexable'] else '<meta name="robots" content="noindex, nofollow">'
     ld = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (jsonld or []))
-    full_title = title if title.startswith('Le Rempart') else f'{title} · Le Rempart, Ciney'
+    full_title = title if title.startswith('Les Remparts') else f'{title} · Les Remparts, Ciney'
     doc = f'''<!doctype html>
 <html lang="fr" class="noscript">
 <head>
@@ -154,7 +155,7 @@ def page(p, title, desc, body, over=False, jsonld=None, og='cour-7458'):
 <meta name="description" content="{E(desc)}">
 {robots}
 <link rel="canonical" href="{E(canon)}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Le Rempart"><meta property="og:locale" content="fr_BE">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Les Remparts"><meta property="og:locale" content="fr_BE">
 <meta property="og:title" content="{E(full_title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{E(canon)}">
 <meta property="og:image" content="{E(S['url_base'].rstrip('/') + '/assets/img/' + og + '-og.jpg')}">
 <meta name="theme-color" content="#F7F4EE" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
@@ -184,7 +185,7 @@ PAGES = []
 DOCS = {}
 
 def lodging_ld():
-    return {"@context": "https://schema.org", "@type": "LodgingBusiness", "name": "Le Rempart",
+    return {"@context": "https://schema.org", "@type": "LodgingBusiness", "name": "Les Remparts",
             "description": "Trois gîtes dans une ancienne ferme en carré au cœur de Ciney, en province de Namur.",
             "url": S['url_base'] + '/', "email": S['email'], "telephone": S['whatsapp'],
             "image": S['url_base'] + '/assets/img/cour-7458-og.jpg',
@@ -195,7 +196,7 @@ def lodging_ld():
 
 def rental_ld(g):
     eq = [x.split('|')[0] for k in g['equipements'].values() for x in k if '|' not in x]
-    return {"@context": "https://schema.org", "@type": "VacationRental", "name": f"Le Rempart · {g['nom']}",
+    return {"@context": "https://schema.org", "@type": "VacationRental", "name": f"Les Remparts · {g['nom']}",
             "description": g['intro'], "url": S['url_base'] + '/' + gite_url(g),
             "identifier": f"lerempart-{g['slug']}",
             "image": [S['url_base'] + f'/assets/img/{k}-og.jpg' for k in (g['galerie'] or ['cour-7458'])][:4],
@@ -249,7 +250,7 @@ def build_home():
  </div>
 </section>
 {cta(p)}'''
-    page(p, 'Le Rempart · Trois gîtes de caractère au cœur de Ciney', f"Trois gîtes dans une ancienne ferme en carré au cœur de Ciney, en province de Namur : de 6 à 12 personnes, {TOT} pour le domaine entier. Piscine intérieure et sauna dans le gîte 1.", body, over=True, jsonld=[lodging_ld()])
+    page(p, 'Les Remparts · Trois gîtes de caractère au cœur de Ciney', f"Trois gîtes dans une ancienne ferme en carré au cœur de Ciney, en province de Namur : de 6 à 12 personnes, {TOT} pour le domaine entier. Piscine intérieure et sauna dans le gîte 1.", body, over=True, jsonld=[lodging_ld()])
 
 # =====================================================================
 # LA DEMEURE
@@ -285,7 +286,7 @@ def build_demeure():
  <div class="wrap split">
   <div class="c-1-4 stack rv"><span class="eyebrow">Architecture</span><h2 class="h3">Ce que racontent les pierres</h2></div>
   <div class="c-6-7 stack rv prose">
-   <p>Le Rempart est une <b>ferme en carré</b> : des bâtiments disposés en carré, un plan que l'on retrouve dans de nombreuses fermes du Condroz. Les façades sont en moellons de pierre calcaire ; plusieurs baies sont encadrées d'arcs de brique ; les toitures sont couvertes d'ardoise.</p>
+   <p>Le domaine des Remparts est une <b>ferme en carré</b> : des bâtiments disposés en carré, un plan que l'on retrouve dans de nombreuses fermes du Condroz. Les façades sont en moellons de pierre calcaire ; plusieurs baies sont encadrées d'arcs de brique ; les toitures sont couvertes d'ardoise.</p>
    <p>À l'intérieur, les voûtains de brique posés sur des poutres, visibles dans le gîte 1, témoignent des anciens usages agricoles du bâtiment.</p>
    <p>La maison se trouve à environ cent vingt mètres du seul vestige visible de l'enceinte médiévale de Ciney : la tour d'angle de la rue du Rempart de la Tour, classée en 1982 {src('patrimoine')}.</p>
   </div>
@@ -321,7 +322,7 @@ def build_demeure():
  </div>
 </section>
 {cta(p, "Séjourner dans l'histoire.", "Trois gîtes de six à douze personnes, dans l'ancienne ferme Delvaux.")}'''
-    page(p, 'La demeure, une ferme en carré au cœur de Ciney', "L'histoire du Rempart à Ciney : une ferme en carré du Condroz, l'ancienne ferme Delvaux, devenue la maison de l'écrivain Martin Gray. Faits sourcés.", body, jsonld=[lodging_ld()], og='cour-7456')
+    page(p, 'La demeure, une ferme en carré au cœur de Ciney', "L'histoire des Remparts à Ciney : une ferme en carré du Condroz, l'ancienne ferme Delvaux, devenue la maison de l'écrivain Martin Gray. Faits sourcés.", body, jsonld=[lodging_ld()], og='cour-7456')
 
 # =====================================================================
 # NOS GÎTES
@@ -337,7 +338,8 @@ def build_gites():
     rows = [('Personnes', [str(g['personnes']) for g in G]), ('Chambres', [str(g['chambres']) for g in G]), ('Salles de bain', [str(g['sdb']) for g in G]),
             ('Piscine intérieure', [yn(has(g, 'piscine')) for g in G]), ('Sauna', [yn(has(g, 'sauna')) for g in G]),
             ('Feu de bois', [yn(has(g, 'feu de bois')) for g in G]), ('Salle de jeux', [yn(has(g, 'flipper')) for g in G]),
-            ('Billard', [yn(has(g, 'billard')) for g in G]), ('Lave-linge', [yn(has(g, 'lave-linge')) for g in G])]
+            ('Billard', [yn(has(g, 'billard')) for g in G]), ('Lave-linge', [yn(has(g, 'lave-linge')) for g in G]),
+            ('Extérieur', [{'1': 'Cour intérieure', '2': 'Arrière, à gauche', '3': 'Arrière, à droite'}[g['id']] for g in G])]
     table = '<thead><tr><td></td>' + ''.join(f'<th scope="col">{g["nom"]}</th>' for g in G) + '</tr></thead><tbody>' + ''.join(f'<tr><th scope="row">{k}</th>' + ''.join(f'<td>{v}</td>' for v in vs) + '</tr>' for k, vs in rows) + '</tbody>'
     body = f'''<section class="pagehead">
  <div class="wrap">
@@ -362,12 +364,13 @@ def build_gites():
    <span class="eyebrow">Le domaine entier</span>
    <h2 class="h3">{TOT} personnes, un seul séjour.</h2>
    <p class="muted">Les trois gîtes peuvent se louer ensemble : {CH} chambres et {SDB} salles de bain. Chaque groupe garde sa maison et ses équipements. Pour une réunion de famille, un anniversaire, un week-end entre amis.</p>
+   <p class="muted">Les trois gîtes restent bien distincts : ils ne communiquent pas par l'intérieur. On passe d'un gîte à l'autre par l'extérieur. Chaque gîte a son propre espace extérieur : la cour intérieure centrale pour le gîte 1, l'arrière des garages pour les gîtes 2 (partie gauche) et 3 (partie droite).</p>
    <a class="link" href="{p.rel('reserver/')}?gite=domaine">Demander le domaine entier</a>
   </div>
  </div>
 </section>
 {cta(p)}'''
-    page(p, 'Nos gîtes : trois maisons de 6 à 12 personnes', f"Les trois gîtes du Rempart à Ciney : gîte 1 pour 12 personnes avec piscine intérieure et sauna, gîte 2 pour 8 personnes, gîte 3 pour 6 personnes. Jusqu'à {TOT} personnes ensemble.", body, jsonld=[lodging_ld()], og='gite-1-02')
+    page(p, 'Nos gîtes : trois maisons de 6 à 12 personnes', f"Les trois gîtes des Remparts à Ciney : gîte 1 pour 12 personnes avec piscine intérieure et sauna, gîte 2 pour 8 personnes, gîte 3 pour 6 personnes. Jusqu'à {TOT} personnes ensemble.", body, jsonld=[lodging_ld()], og='gite-1-02')
 
 def build_gite(g):
     p = Page(gite_url(g))
@@ -432,7 +435,7 @@ def build_gite(g):
     clean = lambda v: E(v.replace(' (PROVISOIRE)', ''))
     facts = ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in [
         ('Capacité', f"{g['personnes']} personnes · {g['chambres']} chambres · {g['sdb']} salles de bain"),
-        ('Arrivée', clean(pr['arrivee'])), ('Départ', clean(pr['depart'])), ('Caution', clean(pr['caution'])),
+        ('Arrivée', clean(pr['arrivee'])), ('Départ', clean(pr['depart'])), ('Compris dans le prix', clean(pr['inclus'])),
         ('Animaux', clean(pr['animaux'])), ('Stationnement', clean(pr['stationnement'])), ('Tabac', clean(pr['tabac'])),
         ('Domaine entier', clean(pr['domaine_entier'])), ('Tarifs', 'Sur demande, selon les dates et la durée du séjour')])
     surf = f'<div><b>{g["surface"]}</b><span>m²</span></div>' if g['surface'] else ''
@@ -442,7 +445,7 @@ def build_gite(g):
     body = f'''{hero}
 <nav class="tabs gtabs wrap" aria-label="Nos gîtes">{tabs}</nav>
 <section class="sec tight" style="padding-top:0">
- <div class="wrap"><div class="keyfacts rv"><div><b>{g['personnes']}</b><span>Personnes</span></div><div><b>{g['chambres']}</b><span>Chambres</span></div><div><b>{g['sdb']}</b><span>Salles de bain</span></div>{surf}<div><b>15 h</b><span>Arrivée</span></div></div></div>
+ <div class="wrap"><div class="keyfacts rv"><div><b>{g['personnes']}</b><span>Personnes</span></div><div><b>{g['chambres']}</b><span>Chambres</span></div><div><b>{g['sdb']}</b><span>Salles de bain</span></div>{surf}<div><b>16-18 h</b><span>Arrivée</span></div></div></div>
 </section>
 <section class="sec">
  <div class="wrap split">
@@ -452,7 +455,7 @@ def build_gite(g):
 </section>
 <section class="sec">
  <div class="wrap stack-l">
-  <div class="split rv"><div class="c-1-6 stack"><span class="eyebrow">Équipements</span><h2 class="h3">Ce que vous trouverez</h2></div><p class="c-8-5 muted small" style="align-self:end">Ces équipements sont propres au {g['nom'].lower()} et réservés à ses hôtes. Rien n'est partagé avec les autres gîtes.</p></div>
+  <div class="split rv"><div class="c-1-6 stack"><span class="eyebrow">Équipements</span><h2 class="h3">Ce que vous trouverez</h2></div><p class="c-8-5 muted small" style="align-self:end">Ces équipements sont propres au {g['nom'].lower()} et réservés à ses hôtes. Rien n'est partagé avec les autres gîtes : chaque gîte est fermé, sans passage intérieur vers les autres.</p></div>
   <div class="amen">{amen}</div>
  </div>
 </section>
@@ -478,7 +481,7 @@ def build_gite(g):
 <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Galerie"><button class="lb-close" type="button">Fermer</button><button class="lb-prev" type="button" aria-label="Photo précédente">Préc.</button><img alt=""><button class="lb-next" type="button" aria-label="Photo suivante">Suiv.</button><span class="lb-count"></span></div>'''
     extra = ' Piscine intérieure et sauna.' if g['id'] == '1' else ' Feu de bois.'
     title = f"{g['nom']} : gîte de {g['personnes']} personnes à Ciney" + (' avec piscine et sauna' if g['id'] == '1' else '')
-    page(p, title, f"{g['nom']} au Rempart, Ciney : {g['personnes']} personnes, {g['chambres']} chambres, {g['sdb']} salles de bain.{extra} Dans une ancienne ferme en carré, province de Namur.", body, over=True, jsonld=[rental_ld(g)], og=g['hero'] or 'cour-7458')
+    page(p, title, f"{g['nom']} aux Remparts, Ciney : {g['personnes']} personnes, {g['chambres']} chambres, {g['sdb']} salles de bain.{extra} Dans une ancienne ferme en carré, province de Namur.", body, over=True, jsonld=[rental_ld(g)], og=g['hero'] or 'cour-7458')
 
 # =====================================================================
 # RÉGION
@@ -500,7 +503,7 @@ def build_decouvertes():
     towns = [('Namur', 50.4669, 4.8675), ('Dinant', 50.2606, 4.9122), ('Rochefort', 50.1631, 5.2219), ('Marche', 50.2270, 5.3420), ('Durbuy', 50.3526, 5.4560)]
     tl = ''.join(f'<text x="{xy(a, b)[0]}" y="{xy(a, b)[1] - 14}" font-size="15" text-anchor="middle" fill="currentColor" font-family="Cormorant Garamond,serif" font-style="italic">{t}</text>' for t, a, b in towns)
     pins = ''.join(f'<g class="pin" data-target="{l["id"]}" data-cats="{" ".join(l["cats"])}" tabindex="0" role="button" aria-label="{E(l["nom"])}" style="cursor:pointer;transition:opacity .4s"><circle cx="{xy(l["lat"], l["lon"])[0]:.1f}" cy="{xy(l["lat"], l["lon"])[1]:.1f}" r="5" fill="#C6AD83" stroke="var(--bg)" stroke-width="1.5"/><title>{E(l["nom"])} · {l["min"]} min</title></g>' for l in lieux if l['lat'] and l['km'] > 0.5)
-    home = f'<circle cx="{W/2}" cy="{H/2}" r="7" fill="var(--forest)" stroke="var(--bg)" stroke-width="2"/><text x="{W/2 + 14}" y="{H/2 + 5}" font-size="13" fill="var(--ink)" font-family="Jost,sans-serif" letter-spacing="3">LE REMPART</text>'
+    home = f'<circle cx="{W/2}" cy="{H/2}" r="7" fill="var(--forest)" stroke="var(--bg)" stroke-width="2"/><text x="{W/2 + 14}" y="{H/2 + 5}" font-size="13" fill="var(--ink)" font-family="Jost,sans-serif" letter-spacing="3">LES REMPARTS</text>'
     svgmap = f'<svg class="static" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Carte schématique des lieux autour du domaine">{rings}{tl}{pins}{home}</svg>'
     items = ''
     for i, l in enumerate(lieux, 1):
@@ -575,7 +578,7 @@ def build_decouvertes():
  </div>
 </section>
 {cta(p, 'Prolonger le séjour.', 'Une semaine ne suffit pas toujours. Demandez-nous les dates qui vous conviennent.')}'''
-    page(p, 'Nature et découvertes autour de Ciney', f"Autour du Rempart à Ciney : RAVeL, promenades, Féeries de Ciney, marché de Noël de Durbuy, châteaux, abbayes, grottes de Han, kayak sur la Lesse, Dinant, Namur, Durbuy et tables gastronomiques : {len(R['lieux'])} adresses vérifiées à moins de 50 km.", body, jsonld=[lodging_ld()], og='cour-7459')
+    page(p, 'Nature et découvertes autour de Ciney', f"Autour des Remparts à Ciney : RAVeL, promenades, Féeries de Ciney, marché de Noël de Durbuy, châteaux, abbayes, grottes de Han, kayak sur la Lesse, Dinant, Namur, Durbuy et tables gastronomiques : {len(R['lieux'])} adresses vérifiées à moins de 50 km.", body, jsonld=[lodging_ld()], og='cour-7459')
 
 
 def build_localisation():
@@ -587,7 +590,7 @@ def build_localisation():
   <nav class="crumbs" aria-label="Fil d'Ariane"><a href="{p.rel('')}">Accueil</a> · Localisation</nav>
   <span class="eyebrow">Localisation</span>
   <h1 class="display">Comment venir ?</h1>
-  <p class="lead">Ciney est au centre de la Wallonie, entre Bruxelles et Luxembourg. Le Rempart est en ville, à quelques minutes à pied du centre.</p>
+  <p class="lead">Ciney est au centre de la Wallonie, entre Bruxelles et Luxembourg. Les Remparts sont en ville, à quelques minutes à pied du centre.</p>
  </div>
 </section>
 <section class="sec tight" style="padding-top:0">
@@ -607,7 +610,7 @@ def build_localisation():
 <section class="sec stone">
  <div class="wrap">
   <div class="seasons rv">
-   <div><h3>En voiture</h3><p class="muted">Par l'autoroute E411 (Bruxelles – Namur – Luxembourg), puis suivez la direction de Ciney. Un parking est prévu pour chaque groupe, avec des bornes de recharge pour voitures électriques.</p></div>
+   <div><h3>En voiture</h3><p class="muted">Par l'autoroute E411 (Bruxelles – Namur – Luxembourg), puis suivez la direction de Ciney. Un parking est prévu pour chaque groupe. Le domaine compte 2 bornes de recharge pour voitures électriques.</p></div>
    <div><h3>En train</h3><p class="muted">La gare de Ciney est sur la ligne Bruxelles – Namur – Luxembourg, avec des trains InterCity directs. La gare est en ville, comme le domaine. Horaires : <a href="https://www.belgiantrain.be" target="_blank" rel="noopener">belgiantrain.be</a>.</p></div>
    <div><h3>En avion</h3><p class="muted">Les aéroports les plus proches sont ceux de Bruxelles, de Charleroi, de Liège et de Luxembourg. Depuis l'aéroport de Bruxelles, le train relie Ciney via Bruxelles ou Namur.</p></div>
    <div><h3>Sur place</h3><p class="muted">Le centre de Ciney, ses commerces et ses restaurants sont accessibles à pied. Pour visiter la région, une voiture reste le plus pratique.</p></div>
@@ -615,7 +618,7 @@ def build_localisation():
  </div>
 </section>
 {cta(p)}'''
-    page(p, 'Localisation : comment venir au Rempart', "Le Rempart, Avenue de Namur 6 à Ciney : en voiture par l'E411, en train par la gare de Ciney (ligne Bruxelles – Namur – Luxembourg). Bruxelles et Luxembourg à environ 1 h 15.", body, jsonld=[lodging_ld()], og='cour-7458')
+    page(p, 'Localisation : comment venir aux Remparts', "Les Remparts, Avenue de Namur 6 à Ciney : en voiture par l'E411, en train par la gare de Ciney (ligne Bruxelles – Namur – Luxembourg). Bruxelles et Luxembourg à environ 1 h 15.", body, jsonld=[lodging_ld()], og='cour-7458')
 
 # =====================================================================
 # RÉSERVATION
@@ -625,6 +628,15 @@ def booking_config():
             'capacites': {g['id']: g['personnes'] for g in G} | {'domaine': sum(g['personnes'] for g in G)},
             'noms': {g['id']: f"{g['nom']} ({g['personnes']} personnes)" for g in G} | {'domaine': f'Le domaine entier ({TOT} personnes)'},
             'liens': {k: v for k, v in S['liens_reservation'].items() if v}}
+
+def ardenne_bloc():
+    """Encadré « Réserver en ligne » : liens des annonces Ardenne Étape (site.json, liens_reservation). Vide = bientôt."""
+    L = S['liens_reservation']
+    noms = {g['id']: g['nom'] for g in G} | {'domaine': 'Le domaine entier'}
+    liens = ''.join(f'<a class="link" href="{E(L[k])}" target="_blank" rel="noopener">{noms[k]} sur Ardenne Étape</a><br>' for k in ['1', '2', '3', 'domaine'] if L.get(k))
+    if liens:
+        return f'<div class="notice" id="ardenne"><span class="eyebrow">Réserver en ligne</span><p class="small">{liens}</p><p class="small muted">La confirmation de réservation vous est envoyée par e-mail.</p></div>'
+    return '<div class="notice" id="ardenne"><span class="eyebrow">Réserver en ligne</span><p class="muted small">Bientôt : la réservation en ligne de chaque gîte sur Ardenne Étape. En attendant, envoyez-nous votre demande ici.</p></div>'
 
 def build_reserver():
     p = Page('reserver/')
@@ -642,7 +654,7 @@ def build_reserver():
  <div class="wrap split">
   <form class="form c-1-7 rv" id="booking" novalidate>
    <fieldset class="field"><legend>Votre maison</legend><div class="choice">{choices}</div><span class="small muted" id="cap-hint" aria-live="polite"></span></fieldset>
-   <div class="row"><div class="field"><label for="arrivee">Arrivée (dès 15 h)</label><input type="date" id="arrivee" name="arrivee" required></div><div class="field"><label for="depart">Départ</label><input type="date" id="depart" name="depart" required></div></div>
+   <div class="row"><div class="field"><label for="arrivee">Arrivée (entre 16 h et 18 h)</label><input type="date" id="arrivee" name="arrivee" required></div><div class="field"><label for="depart">Départ</label><input type="date" id="depart" name="depart" required></div></div>
    <div class="row"><div class="field"><label for="adultes">Adultes</label><select id="adultes" name="adultes">{''.join(f'<option{" selected" if n == 2 else ""}>{n}</option>' for n in range(1, TOT + 1))}</select></div><div class="field"><label for="enfants">Enfants</label><select id="enfants" name="enfants">{''.join(f'<option>{n}</option>' for n in range(0, 21))}</select></div></div>
    <fieldset class="field" id="ages" hidden><legend>Âge des enfants</legend><p class="small muted" style="margin:0">Pour préparer, si besoin, une chaise haute ou une table à langer.</p><div class="ages"></div></fieldset>
    <div class="field"><label for="message">Votre message (occasion, heure d'arrivée, questions)</label><textarea id="message" name="message"></textarea></div>
@@ -654,14 +666,57 @@ def build_reserver():
    <div class="summary" id="summary" aria-live="polite"><span class="eyebrow">Votre demande</span><pre></pre><div class="sendrow"><a class="btn" data-wa target="_blank" rel="noopener" href="#">Envoyer par WhatsApp</a><a class="btn ghost" data-mail href="#">Envoyer par e-mail</a></div><p class="small muted">Le message s'ouvre dans votre application : c'est vous qui l'envoyez. Ce site n'enregistre aucune donnée.</p></div>
   </form>
   <aside class="c-9-4 stack-l rv">
+   {ardenne_bloc()}
    <div class="notice"><span class="eyebrow">Comment ça se passe</span><ol class="muted small" style="margin:0;padding-left:1.2em;display:grid;gap:8px"><li>Vous préparez votre demande ici.</li><li>Vous l'envoyez par WhatsApp ou par e-mail.</li><li>Nous vous répondons avec la disponibilité et le tarif.</li><li>Votre réservation est confirmée par écrit.</li></ol></div>
-   <div class="notice"><span class="eyebrow">Bon à savoir</span><p class="muted small">Arrivée à partir de 15 h. Animaux non admis. Parking et bornes de recharge sur place. Les trois gîtes se louent aussi ensemble.</p></div>
+   <div class="notice"><span class="eyebrow">Bon à savoir</span><p class="muted small">Arrivée entre 16 h et 18 h. Nettoyage inclus et charges comprises. Animaux non admis. Parking et 2 bornes de recharge sur le domaine. Les trois gîtes se louent aussi ensemble, mais restent séparés : on passe de l'un à l'autre par l'extérieur.</p></div>
    <div class="notice"><span class="eyebrow">Nous joindre</span><p class="small"><a href="https://wa.me/{S['whatsapp_num']}">WhatsApp {E(S['whatsapp'])}</a><br><a href="mailto:{S['email']}">{S['email']}</a></p></div>
   </aside>
  </div>
 </section>
 <script type="application/json" id="booking-config">{json.dumps(booking_config(), ensure_ascii=False)}</script>'''
-    page(p, 'Réservation : demander un séjour', "Demandez votre séjour au Rempart à Ciney : gîte 1 (12 personnes), gîte 2 (8 personnes), gîte 3 (6 personnes), ou le domaine entier pour 26 personnes. Réponse personnelle.", body, jsonld=[lodging_ld()], og='cour-7458')
+    page(p, 'Réservation : demander un séjour', "Demandez votre séjour aux Remparts à Ciney : gîte 1 (12 personnes), gîte 2 (8 personnes), gîte 3 (6 personnes), ou le domaine entier pour 26 personnes. Réponse personnelle.", body, jsonld=[lodging_ld()], og='cour-7458')
+
+# =====================================================================
+# LIVRE D'OR (avis publics avec note, enregistrés dans Supabase « gites », table v_avis)
+# =====================================================================
+API = 'https://pnqhxoemzprhcnomlkyk.supabase.co/functions/v1/rempart'
+
+def build_livre():
+    p = Page('livre-dor/')
+    opts = ''.join(f'<option value="{g["id"]}">{g["nom"]}</option>' for g in G) + '<option value="domaine">Le domaine entier</option>'
+    stars = ''.join(f'<input type="radio" id="n{n}" name="note" value="{n}"><label for="n{n}" title="{n} sur 5">★</label>' for n in range(5, 0, -1))
+    body = f'''<section class="pagehead">
+ <div class="wrap">
+  <nav class="crumbs" aria-label="Fil d'Ariane"><a href="{p.rel('')}">Accueil</a> · Livre d'or</nav>
+  <span class="eyebrow">Livre d'or</span>
+  <h1 class="display">Ils ont séjourné ici.</h1>
+  <p class="lead">Les mots de nos voyageurs, tels qu'ils les ont écrits. Vous avez séjourné chez nous ? Laissez à votre tour un avis et une note.</p>
+ </div>
+</section>
+<section class="sec tight" style="padding-top:0">
+ <div class="wrap split">
+  <div class="c-1-7 stack-l">
+   <div class="avis-resume rv" id="avis-resume" hidden><span class="avis-moy" id="avis-moy"></span><span class="avis-etoiles" id="avis-et" aria-hidden="true"></span><span class="small muted" id="avis-nb"></span></div>
+   <div class="avis-liste" id="avis-liste" aria-live="polite"><p class="muted" id="avis-vide">Chargement des avis…</p></div>
+  </div>
+  <aside class="c-9-4 stack-l">
+   <form class="form notice rv" id="avis-form" novalidate>
+    <span class="eyebrow">Laisser un avis</span>
+    <fieldset class="field"><legend>Votre note</legend><div class="note-etoiles">{stars}</div></fieldset>
+    <div class="field"><label for="a-nom">Prénom ou nom</label><input id="a-nom" name="nom" maxlength="40" autocomplete="given-name" required></div>
+    <div class="field"><label for="a-gite">Votre gîte</label><select id="a-gite" name="gite"><option value="">—</option>{opts}</select></div>
+    <div class="field"><label for="a-texte">Votre avis</label><textarea id="a-texte" name="texte" maxlength="1000" required></textarea></div>
+    <div class="hp" aria-hidden="true"><label for="a-site">Site web</label><input id="a-site" name="site" tabindex="-1" autocomplete="off"></div>
+    <p class="err" id="avis-err" role="alert"></p>
+    <button class="btn" type="submit">Publier mon avis</button>
+    <p class="small muted" id="avis-ok" role="status"></p>
+    <p class="small muted">Votre prénom, votre note et votre avis sont visibles par tous. Pas de lien ni de donnée personnelle, s'il vous plaît.</p>
+   </form>
+  </aside>
+ </div>
+</section>
+<script type="application/json" id="avis-config">{json.dumps({'api': API, 'gites': {g['id']: g['nom'] for g in G}}, ensure_ascii=False)}</script>'''
+    page(p, "Livre d'or : les avis de nos voyageurs", "Livre d'or des Remparts à Ciney : les avis et les notes laissés par nos voyageurs, et un formulaire pour laisser le vôtre.", body, jsonld=[lodging_ld()], og='cour-7458')
 
 def build_contact():
     p = Page('contact/')
@@ -677,7 +732,7 @@ def build_contact():
  <aside class="c-9-4 stack-l"><div class="notice"><span class="eyebrow">Adresse</span><p>{E(S['rue'])}<br>{S['cp']} {S['ville']}, Belgique</p></div><div class="notice"><span class="eyebrow">WhatsApp</span><p><a href="https://wa.me/{S['whatsapp_num']}">{E(S['whatsapp'])}</a></p></div><div class="notice"><span class="eyebrow">E-mail</span><p><a href="mailto:{S['email']}">{S['email']}</a></p></div></aside>
 </div></section>
 <script type="application/json" id="booking-config">{json.dumps(booking_config(), ensure_ascii=False)}</script>'''
-    page(p, 'Contact', "Contacter Le Rempart, trois gîtes à Ciney : WhatsApp, e-mail ou formulaire.", body)
+    page(p, 'Contact', "Contacter Les Remparts, trois gîtes à Ciney : WhatsApp, e-mail ou formulaire.", body)
 
 def build_legal():
     p = Page('mentions-legales/')
@@ -687,22 +742,23 @@ def build_legal():
 <section class="sec tight legal" style="padding-top:0"><div class="wrap">
 <h2>Éditeur du site</h2><p>{E(ex['nom'])}<br>{E(S['adresse'])}<br>Numéro d'entreprise (BCE) : {E(bce)}<br>E-mail : <a href="mailto:{S['email']}">{S['email']}</a> · WhatsApp : {E(S['whatsapp'])}</p>
 <h2>Hébergement</h2><p>GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
-<h2>Propriété intellectuelle</h2><p>Les textes et photographies de ce site appartiennent au Rempart, sauf mention contraire. Toute reproduction demande une autorisation écrite.</p>
+<h2>Propriété intellectuelle</h2><p>Les textes et photographies de ce site appartiennent aux Remparts, sauf mention contraire. Toute reproduction demande une autorisation écrite.</p>
 <h2>Sources et histoire</h2><p>Les informations historiques de la page « La demeure » citent leurs sources. Seuls les faits vérifiables sont présentés. Toute correction est la bienvenue.</p>
 <h2>Informations pratiques</h2><p>Les informations sur les lieux de la région (adresses, durées de trajet) sont données à titre indicatif. Les horaires et tarifs des lieux cités ne sont pas reproduits : consultez leur site officiel.</p>
 <h2>Réservations</h2><p>Les demandes de séjour sont confirmées par écrit par le domaine. Aucune réservation n'est conclue par ce site.</p>
 </div></section>'''
-    page(p, 'Mentions légales', "Mentions légales du site du Rempart, trois gîtes à Ciney.", body)
+    page(p, 'Mentions légales', "Mentions légales du site des Remparts, trois gîtes à Ciney.", body)
     p = Page('confidentialite/')
     body = f'''<section class="pagehead"><div class="wrap"><nav class="crumbs"><a href="{p.rel('')}">Accueil</a> · Confidentialité</nav><h1 class="h2">Confidentialité et cookies</h1></div></section>
 <section class="sec tight legal" style="padding-top:0"><div class="wrap">
-<h2>En bref</h2><p>Ce site ne dépose aucun cookie, n'utilise aucun outil de mesure d'audience et n'enregistre aucune donnée personnelle. C'est pourquoi aucun bandeau de cookies ne s'affiche.</p>
+<h2>En bref</h2><p>Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience. C'est pourquoi aucun bandeau de cookies ne s'affiche. Il n'enregistre aucune donnée personnelle, sauf les avis que vous publiez vous-même dans le livre d'or.</p>
 <h2>Formulaires</h2><p>Les formulaires de demande de séjour et de contact préparent un message dans votre propre application (WhatsApp ou messagerie e-mail). Rien n'est envoyé ni stocké tant que vous n'avez pas vous-même envoyé ce message. Les données que vous nous envoyez servent uniquement à répondre à votre demande et à organiser votre séjour.</p>
+<h2>Livre d'or</h2><p>Quand vous publiez un avis, nous enregistrons le prénom ou le nom que vous indiquez, votre note, votre texte, le gîte choisi et la date. Ces informations sont visibles par tous les visiteurs du site. Elles sont stockées chez Supabase (serveurs dans l'Union européenne, Francfort). Votre adresse IP n'est pas enregistrée. Pour faire retirer votre avis, écrivez-nous.</p>
 <h2>Services externes</h2><ul><li>Polices de caractères : Google Fonts (votre navigateur contacte les serveurs de Google pour les charger).</li><li>Carte détaillée : OpenStreetMap, Waymarked Trails (itinéraires vélo et promenades) et la bibliothèque Leaflet (cdnjs), chargés seulement si vous cliquez sur « Carte détaillée ».</li><li>Hébergement : GitHub Pages, qui peut enregistrer des journaux techniques (adresse IP) pour la sécurité du service.</li></ul>
 <h2>Vos droits</h2><p>Vous pouvez demander l'accès, la correction ou l'effacement des données que vous nous avez transmises, en écrivant à <a href="mailto:{S['email']}">{S['email']}</a>. Vous pouvez aussi introduire une réclamation auprès de l'Autorité de protection des données (Belgique).</p>
-<p class="muted small">Mis à jour le 29/11/2026.</p>
+<p class="muted small">Mis à jour le 30/11/2026.</p>
 </div></section>'''
-    page(p, 'Confidentialité et cookies', "Politique de confidentialité du site du Rempart : aucun cookie, aucune mesure d'audience, aucune donnée enregistrée.", body)
+    page(p, 'Confidentialité et cookies', "Politique de confidentialité du site des Remparts : aucun cookie, aucune mesure d'audience, seulement les avis publiés dans le livre d'or.", body)
 
 def build_404():
     p = Page('404.html')
@@ -724,7 +780,7 @@ def main():
         shutil.rmtree(keep)
     build_home(); build_demeure(); build_gites()
     for g in G: build_gite(g)
-    build_decouvertes(); build_localisation(); build_reserver(); build_contact(); build_legal(); build_404()
+    build_decouvertes(); build_localisation(); build_reserver(); build_livre(); build_contact(); build_legal(); build_404()
     base = S['url_base'].rstrip('/')
     # Langues : la page française reçoit le sélecteur, puis chaque traduction est écrite dans <langue>/
     import i18n

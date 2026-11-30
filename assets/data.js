@@ -1,4 +1,4 @@
-/* Le Rempart · données du site voyageurs.
+/* Les Remparts · données du site voyageurs.
    Tout ce fichier est public (GitHub Pages) : n'y mettez JAMAIS de code d'accès.
    Pour modifier une info : changez le texte entre guillemets, enregistrez, publiez. */
 
@@ -7,7 +7,7 @@ window.RP = {};
 /* ---------- 1. Réglages ---------- */
 RP.config = {
   whatsapp: '+32 475 72 88 67',
-  email: 'lerempartciney@gmail.com', // donné par Sacha le 28/11/2026 (WhatsApp reste le contact principal)
+  email: 'lesrempartsciney@gmail.com', // nouvelle adresse donnée par Sacha le 30/11/2026 (WhatsApp reste le contact principal)
   adresse: 'Avenue de Namur 6, 5590 Ciney',
   gps: '50.298357, 5.101378', // devant l'entrée, coordonnées données par Sacha le 22/11/2026
   // Wi-Fi : laisser vide tant que ce n'est pas connu. S'affiche dans l'appli et sur la TV.
@@ -43,8 +43,9 @@ RP.videos = {
 /* Vidéo de Sam (présentateur) sur la page d'accueil, une par langue. Le ?v= force le rechargement après une nouvelle version. */
 RP.videoAccueil = { fr: 'videos/accueil-fr.mp4?v=20261128', nl: 'videos/accueil-nl.mp4?v=20261128', en: 'videos/accueil-en.mp4?v=20261128', de: 'videos/accueil-de.mp4?v=20261128', es: 'videos/accueil-es.mp4?v=20261128' };
 /* Appareils présents seulement dans certains gîtes (les autres sont dans les 3 gîtes).
+   Lave-linge et sèche-linge : dans les 3 gîtes (Sacha, 30/11/2026).
    Le Wi-Fi est le même pour les 3 gîtes. */
-RP.seulementGite = { lave: ['1'], sauna: ['1'], flipper: ['1'], kicker: ['1'], homecinema: ['1'], piscine: ['1'],
+RP.seulementGite = { sauna: ['1'], flipper: ['1'], kicker: ['1'], homecinema: ['1'], piscine: ['1'],
   four: ['1'], micro: ['1'], vapeur: ['1'], cafe: ['1'], cuisine23: ['2', '3'] };
 RP.dansGite = (k, g) => !g || !RP.seulementGite[k] || RP.seulementGite[k].includes(g);
 
@@ -52,7 +53,7 @@ RP.dansGite = (k, g) => !g || !RP.seulementGite[k] || RP.seulementGite[k].includ
    ferme = jours de fermeture (0 = dimanche, 1 = lundi … 6 = samedi).
    regle = 'saison' (horaires selon la saison), 'annee' (toute l'année), 'avr-nov'.
    pluie = idée possible s'il pleut (activité en intérieur).
-   mot = texte « Les pépites du Rempart » (5 langues). L'adresse apparaît alors dans les pépites. */
+   mot = texte « Les pépites des Remparts » (5 langues). L'adresse apparaît alors dans les pépites. */
 RP.adresses = [
  {cat:'pain',  nom:'Le Mont Blanc Cinacien',min:3, adr:'Avenue de Namur 59A, Ciney',             ferme:[],      tel:'083 21 69 30', type:'Glacier · pâtisserie', mot:{fr:"À 3 minutes du gîte et ouvert 7 jours sur 7 : parfait pour une douceur à n’importe quel moment du séjour.", en:"Just 3 minutes from the house and open 7 days a week: perfect for a sweet treat at any time during your stay.", nl:"Op 3 minuten van de gîte en 7 dagen op 7 open: ideaal voor iets lekkers op elk moment van jullie verblijf.", de:"Nur 3 Minuten vom Haus entfernt und 7 Tage die Woche geöffnet: ideal für etwas Süßes zu jeder Zeit Ihres Aufenthalts.", es:"A 3 minutos de la casa y abierto todos los días: perfecto para darse un capricho dulce en cualquier momento de la estancia."}},
  {cat:'pain',  nom:'Vander Cammen',        min:3,  adr:'Rue du Commerce 2, Ciney',               ferme:[4],     tel:'083 21 59 68'},
@@ -157,7 +158,7 @@ RP.nomsLangues = { fr:'Français', en:'English', nl:'Nederlands', de:'Deutsch', 
 RP.t = {
  choose:{fr:'Choisissez votre langue',en:'Choose your language',nl:'Kies jullie taal',de:'Wählen Sie Ihre Sprache',es:'Elegid vuestro idioma'},
  nav:{fr:['Accueil',"Aujourd'hui",'Adresses','Aide','Courses','Photos'],en:['Home','Today','Places','Help','Shopping','Photos'],nl:['Welkom','Vandaag','Adressen','Hulp','Boodschappen',"Foto's"],de:['Start','Heute','Adressen','Hilfe','Einkauf','Fotos'],es:['Inicio','Hoy','Lugares','Ayuda','Compras','Fotos']},
- welcome:{fr:'Bienvenue au Rempart',en:'Welcome to Le Rempart',nl:'Welkom bij Le Rempart',de:'Willkommen im Le Rempart',es:'Bienvenidos a Le Rempart'},
+ welcome:{fr:'Bienvenue aux Remparts',en:'Welcome to Les Remparts',nl:'Welkom bij Les Remparts',de:'Willkommen in Les Remparts',es:'Bienvenidos a Les Remparts'},
  intro:{fr:'Je suis Sam, et je suis très heureux de vous accueillir. Prenez le temps de vous installer tranquillement et de vous sentir chez vous.',
   en:"I'm Sam, and I'm so pleased to welcome you. Take your time settling in and make yourself comfortable.",
   nl:'Ik ben Sam en ik ben heel blij jullie te mogen verwelkomen. Neem rustig de tijd om aan te komen en je op je gemak te voelen.',
@@ -190,7 +191,7 @@ RP.t = {
  arrTime:{fr:'Heure estimée',en:'Estimated time',nl:'Verwacht uur',de:'Voraussichtliche Uhrzeit',es:'Hora estimada'},
  arrSend:{fr:'Ouvrir WhatsApp',en:'Open WhatsApp',nl:'WhatsApp openen',de:'WhatsApp öffnen',es:'Abrir WhatsApp'},
  arrNote:{fr:'Le message s’ouvre dans WhatsApp. Il part seulement quand vous appuyez sur Envoyer.',en:'The message opens in WhatsApp. It is only sent when you tap Send.',nl:'Het bericht opent in WhatsApp. Het wordt pas verstuurd als jullie op Verzenden tikken.',de:'Die Nachricht öffnet sich in WhatsApp. Sie wird erst gesendet, wenn Sie auf Senden tippen.',es:'El mensaje se abre en WhatsApp. Solo se envía cuando pulsáis Enviar.'},
- arrMsg:{fr:'Bonjour Sam, nous arriverons au Rempart vers {t}.',en:'Hello Sam, we expect to arrive at Le Rempart around {t}.',nl:'Hallo Sam, we komen rond {t} aan bij Le Rempart.',de:'Hallo Sam, wir kommen gegen {t} Uhr im Le Rempart an.',es:'Hola Sam, llegaremos a Le Rempart hacia las {t}.'},
+ arrMsg:{fr:'Bonjour Sam, nous arriverons aux Remparts vers {t}.',en:'Hello Sam, we expect to arrive at Les Remparts around {t}.',nl:'Hallo Sam, we komen rond {t} aan bij Les Remparts.',de:'Hallo Sam, wir kommen gegen {t} Uhr in Les Remparts an.',es:'Hola Sam, llegaremos a Les Remparts hacia las {t}.'},
  askTitle:{fr:'Demandez à Sam',en:'Ask Sam',nl:'Vraag het aan Sam',de:'Fragen Sie Sam',es:'Preguntad a Sam'},
  askTxt:{fr:'Choisissez un sujet : WhatsApp s’ouvre avec un début de message. Vous complétez, puis vous envoyez.',en:'Choose a topic: WhatsApp opens with the start of a message. Complete it, then send.',nl:'Kies een onderwerp: WhatsApp opent met het begin van een bericht. Vul aan en verstuur.',de:'Wählen Sie ein Thema: WhatsApp öffnet sich mit einem Nachrichtenanfang. Ergänzen und senden Sie ihn.',es:'Elegid un tema: WhatsApp se abre con el inicio de un mensaje. Completadlo y enviadlo.'},
  askTopics:{fr:['Une question sur le gîte','Un conseil (resto, visite…)','Un appareil ne fonctionne pas','Autre chose'],en:['A question about the house','A tip (restaurant, visit…)','An appliance is not working','Something else'],nl:['Een vraag over de gîte','Een tip (restaurant, bezoek…)','Een toestel werkt niet','Iets anders'],de:['Eine Frage zum Haus','Ein Tipp (Restaurant, Ausflug…)','Ein Gerät funktioniert nicht','Etwas anderes'],es:['Una pregunta sobre la casa','Un consejo (restaurante, visita…)','Un aparato no funciona','Otra cosa']},
@@ -242,7 +243,7 @@ RP.t = {
  brkSending:{fr:'Envoi…',en:'Sending…',nl:'Versturen…',de:'Wird gesendet…',es:'Enviando…'},
  brkNeed:{fr:'Dites-nous ce qui est cassé.',en:'Please tell us what is broken.',nl:'Laat ons weten wat er kapot is.',de:'Bitte sagen Sie uns, was kaputt ist.',es:'Decidnos qué se ha roto.'},
  brkDone:{fr:'Merci, c’est bien noté.',en:'Thank you, it has been noted.',nl:'Bedankt, het is genoteerd.',de:'Danke, es ist notiert.',es:'Gracias, queda anotado.'},
- brkDoneTxt:{fr:'Votre signalement est enregistré pour l’équipe du Rempart. Vous pouvez aussi prévenir Sam sur WhatsApp.',en:'Your report has been saved for the Le Rempart team. You can also let Sam know on WhatsApp.',nl:'Jullie melding is opgeslagen voor het team van Le Rempart. Jullie kunnen Sam ook via WhatsApp verwittigen.',de:'Ihre Meldung ist für das Team von Le Rempart gespeichert. Sie können Sam auch über WhatsApp informieren.',es:'Vuestro aviso queda registrado para el equipo de Le Rempart. También podéis avisar a Sam por WhatsApp.'},
+ brkDoneTxt:{fr:'Votre signalement est enregistré pour l’équipe des Remparts. Vous pouvez aussi prévenir Sam sur WhatsApp.',en:'Your report has been saved for the Les Remparts team. You can also let Sam know on WhatsApp.',nl:'Jullie melding is opgeslagen voor het team van Les Remparts. Jullie kunnen Sam ook via WhatsApp verwittigen.',de:'Ihre Meldung ist für das Team von Les Remparts gespeichert. Sie können Sam auch über WhatsApp informieren.',es:'Vuestro aviso queda registrado para el equipo de Les Remparts. También podéis avisar a Sam por WhatsApp.'},
  brkWaBtn:{fr:'Prévenir aussi Sam',en:'Also tell Sam',nl:'Ook Sam verwittigen',de:'Auch Sam informieren',es:'Avisar también a Sam'},
  brkWaMsg:{fr:'Bonjour Sam, je signale une casse : ',en:'Hello Sam, I would like to report a breakage: ',nl:'Hallo Sam, ik meld een schade: ',de:'Hallo Sam, ich möchte einen Schaden melden: ',es:'Hola Sam, quiero avisar de una rotura: '},
  brkAgain:{fr:'Signaler autre chose',en:'Report something else',nl:'Iets anders melden',de:'Etwas anderes melden',es:'Avisar de otra cosa'},
@@ -256,29 +257,47 @@ RP.t = {
    'Les enfants mineurs ont accès à la piscine uniquement s’ils sont accompagnés, et sous la surveillance constante et effective de leurs parents ou d’un adulte responsable de leur groupe.',
    'Les parents, ou l’adulte qui les accompagne, sont seuls responsables des enfants dont ils ont la garde. En cas d’incident ou d’accident, leur responsabilité est engagée.',
    'Dans les limites prévues par la loi, le propriétaire décline toute responsabilité pour les accidents et les dommages corporels ou matériels causés par un défaut de surveillance ou par une utilisation non conforme à ce règlement.',
+   'Après chaque utilisation, merci de refermer la piscine (volet fermé).',
    'En utilisant la piscine, les occupants acceptent ce règlement.'],
   en:['The pool is not supervised. It is used at the sole and entire risk of the occupants of the house.',
    'Minors may use the pool only when accompanied, and under the constant and effective supervision of their parents or of a responsible adult from their group.',
    'Parents, or the accompanying adult, are solely responsible for the children in their care. In the event of an incident or accident, they are liable.',
    'To the extent permitted by law, the owner accepts no liability for accidents, personal injury or damage to property caused by a lack of supervision or by use that does not comply with these rules.',
+   'After each use, please close the pool again (pool cover closed).',
    'By using the pool, the occupants accept these rules.'],
   nl:['Het zwembad is onbewaakt. Het gebruik gebeurt volledig op eigen verantwoordelijkheid van de bewoners van de gîte.',
    'Minderjarige kinderen mogen alleen naar het zwembad als ze begeleid worden, en onder voortdurend en daadwerkelijk toezicht van hun ouders of van een verantwoordelijke volwassene uit hun groep.',
    'De ouders, of de begeleidende volwassene, zijn als enigen verantwoordelijk voor de kinderen onder hun toezicht. Bij een incident of ongeval zijn zij aansprakelijk.',
    'Binnen de grenzen van de wet wijst de eigenaar elke aansprakelijkheid af voor ongevallen en voor lichamelijke of materiële schade door gebrekkig toezicht of door gebruik dat niet in overeenstemming is met dit reglement.',
+   'Sluit het zwembad na elk gebruik weer af (rolluik dicht).',
    'Door het zwembad te gebruiken, aanvaarden de bewoners dit reglement.'],
   de:['Das Schwimmbad ist nicht beaufsichtigt. Die Benutzung erfolgt auf alleinige und volle Verantwortung der Bewohner der Unterkunft.',
    'Minderjährige dürfen das Schwimmbad nur in Begleitung und unter ständiger und tatsächlicher Aufsicht ihrer Eltern oder eines verantwortlichen Erwachsenen ihrer Gruppe benutzen.',
    'Die Eltern oder die begleitende erwachsene Person sind allein für die Kinder in ihrer Obhut verantwortlich. Bei einem Zwischenfall oder Unfall haften sie.',
    'Soweit gesetzlich zulässig, übernimmt der Eigentümer keine Haftung für Unfälle sowie Personen- oder Sachschäden, die durch mangelnde Aufsicht oder eine nicht ordnungsgemäße Benutzung entstehen.',
+   'Bitte schließen Sie das Schwimmbad nach jeder Benutzung wieder (Rollabdeckung zu).',
    'Mit der Benutzung des Schwimmbads erkennen die Bewohner diese Benutzungsordnung an.'],
   es:['La piscina no está vigilada. Su uso se realiza bajo la exclusiva y total responsabilidad de los ocupantes del alojamiento.',
    'Los menores solo pueden acceder a la piscina acompañados y bajo la vigilancia constante y efectiva de sus padres o de un adulto responsable de su grupo.',
    'Los padres, o el adulto que los acompaña, son los únicos responsables de los niños a su cargo. En caso de incidente o accidente, la responsabilidad es suya.',
    'Dentro de los límites previstos por la ley, el propietario declina toda responsabilidad por accidentes y daños personales o materiales causados por falta de vigilancia o por un uso no conforme a estas normas.',
+   'Después de cada uso, cerrad la piscina (persiana cerrada).',
    'Al utilizar la piscina, los ocupantes aceptan estas normas.']},
+ avisLien:{fr:'Laisser un avis dans notre livre d’or',en:'Leave a review in our guestbook',nl:'Laat een beoordeling achter in ons gastenboek',de:'Eine Bewertung in unserem Gästebuch schreiben',es:'Dejar una opinión en nuestro libro de visitas'},
+ /* Bon à savoir (page Aide) : infos pratiques du séjour, données par Sacha le 30/11/2026. */
+ infoT:{fr:'Bon à savoir',en:'Good to know',nl:'Goed om te weten',de:'Gut zu wissen',es:'Información útil'},
+ infoL:{fr:['Arrivée entre 16 h et 18 h, départ avant 11 h.','Nettoyage inclus et charges comprises.','Les 3 gîtes sont séparés : il n’y a aucun passage intérieur entre eux. On passe d’un gîte à l’autre par l’extérieur.','Chaque gîte a un lave-linge et un sèche-linge.','Petit électroménager dans la cuisine : grille-pain, bouilloire électrique, appareils à fondue et à raclette, batteur, presse-fruits.','Parking : 2 bornes de recharge pour voitures électriques sur le domaine, à partager entre les gîtes.'],
+  en:['Arrival between 4 pm and 6 pm, departure before 11 am.','Cleaning and utilities are included.','The 3 houses are separate: there is no indoor connection between them. You go from one house to another outside.','Each house has a washing machine and a tumble dryer.','Small kitchen appliances: toaster, electric kettle, fondue and raclette sets, hand mixer, juicer.','Parking: 2 charging points for electric cars on the estate, shared between the houses.'],
+  nl:['Aankomst tussen 16 en 18 uur, vertrek vóór 11 uur.','Schoonmaak en kosten zijn inbegrepen.','De 3 gîtes zijn gescheiden: er is geen doorgang binnenin. Van de ene gîte naar de andere gaan jullie via buiten.','Elke gîte heeft een wasmachine en een droogkast.','Klein huishoudtoestellen in de keuken: broodrooster, waterkoker, fondue- en raclettetoestel, mixer, fruitpers.','Parking: 2 laadpalen voor elektrische wagens op het domein, te delen tussen de gîtes.'],
+  de:['Anreise zwischen 16 und 18 Uhr, Abreise vor 11 Uhr.','Endreinigung und Nebenkosten sind inbegriffen.','Die 3 Häuser sind getrennt: Es gibt keine Verbindung im Inneren. Von einem Haus zum anderen geht man über den Außenbereich.','Jedes Haus hat eine Waschmaschine und einen Trockner.','Kleingeräte in der Küche: Toaster, Wasserkocher, Fondue- und Raclettegerät, Handrührgerät, Saftpresse.','Parkplatz: 2 Ladestationen für Elektroautos auf dem Anwesen, für alle Häuser gemeinsam.'],
+  es:['Llegada entre las 16 h y las 18 h, salida antes de las 11 h.','La limpieza y los gastos están incluidos.','Los 3 alojamientos son independientes: no se comunican por el interior. Para pasar de uno a otro hay que salir al exterior.','Cada alojamiento tiene lavadora y secadora.','Pequeños electrodomésticos en la cocina: tostadora, hervidor eléctrico, aparatos de fondue y raclette, batidora, exprimidor.','Aparcamiento: 2 puntos de recarga para coches eléctricos en la finca, compartidos entre los alojamientos.']},
+ infoExt:{fr:{'1':'Votre extérieur : la cour intérieure centrale, au milieu du domaine.','2':'Votre extérieur : à l’arrière, derrière les garages, la partie de gauche.','3':'Votre extérieur : à l’arrière, derrière les garages, la partie de droite.','':'Extérieurs : gîte 1 = la cour intérieure centrale ; gîte 2 = derrière les garages, à gauche ; gîte 3 = derrière les garages, à droite.'},
+  en:{'1':'Your outdoor space: the central inner courtyard, in the middle of the estate.','2':'Your outdoor space: at the back, behind the garages, the left-hand part.','3':'Your outdoor space: at the back, behind the garages, the right-hand part.','':'Outdoor spaces: house 1 = the central inner courtyard; house 2 = behind the garages, on the left; house 3 = behind the garages, on the right.'},
+  nl:{'1':'Jullie buitenruimte: de centrale binnenplaats, midden in het domein.','2':'Jullie buitenruimte: achteraan, achter de garages, het linkerdeel.','3':'Jullie buitenruimte: achteraan, achter de garages, het rechterdeel.','':'Buitenruimtes: gîte 1 = de centrale binnenplaats; gîte 2 = achter de garages, links; gîte 3 = achter de garages, rechts.'},
+  de:{'1':'Ihr Außenbereich: der zentrale Innenhof in der Mitte des Anwesens.','2':'Ihr Außenbereich: hinten, hinter den Garagen, der linke Teil.','3':'Ihr Außenbereich: hinten, hinter den Garagen, der rechte Teil.','':'Außenbereiche: Haus 1 = der zentrale Innenhof; Haus 2 = hinter den Garagen, links; Haus 3 = hinter den Garagen, rechts.'},
+  es:{'1':'Vuestro espacio exterior: el patio interior central, en medio de la finca.','2':'Vuestro espacio exterior: detrás, tras los garajes, la parte de la izquierda.','3':'Vuestro espacio exterior: detrás, tras los garajes, la parte de la derecha.','':'Espacios exteriores: alojamiento 1 = el patio interior central; alojamiento 2 = tras los garajes, a la izquierda; alojamiento 3 = tras los garajes, a la derecha.'}},
  tyre:{fr:'Un souci de pneu ?',en:'Tyre trouble?',nl:'Problemen met een band?',de:'Probleme mit einem Reifen?',es:'¿Problemas con un neumático?'},
- today:{fr:'Aujourd’hui au Rempart',en:'Today at Le Rempart',nl:'Vandaag in Le Rempart',de:'Heute im Le Rempart',es:'Hoy en Le Rempart'},
+ today:{fr:'Aujourd’hui aux Remparts',en:'Today at Les Remparts',nl:'Vandaag in Les Remparts',de:'Heute in Les Remparts',es:'Hoy en Les Remparts'},
  weather:{fr:'Météo',en:'Weather',nl:'Weer',de:'Wetter',es:'Tiempo'},
  playTitle:{fr:'Ce soir, on joue ?',en:'Game night?',nl:'Vanavond een spelletje?',de:'Heute Abend ein Spiel?',es:'¿Jugamos esta noche?'},
  playGame:{fr:'Le jeu du jour',en:'Game of the day',nl:'Spel van de dag',de:'Spiel des Tages',es:'Juego del día'},
@@ -313,8 +332,8 @@ RP.t = {
  back:{fr:'Retour au guide',en:'Back to the guide',nl:'Terug naar de gids',de:'Zurück zum Führer',es:'Volver a la guía'},
  contactWa:{fr:'Nous contacter (WhatsApp)',en:'Contact us (WhatsApp)',nl:'Contact (WhatsApp)',de:'Kontakt (WhatsApp)',es:'Contacto (WhatsApp)'},
  chefNote:{fr:'Le chef vient cuisiner au gîte. À partir de 8 couverts. Réservez plusieurs jours à l’avance.',en:'The chef comes to cook at the house. From 8 guests. Book several days ahead.',nl:'De chef komt in de gîte koken. Vanaf 8 personen. Enkele dagen vooraf reserveren.',de:'Der Koch kocht bei Ihnen im Haus. Ab 8 Personen. Einige Tage im Voraus buchen.',es:'El chef viene a cocinar a la casa. A partir de 8 comensales. Reservad con varios días de antelación.'},
- pepite:{fr:'Pépite du Rempart',en:'A Le Rempart gem',nl:'Pareltje van Le Rempart',de:'Tipp vom Le Rempart',es:'Joya de Le Rempart'},
- pepites:{fr:'Les pépites du Rempart',en:'Le Rempart’s gems',nl:'Pareltjes van Le Rempart',de:'Tipps vom Le Rempart',es:'Las joyas de Le Rempart'},
+ pepite:{fr:'Pépite des Remparts',en:'A Les Remparts gem',nl:'Pareltje van Les Remparts',de:'Tipp von Les Remparts',es:'Joya de Les Remparts'},
+ pepites:{fr:'Les pépites des Remparts',en:'Les Remparts’ gems',nl:'Pareltjes van Les Remparts',de:'Tipps von Les Remparts',es:'Las joyas de Les Remparts'},
  pepiteJour:{fr:'La pépite du jour',en:'Today’s gem',nl:'Pareltje van de dag',de:'Tipp des Tages',es:'La joya del día'},
  help:{fr:'Vidéos d’aide',en:'Help videos',nl:'Hulpvideo’s',de:'Hilfevideos',es:'Vídeos de ayuda'},
  helpTxt:{fr:'Scannez le QR code près de l’appareil, ou choisissez-le ici.',en:'Scan the QR code next to the appliance, or choose it here.',nl:'Scan de QR-code bij het toestel, of kies het hier.',de:'Scannen Sie den QR-Code am Gerät oder wählen Sie es hier aus.',es:'Escanead el código QR junto al aparato o elegidlo aquí.'},
@@ -345,15 +364,15 @@ RP.t = {
  delSure:{fr:'Confirmer ?',en:'Confirm?',nl:'Bevestigen?',de:'Bestätigen?',es:'¿Confirmar?'},
  photoErr:{fr:'Une photo n’a pas pu être envoyée.',en:'A photo could not be uploaded.',nl:'Een foto kon niet worden geüpload.',de:'Ein Foto konnte nicht hochgeladen werden.',es:'No se ha podido subir una foto.'},
  invite:{fr:'Inviter mon groupe',en:'Invite my group',nl:'Mijn groep uitnodigen',de:'Meine Gruppe einladen',es:'Invitar a mi grupo'},
- inviteMsg:{fr:'Notre guide du Rempart (liste de courses commune et album privé) :',en:'Our Le Rempart guide (shared shopping list and private album):',nl:'Onze gids van Le Rempart (gedeelde boodschappenlijst en privé-album):',de:'Unser Le-Rempart-Guide (gemeinsame Einkaufsliste und privates Album):',es:'Nuestra guía de Le Rempart (lista de la compra común y álbum privado):'},
+ inviteMsg:{fr:'Notre guide des Remparts (liste de courses commune et album privé) :',en:'Our Les Remparts guide (shared shopping list and private album):',nl:'Onze gids van Les Remparts (gedeelde boodschappenlijst en privé-album):',de:'Unser Les-Remparts-Guide (gemeinsame Einkaufsliste und privates Album):',es:'Nuestra guía de Les Remparts (lista de la compra común y álbum privado):'},
  albTitre:{fr:'Le titre de votre album',en:'Your album title',nl:'De titel van jullie album',de:'Der Titel Ihres Albums',es:'El título de vuestro álbum'},
  albTitrePh:{fr:'Ex. : Les retrouvailles en famille',en:'E.g. The family reunion',nl:'Bv. Ons familieweekend',de:'Z. B. Unser Familientreffen',es:'Ej.: El reencuentro familiar'},
  albTitreTxt:{fr:'Il s’affiche sur la couverture de votre album souvenir. Tout le groupe peut le changer.',en:'It appears on the cover of your keepsake album. Anyone in the group can change it.',nl:'Hij staat op de cover van jullie aandenken. Iedereen in de groep kan hem aanpassen.',de:'Er steht auf dem Titelblatt Ihres Erinnerungsalbums. Alle in der Gruppe können ihn ändern.',es:'Aparece en la portada de vuestro álbum de recuerdo. Cualquiera del grupo puede cambiarlo.'},
  capPh:{fr:'Un petit mot (facultatif)',en:'A few words (optional)',nl:'Een woordje (optioneel)',de:'Ein paar Worte (optional)',es:'Unas palabras (opcional)'},
  souvenir:{fr:'Créer notre souvenir',en:'Create our keepsake',nl:'Ons aandenken maken',de:'Unsere Erinnerung erstellen',es:'Crear nuestro recuerdo'},
  souvenirTxt:{fr:'Un album de plusieurs pages avec vos photos et vos mots, à garder ou à partager. Il est créé sur votre téléphone : rien n’est publié.',en:'A multi-page album with your photos and words, to keep or share. It is made on your phone: nothing is published.',nl:'Een album van meerdere pagina’s met jullie foto’s en woorden, om te bewaren of te delen. Het wordt op jullie telefoon gemaakt: er wordt niets gepubliceerd.',de:'Ein mehrseitiges Album mit Ihren Fotos und Worten, zum Behalten oder Teilen. Es wird auf Ihrem Handy erstellt: Nichts wird veröffentlicht.',es:'Un álbum de varias páginas con vuestras fotos y palabras, para guardar o compartir. Se crea en vuestro móvil: no se publica nada.'},
- souvenirTitle:{fr:'Notre séjour au Rempart',en:'Our stay at Le Rempart',nl:'Ons verblijf in Le Rempart',de:'Unser Aufenthalt im Le Rempart',es:'Nuestra estancia en Le Rempart'},
- souvenirSign:{fr:'Le Rempart · Gîtes à Ciney, Belgique',en:'Le Rempart · Holiday houses in Ciney, Belgium',nl:'Le Rempart · Vakantiewoningen in Ciney, België',de:'Le Rempart · Ferienhäuser in Ciney, Belgien',es:'Le Rempart · Casas rurales en Ciney, Bélgica'},
+ souvenirTitle:{fr:'Notre séjour aux Remparts',en:'Our stay at Les Remparts',nl:'Ons verblijf in Les Remparts',de:'Unser Aufenthalt in Les Remparts',es:'Nuestra estancia en Les Remparts'},
+ souvenirSign:{fr:'Les Remparts · Gîtes à Ciney, Belgique',en:'Les Remparts · Holiday houses in Ciney, Belgium',nl:'Les Remparts · Vakantiewoningen in Ciney, België',de:'Les Remparts · Ferienhäuser in Ciney, Belgien',es:'Les Remparts · Casas rurales en Ciney, Bélgica'},
  souvenirFoot:{fr:'Souvenir de séjour',en:'Holiday memories',nl:'Vakantieherinnering',de:'Urlaubserinnerung',es:'Recuerdo de la estancia'},
  ourStay:{fr:'Notre séjour',en:'Our stay',nl:'Ons verblijf',de:'Unser Aufenthalt',es:'Nuestra estancia'},
  savePdf:{fr:'Télécharger l’album (PDF)',en:'Download the album (PDF)',nl:'Album downloaden (pdf)',de:'Album herunterladen (PDF)',es:'Descargar el álbum (PDF)'},
@@ -369,7 +388,7 @@ RP.t = {
  clearDone:{fr:'Retirer les articles cochés',en:'Remove ticked items',nl:'Aangevinkte artikelen verwijderen',de:'Abgehakte Artikel entfernen',es:'Quitar los artículos marcados'},
  share:{fr:'Partager par WhatsApp',en:'Share on WhatsApp',nl:'Delen via WhatsApp',de:'Über WhatsApp teilen',es:'Compartir por WhatsApp'},
  bread:{fr:'Pain frais : voir les boulangeries dans Adresses.',en:'Fresh bread: see the bakeries under Places.',nl:'Vers brood: zie de bakkers bij Adressen.',de:'Frisches Brot: siehe Bäckereien unter Adressen.',es:'Pan recién hecho: ver panaderías en Lugares.'},
- ended:{fr:'Votre séjour au Rempart est terminé',en:'Your stay at Le Rempart has ended',nl:'Jullie verblijf in Le Rempart is voorbij',de:'Ihr Aufenthalt im Le Rempart ist beendet',es:'Vuestra estancia en Le Rempart ha terminado'},
+ ended:{fr:'Votre séjour aux Remparts est terminé',en:'Your stay at Les Remparts has ended',nl:'Jullie verblijf in Les Remparts is voorbij',de:'Ihr Aufenthalt in Les Remparts ist beendet',es:'Vuestra estancia en Les Remparts ha terminado'},
  endedTxt:{fr:'Merci pour votre visite. Les informations de ce séjour ne sont plus disponibles. Une question ? Sam reste joignable.',en:'Thank you for your visit. The information for this stay is no longer available. Any questions? You can still reach Sam.',nl:'Bedankt voor jullie bezoek. De informatie van dit verblijf is niet meer beschikbaar. Een vraag? Sam blijft bereikbaar.',de:'Vielen Dank für Ihren Besuch. Die Informationen zu diesem Aufenthalt sind nicht mehr verfügbar. Bei Fragen ist Sam weiterhin erreichbar.',es:'Gracias por vuestra visita. La información de esta estancia ya no está disponible. ¿Alguna pregunta? Sam sigue a vuestra disposición.'},
  tvWifi:{fr:'Wi-Fi du gîte',en:'Wi-Fi',nl:'Wifi',de:'WLAN',es:'Wi-Fi'},
  tvWifiScan:{fr:'Scannez pour vous connecter',en:'Scan to connect',nl:'Scan om te verbinden',de:'Scannen zum Verbinden',es:'Escanead para conectaros'},
@@ -384,8 +403,8 @@ RP.t = {
  shopsSrc:{fr:'Horaires relevés le {d} dans un annuaire en ligne. Ils peuvent changer, surtout les jours fériés.',en:'Opening hours taken from an online directory on {d}. They may change, especially on public holidays.',nl:'Openingsuren overgenomen uit een online gids op {d}. Ze kunnen wijzigen, vooral op feestdagen.',de:'Öffnungszeiten am {d} aus einem Online-Verzeichnis übernommen. Sie können sich ändern, besonders an Feiertagen.',es:'Horarios tomados de un directorio en línea el {d}. Pueden cambiar, sobre todo en días festivos.'},
  remind:{fr:'Ajouter un rappel à mon agenda',en:'Add a reminder to my calendar',nl:'Herinnering in mijn agenda zetten',de:'Erinnerung in meinen Kalender eintragen',es:'Añadir un recordatorio a mi calendario'},
  remindNote:{fr:'Rappel 2 heures avant l’heure estimée, pour prévenir Sam.',en:'Reminder 2 hours before your estimated time, to let Sam know.',nl:'Herinnering 2 uur voor het verwachte uur, om Sam te verwittigen.',de:'Erinnerung 2 Stunden vor der voraussichtlichen Uhrzeit, um Sam Bescheid zu geben.',es:'Recordatorio 2 horas antes de la hora estimada, para avisar a Sam.'},
- remindTitle:{fr:'Prévenir Sam de notre arrivée (Le Rempart)',en:'Let Sam know we are arriving (Le Rempart)',nl:'Sam laten weten dat we aankomen (Le Rempart)',de:'Sam unsere Ankunft mitteilen (Le Rempart)',es:'Avisar a Sam de nuestra llegada (Le Rempart)'},
- bye:{fr:'Bon séjour au Rempart !',en:'Enjoy your stay at Le Rempart!',nl:'Fijn verblijf in Le Rempart!',de:'Einen schönen Aufenthalt im Le Rempart!',es:'¡Que disfrutéis de Le Rempart!'},
+ remindTitle:{fr:'Prévenir Sam de notre arrivée (Les Remparts)',en:'Let Sam know we are arriving (Les Remparts)',nl:'Sam laten weten dat we aankomen (Les Remparts)',de:'Sam unsere Ankunft mitteilen (Les Remparts)',es:'Avisar a Sam de nuestra llegada (Les Remparts)'},
+ bye:{fr:'Bon séjour aux Remparts !',en:'Enjoy your stay at Les Remparts!',nl:'Fijn verblijf in Les Remparts!',de:'Einen schönen Aufenthalt in Les Remparts!',es:'¡Que disfrutéis de Les Remparts!'},
  cats:{
   pain:{fr:'Boulangeries & douceurs',en:'Bakeries & treats',nl:'Bakkers & lekkers',de:'Bäckereien & Süßes',es:'Panaderías y dulces'},
   snack:{fr:'Petite faim',en:'Quick bites',nl:'Snelle hap',de:'Imbiss',es:'Para picar'},

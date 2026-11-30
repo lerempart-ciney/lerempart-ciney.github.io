@@ -1,4 +1,4 @@
-/* Le Rempart · site officiel du domaine
+/* Les Remparts · site officiel du domaine
    Même identité que l'appli voyageurs (assets/luxe.css du guide) :
    ivoire, noir profond, champagne ; Cormorant Garamond pour les titres, Jost pour le texte. */
 
@@ -506,3 +506,20 @@ article.rv.in > a.ph{opacity:1}
 .noscript .ph.rv img,.noscript .rv > a.ph img{clip-path:none}
 .noscript .ph.rv img,.noscript .rv > a.ph img,.noscript .rv .rule{transform:none}
 .noscript article.rv > a.ph{opacity:1}
+
+/* Livre d'or */
+.avis-resume{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:18px}
+.avis-moy{font-family:var(--f-display,serif);font-size:clamp(2.4rem,1.8rem + 2vw,3.4rem);line-height:1}
+.avis-etoiles{color:#B08D57;letter-spacing:.12em}
+.avis-liste{display:grid;gap:0}
+.avis{padding:26px 0;border-bottom:1px solid var(--line);display:grid;gap:10px}
+.avis p{margin:0}
+.avis-h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.avis-nom{font-weight:500;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase}
+.note-etoiles{display:inline-flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px}
+.note-etoiles input{position:absolute;opacity:0;width:1px;height:1px}
+.note-etoiles label{font-size:1.9rem;line-height:1;cursor:pointer;color:var(--stone);transition:color .25s;letter-spacing:0;text-transform:none}
+.note-etoiles label:hover,.note-etoiles label:hover~label,.note-etoiles input:checked~label{color:#B08D57}
+.note-etoiles input:focus-visible+label{outline:1px solid var(--ink);outline-offset:2px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#avis-form{display:grid;gap:18px}

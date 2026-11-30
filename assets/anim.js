@@ -1,4 +1,4 @@
-/* Le Rempart · apparitions au défilement (voir assets/anim.css). Rien ne change dans le contenu ni l'ordre.
+/* Les Remparts · apparitions au défilement (voir assets/anim.css). Rien ne change dans le contenu ni l'ordre.
    RP.anim(nouvellePage) est appelé après chaque affichage : animations seulement quand on change de page,
    pas quand la page se met à jour toute seule (liste partagée, codes, etc.). */
 (function(){

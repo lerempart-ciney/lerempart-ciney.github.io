@@ -1,4 +1,4 @@
-/* Le Rempart · dessins au trait des équipements (remplacent les images tirées des vidéos).
+/* Les Remparts · dessins au trait des équipements (remplacent les images tirées des vidéos).
    Trait fin, couleur du texte de la page (currentColor). viewBox 0 0 120 120. */
 RP.dessins = {
   sauna: '<path d="M22 96V44l38-22 38 22v52"/><path d="M14 96h92"/><path d="M34 96V62h52v34"/><path d="M34 74h52M34 86h52"/><path d="M48 62v34M72 62v34"/><path d="M50 40c-4-5 4-8 0-13M60 38c-4-5 4-8 0-13M70 40c-4-5 4-8 0-13"/>',

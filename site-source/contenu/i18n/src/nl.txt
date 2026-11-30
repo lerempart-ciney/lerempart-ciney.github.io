@@ -54,10 +54,10 @@ c77e924b	Gîte 3 · 6 personen
 0f505348	Hoe komt u hier
 331994f8	Schrijf ons
 e9e14d1d	Contactformulier
-68375c75	© <span id="year">2026</span> Le Rempart · <a href="#1">Wettelijke vermeldingen</a> · <a href="#2">Privacy en cookies</a>
+68375c75	© <span id="year">2026</span> Les Remparts · <a href="#1">Wettelijke vermeldingen</a> · <a href="#2">Privacy en cookies</a>
 623410cc	Verblijft u bij ons? Vraag uw verblijfsgids
-df91e168	Le Rempart · Drie gîtes met karakter in het hart van Ciney
-e0c10711	Le Rempart, home
+df91e168	Les Remparts · Drie gîtes met karakter in het hart van Ciney
+e0c10711	Les Remparts, home
 aa3ac56e	Hoofdnavigatie
 6619264a	Taal
 57f5f5ef	Menu
@@ -66,7 +66,7 @@ b253a47d	Stenen gevel met grote glaspartij, gazon en parasol
 4aa463d1	Onze drie gîtes
 b3402d55	Drie gîtes in een oude vierkantshoeve in het hart van Ciney, provincie Namen: van 6 tot 12 personen, 26 voor het hele domein. Binnenzwembad en sauna in gîte 1.
 a7bb42ea	Drie gîtes in een oude vierkantshoeve in het hart van Ciney, provincie Namen.
-ea1af10d	Hallo, ik verblijf in Le Rempart. Kunt u mij de link naar mijn verblijfsgids sturen?\n\nNaam van de reservering: \nGîte (1, 2, 3 of hele domein): \nAankomstdatum: \nVertrekdatum: \nTaal van de gids (FR, NL, EN, DE, ES): \nBedankt!
+ea1af10d	Hallo, ik verblijf in Les Remparts. Kunt u mij de link naar mijn verblijfsgids sturen?\n\nNaam van de reservering: \nGîte (1, 2, 3 of hele domein): \nAankomstdatum: \nVertrekdatum: \nTaal van de gids (FR, NL, EN, DE, ES): \nBedankt!
 5e3104cd	<a href="#1">Home</a> · Onze gîtes
 d685e542	Drie gîtes, drie manieren om u te ontvangen.
 76e2dd98	Elke gîte heeft een eigen ingang, slaapkamers, keuken en voorzieningen. Samen bieden ze plaats aan 26 personen.
@@ -94,13 +94,13 @@ bfaa5f4c	Wasmachine
 8af8bf02	26 personen, één verblijf.
 aa12df17	De drie gîtes kunnen samen worden gehuurd: 13 slaapkamers en 13 badkamers. Elke groep houdt zijn eigen huis en voorzieningen. Voor een familiefeest, een verjaardag, een weekend met vrienden.
 cf26c588	Het hele domein aanvragen
-e57ac114	Onze gîtes: drie huizen voor 6 tot 12 personen · Le Rempart, Ciney
+e57ac114	Onze gîtes: drie huizen voor 6 tot 12 personen · Les Remparts, Ciney
 938c790b	Kruimelpad
 4d735918	Kies een gîte
 fb7ad8d9	Gîte 1: lange tafel voor twaalf onder de bakstenen gewelven
 e60be35f	Gîte 2: zithoek met sofa, poefs en open haard
-db0caa66	Le Rempart: geplaveid pad en stenen gevels
-3718aa01	De drie gîtes van Le Rempart in Ciney: gîte 1 voor 12 personen met binnenzwembad en sauna, gîte 2 voor 8 personen, gîte 3 voor 6 personen. Samen tot 26 personen.
+db0caa66	Les Remparts: geplaveid pad en stenen gevels
+3718aa01	De drie gîtes van Les Remparts in Ciney: gîte 1 voor 12 personen met binnenzwembad en sauna, gîte 2 voor 8 personen, gîte 3 voor 6 personen. Samen tot 26 personen.
 f1b55d38	<a href="#1">Home</a> · <a href="#2">Onze gîtes</a> · Gîte 1
 b26bc680	Aankomst
 46906ffe	De sfeer
@@ -163,7 +163,7 @@ d8ffda54	Woon- en eetkamer
 98d53f54	De andere huizen
 92be5b53	Vorige
 284b830f	Volgende
-7a2c1ade	Gîte 1: gîte voor 12 personen in Ciney met zwembad en sauna · Le Rempart, Ciney
+7a2c1ade	Gîte 1: gîte voor 12 personen in Ciney met zwembad en sauna · Les Remparts, Ciney
 b4a59b93	Gîte 1: gewelfde speelzaal met flipperkast en tafelvoetbal
 bc30d036	Gîte 1: gedekte tafel voor de keuken, onder de balken
 2a7cb644	Gîte 1: binnenzwembad en fauteuils
@@ -203,7 +203,7 @@ e1e2e6e4	badkamer, naar de deur
 9f60b3a4	koffiehoek
 8addcb57	Vorige foto
 4759c411	Volgende foto
-6e3515a5	Gîte 1 van Le Rempart, Ciney: 12 personen, 6 slaapkamers, 6 badkamers. Binnenzwembad en sauna. In een oude vierkantshoeve, provincie Namen.
+6e3515a5	Gîte 1 van Les Remparts, Ciney: 12 personen, 6 slaapkamers, 6 badkamers. Binnenzwembad en sauna. In een oude vierkantshoeve, provincie Namen.
 4cd41ce0	<a href="#1">Home</a> · <a href="#2">Onze gîtes</a> · Gîte 2
 89024420	Gîte 2 brengt twee families samen zonder dat iemand plaats tekortkomt: vier slaapkamers en vier badkamers.
 e16ba1ad	In de winter doet het houtvuur de rest.
@@ -218,7 +218,7 @@ d2287cc1	Bibliotheek
 7f4fba9e	8 personen · 4 slaapkamers · 4 badkamers
 6e27274c	Dressing
 539d478e	Gîte 2 reserveren
-0f95436b	Gîte 2: gîte voor 8 personen in Ciney · Le Rempart, Ciney
+0f95436b	Gîte 2: gîte voor 8 personen in Ciney · Les Remparts, Ciney
 15d81664	Gîte 2: keuken met kookeiland tegenover de grote glaspartij
 c504e0dd	Gîte 2: ovale tafel en bouclé-stoelen voor de open haard
 352f3958	Kamers van gîte 2
@@ -235,7 +235,7 @@ bcf5b9a2	badkamer, douche
 b645d800	badkamer, douche
 c89316b8	badkamer, vanaf de deur
 cbefbc2f	badkamer, naar de deur
-bd54d50d	Gîte 2 van Le Rempart, Ciney: 8 personen, 4 slaapkamers, 4 badkamers. Houtvuur. In een oude vierkantshoeve, provincie Namen.
+bd54d50d	Gîte 2 van Les Remparts, Ciney: 8 personen, 4 slaapkamers, 4 badkamers. Houtvuur. In een oude vierkantshoeve, provincie Namen.
 3391e0bb	<a href="#1">Home</a> · <a href="#2">Onze gîtes</a> · Gîte 3
 c075dce0	Gîte 3 wordt gerenoveerd. De foto's volgen bij de opening.
 8fd1855c	Gîte 3 ontvangt een gezin of twee bevriende koppels: iedereen heeft een eigen slaapkamer en badkamer.
@@ -254,14 +254,14 @@ aa821f1a	Keuken · foto volgt
 d6fcdf08	Gevel · foto volgt
 11b89f2f	Video · volgt
 3f374a0a	Gîte 3 reserveren
-7cf30da8	Gîte 3: gîte voor 6 personen in Ciney · Le Rempart, Ciney
-ff92c6de	Gîte 3 van Le Rempart, Ciney: 6 personen, 3 slaapkamers, 3 badkamers. Houtvuur. In een oude vierkantshoeve, provincie Namen.
+7cf30da8	Gîte 3: gîte voor 6 personen in Ciney · Les Remparts, Ciney
+ff92c6de	Gîte 3 van Les Remparts, Ciney: 6 personen, 3 slaapkamers, 3 badkamers. Houtvuur. In een oude vierkantshoeve, provincie Namen.
 d5f93417	<a href="#1">Home</a> · Het huis
 12976398	Een vierkantshoeve in het hart van Ciney.
 7276d106	Kalkstenen muren, ramen met bakstenen bogen, leien daken: de vroegere hoeve Delvaux, ooit de woning van de schrijver Martin Gray.
 b040b417	Architectuur
 4a0f4304	Wat de stenen vertellen
-c188cbb3	Le Rempart is een <b>vierkantshoeve</b>: gebouwen in een vierkant geplaatst, een indeling die men in veel hoeves van de Condroz terugvindt. De gevels zijn opgetrokken uit kalksteenbreuksteen; verschillende openingen worden omlijst door bakstenen bogen; de daken zijn met leien bedekt.
+c188cbb3	Les Remparts is een <b>vierkantshoeve</b>: gebouwen in een vierkant geplaatst, een indeling die men in veel hoeves van de Condroz terugvindt. De gevels zijn opgetrokken uit kalksteenbreuksteen; verschillende openingen worden omlijst door bakstenen bogen; de daken zijn met leien bedekt.
 a50389a6	Binnen getuigen de bakstenen gewelven op balken, zichtbaar in gîte 1, van het vroegere landbouwgebruik van het gebouw.
 a8135212	Het huis ligt op ongeveer honderdtwintig meter van het enige zichtbare overblijfsel van de middeleeuwse stadsomwalling van Ciney: de hoektoren in de rue du Rempart de la Tour, beschermd in 1982 <a href="#1">[4]</a>.
 7f3f00fb	De hoeve Delvaux
@@ -274,25 +274,25 @@ aceefc11	In 2012 kocht de schrijver Martin Gray, auteur van <i>Au nom de tous le
 2eb56be3	Bronnen
 7f4f6b7d	Logeer in de geschiedenis.
 86054417	Drie gîtes voor zes tot twaalf personen, in de vroegere hoeve Delvaux.
-d06fe514	Het huis, een vierkantshoeve in het hart van Ciney · Le Rempart, Ciney
+d06fe514	Het huis, een vierkantshoeve in het hart van Ciney · Les Remparts, Ciney
 9159b86e	De vierkantshoeve, overzicht van de stenen gevels
 c342beb6	Stenen gevel met ramen met bakstenen bogen, langs het geplaveide pad
-6ee7c104	De geschiedenis van Le Rempart in Ciney: een vierkantshoeve uit de Condroz, de vroegere hoeve Delvaux, die het huis werd van de schrijver Martin Gray. Feiten met bronnen.
+6ee7c104	De geschiedenis van Les Remparts in Ciney: een vierkantshoeve uit de Condroz, de vroegere hoeve Delvaux, die het huis werd van de schrijver Martin Gray. Feiten met bronnen.
 6d88d26d	<a href="#1">Home</a> · Wettelijke vermeldingen
 414291e0	Wettelijke vermeldingen
 40adf5d3	Uitgever van de site
-6132f640	Le Rempart<br/>Avenue de Namur 6, 5590 Ciney, België<br/>Ondernemingsnummer (KBO): aan te vullen<br/>E-mail: <a href="#1">lerempartciney@gmail.com</a> · WhatsApp: +32 475 72 88 67
+6132f640	Les Remparts<br/>Avenue de Namur 6, 5590 Ciney, België<br/>Ondernemingsnummer (KBO): aan te vullen<br/>E-mail: <a href="#1">lerempartciney@gmail.com</a> · WhatsApp: +32 475 72 88 67
 1b476315	Hosting
 9c8be10c	GitHub Pages, een dienst van GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, Verenigde Staten.
 1050b2f5	Intellectuele eigendom
-6a99fc6e	De teksten en foto's op deze site behoren toe aan Le Rempart, tenzij anders vermeld. Elke reproductie vereist een schriftelijke toestemming.
+6a99fc6e	De teksten en foto's op deze site behoren toe aan Les Remparts, tenzij anders vermeld. Elke reproductie vereist een schriftelijke toestemming.
 0f450a80	Bronnen en geschiedenis
 9f7c405a	De historische informatie op de pagina "Het huis" vermeldt haar bronnen. Alleen controleerbare feiten worden weergegeven. Verbeteringen zijn welkom.
 58e78d4a	De informatie over plaatsen in de regio (adressen, reistijden) is louter indicatief. Openingsuren en prijzen van de vermelde plaatsen worden niet overgenomen: raadpleeg hun officiële website.
 3571ba76	Reserveringen
 dab32855	Verblijfsaanvragen worden schriftelijk bevestigd door het domein. Via deze site wordt geen enkele reservering afgesloten.
-0de30f00	Wettelijke vermeldingen · Le Rempart, Ciney
-b7e90140	Wettelijke vermeldingen van de website van Le Rempart, drie gîtes in Ciney.
+0de30f00	Wettelijke vermeldingen · Les Remparts, Ciney
+b7e90140	Wettelijke vermeldingen van de website van Les Remparts, drie gîtes in Ciney.
 459a33c8	<a href="#1">Home</a> · Contact
 b37456c4	Contact
 0abf39b9	Schrijf ons.
@@ -305,8 +305,8 @@ b37456c4	Contact
 19e3c4a7	Het bericht opent in uw eigen app: deze site bewaart geen gegevens.
 522e1466	Adres
 73a20319	Avenue de Namur 6<br/>5590 Ciney, België
-5ad79a59	Contact · Le Rempart, Ciney
-1437d14b	Neem contact op met Le Rempart, drie gîtes in Ciney: WhatsApp, e-mail of formulier.
+5ad79a59	Contact · Les Remparts, Ciney
+1437d14b	Neem contact op met Les Remparts, drie gîtes in Ciney: WhatsApp, e-mail of formulier.
 449356f2	Gîte 2 (8 personen)
 684228c2	Gîte 3 (6 personen)
 8fb583c1	Het hele domein (26 personen)
@@ -334,8 +334,8 @@ bf2a304d	U bereidt hier uw aanvraag voor.
 b3950c31	Goed om te weten
 34a29ca1	Aankomst vanaf 15 u. Geen huisdieren. Parking en laadpalen ter plaatse. De drie gîtes kunnen ook samen worden gehuurd.
 5c4d06f8	Contacteer ons
-5a4a6503	Reserveren: een verblijf aanvragen · Le Rempart, Ciney
-c3db00ca	Vraag uw verblijf aan in Le Rempart in Ciney: gîte 1 (12 personen), gîte 2 (8 personen), gîte 3 (6 personen), of het hele domein voor 26 personen. Persoonlijk antwoord.
+5a4a6503	Reserveren: een verblijf aanvragen · Les Remparts, Ciney
+c3db00ca	Vraag uw verblijf aan in Les Remparts in Ciney: gîte 1 (12 personen), gîte 2 (8 personen), gîte 3 (6 personen), of het hele domein voor 26 personen. Persoonlijk antwoord.
 2bfdc6f9	<a href="#1">Home</a> · Natuur en ontdekking
 79cc4025	Ontdek de regio.
 72775e19	Ciney ligt in het hart van de Condroz, tussen Maas en Lesse. Fietspaden, wandelingen, kastelen, grotten en kerstmarkten: alles begint aan de deur van het domein.
@@ -465,9 +465,9 @@ a3906552	Kajakken op de Lesse, het domein van Chevetogne voor de kinderen, lange
 07660668	De Féeries du Parc in Ciney, de kerstmarkt van Durbuy, de abdijen en de goede restaurants. En in Ciney Expo, Winter World, van 11 december 2026 tot 3 januari 2027 <span class="small">(cineyexpo.be, geraadpleegd op 28/11/2026)</span>.
 34141fd5	Verleng uw verblijf.
 c1803cc2	Een week is niet altijd genoeg. Vraag ons de data die u passen.
-d6ae5c0e	Natuur en ontdekking rond Ciney · Le Rempart, Ciney
+d6ae5c0e	Natuur en ontdekking rond Ciney · Les Remparts, Ciney
 bb20bec5	Filteren op categorie
-d760ca67	Rond Le Rempart in Ciney: RAVeL, wandelingen, de Féeries van Ciney, de kerstmarkt van Durbuy, kastelen, abdijen, de grotten van Han, kajakken op de Lesse, Dinant, Namen, Durbuy en gastronomische restaurants: 37 gecontroleerde plaatsen binnen 50 km.
+d760ca67	Rond Les Remparts in Ciney: RAVeL, wandelingen, de Féeries van Ciney, de kerstmarkt van Durbuy, kastelen, abdijen, de grotten van Han, kajakken op de Lesse, Dinant, Namen, Durbuy en gastronomische restaurants: 37 gecontroleerde plaatsen binnen 50 km.
 a7e794b4	<a href="#1">Home</a> · Privacy
 244b4422	Privacy en cookies
 08210e64	Kort gezegd
@@ -481,11 +481,11 @@ c4d73786	Hosting: GitHub Pages, dat technische logbestanden (IP-adres) kan bijho
 a97b2663	Uw rechten
 010070e4	U kunt inzage, verbetering of verwijdering vragen van de gegevens die u ons stuurde, door te schrijven naar <a href="#1">lerempartciney@gmail.com</a>. U kunt ook een klacht indienen bij de Gegevensbeschermingsautoriteit (België).
 6913b710	Bijgewerkt op 29/11/2026.
-3bacc2b3	Privacy en cookies · Le Rempart, Ciney
-7da53f00	Privacybeleid van de website van Le Rempart: geen cookies, geen bezoekersmeting, geen bewaarde gegevens.
+3bacc2b3	Privacy en cookies · Les Remparts, Ciney
+7da53f00	Privacybeleid van de website van Les Remparts: geen cookies, geen bezoekersmeting, geen bewaarde gegevens.
 e3cb1c26	<a href="#1">Home</a> · Ligging
 5655295d	Hoe komt u hier
-b1b19645	Ciney ligt in het centrum van Wallonië, tussen Brussel en Luxemburg. Le Rempart ligt in de stad, op enkele minuten wandelen van het centrum.
+b1b19645	Ciney ligt in het centrum van Wallonië, tussen Brussel en Luxemburg. Les Remparts ligt in de stad, op enkele minuten wandelen van het centrum.
 d18a7e5e	Belangrijk · GPS
 2efef9e6	Gebruik <b>Google Maps</b> in plaats van Waze: de positie die Waze voor dit adres geeft, klopt niet.
 5bb585b8	Route met Google Maps
@@ -503,8 +503,8 @@ a84af2e7	Met het vliegtuig
 7dc81d98	De dichtstbijzijnde luchthavens zijn Brussel, Charleroi, Luik en Luxemburg. Vanaf Brussels Airport bereikt u Ciney met de trein via Brussel of Namen.
 40f4d01e	Ter plaatse
 acf101c4	Het centrum van Ciney, zijn winkels en restaurants zijn te voet bereikbaar. Om de regio te bezoeken, blijft de auto het handigst.
-cd305e41	Ligging: naar Le Rempart komen · Le Rempart, Ciney
-b18a3fe9	Le Rempart, Avenue de Namur 6 in Ciney: met de auto via de E411, met de trein via het station van Ciney (lijn Brussel – Namen – Luxemburg). Brussel en Luxemburg op ongeveer 1 u 15.
+cd305e41	Ligging: naar Les Remparts komen · Les Remparts, Ciney
+b18a3fe9	Les Remparts, Avenue de Namur 6 in Ciney: met de auto via de E411, met de trein via het station van Ciney (lijn Brussel – Namen – Luxemburg). Brussel en Luxemburg op ongeveer 1 u 15.
 e6ec8a90	26 personen · de 3 gîtes
 5076721c	Luxemburg
 d52428ec	Namen
@@ -512,6 +512,88 @@ d52428ec	Namen
 592e0dd5	IJssalon en patisserie aan de Avenue de Namur, net als het domein. 7 dagen op 7 open: iets lekkers op elk moment van uw verblijf.
 45709a24	Aan de Avenue de Namur, net als het domein · <a href="#1" rel="noopener" target="_blank">Route</a>
 4cbcbf6f	38 plaatsen, van dichtbij tot veraf. De verste ligt op 38 km over de weg. Tik op een plaats voor de details. Voor wellness zijn het binnenzwembad en de sauna van gîte 1 ter plaatse; onze spa-adressen worden geselecteerd.
-e9608b01	Rond Le Rempart in Ciney: RAVeL, wandelingen, de Féeries van Ciney, de kerstmarkt van Durbuy, kastelen, abdijen, de grotten van Han, kajakken op de Lesse, Dinant, Namen, Durbuy en gastronomische restaurants: 38 gecontroleerde plaatsen binnen 50 km.
+e9608b01	Rond Les Remparts in Ciney: RAVeL, wandelingen, de Féeries van Ciney, de kerstmarkt van Durbuy, kastelen, abdijen, de grotten van Han, kajakken op de Lesse, Dinant, Namen, Durbuy en gastronomische restaurants: 38 gecontroleerde plaatsen binnen 50 km.
 a71319a4	Eten en drinken
 2bb3bd7f	Erfgoed en cultuur · Eten en drinken
+270ee559	Les Remparts
+ff6cc6a8	© <span id="year">2026</span> Les Remparts · <a href="#1">Wettelijke vermeldingen</a> · <a href="#2">Privacy en cookies</a>
+a788bdd0	Les Remparts · Drie gîtes met karakter in het hart van Ciney
+5393c417	Les Remparts, home
+c68abaf7	Hallo, ik verblijf in Les Remparts. Kunt u mij de link naar mijn verblijfsgids sturen?\n\nNaam van de reservering: \nGîte (1, 2, 3 of hele domein): \nAankomstdatum: \nVertrekdatum: \nTaal van de gids (FR, NL, EN, DE, ES): \nBedankt!
+4e4c03c0	Onze gîtes: drie huizen voor 6 tot 12 personen · Les Remparts, Ciney
+169eeadf	Les Remparts: geplaveid pad en stenen gevels
+ac109ed0	De drie gîtes van Les Remparts in Ciney: gîte 1 voor 12 personen met binnenzwembad en sauna, gîte 2 voor 8 personen, gîte 3 voor 6 personen. Samen tot 26 personen.
+a058d8e5	Gîte 1: gîte voor 12 personen in Ciney met zwembad en sauna · Les Remparts, Ciney
+02cac60c	Gîte 1 van Les Remparts, Ciney: 12 personen, 6 slaapkamers, 6 badkamers. Binnenzwembad en sauna. In een oude vierkantshoeve, provincie Namen.
+4c621d38	Gîte 2: gîte voor 8 personen in Ciney · Les Remparts, Ciney
+58b94d89	Gîte 2 van Les Remparts, Ciney: 8 personen, 4 slaapkamers, 4 badkamers. Houtvuur. In een oude vierkantshoeve, provincie Namen.
+ed76d24b	Gîte 3: gîte voor 6 personen in Ciney · Les Remparts, Ciney
+cf315865	Gîte 3 van Les Remparts, Ciney: 6 personen, 3 slaapkamers, 3 badkamers. Houtvuur. In een oude vierkantshoeve, provincie Namen.
+f39a6f86	Les Remparts is een <b>vierkantshoeve</b>: gebouwen in een vierkant geplaatst, een indeling die men in veel hoeves van de Condroz terugvindt. De gevels zijn opgetrokken uit kalksteenbreuksteen; verschillende openingen worden omlijst door bakstenen bogen; de daken zijn met leien bedekt.
+254fd758	Het huis, een vierkantshoeve in het hart van Ciney · Les Remparts, Ciney
+250a366d	De geschiedenis van Les Remparts in Ciney: een vierkantshoeve uit de Condroz, de vroegere hoeve Delvaux, die het huis werd van de schrijver Martin Gray. Feiten met bronnen.
+d9c2a9af	De teksten en foto's op deze site behoren toe aan Les Remparts, tenzij anders vermeld. Elke reproductie vereist een schriftelijke toestemming.
+358389ad	Wettelijke vermeldingen · Les Remparts, Ciney
+4271bac8	Wettelijke vermeldingen van de website van Les Remparts, drie gîtes in Ciney.
+a67c6591	Contact · Les Remparts, Ciney
+a0b41e89	Neem contact op met Les Remparts, drie gîtes in Ciney: WhatsApp, e-mail of formulier.
+887c5dd8	Reserveren: een verblijf aanvragen · Les Remparts, Ciney
+87c3c5eb	Vraag uw verblijf aan in Les Remparts in Ciney: gîte 1 (12 personen), gîte 2 (8 personen), gîte 3 (6 personen), of het hele domein voor 26 personen. Persoonlijk antwoord.
+b944d13b	Natuur en ontdekking rond Ciney · Les Remparts, Ciney
+620e7ef9	Rond Les Remparts in Ciney: RAVeL, wandelingen, de Féeries van Ciney, de kerstmarkt van Durbuy, kastelen, abdijen, de grotten van Han, kajakken op de Lesse, Dinant, Namen, Durbuy en gastronomische restaurants: 38 gecontroleerde plaatsen binnen 50 km.
+741524ef	Privacy en cookies · Les Remparts, Ciney
+aa50c7e4	Ciney ligt in het centrum van Wallonië, tussen Brussel en Luxemburg. Les Remparts ligt in de stad, op enkele minuten wandelen van het centrum.
+00c50d4a	Ligging: naar Les Remparts komen · Les Remparts, Ciney
+891c5644	Les Remparts, Avenue de Namur 6 in Ciney: met de auto via de E411, met de trein via het station van Ciney (lijn Brussel – Namen – Luxemburg). Brussel en Luxemburg op ongeveer 1 u 15.
+749346ef	Buitenruimte
+1b75f578	Binnenplaats
+10edda54	Achteraan, links
+947b267b	Achteraan, rechts
+a815d298	De drie gîtes blijven volledig gescheiden: er is geen doorgang binnenin. Van de ene gîte naar de andere gaat u via buiten. Elke gîte heeft een eigen buitenruimte: de centrale binnenplaats voor gîte 1, de ruimte achter de garages voor gîte 2 (linkerdeel) en gîte 3 (rechterdeel).
+70e33a2b	Klein huishoudtoestellen: broodrooster, waterkoker, fondue- en raclettetoestel, mixer, fruitpers
+9a19da1a	Parking · 2 laadpalen op het domein
+e883b6b8	Centrale binnenplaats, midden in het domein, enkel voor de gasten van gîte 1
+e084cb49	Buitenruimte achteraan, achter de garages (linkerdeel), enkel voor de gasten van gîte 2
+2f9dae2c	Buitenruimte achteraan, achter de garages (rechterdeel), enkel voor de gasten van gîte 3
+b5147ab6	Tussen 16 en 18 uur
+d23ab204	Inbegrepen in de prijs
+891a7079	Schoonmaak en kosten inbegrepen
+ddf1cf31	Parking voor elke groep. 2 laadpalen voor elektrische wagens op het domein
+bd8c6769	De drie gîtes kunnen samen gehuurd worden, tot 26 personen. Ze blijven gescheiden: er is geen doorgang binnenin, u gaat van de ene naar de andere via buiten
+35daf369	Aankomst (tussen 16 en 18 uur)
+c727d9b5	Online boeken
+558c53ea	Binnenkort: online boeken van elke gîte via Ardenne Étape. Stuur ons tot dan hier uw aanvraag.
+5a3ff171	Aankomst tussen 16 en 18 uur. Schoonmaak en kosten inbegrepen. Geen huisdieren. Parking en 2 laadpalen op het domein. De drie gîtes kunnen ook samen gehuurd worden, maar blijven gescheiden: u gaat van de ene naar de andere via buiten.
+60fdc2e6	Deze site plaatst geen cookies en gebruikt geen tool om bezoekers te meten. Daarom verschijnt er geen cookiebanner. Hij bewaart geen persoonsgegevens, behalve de beoordelingen die u zelf in het gastenboek publiceert.
+076673a3	Wanneer u een beoordeling publiceert, bewaren we de voornaam of naam die u opgeeft, uw score, uw tekst, de gekozen gîte en de datum. Deze gegevens zijn zichtbaar voor alle bezoekers van de site. Ze worden bewaard bij Supabase (servers in de Europese Unie, Frankfurt). Uw IP-adres wordt niet bewaard. Schrijf ons om uw beoordeling te laten verwijderen.
+4d00f302	Bijgewerkt op 30/11/2026.
+898c5b30	Privacybeleid van de site van Les Remparts: geen cookies, geen bezoekersmeting, enkel de beoordelingen in het gastenboek.
+56e06661	Gastenboek
+6b0b40b6	<span class="num">06</span>Gastenboek
+844327dd	<a href="#1">Home</a> · Gastenboek
+31f745c2	Zij verbleven hier.
+53bf2a58	De woorden van onze gasten, zoals ze ze schreven. Verbleef u bij ons? Laat op uw beurt een beoordeling en een score achter.
+2dbef485	Beoordelingen laden…
+49c8c023	Laat een beoordeling achter
+612cd03f	Uw score
+481a8b69	Voornaam of naam
+7d388772	Uw gîte
+faefe5d8	Uw beoordeling
+7e78af33	Website
+00d257c2	Mijn beoordeling publiceren
+5230c5c5	Uw voornaam, uw score en uw beoordeling zijn voor iedereen zichtbaar. Graag geen links of persoonsgegevens.
+61993520	Gastenboek: beoordelingen van onze gasten · Les Remparts, Ciney
+8cc54e67	Gastenboek van Les Remparts in Ciney: de beoordelingen en scores van onze gasten, en een formulier om de uwe achter te laten.
+c2533147	Via de E411 (Brussel – Namen – Luxemburg), en volg daarna de richting Ciney. Er is een parking voor elke groep. Het domein heeft 2 laadpalen voor elektrische wagens.
+2b7de4bb	Deze voorzieningen horen bij gîte 1 en zijn enkel voor zijn gasten. Niets wordt gedeeld met de andere gîtes: elke gîte is afgesloten, zonder doorgang binnenin naar de andere.
+c3ebf2c5	Deze voorzieningen horen bij gîte 2 en zijn enkel voor zijn gasten. Niets wordt gedeeld met de andere gîtes: elke gîte is afgesloten, zonder doorgang binnenin naar de andere.
+270445c7	Deze voorzieningen horen bij gîte 3 en zijn enkel voor zijn gasten. Niets wordt gedeeld met de andere gîtes: elke gîte is afgesloten, zonder doorgang binnenin naar de andere.
+468d8e16	1 op 5
+3e33da11	2 op 5
+6f2d5b75	3 op 5
+dbddad0c	4 op 5
+d2e7c049	5 op 5
+bf7025aa	Avenue de Namur 6, 5590 Ciney, België<br/><a href="#1">+32 475 72 88 67</a> · <a href="#2">lesrempartsciney@gmail.com</a>
+01c4a9dc	Les Remparts<br/>Avenue de Namur 6, 5590 Ciney, België<br/>Ondernemingsnummer (KBO): aan te vullen<br/>E-mail: <a href="#1">lesrempartsciney@gmail.com</a> · WhatsApp: +32 475 72 88 67
+b24268a6	U kunt inzage, verbetering of verwijdering vragen van de gegevens die u ons stuurde, door te schrijven naar <a href="#1">lesrempartsciney@gmail.com</a>. U kunt ook een klacht indienen bij de Gegevensbeschermingsautoriteit (België).
+38020b41	<span class="num">07</span>Reserveren

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Le Rempart · Livret d'accueil</title>
+<title>Les Remparts · Livret d'accueil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap">
@@ -40,7 +40,7 @@ h2{font-family:'Young Serif',Georgia,serif;font-weight:400;font-size:24px;margin
 <body>
 <div class="bar" id="bar"></div>
 <main class="page" id="livret"></main>
-<script src="assets/data.js?v=20261130a"></script>
+<script src="assets/data.js?v=20261130c"></script>
 <script>
 (function(){
 /* Livret d'accueil créé à partir des données du guide, dans la langue du voyageur (?l=fr|en|nl|de|es).
@@ -48,7 +48,7 @@ h2{font-family:'Young Serif',Georgia,serif;font-weight:400;font-size:24px;margin
 const Q = new URLSearchParams(location.search), E = RP.esc;
 const lang = RP.langues[Q.get('l')] ? Q.get('l') : 'fr', L = k => RP.t[k][lang], C = RP.config;
 document.documentElement.lang = lang;
-document.title = 'Le Rempart · ' + L('bookTitle');
+document.title = 'Les Remparts · ' + L('bookTitle');
 const retour = document.referrer && new URL(document.referrer).origin === location.origin ? document.referrer : 'index.html';
 document.getElementById('bar').innerHTML = `<a href="${E(retour)}">← ${E(L('back'))}</a><button type="button" id="imp">${E(L('bookSave'))}</button><p>${E(L('bookHow'))}</p>`;
 document.getElementById('imp').addEventListener('click', () => window.print());
@@ -79,7 +79,7 @@ document.getElementById('livret').innerHTML = `
       <div>Ludo Pneu · 0478 50 31 33</div><div class="muted">Allée des Artisans 7, Ciney · ${E(L('closedOn'))}${E(RP.dayName(lang, 0))}</div></div>
   </div>
   ${cats.map(c => { const ps = RP.adresses.filter(p => p.cat === c); return ps.length ? `<h2>${E(RP.t.cats[c][lang])}</h2>${ps.map(lieu).join('')}` : ''; }).join('')}
-  <p class="foot">Le Rempart · ${E(C.adresse)} · WhatsApp ${E(C.whatsapp)}<br>${E(L('src'))}</p>`;
+  <p class="foot">Les Remparts · ${E(C.adresse)} · WhatsApp ${E(C.whatsapp)}<br>${E(L('src'))}</p>`;
 })();
 </script>
 </body>

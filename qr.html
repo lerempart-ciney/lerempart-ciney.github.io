@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Le Rempart · QR à imprimer</title>
+<title>Les Remparts · QR à imprimer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;700&display=swap">
@@ -40,7 +40,7 @@ body{margin:0;font-family:"Figtree",system-ui,sans-serif;color:var(--ink);backgr
 </div>
 <div class="sheet" id="sheet"></div>
 <script src="assets/qrcode.js?v=20261128a"></script>
-<script src="assets/data.js?v=20261130a"></script>
+<script src="assets/data.js?v=20261130c"></script>
 <script>
 (function(){
 const E = RP.esc, base = new URL('index.html', location.href).href, ordre = Object.keys(RP.langues);
@@ -48,7 +48,7 @@ const aide = {fr:'Besoin d’aide ?',en:'Need help?',nl:'Hulp nodig?',de:'Brauch
 const scan = 'Scannez · Scan · Scan · Scannen · Escanead';
 let g = new URLSearchParams(location.search).get('g');
 if (!['1','2','3'].includes(g)) g = '1';
-const carte = (titre, lignes, url, gite, cls) => `<section class="card ${cls||''}"><div><div class="eyebrow">Le Rempart${gite?' · Gîte '+gite:''}</div><h2>${E(titre)}</h2>
+const carte = (titre, lignes, url, gite, cls) => `<section class="card ${cls||''}"><div><div class="eyebrow">Les Remparts${gite?' · Gîte '+gite:''}</div><h2>${E(titre)}</h2>
   <ul class="langs">${lignes.map(([k,t])=>`<li><b>${k.toUpperCase()}</b>${E(t)}</li>`).join('')}</ul>
   <div class="scan">${E(scan)}</div></div><div class="qr">${RP.qrSvg(url)}</div></section>`;
 const autres = k => ordre.filter(l => l !== 'fr').map(l => [l, RP.t[k][l]]);
@@ -59,7 +59,7 @@ function dessiner(){
   h += carte(RP.t.brkTitle.fr, autres('brkTitle'), base + '?p=casse&g=' + g, g, 'casse');
   /* Boutique déco : seulement la déco de ce gîte. */
   h += carte(RP.t.shopTitle.fr, autres('shopTitle'), base + '?p=boutique&g=' + g, g);
-  if (RP.config.wifi.reseau) h += `<section class="card"><div><div class="eyebrow">Le Rempart</div><h2>Wi-Fi</h2><ul class="langs"><li><b>SSID</b>${E(RP.config.wifi.reseau)}</li><li><b>PW</b>${E(RP.config.wifi.motDePasse)}</li></ul><div class="scan">${E(ordre.map(k=>RP.t.tvWifiScan[k]).join(' · '))}</div></div><div class="qr">${RP.wifiQr()}</div></section>`;
+  if (RP.config.wifi.reseau) h += `<section class="card"><div><div class="eyebrow">Les Remparts</div><h2>Wi-Fi</h2><ul class="langs"><li><b>SSID</b>${E(RP.config.wifi.reseau)}</li><li><b>PW</b>${E(RP.config.wifi.motDePasse)}</li></ul><div class="scan">${E(ordre.map(k=>RP.t.tvWifiScan[k]).join(' · '))}</div></div><div class="qr">${RP.wifiQr()}</div></section>`;
   /* Une étiquette par vidéo présente dans ce gîte (les vidéos pas encore tournées sont ignorées). */
   Object.keys(RP.videos).filter(k => RP.dansGite(k, g) && Object.keys(RP.videos[k]).length).forEach(k => {
     h += carte(RP.t.eq[k].fr, ordre.filter(l=>l!=='fr').map(l=>[l, RP.t.eq[k][l] + ' · ' + aide[l]]), base + '?v=' + k + '&g=' + g, g);
