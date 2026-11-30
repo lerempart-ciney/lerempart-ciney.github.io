@@ -54,7 +54,34 @@ async function config(cle: string) {
 
 function pinOk(b: any) {
   const pin = Deno.env.get("HOTE_PIN");
-  return !!pin && String(b?.pin ?? "") === pin;
+  const essai = String(b?.pin ?? "");
+  if (!pin || essai.length !== pin.length) return false;
+  let diff = 0; // comparaison à temps constant
+  for (let i = 0; i < pin.length; i++) diff |= pin.charCodeAt(i) ^ essai.charCodeAt(i);
+  return diff === 0;
+}
+
+// Blocage du code hôte (demande de Sacha, 30/11/2026) : après 5 codes faux, toutes adresses confondues,
+// la page de Sam est bloquée 15 minutes. (Un compteur par adresse IP ne marche pas : l'adresse vue par le serveur change.)
+// Un bon code remet le compteur à zéro. Compteur gardé dans v_config (clé pin_global), effacé par la purge de la nuit.
+const PIN_MAX = 5, PIN_BLOC_MIN = 15;
+async function lirePin() {
+  try { return JSON.parse((await config("pin_global")) ?? "null") ?? { n: 0, t0: 0, bloque: 0 }; } catch { return { n: 0, t0: 0, bloque: 0 }; }
+}
+async function pinBloque() {
+  const g = await lirePin(), now = Date.now();
+  return (g.bloque || 0) > now ? Math.max(1, Math.ceil((g.bloque - now) / 60000)) : 0;
+}
+async function pinEchec() {
+  const now = Date.now(), g = await lirePin();
+  if (now - (g.t0 || 0) > PIN_BLOC_MIN * 60000) { g.n = 0; g.t0 = now; }
+  g.n++;
+  if (g.n >= PIN_MAX) { g.bloque = now + PIN_BLOC_MIN * 60000; g.n = 0; g.t0 = now; }
+  await db.from("v_config").upsert({ cle: "pin_global", valeur: JSON.stringify(g) });
+  return g.bloque > now ? 0 : PIN_MAX - g.n; // essais restants (0 = bloqué)
+}
+async function pinReussi() {
+  await db.from("v_config").delete().eq("cle", "pin_global");
 }
 
 // Le voyageur peut annoncer son arrivée seulement à partir de 13 h (heure belge) le jour prévu de l'arrivée.
@@ -110,6 +137,8 @@ async function purge() {
     if (chemins.length) { await db.storage.from("album").remove(chemins); photos += chemins.length; }
     await db.from("v_sejours").delete().eq("token", s.token); // supprime aussi la liste et les photos (cascade)
   }
+  // Compteurs du code hôte : effacés chaque nuit.
+  await db.from("v_config").delete().or("cle.like.pin_ip_%,cle.eq.pin_global");
   return { sejours: finis?.length ?? 0, photos };
 }
 
@@ -152,8 +181,16 @@ Deno.serve(async (req) => {
     // ---------- Routes de l'hôte (code HOTE_PIN) ----------
     if (["hote_test", "sejour", "sejours", "sejour_maj", "wifi_regler"].includes(a ?? "") && req.method === "POST") {
       if (!Deno.env.get("HOTE_PIN")) return erreur("Le code hôte n'est pas encore réglé dans Supabase.", 503);
+      const bloque = await pinBloque();
+      if (bloque) return erreur(`Trop de codes faux. Réessaie dans ${bloque} min.`, 429);
       const b = await req.json();
-      if (!pinOk(b)) return erreur("Code hôte incorrect.", 401);
+      if (!pinOk(b)) {
+        const reste = await pinEchec();
+        return reste > 0
+          ? erreur(`Code hôte incorrect. Encore ${reste} essai${reste > 1 ? "s" : ""}, puis blocage de ${PIN_BLOC_MIN} min.`, 401)
+          : erreur(`Code hôte incorrect. Trop d'essais : réessaie dans ${PIN_BLOC_MIN} min.`, 429);
+      }
+      await pinReussi();
 
       if (a === "hote_test") return json({ ok: true, wifi: { reseau: await config("wifi_reseau"), motDePasse: await config("wifi_mdp") } });
 
