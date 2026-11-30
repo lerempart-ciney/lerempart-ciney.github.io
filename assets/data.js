@@ -111,6 +111,19 @@ RP.adresses = [
 
 /* ---------- 3b. Supermarchés (relevé du 22/11/2026, annuaire bottin.be ; Aldi : adresse sur hours.be) ----------
    h = horaires du dimanche (0) au samedi (6) ; null = fermé ; h absent = horaires inconnus. */
+/* Boutique déco : belles photos prises sur place (Sacha, 30/11/2026). Elles remplacent, seulement dans la boutique,
+   la photo du catalogue gardée dans l'inventaire. Clé = identifiant de l'objet dans l'inventaire. */
+RP.photosBoutique = (() => {
+  const v = '?v=20261130', f = n => 'assets/boutique/' + n + '.jpg' + v;
+  const m = { g2v_sapla:'g2v_sapla', g2v_sabou:'g2v_sabou', g2v_safem:'g2v_safem', g2v_saacr:'g2v_saacr',
+    g2v_sapho:'g2v_sapho', g2v_savgr:'g2v_savgr', g2v_savpe:'g2v_savpe', g2v_saprg:'g2v_saprg', g2v_saprp:'g2v_saprp',
+    g2v_saele:'g2v_saele', g2v_cuvmo:'g2v_cuvmo', g2v_cuvpe:'g2v_cuvpe', g2v_bicad:'g2v_bicad', g2v_bicoe:'g2v_bicoe',
+    g2v_c1lam:'g2v_c1lam', g2v_c1vis:'g2v_c1vis', g2v_c1cou:'g2v_cou', g2v_c2cou:'g2v_cou', g2v_c2lam:'g2v_c2lam' };
+  return Object.fromEntries(Object.entries(m).map(([k, n]) => [k, f(n)]));
+})();
+/* Photos en largeur : montrées entières dans la vignette carrée (sinon l'objet est coupé). */
+RP.photosBoutiqueLarges = ['g2v_saele'];
+
 RP.supermarchesVerifiesLe = '2026-11-22';
 RP.supermarches = [
  {nom:'Carrefour Market Ciney Centre', adr:'Rue du Commerce 44, Ciney', h:['08:00-18:30','08:00-20:00','08:00-20:00','08:00-20:00','08:00-20:00','08:00-20:00','08:00-20:00'], doute:true},
