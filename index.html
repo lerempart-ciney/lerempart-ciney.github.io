@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@300;350;400;500&family=Young+Serif&family=Figtree:wght@400;600&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261128a">
+<link rel="stylesheet" href="assets/style.css?v=20261130b">
 <link rel="stylesheet" href="assets/luxe.css?v=20261130a">
 <link rel="stylesheet" href="assets/anim.css?v=20261130b">
 </head>
@@ -22,7 +22,7 @@
   <nav class="tabs" id="tabs" hidden><div class="tabs-in" role="tablist" id="tabsIn"></div></nav>
 </div>
 <script src="assets/qrcode.js?v=20261128a"></script>
-<script src="assets/data.js?v=20261130a"></script>
+<script src="assets/data.js?v=20261130b"></script>
 <script src="assets/photos-gites.js?v=20261129a"></script>
 <script src="assets/messages.js?v=20261130a"></script>
 <script src="assets/luxe.js?v=20261129b"></script>
@@ -665,10 +665,11 @@ async function chargerBoutique(){
 const prix = n => new Intl.NumberFormat(RP.langues[lang], {style:'currency', currency:'EUR'}).format(n);
 const retour = () => `<button class="backbtn" data-act="back">← ${E(L('back'))}</button>`;
 function produit(o){
+  const ph = (RP.photosBoutique || {})[o.id] || o.photo;
   const r = [o.ref ? '#' + o.ref : '', o.prix != null ? prix(o.prix) : ''].filter(Boolean).join(' · ');
   const msg = (G ? '[Gîte ' + G + '] ' : '') + L('shopMsg').replace('{n}', o.nom).replace('{r}', r ? ' (' + r + ')' : '');
   return `<article class="prod">
-    ${o.photo ? `<img src="${E(o.photo)}" alt="${E(o.nom)}" loading="lazy">` : '<div class="ph"></div>'}
+    ${ph ? `<img src="${E(ph)}" alt="${E(o.nom)}" loading="lazy"${(RP.photosBoutiqueLarges || []).includes(o.id) ? ' class="large"' : ''}>` : '<div class="ph"></div>'}
     <div class="pin"><h3>${E(o.nom)}</h3>
       ${o.localisation ? `<p class="muted">${E(L('shopWhere'))} · ${E(o.localisation)}</p>` : ''}
       <div class="price">${o.prix != null ? E(prix(o.prix)) : `<span class="muted">${E(L('shopAsk'))}</span>`}</div>
