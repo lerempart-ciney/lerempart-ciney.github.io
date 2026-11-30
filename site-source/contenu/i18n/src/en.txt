@@ -595,3 +595,5 @@ bf7025aa	Avenue de Namur 6, 5590 Ciney, Belgium<br/><a href="#1">+32 475 72 88 6
 01c4a9dc	Les Remparts<br/>Avenue de Namur 6, 5590 Ciney, Belgium<br/>Company number (BCE): to be completed<br/>E-mail: <a href="#1">lesrempartsciney@gmail.com</a> · WhatsApp: +32 475 72 88 67
 b24268a6	You can ask for access to, correction or deletion of the data you have sent us by writing to <a href="#1">lesrempartsciney@gmail.com</a>. You can also lodge a complaint with the Data Protection Authority (Belgium).
 38020b41	<span class="num">07</span>Booking
+86f3a5cf	Leave my review
+9c40e1dc	Have you stayed with us? Your review matters: this is where you can leave it.

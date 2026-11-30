@@ -596,3 +596,5 @@ bf7025aa	Avenue de Namur 6, 5590 Ciney, Belgien<br/><a href="#1">+32 475 72 88 6
 01c4a9dc	Les Remparts<br/>Avenue de Namur 6, 5590 Ciney, Belgien<br/>Unternehmensnummer (ZDU): folgt<br/>E-Mail: <a href="#1">lesrempartsciney@gmail.com</a> · WhatsApp: +32 475 72 88 67
 b24268a6	Sie können Auskunft, Berichtigung oder Löschung der Daten verlangen, die Sie uns gesendet haben, indem Sie an <a href="#1">lesrempartsciney@gmail.com</a> schreiben. Sie können auch eine Beschwerde bei der Datenschutzbehörde (Belgien) einreichen.
 38020b41	<span class="num">07</span>Buchung
+86f3a5cf	Bewertung schreiben
+9c40e1dc	Waren Sie bei uns zu Gast? Ihre Bewertung zählt: Hier können Sie sie hinterlassen.

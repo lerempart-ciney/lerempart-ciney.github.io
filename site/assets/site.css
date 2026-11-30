@@ -523,3 +523,8 @@ article.rv.in > a.ph{opacity:1}
 .note-etoiles input:focus-visible+label{outline:1px solid var(--ink);outline-offset:2px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 #avis-form{display:grid;gap:18px}
+.avis-accueil{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 40px}
+.avis-accueil .avis{border-bottom:0;border-top:1px solid var(--line)}
+.avis-accueil .avis p{font-family:var(--f-display);font-size:1.25rem;line-height:1.45}
+.avis-invite{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px}
+.avis-invite p{margin:0;max-width:36em}

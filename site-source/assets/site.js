@@ -302,5 +302,25 @@
     });
   }
 
+  /* Accueil : les derniers avis positifs du livre d'or (4 ou 5 étoiles, 3 au plus) */
+  var acc = d.getElementById('avis-accueil');
+  if (acc) {
+    var AA = { fr: ['sur 5', 'avis'], en: ['out of 5', 'reviews'], nl: ['op 5', 'beoordelingen'], de: ['von 5', 'Bewertungen'], es: ['sobre 5', 'opiniones'] }[LG] || ['sur 5', 'avis'];
+    var esc2 = function (x) { var e = d.createElement('i'); e.textContent = x; return e.innerHTML; };
+    var et2 = function (n) { var r = ''; for (var i = 1; i <= 5; i++) r += i <= Math.round(n) ? '★' : '☆'; return r; };
+    fetch(acc.getAttribute('data-api') + '?a=avis').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j || !j.avis) return;
+      var bons = j.avis.filter(function (a) { return a.note >= 4; }).slice(0, 3);
+      if (!bons.length) return;
+      acc.innerHTML = bons.map(function (a) {
+        var t = a.texte.length > 260 ? a.texte.slice(0, 257).replace(/\s+\S*$/, '') + '…' : a.texte;
+        return '<article class="avis"><span class="avis-etoiles" role="img" aria-label="' + a.note + ' ' + AA[0] + '">' + et2(a.note) + '</span><p>« ' + esc2(t) + ' »</p><b class="avis-nom">' + esc2(a.nom) + '</b></article>';
+      }).join('');
+      acc.hidden = false;
+      var rs = d.getElementById('avis-resume-acc');
+      if (rs && j.moyenne) { rs.textContent = et2(j.moyenne) + '  ' + String(j.moyenne).replace('.', LG === 'en' ? '.' : ',') + ' ' + AA[0] + ' · ' + j.total + ' ' + AA[1]; rs.hidden = false; }
+    }).catch(function () {});
+  }
+
   var y = d.getElementById('year'); if (y) y.textContent = new Date().getFullYear();
 })();
