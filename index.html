@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@300;350;400;500&family=Young+Serif&family=Figtree:wght@400;600&display=swap">
 <link rel="stylesheet" href="assets/style.css?v=20261128a">
-<link rel="stylesheet" href="assets/luxe.css?v=20261129c">
+<link rel="stylesheet" href="assets/luxe.css?v=20261130a">
 <link rel="stylesheet" href="assets/anim.css?v=20261130b">
 </head>
 <body class="lux">
@@ -22,7 +22,7 @@
   <nav class="tabs" id="tabs" hidden><div class="tabs-in" role="tablist" id="tabsIn"></div></nav>
 </div>
 <script src="assets/qrcode.js?v=20261128a"></script>
-<script src="assets/data.js?v=20261129d"></script>
+<script src="assets/data.js?v=20261130a"></script>
 <script src="assets/photos-gites.js?v=20261129a"></script>
 <script src="assets/messages.js?v=20261129a"></script>
 <script src="assets/luxe.js?v=20261129b"></script>
@@ -66,7 +66,7 @@ let partagee = null, horsLigne = false, album = null, envoi = 0, albumErr = '', 
 const langKey = S ? 'rp-lang-' + S : 'rp-lang';
 let lang = RP.langues[Q.get('l')] ? Q.get('l') : (RP.langues[store.get(langKey)] ? store.get(langKey) : null);
 /* État du séjour donné par le serveur : langue, arrivée annoncée, et (après l'annonce) Wi-Fi et codes. */
-let etat = null, arrErr = '';
+let etat = null, arrErr = '', lienMort = false; /* lienMort : le serveur ne reconnaît pas le jeton (séjour fini ou lien abîmé) */
 /* Pages ouvertes depuis l'accueil ou un QR : boutique déco du gîte, signalement de casse. */
 let page = ['boutique','casse'].includes(Q.get('p')) ? Q.get('p') : null, shop = null, shopErr = '';
 const casseVide = () => ({objet:null, v:{moment:'sejour', quantite:'1'}, photo:null, envoi:false, fait:false, err:'', wa:''});
@@ -134,6 +134,7 @@ function vFin(){
 /* Wi-Fi et codes : seulement avec un lien de séjour, après l'annonce de l'arrivée. */
 function acces(){
   if (!S) return `<p class="muted">${E(L('guideOnly'))}</p>`;
+  if (lienMort) return `<div class="lock"><b class="lockt">${ico('lock')} ${E(L('linkDeadTitle'))}</b><p class="muted" style="margin:0">${E(L('linkDead'))}</p><a class="btn ghost" href="${wa(G ? '[Gîte ' + G + '] ' : '')}" target="_blank" rel="noopener">${E(L('writeWa'))}</a></div>`;
   if (!etat) return '';
   if (etat.fini) return `<div class="lock"><b class="lockt">${ico('lock')} ${E(L('finiTitle'))}</b><p class="muted" style="margin:0">${E(L('finiTxt'))}</p></div>`;
   if (!etat.debloque) return `<div class="lock"><b class="lockt">${ico('lock')} ${E(L('lockTitle'))}</b><p class="muted" style="margin:0">${E(L(etat.retire?'retireTxt':'lockTxt'))}</p></div>`;
@@ -158,15 +159,17 @@ function tropTot(){
 }
 async function chargerEtat(){
   if (!S) return;
-  const avant = JSON.stringify(etat);
+  const avant = JSON.stringify(etat) + lienMort;
   try {
-    etat = await RP.api('etat', S);
+    etat = await RP.api('etat', S); lienMort = false;
+    /* Le gîte vient du séjour (serveur), jamais seulement du lien : un lien sans « g » ou avec un mauvais « g » est corrigé. */
+    if (['1','2','3'].includes(etat.gite) && etat.gite !== G) { const k = new URLSearchParams(location.search); k.set('g', etat.gite); location.replace('index.html?' + k.toString()); return; }
     if (etat.arrivee && parseDay(etat.arrivee)) arrivee = parseDay(etat.arrivee);
     if (etat.depart && parseDay(etat.depart)) depart = parseDay(etat.depart);
     if (!lang && RP.langues[etat.langue]) { lang = etat.langue; store.set(langKey, lang); }
     else if (lang && !etat.langue && !Q.get('l')) { etat.langue = lang; RP.api('langue', S, {langue: lang}).catch(() => {}); }
-  } catch (e) { if (e.status === 403) etat = null; }
-  if (JSON.stringify(etat) !== avant) render(true); /* redessine seulement si quelque chose a changé */
+  } catch (e) { if (e.status === 403) { etat = null; lienMort = true; } }
+  if (JSON.stringify(etat) + lienMort !== avant) render(true); /* redessine seulement si quelque chose a changé */
 }
 async function annoncerArrivee(heure){
   arrErr = '';
@@ -206,6 +209,7 @@ function vAccueil(){
         <button class="btn ghost" data-tab="1">${E(L('heroBtn'))}</button>
       </div>
     </header>
+    ${lienMort ? `<div class="sec" style="padding:22px 0;border-top:0"><p class="notice">${E(L('linkDead'))}</p></div>` : ''}
     ${annonce ? `<div class="sec" style="padding:22px 0;border-top:0"><button class="link" data-tab="1" data-ancre="arrivee">${E(L('arrLink'))}</button></div>` : ''}
     <section class="sec">
       <div class="eyebrow">${E(L('wordFrom'))}</div>
