@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@300;350;400;500&family=Young+Serif&family=Figtree:wght@400;600&display=swap">
 <link rel="stylesheet" href="assets/style.css?v=20261130c">
-<link rel="stylesheet" href="assets/luxe.css?v=20261201s">
+<link rel="stylesheet" href="assets/luxe.css?v=20261201b">
 <link rel="stylesheet" href="assets/anim.css?v=20261130c">
 </head>
 <body class="lux">
@@ -22,9 +22,9 @@
   <nav class="tabs" id="tabs" hidden><div class="tabs-in" role="tablist" id="tabsIn"></div></nav>
 </div>
 <script src="assets/qrcode.js?v=20261128a"></script>
-<script src="assets/data.js?v=20261201s"></script>
+<script src="assets/data.js?v=20261201b"></script>
 <script src="assets/photos-gites.js?v=20261129a"></script>
-<script src="assets/messages.js?v=20261130c"></script>
+<script src="assets/messages.js?v=20261201b"></script>
 <script src="assets/luxe.js?v=20261130c"></script>
 <script src="assets/dessins.js?v=20261130c"></script>
 <script src="assets/anim.js?v=20261130c"></script>
@@ -120,13 +120,16 @@ function vLangue(){
   </div>`;
 }
 
+/* Livre d'or du site officiel, dans la langue du voyageur. */
+const livreOr = () => 'https://lesremparts.be/' + (lang && lang !== 'fr' ? lang + '/' : '') + 'livre-dor/';
+
 function vFin(){
   return `<div class="center">
     <div class="eyebrow">Les Remparts · Ciney</div>
     <h1 class="title">${E(L('ended'))}</h1><hr class="rule">
     <p>${E(L('endedTxt'))}</p>
     <a class="btn" href="${wa('')}" target="_blank" rel="noopener">${E(L('writeWa'))}</a>
-    <a class="link" href="site/${lang && lang!=='fr' ? lang + '/' : ''}livre-dor/" target="_blank" rel="noopener">${E(L('avisLien'))}</a>
+    <a class="link" href="${livreOr()}" target="_blank" rel="noopener">${E(L('avisLien'))}</a>
     <div class="row"><span>WhatsApp</span><span class="nw">${E(C.whatsapp)}</span></div>
     ${C.email?`<div class="row"><span>E-mail</span><a href="mailto:${E(C.email)}">${E(C.email)}</a></div>`:''}
   </div>`;
@@ -283,6 +286,7 @@ function vSejour(){
         <div class="check">${dep.items.map((t, i) => `<label><input type="checkbox" data-dep="${i}" ${depFait[i] ? 'checked' : ''}><span>${E(t.charAt(0).toUpperCase() + t.slice(1))}</span></label>`).join('')}</div>
         <p class="muted">${E(L('depHint'))}</p>` : ''}
       <a class="btn ghost" href="${wa((G?'[Gîte '+G+'] ':'') + L('depMsg'))}" target="_blank" rel="noopener">${E(L('depFeedback'))}</a>
+      <div class="avis"><p class="muted" style="margin:0">${E(L('avisInvite'))}</p><a class="link" href="${livreOr()}" target="_blank" rel="noopener">${E(L('avisLien'))}</a></div>
     </section>
     ${pied()}`;
 }
@@ -356,7 +360,7 @@ function carteEquip(k){
   return has ? `<button class="eqc" data-video="${k}" aria-current="${k===video}">${inner}</button>`
              : `<div class="eqc soon">${inner}</div>`;
 }
-function reglePiscine(){ return `<div class="rules open"><div class="eyebrow">${E(L('poolRules'))}</div><ol class="muted" style="padding-left:20px;display:flex;flex-direction:column;gap:8px;margin:8px 0 0">${L('poolTxt').map(t=>`<li>${E(t)}</li>`).join('')}</ol></div>`; }
+function reglePiscine(){ return `<div class="rules open"><div class="eyebrow">${E(L('poolRules'))}</div><ol class="muted" style="padding-left:20px;display:flex;flex-direction:column;gap:8px;margin:8px 0 0">${[L('poolTxt')[RP.poolImportant]].concat(L('poolTxt').filter((t,i)=>i!==RP.poolImportant)).map((t,i)=>i===0?`<li class="important"><strong>${E(t)}</strong></li>`:`<li>${E(t)}</li>`).join('')}</ol></div>`; }
 function vGuide(){
   const ks = Object.keys(RP.videos).filter(k => RP.dansGite(k, G));
   const bien = ['sauna','piscine','feu'].filter(k => ks.includes(k));

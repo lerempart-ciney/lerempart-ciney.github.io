@@ -283,6 +283,7 @@ RP.t = {
    'Dentro de los límites previstos por la ley, el propietario declina toda responsabilidad por accidentes y daños personales o materiales causados por falta de vigilancia o por un uso no conforme a estas normas.',
    'Después de cada uso, cerrad la piscina (persiana cerrada).',
    'Al utilizar la piscina, los ocupantes aceptan estas normas.']},
+ avisInvite:{fr:'Votre séjour vous a plu ? Si vous le souhaitez, laissez un avis dans notre livre d’or : il aide beaucoup les prochains voyageurs.',en:'Did you enjoy your stay? If you wish, leave a review in our guestbook: it really helps future guests.',nl:'Hebben jullie genoten van jullie verblijf? Als jullie willen, laat dan een beoordeling achter in ons gastenboek: dat helpt toekomstige gasten enorm.',de:'Hat Ihnen Ihr Aufenthalt gefallen? Wenn Sie möchten, schreiben Sie eine Bewertung in unser Gästebuch: Das hilft künftigen Gästen sehr.',es:'¿Habéis disfrutado de vuestra estancia? Si queréis, dejad una opinión en nuestro libro de visitas: ayuda mucho a los próximos huéspedes.'},
  avisLien:{fr:'Laisser un avis dans notre livre d’or',en:'Leave a review in our guestbook',nl:'Laat een beoordeling achter in ons gastenboek',de:'Eine Bewertung in unserem Gästebuch schreiben',es:'Dejar una opinión en nuestro libro de visitas'},
  /* Bon à savoir (page Aide) : infos pratiques du séjour, données par Sacha le 30/11/2026. */
  infoT:{fr:'Bon à savoir',en:'Good to know',nl:'Goed om te weten',de:'Gut zu wissen',es:'Información útil'},
@@ -549,3 +550,6 @@ RP.piecesT = {
  "Dressing":{fr:"Dressing",en:"Dressing room",nl:"Dressing",de:"Ankleidezimmer",es:"Vestidor"},
  chambre:{fr:'Chambre',en:'Bedroom',nl:'Slaapkamer',de:'Schlafzimmer',es:'Dormitorio'}
 };
+
+/* Règlement piscine : ligne affichée en PREMIER, en gras et soulignée, « refermer la piscine » = 5e ligne de poolTxt (demande de Sacha, 01/12). */
+RP.poolImportant = 4;
