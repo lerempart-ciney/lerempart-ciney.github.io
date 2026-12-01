@@ -13,6 +13,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PREVIEW = '--preview' in sys.argv
 OUT = os.path.join(HERE, '..', 'site-preview' if PREVIEW else 'site')
 C = lambda f: json.load(open(os.path.join(HERE, 'contenu', f), encoding='utf-8'))
+import hashlib
+# Version des fichiers style/script dans les liens (?v=...) : le navigateur prend la nouvelle version dès qu'un fichier change
+VER = {f: hashlib.sha1(open(os.path.join(HERE, 'assets', f), 'rb').read()).hexdigest()[:8] for f in ('site.css', 'site.js')}
 S, G, R = C('site.json'), C('gites.json'), C('region.json')
 TOT = sum(g['personnes'] for g in G); CH = sum(g['chambres'] for g in G); SDB = sum(g['sdb'] for g in G)
 from urllib.parse import quote as _q
@@ -162,7 +165,7 @@ def page(p, title, desc, body, over=False, jsonld=None, og='cour-7458'):
 <link rel="icon" href="{p.rel('assets/favicon.svg')}" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;350;400;450;500&display=swap">
-<link rel="stylesheet" href="{p.rel('assets/site.css')}">
+<link rel="stylesheet" href="{p.rel('assets/site.css')}?v={VER['site.css']}">
 {ld}
 </head>
 <body>
@@ -171,7 +174,7 @@ def page(p, title, desc, body, over=False, jsonld=None, og='cour-7458'):
 {body}
 </main>
 {footer(p)}
-<script src="{p.rel('assets/site.js')}" defer></script>
+<script src="{p.rel('assets/site.js')}?v={VER['site.js']}" defer></script>
 </body>
 </html>'''
     dest = os.path.join(OUT, p.path, 'index.html') if (p.path.endswith('/') or p.path == '') else os.path.join(OUT, p.path)
