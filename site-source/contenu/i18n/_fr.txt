@@ -43,6 +43,10 @@ e8fc85a4	Gîte 2
 a6178c52	III
 a3500f78	Gîte 3
 531f69b8	6 personnes · 3 chambres
+56e06661	Livre d'or
+31f745c2	Ils ont séjourné ici.
+9c40e1dc	Vous avez séjourné chez nous ? Votre avis compte : c'est ici que vous pouvez le laisser.
+86f3a5cf	Laisser mon avis
 a3deb6de	Réservation
 45d3978c	Votre séjour commence par une date.
 f148edfb	Dites-nous quand vous venez et combien vous serez. Nous vous répondons personnellement.
@@ -53,7 +57,6 @@ f148edfb	Dites-nous quand vous venez et combien vous serez. Nous vous répondons
 c77e924b	Gîte 3 · 6 personnes
 71dbd1cd	Le domaine entier · 26 personnes
 0f505348	Comment venir
-56e06661	Livre d'or
 331994f8	Nous écrire
 4c8dd1fc	Avenue de Namur 6<br/>5590 Ciney
 c314871e	WhatsApp +32 475 72 88 67
@@ -317,9 +320,9 @@ c342beb6	Façade de pierre aux fenêtres cintrées de brique, le long de l'allé
 6d88d26d	<a href="#1">Accueil</a> · Mentions légales
 414291e0	Mentions légales
 40adf5d3	Éditeur du site
-01c4a9dc	Les Remparts<br/>Avenue de Namur 6, 5590 Ciney, Belgique<br/>Numéro d'entreprise (BCE) : à compléter<br/>E-mail : <a href="#1">lesrempartsciney@gmail.com</a> · WhatsApp : +32 475 72 88 67
+516acc7b	Le domaine Les Remparts est exploité par M.B. 19 SRL.<br/>Siège social : Avenue de Namur 59B, 5590 Ciney, Belgique<br/>Numéro d'entreprise (BCE) : 0726.978.970 · TVA : BE 0726.978.970<br/>Adresse des gîtes : Avenue de Namur 6, 5590 Ciney, Belgique<br/>E-mail : <a href="#1">lesrempartsciney@gmail.com</a> · WhatsApp : +32 475 72 88 67
 1b476315	Hébergement
-9c8be10c	GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.
+b8a210f0	Cloudflare Pages, service de Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis. Copie de secours : GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.
 1050b2f5	Propriété intellectuelle
 d9c2a9af	Les textes et photographies de ce site appartiennent aux Remparts, sauf mention contraire. Toute reproduction demande une autorisation écrite.
 0f450a80	Sources et histoire
@@ -637,14 +640,13 @@ edb3637f	Formulaires
 4de06f18	Services externes
 65a656f8	Polices de caractères : Google Fonts (votre navigateur contacte les serveurs de Google pour les charger).
 41985e17	Carte détaillée : OpenStreetMap, Waymarked Trails (itinéraires vélo et promenades) et la bibliothèque Leaflet (cdnjs), chargés seulement si vous cliquez sur « Carte détaillée ».
-c4d73786	Hébergement : GitHub Pages, qui peut enregistrer des journaux techniques (adresse IP) pour la sécurité du service.
+d2e08411	Hébergement : Cloudflare (et GitHub Pages pour la copie de secours), qui peut enregistrer des journaux techniques (adresse IP) pour la sécurité du service. Cloudflare protège aussi notre adresse e-mail contre les robots avec un petit script, sans cookie.
 a97b2663	Vos droits
 b24268a6	Vous pouvez demander l'accès, la correction ou l'effacement des données que vous nous avez transmises, en écrivant à <a href="#1">lesrempartsciney@gmail.com</a>. Vous pouvez aussi introduire une réclamation auprès de l'Autorité de protection des données (Belgique).
-4d00f302	Mis à jour le 30/11/2026.
+13dd85fa	Mis à jour le 01/12/2026.
 741524ef	Confidentialité et cookies · Les Remparts, Ciney
 898c5b30	Politique de confidentialité du site des Remparts : aucun cookie, aucune mesure d'audience, seulement les avis publiés dans le livre d'or.
 844327dd	<a href="#1">Accueil</a> · Livre d'or
-31f745c2	Ils ont séjourné ici.
 53bf2a58	Les mots de nos voyageurs, tels qu'ils les ont écrits. Vous avez séjourné chez nous ? Laissez à votre tour un avis et une note.
 2dbef485	Chargement des avis…
 49c8c023	Laisser un avis

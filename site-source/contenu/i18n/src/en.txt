@@ -597,3 +597,7 @@ b24268a6	You can ask for access to, correction or deletion of the data you have 
 38020b41	<span class="num">07</span>Booking
 86f3a5cf	Leave my review
 9c40e1dc	Have you stayed with us? Your review matters: this is where you can leave it.
+516acc7b	The Les Remparts estate is operated by M.B. 19 SRL.<br/>Registered office: Avenue de Namur 59B, 5590 Ciney, Belgium<br/>Company number (BCE): 0726.978.970 · VAT: BE 0726.978.970<br/>Address of the gîtes: Avenue de Namur 6, 5590 Ciney, Belgium<br/>E-mail: <a href="#1">lesrempartsciney@gmail.com</a> · WhatsApp: +32 475 72 88 67
+b8a210f0	Cloudflare Pages, a service of Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, United States. Backup copy: GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States.
+d2e08411	Hosting: Cloudflare (and GitHub Pages for the backup copy), which may keep technical logs (IP address) for the security of the service. Cloudflare also protects our e-mail address from robots with a small script, without cookies.
+13dd85fa	Updated on 01/12/2026.
