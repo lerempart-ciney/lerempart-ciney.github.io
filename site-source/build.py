@@ -517,12 +517,14 @@ def build_decouvertes():
     for i, l in enumerate(lieux, 1):
         tags = ' · '.join(cats[c] for c in l['cats'])
         site = f'<dt>Site</dt><dd><a href="{l["site"]}" target="_blank" rel="noopener">{E(l["site"].replace("https://", "").replace("www.", ""))}</a></dd>' if l['site'] else ''
+        # bouton vers le site officiel du lieu (seulement si l'adresse a été vérifiée, sinon rien)
+        sitebtn = f'<p class="site-btn"><a class="btn ghost" href="{l["site"]}" target="_blank" rel="noopener">Site officiel</a></p>' if l['site'] else ''
         info = f'<dt>Pratique</dt><dd>{E(l["info"])}</dd>' if l['info'] else ''
         maps = f'https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route={S["lat"]}%2C{S["lon"]}%3B{l["lat"]}%2C{l["lon"]}' if l['lat'] else 'https://www.google.com/maps/search/?api=1&query=' + l['adresse'].replace(' ', '+').replace(',', '%2C')
         dist = f"{l['min']} min · {str(l['km']).replace('.', ',')} km" if l['km'] else f"{l['min']} min"
         trajet = f"Environ {l['min']} min en voiture, {str(l['km']).replace('.', ',')} km" if l['km'] else "Sur l'avenue de Namur, comme le domaine"
         items += f'''<li class="place" id="{l['id']}" data-cats="{' '.join(l['cats'])}"><button type="button" aria-expanded="false" aria-controls="{l['id']}-d"><span class="num">{i:02d}</span><span><h3>{E(l['nom'])}</h3><span class="tag">{tags}</span></span><span class="meta">{dist}</span></button>
-<div class="more" id="{l['id']}-d"><p>{E(l['texte'])}</p><dl><dt>Commune</dt><dd>{E(l['commune'])}</dd><dt>Adresse</dt><dd>{E(l['adresse'])}</dd><dt>Trajet</dt><dd>{trajet} · <a href="{maps}" target="_blank" rel="noopener">Itinéraire</a></dd>{site}{info}</dl></div></li>'''
+<div class="more" id="{l['id']}-d"><p>{E(l['texte'])}</p><dl><dt>Commune</dt><dd>{E(l['commune'])}</dd><dt>Adresse</dt><dd>{E(l['adresse'])}</dd><dt>Trajet</dt><dd>{trajet} · <a href="{maps}" target="_blank" rel="noopener">Itinéraire</a></dd>{site}{info}</dl>{sitebtn}</div></li>'''
     data = {'home': {'lat': S['lat'], 'lon': S['lon']}, 'places': [{'id': l['id'], 'name': l['nom'], 'lat': l['lat'], 'lon': l['lon'], 'cats': l['cats'], 'time': f"{l['min']} min · {l['km']} km"} for l in lieux if l['lat']]}
     body = f'''<section class="pagehead">
  <div class="wrap">

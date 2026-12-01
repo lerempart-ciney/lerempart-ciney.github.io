@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@300;350;400;500&family=Young+Serif&family=Figtree:wght@400;600&display=swap">
 <link rel="stylesheet" href="assets/style.css?v=20261130c">
-<link rel="stylesheet" href="assets/luxe.css?v=20261130c">
+<link rel="stylesheet" href="assets/luxe.css?v=20261201s">
 <link rel="stylesheet" href="assets/anim.css?v=20261130c">
 </head>
 <body class="lux">
@@ -22,7 +22,7 @@
   <nav class="tabs" id="tabs" hidden><div class="tabs-in" role="tablist" id="tabsIn"></div></nav>
 </div>
 <script src="assets/qrcode.js?v=20261128a"></script>
-<script src="assets/data.js?v=20261130c"></script>
+<script src="assets/data.js?v=20261201s"></script>
 <script src="assets/photos-gites.js?v=20261129a"></script>
 <script src="assets/messages.js?v=20261130c"></script>
 <script src="assets/luxe.js?v=20261130c"></script>
@@ -342,6 +342,7 @@ function lieu(p){
         ${p.tel?`<span>${E(p.tel)}</span>`:''}
         ${chef?'':`<a href="${RP.carte(p)}" target="_blank" rel="noopener">${E(L('route'))}</a>`}
       </div>
+      ${p.site?`<a class="btn ghost small site-btn" href="${E(p.site)}" target="_blank" rel="noopener">${E(L('siteWeb'))} ↗</a>`:''}
       ${mot?`<p class="pep"><b>${E(L('pepite'))}</b><br>${E(mot)}</p>`:''}
     </div></div>`;
 }

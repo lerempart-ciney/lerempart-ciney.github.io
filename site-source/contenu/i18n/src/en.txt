@@ -601,3 +601,4 @@ b24268a6	You can ask for access to, correction or deletion of the data you have 
 b8a210f0	Cloudflare Pages, a service of Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, United States. Backup copy: GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States.
 d2e08411	Hosting: Cloudflare (and GitHub Pages for the backup copy), which may keep technical logs (IP address) for the security of the service. Cloudflare also protects our e-mail address from robots with a small script, without cookies.
 13dd85fa	Updated on 01/12/2026.
+a11457fe	Official website

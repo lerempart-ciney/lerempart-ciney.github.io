@@ -602,3 +602,4 @@ b24268a6	Puede solicitar el acceso, la rectificación o la supresión de los dat
 b8a210f0	Cloudflare Pages, servicio de Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, Estados Unidos. Copia de seguridad: GitHub Pages, servicio de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, Estados Unidos.
 d2e08411	Alojamiento: Cloudflare (y GitHub Pages para la copia de seguridad), que puede guardar registros técnicos (dirección IP) para la seguridad del servicio. Cloudflare también protege nuestra dirección de correo contra los robots con un pequeño script, sin cookies.
 13dd85fa	Actualizado el 01/12/2026.
+a11457fe	Web oficial

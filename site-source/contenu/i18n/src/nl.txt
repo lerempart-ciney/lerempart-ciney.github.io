@@ -603,3 +603,4 @@ b24268a6	U kunt inzage, verbetering of verwijdering vragen van de gegevens die u
 b8a210f0	Cloudflare Pages, een dienst van Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, Verenigde Staten. Reservekopie: GitHub Pages, een dienst van GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, Verenigde Staten.
 d2e08411	Hosting: Cloudflare (en GitHub Pages voor de reservekopie), die technische logboeken (IP-adres) kan bijhouden voor de veiligheid van de dienst. Cloudflare beschermt ook ons e-mailadres tegen robots met een klein script, zonder cookies.
 13dd85fa	Bijgewerkt op 01/12/2026.
+a11457fe	Officiële website
