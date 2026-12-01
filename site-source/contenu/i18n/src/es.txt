@@ -598,3 +598,4 @@ b24268a6	Puede solicitar el acceso, la rectificación o la supresión de los dat
 38020b41	<span class="num">07</span>Reserva
 86f3a5cf	Dejar mi opinión
 9c40e1dc	¿Se ha alojado con nosotros? Su opinión cuenta: aquí puede dejarla.
+a11457fe	Web oficial
