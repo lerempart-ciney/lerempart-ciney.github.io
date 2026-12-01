@@ -606,3 +606,7 @@ a11457fe	Web oficial
 da10ddd4	Avenue de Namur 6, 5590 Ciney, Bélgica<br/><a href="#1">+32 475 72 88 67</a> · <a href="#2">lesremparts@outlook.be</a>
 870d5a53	El dominio Les Remparts está explotado por M.B. 19 SRL.<br/>Domicilio social: Avenue de Namur 59B, 5590 Ciney, Bélgica<br/>Número de empresa (BCE): 0726.978.970 · IVA: BE 0726.978.970<br/>Dirección de los gîtes: Avenue de Namur 6, 5590 Ciney, Bélgica<br/>Correo electrónico: <a href="#1">lesremparts@outlook.be</a> · WhatsApp: +32 475 72 88 67
 dab4757b	Puede solicitar el acceso, la rectificación o la supresión de los datos que nos ha enviado escribiendo a <a href="#1">lesremparts@outlook.be</a>. También puede presentar una reclamación ante la Autoridad de Protección de Datos (Bélgica).
+a4a4ef81	Nuestras casas rurales en Ciney: tres casas para 6 a 12 personas · Les Remparts, Ciney
+f7fe8c4d	Casas rurales en Ciney, Valonia · Les Remparts, hasta 26 personas
+16fe1eca	Casas rurales (gîtes) en Ciney, Valonia (provincia de Namur, Condroz): tres gîtes con encanto en una antigua granja cuadrada, para 6 a 12 personas, o los tres gîtes juntos para un grupo de 26 personas. Piscina cubierta y sauna en el gîte 1.
+8e15dffb	Casas rurales (gîtes) en Ciney, Valonia (provincia de Namur): tres gîtes con encanto en una antigua granja cuadrada, para 6 a 12 personas, o los tres gîtes juntos para un grupo de 26 personas.

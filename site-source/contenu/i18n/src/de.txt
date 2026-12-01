@@ -606,3 +606,7 @@ a11457fe	Offizielle Website
 da10ddd4	Avenue de Namur 6, 5590 Ciney, Belgien<br/><a href="#1">+32 475 72 88 67</a> · <a href="#2">lesremparts@outlook.be</a>
 870d5a53	Das Anwesen Les Remparts wird von der M.B. 19 SRL betrieben.<br/>Gesellschaftssitz: Avenue de Namur 59B, 5590 Ciney, Belgien<br/>Unternehmensnummer (ZDU/BCE): 0726.978.970 · USt-IdNr.: BE 0726.978.970<br/>Adresse der Gîtes: Avenue de Namur 6, 5590 Ciney, Belgien<br/>E-Mail: <a href="#1">lesremparts@outlook.be</a> · WhatsApp: +32 475 72 88 67
 dab4757b	Sie können Auskunft, Berichtigung oder Löschung der Daten verlangen, die Sie uns gesendet haben, indem Sie an <a href="#1">lesremparts@outlook.be</a> schreiben. Sie können auch eine Beschwerde bei der Datenschutzbehörde (Belgien) einreichen.
+a4a4ef81	Unsere Ferienhäuser in Ciney: drei Häuser für 6 bis 12 Personen · Les Remparts, Ciney
+f7fe8c4d	Ferienhäuser in Ciney, Wallonien · Les Remparts, für bis zu 26 Personen
+16fe1eca	Ferienhäuser (Gîtes) in Ciney, Wallonien (Provinz Namur, Condroz): drei charaktervolle Gîtes in einem ehemaligen Vierkanthof, für 6 bis 12 Personen, oder alle drei Gîtes zusammen für eine Gruppe von 26 Personen. Hallenbad und Sauna in Gîte 1.
+8e15dffb	Ferienhäuser (Gîtes) in Ciney, Wallonien (Provinz Namur): drei charaktervolle Gîtes in einem ehemaligen Vierkanthof, für 6 bis 12 Personen, oder alle drei Gîtes zusammen für eine Gruppe von 26 Personen.
