@@ -12,9 +12,9 @@
  "whatsapp": "+32 475 72 88 67",
  "whatsapp_num": "32475728867",
  "email": "lesrempartsciney@gmail.com",
- "url_base": "https://lesremparts.be/site",
+ "url_base": "https://lesremparts.be",
  "indexable": false,
- "appli_voyageurs": "https://lesremparts.be/",
+ "appli_voyageurs": "https://sejour.lesremparts.be/",
  "pratique": {
   "arrivee": "Entre 16 h et 18 h",
   "depart": "Avant 11 h",
