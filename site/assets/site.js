@@ -151,7 +151,8 @@
       var holder = d.createElement('div'); holder.id = 'map'; holder.style.opacity = '0'; box.appendChild(holder);
       /* Téléphone : un doigt fait défiler la page, deux doigts déplacent ou zooment la carte */
       var touch = L.Browser.mobile || (window.matchMedia && matchMedia('(pointer:coarse)').matches);
-      var m = L.map('map', { scrollWheelZoom: false, dragging: !touch, tap: false, touchZoom: true, bounceAtZoomLimits: false });
+      var hb = [[data.home.lat - 1.2, data.home.lon - 1.8], [data.home.lat + 1.2, data.home.lon + 1.8]];
+      var m = L.map('map', { scrollWheelZoom: false, dragging: !touch, tap: false, touchZoom: true, bounceAtZoomLimits: false, minZoom: 8, maxZoom: 16, maxBounds: hb, maxBoundsViscosity: 1 });
       m.setView([data.home.lat, data.home.lon], 10);
       if (touch) {
         var hint = d.createElement('div'); hint.className = 'map-hint'; hint.textContent = T.twoF; box.appendChild(hint);
@@ -162,14 +163,17 @@
           else hint.classList.remove('on');
         }, { passive: true });
       }
-      var tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; contributeurs OpenStreetMap' }).addTo(m);
-      var wm = function (k) { return L.tileLayer('https://tile.waymarkedtrails.org/' + k + '/{z}/{x}/{y}.png', { maxZoom: 18, opacity: .8, attribution: '<a href="https://waymarkedtrails.org">Waymarked Trails</a> (CC BY-SA)' }); };
+      var tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 16, updateWhenZooming: false, keepBuffer: 1, attribution: '&copy; contributeurs OpenStreetMap' }).addTo(m);
+      var wm = function (k) { return L.tileLayer('https://tile.waymarkedtrails.org/' + k + '/{z}/{x}/{y}.png', { maxZoom: 16, updateWhenZooming: false, keepBuffer: 1, opacity: .8, attribution: '<a href="https://waymarkedtrails.org">Waymarked Trails</a> (CC BY-SA)' }); };
       var cyc = wm('cycling').addTo(m), hik = wm('hiking');
       L.control.layers(null, (function () { var o = {}; o[T.cyc] = cyc; o[T.hik] = hik; return o; })(), { collapsed: false }).addTo(m);
       tiles.once('tileload', function () { clearTimeout(timer); holder.style.opacity = '1'; var c = box.querySelector('.map-consent'); if (c) c.remove(); var sv = box.querySelector('svg.static'); if (sv) sv.remove(); });
       var icon = function (c) { return L.divIcon({ className: '', html: '<span style="display:block;width:12px;height:12px;border-radius:50%;background:' + c + ';border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)"></span>', iconSize: [12, 12], iconAnchor: [6, 6] }); };
       L.marker([data.home.lat, data.home.lon], { icon: icon('#26352D') }).addTo(m).bindPopup('<b>Les Remparts</b><br>Avenue de Namur 6, Ciney');
-      L.circle([data.home.lat, data.home.lon], { radius: 50000, color: '#C6AD83', weight: 1, fill: false, dashArray: '4 6' }).addTo(m);
+      /* Cercle de 50 km : seulement en vue large. De près, ce cercle en pointillés devient énorme et bloque le téléphone. */
+      var ring = L.circle([data.home.lat, data.home.lon], { radius: 50000, color: '#C6AD83', weight: 1, fill: false, dashArray: '4 6', interactive: false }).addTo(m);
+      m.on('zoomstart', function () { if (m.hasLayer(ring)) m.removeLayer(ring); });
+      m.on('zoomend', function () { if (m.getZoom() <= 10) ring.addTo(m); });
       var marks = data.places.map(function (p) {
         var mk = L.marker([p.lat, p.lon], { icon: icon('#C6AD83') }).bindPopup('<b>' + p.name + '</b><br>' + p.time + '<br><a href="#' + p.id + '">' + T.see + '</a>');
         mk.cats = p.cats; mk.addTo(m); return mk;
