@@ -1,0 +1,61 @@
+// Les Remparts : répartition des adresses sur Cloudflare Pages.
+// - lesremparts.be (et www) : le SITE OFFICIEL (dossier /site) à la racine.
+// - sejour.lesremparts.be, lerempart.pages.dev : l'appli voyageurs, sans changement.
+// - GitHub Pages (lerempart-ciney.github.io) n'exécute pas ce fichier : rien ne change là-bas.
+const SITE_HOSTS = new Set(['lesremparts.be', 'www.lesremparts.be']);
+const APPLI = 'https://sejour.lesremparts.be';
+// Pages de l'appli : sur lesremparts.be, on les envoie vers sejour.lesremparts.be.
+const APPLI_PAGES = /^\/(hote|tv|qr|livret)(\.html)?$|^\/videos\//;
+// Paramètres d'un lien de séjour (index.html?l=&g=&a=&d=&s=).
+const PARAMS_SEJOUR = ['s', 'l', 'g', 'a', 'd'];
+
+function estSite(host) {
+  // Aperçus de branche (xxx.lerempart.pages.dev) : comme le site, pour pouvoir tester.
+  return SITE_HOSTS.has(host) || (host.endsWith('.lerempart.pages.dev'));
+}
+
+function sansSite(loc) {
+  return loc.replace(/^(https?:\/\/[^/]+)?\/site(\/|$)/, '$1/');
+}
+
+export async function onRequest(ctx) {
+  const url = new URL(ctx.request.url);
+  if (!estSite(url.hostname)) return ctx.next();
+
+  // www → adresse sans www
+  if (url.hostname === 'www.lesremparts.be') {
+    url.hostname = 'lesremparts.be';
+    return Response.redirect(url.toString(), 301);
+  }
+
+  const p = url.pathname;
+  // Liens de séjour et pages de l'appli → sejour.lesremparts.be (même chemin, mêmes paramètres)
+  const lienSejour = (p === '/' || p === '/index.html') && PARAMS_SEJOUR.some(k => url.searchParams.has(k));
+  if (lienSejour || APPLI_PAGES.test(p)) {
+    return Response.redirect(APPLI + p + url.search, 302);
+  }
+  // Anciennes adresses /site/... → adresse propre
+  if (p === '/site' || p.startsWith('/site/')) {
+    return Response.redirect(url.origin + sansSite(p) + url.search, 301);
+  }
+
+  // Le site officiel est servi depuis /site
+  const cible = new URL(url);
+  cible.pathname = '/site' + p;
+  let r = await ctx.env.ASSETS.fetch(new Request(cible.toString(), ctx.request));
+  if (r.status >= 300 && r.status < 400) {
+    const loc = r.headers.get('Location');
+    if (loc) {
+      const h = new Headers(r.headers);
+      h.set('Location', sansSite(loc));
+      return new Response(r.body, { status: r.status, headers: h });
+    }
+  }
+  if (r.status !== 404) return r;
+
+  // Fichier absent du site : on essaie la racine (ex. images partagées), sinon page 404 du site
+  const racine = await ctx.next();
+  if (racine.status !== 404) return racine;
+  const page404 = await ctx.env.ASSETS.fetch(new Request(url.origin + '/site/404'));
+  return new Response(page404.body, { status: 404, headers: page404.headers });
+}
