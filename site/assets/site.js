@@ -57,16 +57,18 @@
 
   /* Apparitions douces */
   var rv = d.querySelectorAll('.rv');
-  /* Cascade : les blocs voisins apparaissent l'un après l'autre (90 ms) */
+  /* Cascade : les blocs voisins apparaissent l'un après l'autre (70 ms, 3 au plus).
+     Le dévoilement commence un peu AVANT que le bloc entre à l'écran (marge 15 %) :
+     même en défilant vite, les photos ne s'affichent pas en retard (remarque de Sacha, 01/12). */
   rv.forEach(function (el) {
     var i = 0, s = el.previousElementSibling;
     while (s) { if (s.classList.contains('rv')) i++; s = s.previousElementSibling; }
-    if (i) el.style.transitionDelay = Math.min(i, 5) * 90 + 'ms';
+    if (i) el.style.transitionDelay = Math.min(i, 3) * 70 + 'ms';
   });
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    }, { rootMargin: '0px 0px 15% 0px', threshold: 0 });
     rv.forEach(function (el) { io.observe(el); });
   } else rv.forEach(function (el) { el.classList.add('in'); });
 
