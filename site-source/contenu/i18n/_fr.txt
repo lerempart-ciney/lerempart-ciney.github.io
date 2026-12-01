@@ -19,7 +19,7 @@ ef454d63	<span class="num">04</span>Nature et découvertes
 6b0b40b6	<span class="num">06</span>Livre d'or
 38020b41	<span class="num">07</span>Réservation
 10a16f35	Demander un séjour
-bf7025aa	Avenue de Namur 6, 5590 Ciney, Belgique<br/><a href="#1">+32 475 72 88 67</a> · <a href="#2">lesrempartsciney@gmail.com</a>
+da10ddd4	Avenue de Namur 6, 5590 Ciney, Belgique<br/><a href="#1">+32 475 72 88 67</a> · <a href="#2">lesremparts@outlook.be</a>
 f8aed12b	Ciney · Province de Namur
 6d879601	Une ferme en carré, trois gîtes de caractère.
 1455c549	Découvrir nos gîtes
@@ -60,7 +60,7 @@ c77e924b	Gîte 3 · 6 personnes
 331994f8	Nous écrire
 4c8dd1fc	Avenue de Namur 6<br/>5590 Ciney
 c314871e	WhatsApp +32 475 72 88 67
-e7e98e74	lesrempartsciney@gmail.com
+ed611716	lesremparts@outlook.be
 e9e14d1d	Formulaire de contact
 ff6cc6a8	© <span id="year">2026</span> Les Remparts · <a href="#1">Mentions légales</a> · <a href="#2">Confidentialité et cookies</a>
 623410cc	Vous séjournez chez nous ? Demandez votre guide du séjour
@@ -320,7 +320,7 @@ c342beb6	Façade de pierre aux fenêtres cintrées de brique, le long de l'allé
 6d88d26d	<a href="#1">Accueil</a> · Mentions légales
 414291e0	Mentions légales
 40adf5d3	Éditeur du site
-516acc7b	Le domaine Les Remparts est exploité par M.B. 19 SRL.<br/>Siège social : Avenue de Namur 59B, 5590 Ciney, Belgique<br/>Numéro d'entreprise (BCE) : 0726.978.970 · TVA : BE 0726.978.970<br/>Adresse des gîtes : Avenue de Namur 6, 5590 Ciney, Belgique<br/>E-mail : <a href="#1">lesrempartsciney@gmail.com</a> · WhatsApp : +32 475 72 88 67
+870d5a53	Le domaine Les Remparts est exploité par M.B. 19 SRL.<br/>Siège social : Avenue de Namur 59B, 5590 Ciney, Belgique<br/>Numéro d'entreprise (BCE) : 0726.978.970 · TVA : BE 0726.978.970<br/>Adresse des gîtes : Avenue de Namur 6, 5590 Ciney, Belgique<br/>E-mail : <a href="#1">lesremparts@outlook.be</a> · WhatsApp : +32 475 72 88 67
 1b476315	Hébergement
 b8a210f0	Cloudflare Pages, service de Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis. Copie de secours : GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.
 1050b2f5	Propriété intellectuelle
@@ -417,37 +417,43 @@ c0719fbe	Ciney
 5e7bd492	Avenue de Namur 59A, 5590 Ciney
 ebd02f9f	Trajet
 45709a24	Sur l'avenue de Namur, comme le domaine · <a href="#1" rel="noopener" target="_blank">Itinéraire</a>
+5b6825d3	Site
+083bbe3c	le-mont-blanc.be
 dc43a8a5	Pratique
+a11457fe	Site officiel
 24f13b3e	Recto Verso
 3b0aaf08	Une table gastronomique à quelques pas du domaine, sur la même avenue.
 d387147b	Avenue de Namur 29, 5590 Ciney
+2612f698	recto-verso.be
 ad7eec96	083 33 00 47 · fermé lundi et mardi (livret du domaine).
 bc78e6e3	Ciney Padel Club
 49203b75	Des terrains de padel à deux minutes du domaine.
 7080ca89	Quai de l'Industrie 29, 5590 Ciney
+750fcf55	ciney-padel.be
 1b85f10a	083 21 27 53 (livret du domaine).
 e96a4e81	La Grange d'Hamois
 9c39462c	Une table gastronomique à cinq minutes au nord du domaine.
 b544644f	Emptinne (Hamois)
 acf56610	Chaussée d'Andenne 10A, 5363 Emptinne
+c8f998b0	lagrangedhamois.be
 3cf4450e	083 22 05 49 · fermé dimanche et lundi (livret du domaine).
 6fdb0874	Château de Spontin
 a5d3df92	Un château fort entouré d'eau, au bord du Bocq, transformé au fil des siècles. Le plus proche des châteaux de la vallée.
 752c5767	Spontin (Yvoir)
 7a085efe	Chaussée de Dinant 8, 5530 Spontin
-5b6825d3	Site
 e99d823e	chateaudespontin.be
 06e07e30	Vérifiez sur son site les jours de visite.
 7883b6c4	Au Gré des Saisons
 d84cbbbf	Une cuisine de saison dans un village du Condroz.
 88efcbd5	Achet (Hamois)
 1ec08033	Rue d'Achet 70, 5362 Achet
+5014eed4	augredessaisons.net
 1593c20f	083 65 75 65 · fermé lundi et mardi (livret du domaine).
 a995ab24	Rocher Bayard
 fe1547d3	Une aiguille de rocher détachée de la falaise, au bord de la Meuse, à l'entrée sud de Dinant.
 5eda54ee	Dinant
 1ff19ae9	Rue Arthur Defoin, 5500 Dinant
-8b0ac424	dinant-tourisme.com
+01567265	exploremeuse.be
 c6447685	Accès libre, au bord de la route.
 990346d3	Château de Vêves
 0878043e	Un château aux tours coiffées de poivrières, sur un éperon au-dessus du village de Celles. À combiner avec une promenade dans le village.
@@ -476,6 +482,7 @@ f90c71bd	citadellededinant.be
 7ed0262a	Une réserve naturelle sur un promontoire au-dessus de la Lesse, avec ses grottes et ses vestiges anciens.
 47e80c47	Furfooz (Dinant)
 bd8aa737	Rue du Camp Romain 79, 5500 Furfooz
+171eff1f	reservedefurfooz.be
 f5043491	Ouverture saisonnière, à vérifier.
 a0766db9	Crupet
 f29c89a0	Un village de pierre autour d'un donjon entouré d'eau. Le donjon est privé et se regarde depuis le chemin.
@@ -495,10 +502,12 @@ ed19dced	6900 Marche-en-Famenne
 35fc3821	Karting et arcade (WEX)
 41ef2a1f	Karting et jeux d'arcade, une bonne idée par temps de pluie.
 cf94ac63	Rue des Deux Provinces 1, 6900 Marche-en-Famenne
+ad5aa1d2	battlekart.com/fr/wex
 772677d6	084 77 02 22 (adresse du livret du domaine).
 2ca8a298	Bistro Blaise
 6a8e1081	Une table gastronomique au cœur de Marche.
 b47f5f21	Rue Porte Haute 5, 6900 Marche-en-Famenne
+5b8f9390	bistrotblaise.be
 6f2be4ab	0470 89 57 12 · fermé dimanche et lundi (livret du domaine).
 99951608	Abbaye Notre-Dame de Leffe
 2bb3bd7f	Patrimoine et culture · Restauration
@@ -511,16 +520,19 @@ d380a2bf	Voir le site pour les visites.
 ef25c2d6	Les ruines d'une forteresse médiévale sur un plateau au-dessus de la Meuse. Une vue large sur la vallée.
 4b3de6ed	Évrehailles (Yvoir)
 c5b2028a	Chemin de Poilvache, 5530 Yvoir
+d9cb4892	poilvache.com
 f1d51e4c	Site à vérifier avant la visite.
 62eb1750	Trot-e-Fun
 85b9ab1c	Des balades guidées en trottinette électrique tout-terrain sur les hauteurs de Dinant.
 eb54162c	Anseremme (Dinant)
 bf3b27bb	Rue de la Tassenière 67, 5500 Dinant
+c888e8fe	trot-e-fun.com
 01786811	Réservation : 0493 37 76 80 (adresse du livret du domaine).
 1a937299	Garde Manger
 6006af46	Une table gastronomique entre Condroz et vallée du Samson.
 b78e7f9e	Faulx-les-Tombes (Gesves)
 f607d85e	Chaussée de Gramptinne 37, 5340 Faulx-les-Tombes
+39d2d9af	restogardemanger.be
 948b44e5	083 44 66 31 · fermé mardi et mercredi (livret du domaine).
 c1482aeb	Château de Walzin
 59216081	Un château posé sur une falaise au-dessus de la Lesse. Il est privé : on l'admire depuis la rivière, en kayak, ou depuis les sentiers.
@@ -550,19 +562,23 @@ bc7285be	Ouvert en saison : voir le site.
 217217d3	Une table au bord de la Meuse, à Yvoir.
 77413f0b	Yvoir
 d972c2f0	Rue Colonel Tachet des Combes 19, 5530 Yvoir
+ab2e017b	restaurantmonalisa.be
 6756d491	082 71 30 19 · fermé dimanche et lundi (livret du domaine).
 62330c80	Château comtal de Rochefort
 17d7e7e8	Les ruines du château des comtes de Rochefort, au-dessus de la ville.
 bdfca121	Rue Jacquet, 5580 Rochefort
+89e3d26e	chateaurochefort.be
 50d942b9	Ouverture à vérifier auprès de la ville.
 a2a4cced	Grotte de Lorette
 3fbfa102	Une grotte sous la ville de Rochefort, plus intime que celles de Han.
 b093964b	Rue Alphonse Collignon, 5580 Rochefort
+53d69d2a	grotte-de-lorette.be
 8b827d46	Ouverture à vérifier.
 96ea0bc7	La Roseraie
 1839c83c	Une table gastronomique au nord du Condroz, vers la vallée du Hoyoux.
 a2ca5783	Modave
 389caab4	Route de Limet 80, 4577 Modave
+15dc3905	laroseraiemodave.com
 a446afc8	085 41 13 60 · fermé lundi, mardi et mercredi (livret du domaine).
 5b2350e4	Citadelle de Namur
 c01de2b1	La citadelle au confluent de la Sambre et de la Meuse, ses souterrains et sa vue sur la capitale wallonne.
@@ -579,6 +595,7 @@ ba15a8bb	Musée Félicien Rops
 41ec902b	Une grande table gastronomique au bord de l'eau, à Arbre.
 24d1c60b	Arbre (Profondeville)
 6cd2a413	Route de Floreffe 37, 5170 Arbre
+eef1bd63	eau-vive.be
 36b5871c	081 41 11 51 · fermé mardi et mercredi (livret du domaine).
 32b3e8a0	Jardins d'Annevoie
 613dc21a	Des jardins d'eau du XVIIIe siècle : bassins, cascades et jets d'eau, alimentés par la seule pente du terrain.
@@ -590,7 +607,7 @@ ba15a8bb	Musée Félicien Rops
 fc38b27e	Les ruines d'un château sur un éperon rocheux, dans la vallée de la Molignée.
 70a4864e	Falaën (Onhaye)
 e98e1566	Falaën, 5522 Onhaye
-3631c5bc	montaigle.be
+09e69eed	chateau-fort-de-montaigle.be
 6fa0155f	Voir le site pour l'accès.
 c135711f	Domaine des Grottes de Han
 8ebc063e	Les grottes creusées par la Lesse et le parc animalier voisin. La sortie classique de la région, à prévoir sur une demi-journée au moins.
@@ -642,7 +659,7 @@ edb3637f	Formulaires
 41985e17	Carte détaillée : OpenStreetMap, Waymarked Trails (itinéraires vélo et promenades) et la bibliothèque Leaflet (cdnjs), chargés seulement si vous cliquez sur « Carte détaillée ».
 d2e08411	Hébergement : Cloudflare (et GitHub Pages pour la copie de secours), qui peut enregistrer des journaux techniques (adresse IP) pour la sécurité du service. Cloudflare protège aussi notre adresse e-mail contre les robots avec un petit script, sans cookie.
 a97b2663	Vos droits
-b24268a6	Vous pouvez demander l'accès, la correction ou l'effacement des données que vous nous avez transmises, en écrivant à <a href="#1">lesrempartsciney@gmail.com</a>. Vous pouvez aussi introduire une réclamation auprès de l'Autorité de protection des données (Belgique).
+dab4757b	Vous pouvez demander l'accès, la correction ou l'effacement des données que vous nous avez transmises, en écrivant à <a href="#1">lesremparts@outlook.be</a>. Vous pouvez aussi introduire une réclamation auprès de l'Autorité de protection des données (Belgique).
 13dd85fa	Mis à jour le 01/12/2026.
 741524ef	Confidentialité et cookies · Les Remparts, Ciney
 898c5b30	Politique de confidentialité du site des Remparts : aucun cookie, aucune mesure d'audience, seulement les avis publiés dans le livre d'or.
