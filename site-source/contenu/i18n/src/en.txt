@@ -597,3 +597,4 @@ b24268a6	You can ask for access to, correction or deletion of the data you have 
 38020b41	<span class="num">07</span>Booking
 86f3a5cf	Leave my review
 9c40e1dc	Have you stayed with us? Your review matters: this is where you can leave it.
+a11457fe	Official website

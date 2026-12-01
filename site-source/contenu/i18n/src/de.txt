@@ -598,3 +598,4 @@ b24268a6	Sie können Auskunft, Berichtigung oder Löschung der Daten verlangen, 
 38020b41	<span class="num">07</span>Buchung
 86f3a5cf	Bewertung schreiben
 9c40e1dc	Waren Sie bei uns zu Gast? Ihre Bewertung zählt: Hier können Sie sie hinterlassen.
+a11457fe	Offizielle Website
