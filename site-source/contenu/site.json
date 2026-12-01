@@ -31,9 +31,11 @@
   "domaine": ""
  },
  "exploitant": {
-  "nom": "Les Remparts",
-  "bce": "",
-  "tva": ""
+  "nom": "M.B. 19 SRL",
+  "siege": "Avenue de Namur 59B, 5590 Ciney, Belgique",
+  "bce": "0726.978.970",
+  "tva": "BE 0726.978.970",
+  "_note": "Donné par Sacha le 01/12/2026 (BCE). Dénomination, forme, siège et TVA lus dans la BCE publique (kbopub) le 01/12/2026."
  },
  "_note_liens_reservation": "Liens des annonces Ardenne Étape (1, 2, 3, domaine). Vide = « bientôt disponible » sur la page Réservation."
 }

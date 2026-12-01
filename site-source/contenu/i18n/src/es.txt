@@ -598,4 +598,8 @@ b24268a6	Puede solicitar el acceso, la rectificación o la supresión de los dat
 38020b41	<span class="num">07</span>Reserva
 86f3a5cf	Dejar mi opinión
 9c40e1dc	¿Se ha alojado con nosotros? Su opinión cuenta: aquí puede dejarla.
+516acc7b	El dominio Les Remparts está explotado por M.B. 19 SRL.<br/>Domicilio social: Avenue de Namur 59B, 5590 Ciney, Bélgica<br/>Número de empresa (BCE): 0726.978.970 · IVA: BE 0726.978.970<br/>Dirección de los gîtes: Avenue de Namur 6, 5590 Ciney, Bélgica<br/>Correo electrónico: <a href="#1">lesrempartsciney@gmail.com</a> · WhatsApp: +32 475 72 88 67
+b8a210f0	Cloudflare Pages, servicio de Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, Estados Unidos. Copia de seguridad: GitHub Pages, servicio de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, Estados Unidos.
+d2e08411	Alojamiento: Cloudflare (y GitHub Pages para la copia de seguridad), que puede guardar registros técnicos (dirección IP) para la seguridad del servicio. Cloudflare también protege nuestra dirección de correo contra los robots con un pequeño script, sin cookies.
+13dd85fa	Actualizado el 01/12/2026.
 a11457fe	Web oficial

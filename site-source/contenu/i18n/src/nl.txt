@@ -599,4 +599,8 @@ b24268a6	U kunt inzage, verbetering of verwijdering vragen van de gegevens die u
 38020b41	<span class="num">07</span>Reserveren
 86f3a5cf	Mijn beoordeling achterlaten
 9c40e1dc	Verbleef u bij ons? Uw beoordeling telt: hier kunt u ze achterlaten.
+516acc7b	Het domein Les Remparts wordt uitgebaat door M.B. 19 SRL.<br/>Maatschappelijke zetel: Avenue de Namur 59B, 5590 Ciney, België<br/>Ondernemingsnummer (KBO): 0726.978.970 · btw: BE 0726.978.970<br/>Adres van de gîtes: Avenue de Namur 6, 5590 Ciney, België<br/>E-mail: <a href="#1">lesrempartsciney@gmail.com</a> · WhatsApp: +32 475 72 88 67
+b8a210f0	Cloudflare Pages, een dienst van Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, Verenigde Staten. Reservekopie: GitHub Pages, een dienst van GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, Verenigde Staten.
+d2e08411	Hosting: Cloudflare (en GitHub Pages voor de reservekopie), die technische logboeken (IP-adres) kan bijhouden voor de veiligheid van de dienst. Cloudflare beschermt ook ons e-mailadres tegen robots met een klein script, zonder cookies.
+13dd85fa	Bijgewerkt op 01/12/2026.
 a11457fe	Officiële website

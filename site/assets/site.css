@@ -453,21 +453,21 @@ fieldset.field{border:0;margin:0;padding:0}
 :root{--ease-lux:cubic-bezier(.16,1,.3,1)}
 
 /* Apparitions plus lentes et plus douces */
-.rv{transform:translateY(26px);transition:opacity 1.5s var(--ease-lux),transform 1.7s var(--ease-lux)}
-.rv h1,.rv h2,.rv blockquote{filter:blur(6px);transition:filter 1.6s var(--ease-lux)}
+.rv{transform:translateY(20px);transition:opacity .9s var(--ease-lux),transform 1.1s var(--ease-lux)}
+.rv h1,.rv h2,.rv blockquote{filter:blur(6px);transition:filter 1s var(--ease-lux)}
 .rv.in h1,.rv.in h2,.rv.in blockquote{filter:none}
 
 /* Photos qui se dévoilent de bas en haut, avec un léger recul.
    Le découpage est sur l'image, jamais sur le bloc observé : un bloc découpé
    à zéro n'est pas « vu » par le navigateur et la photo resterait cachée. */
 .ph.rv,.rv > a.ph{opacity:1;transform:none;background:transparent}
-.ph.rv img,.rv > a.ph img{clip-path:inset(100% 0 0 0);transform:scale(1.08);transition:clip-path 1.7s var(--ease-lux),transform 2.4s var(--ease-lux)}
+.ph.rv img,.rv > a.ph img{clip-path:inset(100% 0 0 0);transform:scale(1.08);transition:clip-path 1.1s var(--ease-lux),transform 1.6s var(--ease-lux)}
 .ph.rv.in img,.rv.in > a.ph img{clip-path:inset(0 0 0 0);transform:none}
 .rv.in > a.ph:hover img{transform:scale(1.035);transition-duration:1.6s}
 
 /* Arche douce sur les photos des gîtes (page « Nos gîtes ») */
 article.rv > a.ph,article.rv > a > .ph{border-radius:50% 50% 0 0 / 20% 20% 0 0}
-article.rv > a.ph{opacity:0;transition:opacity 1.6s var(--ease-lux)}
+article.rv > a.ph{opacity:0;transition:opacity 1s var(--ease-lux)}
 article.rv > a.ph img{clip-path:none}
 article.rv.in > a.ph{opacity:1}
 

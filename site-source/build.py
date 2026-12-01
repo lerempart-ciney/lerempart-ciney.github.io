@@ -747,10 +747,12 @@ def build_legal():
     p = Page('mentions-legales/')
     ex = S['exploitant']
     bce = ex['bce'] or 'à compléter'
+    tva = f" · TVA : {E(ex['tva'])}" if ex.get('tva') else ''
+    siege = f"<br>Siège social : {E(ex['siege'])}" if ex.get('siege') else ''
     body = f'''<section class="pagehead"><div class="wrap"><nav class="crumbs"><a href="{p.rel('')}">Accueil</a> · Mentions légales</nav><h1 class="h2">Mentions légales</h1></div></section>
 <section class="sec tight legal" style="padding-top:0"><div class="wrap">
-<h2>Éditeur du site</h2><p>{E(ex['nom'])}<br>{E(S['adresse'])}<br>Numéro d'entreprise (BCE) : {E(bce)}<br>E-mail : <a href="mailto:{S['email']}">{S['email']}</a> · WhatsApp : {E(S['whatsapp'])}</p>
-<h2>Hébergement</h2><p>GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+<h2>Éditeur du site</h2><p>Le domaine Les Remparts est exploité par {E(ex['nom'])}.{siege}<br>Numéro d'entreprise (BCE) : {E(bce)}{tva}<br>Adresse des gîtes : {E(S['adresse'])}<br>E-mail : <a href="mailto:{S['email']}">{S['email']}</a> · WhatsApp : {E(S['whatsapp'])}</p>
+<h2>Hébergement</h2><p>Cloudflare Pages, service de Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis. Copie de secours : GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
 <h2>Propriété intellectuelle</h2><p>Les textes et photographies de ce site appartiennent aux Remparts, sauf mention contraire. Toute reproduction demande une autorisation écrite.</p>
 <h2>Sources et histoire</h2><p>Les informations historiques de la page « La demeure » citent leurs sources. Seuls les faits vérifiables sont présentés. Toute correction est la bienvenue.</p>
 <h2>Informations pratiques</h2><p>Les informations sur les lieux de la région (adresses, durées de trajet) sont données à titre indicatif. Les horaires et tarifs des lieux cités ne sont pas reproduits : consultez leur site officiel.</p>
@@ -763,9 +765,9 @@ def build_legal():
 <h2>En bref</h2><p>Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience. C'est pourquoi aucun bandeau de cookies ne s'affiche. Il n'enregistre aucune donnée personnelle, sauf les avis que vous publiez vous-même dans le livre d'or.</p>
 <h2>Formulaires</h2><p>Les formulaires de demande de séjour et de contact préparent un message dans votre propre application (WhatsApp ou messagerie e-mail). Rien n'est envoyé ni stocké tant que vous n'avez pas vous-même envoyé ce message. Les données que vous nous envoyez servent uniquement à répondre à votre demande et à organiser votre séjour.</p>
 <h2>Livre d'or</h2><p>Quand vous publiez un avis, nous enregistrons le prénom ou le nom que vous indiquez, votre note, votre texte, le gîte choisi et la date. Ces informations sont visibles par tous les visiteurs du site. Elles sont stockées chez Supabase (serveurs dans l'Union européenne, Francfort). Votre adresse IP n'est pas enregistrée. Pour faire retirer votre avis, écrivez-nous.</p>
-<h2>Services externes</h2><ul><li>Polices de caractères : Google Fonts (votre navigateur contacte les serveurs de Google pour les charger).</li><li>Carte détaillée : OpenStreetMap, Waymarked Trails (itinéraires vélo et promenades) et la bibliothèque Leaflet (cdnjs), chargés seulement si vous cliquez sur « Carte détaillée ».</li><li>Hébergement : GitHub Pages, qui peut enregistrer des journaux techniques (adresse IP) pour la sécurité du service.</li></ul>
+<h2>Services externes</h2><ul><li>Polices de caractères : Google Fonts (votre navigateur contacte les serveurs de Google pour les charger).</li><li>Carte détaillée : OpenStreetMap, Waymarked Trails (itinéraires vélo et promenades) et la bibliothèque Leaflet (cdnjs), chargés seulement si vous cliquez sur « Carte détaillée ».</li><li>Hébergement : Cloudflare (et GitHub Pages pour la copie de secours), qui peut enregistrer des journaux techniques (adresse IP) pour la sécurité du service. Cloudflare protège aussi notre adresse e-mail contre les robots avec un petit script, sans cookie.</li></ul>
 <h2>Vos droits</h2><p>Vous pouvez demander l'accès, la correction ou l'effacement des données que vous nous avez transmises, en écrivant à <a href="mailto:{S['email']}">{S['email']}</a>. Vous pouvez aussi introduire une réclamation auprès de l'Autorité de protection des données (Belgique).</p>
-<p class="muted small">Mis à jour le 30/11/2026.</p>
+<p class="muted small">Mis à jour le 01/12/2026.</p>
 </div></section>'''
     page(p, 'Confidentialité et cookies', "Politique de confidentialité du site des Remparts : aucun cookie, aucune mesure d'audience, seulement les avis publiés dans le livre d'or.", body)
 
