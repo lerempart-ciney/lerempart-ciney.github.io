@@ -306,11 +306,13 @@ a.ph:hover img,.ph a:hover img{transform:scale(1.025)}
 .filters button[aria-pressed="true"]{color:var(--ink)}
 .filters button[aria-pressed="true"]::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--champ)}
 .mapbox{position:relative;aspect-ratio:16/9;background:var(--panel);border:1px solid var(--line);overflow:hidden}
-@media (max-width:700px){.mapbox{aspect-ratio:4/5}}
+@media (max-width:700px){.mapbox{aspect-ratio:1/1}}
 .mapbox .map-consent{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px}
 .mapbox .map-consent > div{display:grid;gap:18px;justify-items:center;max-width:30em}
 .mapbox svg.static{position:absolute;inset:0;width:100%;height:100%;color:var(--taupe)}
 #map{position:absolute;inset:0}
+.mapbox .map-hint{position:absolute;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;text-align:center;background:rgba(20,26,22,.55);color:#F7F4EE;font:500 .72rem/1.6 var(--f-body);letter-spacing:.2em;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .35s var(--ease)}
+.mapbox .map-hint.on{opacity:1}
 .places{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .place{border-bottom:1px solid var(--line)}
 .place > button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:18px;padding:26px 0;align-items:baseline}
