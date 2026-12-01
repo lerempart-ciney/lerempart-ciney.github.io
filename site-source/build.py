@@ -148,7 +148,7 @@ def page(p, title, desc, body, over=False, jsonld=None, og='cour-7458'):
     canon = S['url_base'].rstrip('/') + '/' + p.path
     robots = '' if S['indexable'] else '<meta name="robots" content="noindex, nofollow">'
     ld = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (jsonld or []))
-    full_title = title if title.startswith('Les Remparts') else f'{title} · Les Remparts, Ciney'
+    full_title = title if 'Les Remparts' in title else f'{title} · Les Remparts, Ciney'
     doc = f'''<!doctype html>
 <html lang="fr" class="noscript">
 <head>
@@ -190,13 +190,14 @@ DOCS = {}
 
 def lodging_ld():
     return {"@context": "https://schema.org", "@type": "LodgingBusiness", "name": "Les Remparts",
-            "description": "Trois gîtes dans une ancienne ferme en carré au cœur de Ciney, en province de Namur.",
-            "url": S['url_base'] + '/', "email": S['email'], "telephone": S['whatsapp'],
+            "alternateName": "Gîtes Les Remparts à Ciney",
+            "description": "Gîtes à Ciney, en Wallonie (province de Namur) : trois gîtes de caractère dans une ancienne ferme en carré, de 6 à 12 personnes, ou les trois gîtes ensemble pour un groupe de 26 personnes.",
+            "url": S['url_base'] + '/', "numberOfRooms": 13, "checkoutTime": "11:00", "email": S['email'], "telephone": S['whatsapp'],
             "image": S['url_base'] + '/assets/img/cour-7458-og.jpg',
             "address": {"@type": "PostalAddress", "streetAddress": S['rue'], "postalCode": S['cp'], "addressLocality": S['ville'], "addressRegion": "Namur", "addressCountry": S['pays']},
             "geo": {"@type": "GeoCoordinates", "latitude": S['lat'], "longitude": S['lon']},
-            "checkinTime": "15:00", "petsAllowed": False,
-            "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": n, "value": True} for n in ("Parking", "Borne de recharge pour véhicule électrique", "Wi-Fi", "Feu de bois")]}
+            "checkinTime": "16:00", "petsAllowed": False,
+            "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": n, "value": True} for n in ("Parking", "Borne de recharge pour véhicule électrique", "Wi-Fi", "Feu de bois", "Piscine intérieure (gîte 1)", "Sauna (gîte 1)")]}
 
 def rental_ld(g):
     eq = [x.split('|')[0] for k in g['equipements'].values() for x in k if '|' not in x]
@@ -209,7 +210,7 @@ def rental_ld(g):
                               "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": n, "value": True} for n in eq]},
             "address": {"@type": "PostalAddress", "streetAddress": S['rue'], "postalCode": S['cp'], "addressLocality": S['ville'], "addressCountry": S['pays']},
             "geo": {"@type": "GeoCoordinates", "latitude": S['lat'], "longitude": S['lon']},
-            "checkinTime": "15:00", "petsAllowed": False}
+            "checkinTime": "16:00", "checkoutTime": "11:00", "petsAllowed": False}
 
 # =====================================================================
 # ACCUEIL
@@ -261,7 +262,7 @@ def build_home():
  </div>
 </section>
 {cta(p)}'''
-    page(p, 'Les Remparts · Trois gîtes de caractère au cœur de Ciney', f"Trois gîtes dans une ancienne ferme en carré au cœur de Ciney, en province de Namur : de 6 à 12 personnes, {TOT} pour le domaine entier. Piscine intérieure et sauna dans le gîte 1.", body, over=True, jsonld=[lodging_ld()])
+    page(p, 'Gîtes à Ciney, Wallonie · Les Remparts, jusqu\'à 26 personnes', f"Gîtes à Ciney, en Wallonie (province de Namur, Condroz) : trois gîtes de caractère dans une ancienne ferme en carré, de 6 à 12 personnes, ou les trois gîtes ensemble pour un groupe de {TOT} personnes. Piscine intérieure et sauna dans le gîte 1.", body, over=True, jsonld=[lodging_ld()])
 
 # =====================================================================
 # LA DEMEURE
@@ -381,7 +382,7 @@ def build_gites():
  </div>
 </section>
 {cta(p)}'''
-    page(p, 'Nos gîtes : trois maisons de 6 à 12 personnes', f"Les trois gîtes des Remparts à Ciney : gîte 1 pour 12 personnes avec piscine intérieure et sauna, gîte 2 pour 8 personnes, gîte 3 pour 6 personnes. Jusqu'à {TOT} personnes ensemble.", body, jsonld=[lodging_ld()], og='gite-1-02')
+    page(p, 'Nos gîtes à Ciney : trois maisons de 6 à 12 personnes', f"Les trois gîtes des Remparts à Ciney : gîte 1 pour 12 personnes avec piscine intérieure et sauna, gîte 2 pour 8 personnes, gîte 3 pour 6 personnes. Jusqu'à {TOT} personnes ensemble.", body, jsonld=[lodging_ld()], og='gite-1-02')
 
 def build_gite(g):
     p = Page(gite_url(g))

@@ -64,7 +64,7 @@ ed611716	lesremparts@outlook.be
 e9e14d1d	Formulaire de contact
 ff6cc6a8	© <span id="year">2026</span> Les Remparts · <a href="#1">Mentions légales</a> · <a href="#2">Confidentialité et cookies</a>
 623410cc	Vous séjournez chez nous ? Demandez votre guide du séjour
-a788bdd0	Les Remparts · Trois gîtes de caractère au cœur de Ciney
+2cbddfc7	Gîtes à Ciney · Les Remparts, trois gîtes de caractère
 5393c417	Les Remparts, accueil
 aa3ac56e	Navigation principale
 6619264a	Langue
@@ -72,8 +72,8 @@ aa3ac56e	Navigation principale
 4af93ab4	La ferme en carré : façades de pierre, portes en arc de briques et toits d'ardoise
 176c2bbe	Gîte 1 : la piscine intérieure
 4aa463d1	Nos trois gîtes
-b3402d55	Trois gîtes dans une ancienne ferme en carré au cœur de Ciney, en province de Namur : de 6 à 12 personnes, 26 pour le domaine entier. Piscine intérieure et sauna dans le gîte 1.
-a7bb42ea	Trois gîtes dans une ancienne ferme en carré au cœur de Ciney, en province de Namur.
+07c259dd	Gîtes à Ciney, en province de Namur : trois gîtes de caractère dans une ancienne ferme en carré, de 6 à 12 personnes, 26 pour le domaine entier. Piscine intérieure et sauna dans le gîte 1.
+fb144c3d	Gîtes à Ciney : trois gîtes de caractère dans une ancienne ferme en carré, en province de Namur, de 6 à 12 personnes, 26 pour le domaine entier.
 c68abaf7	Bonjour, je séjourne aux Remparts. Pourriez-vous m'envoyer le lien de mon guide du séjour ?
 
 Nom de la réservation : 
@@ -115,7 +115,7 @@ bfaa5f4c	Lave-linge
 aa12df17	Les trois gîtes peuvent se louer ensemble : 13 chambres et 13 salles de bain. Chaque groupe garde sa maison et ses équipements. Pour une réunion de famille, un anniversaire, un week-end entre amis.
 a815d298	Les trois gîtes restent bien distincts : ils ne communiquent pas par l'intérieur. On passe d'un gîte à l'autre par l'extérieur. Chaque gîte a son propre espace extérieur : la cour intérieure centrale pour le gîte 1, l'arrière des garages pour les gîtes 2 (partie gauche) et 3 (partie droite).
 cf26c588	Demander le domaine entier
-4e4c03c0	Nos gîtes : trois maisons de 6 à 12 personnes · Les Remparts, Ciney
+a4a4ef81	Nos gîtes à Ciney : trois maisons de 6 à 12 personnes · Les Remparts, Ciney
 938c790b	Fil d'Ariane
 4d735918	Choisir un gîte
 42f9f15e	Piscine

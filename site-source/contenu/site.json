@@ -13,7 +13,7 @@
  "whatsapp_num": "32475728867",
  "email": "lesremparts@outlook.be",
  "url_base": "https://lesremparts.be",
- "indexable": false,
+ "indexable": true,
  "appli_voyageurs": "https://sejour.lesremparts.be/",
  "pratique": {
   "arrivee": "Entre 16 h et 18 h",

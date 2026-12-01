@@ -18,9 +18,22 @@ function sansSite(loc) {
   return loc.replace(/^(https?:\/\/[^/]+)?\/site(\/|$)/, '$1/');
 }
 
+// Seul lesremparts.be doit apparaître dans Google. Les autres adresses (appli voyageurs,
+// pages.dev, aperçus) reçoivent « X-Robots-Tag: noindex ».
+function cacher(r) {
+  const h = new Headers(r.headers);
+  h.set('X-Robots-Tag', 'noindex, nofollow');
+  return new Response(r.body, { status: r.status, statusText: r.statusText, headers: h });
+}
+
 export async function onRequest(ctx) {
   const url = new URL(ctx.request.url);
-  if (!estSite(url.hostname)) return ctx.next();
+  if (!estSite(url.hostname)) return cacher(await ctx.next());
+  if (url.hostname.endsWith('.pages.dev')) return cacher(await servir(ctx, url));
+  return servir(ctx, url);
+}
+
+async function servir(ctx, url) {
 
   // www → adresse sans www
   if (url.hostname === 'www.lesremparts.be') {
