@@ -610,3 +610,10 @@ a4a4ef81	Nuestras casas rurales en Ciney: tres casas para 6 a 12 personas · Les
 f7fe8c4d	Casas rurales en Ciney, Valonia · Les Remparts, hasta 26 personas
 16fe1eca	Casas rurales (gîtes) en Ciney, Valonia (provincia de Namur, Condroz): tres gîtes con encanto en una antigua granja cuadrada, para 6 a 12 personas, o los tres gîtes juntos para un grupo de 26 personas. Piscina cubierta y sauna en el gîte 1.
 8e15dffb	Casas rurales (gîtes) en Ciney, Valonia (provincia de Namur): tres gîtes con encanto en una antigua granja cuadrada, para 6 a 12 personas, o los tres gîtes juntos para un grupo de 26 personas.
+# 04/12 : séjour minimum 2 nuits
+0f59426a	Casas rurales (gîtes) en Ciney, Valonia (provincia de Namur): tres gîtes con encanto en una antigua granja cuadrada, para 6 a 12 personas, o los tres gîtes juntos para un grupo de 26 personas. Estancia mínima de 2 noches.
+702380af	Duración de la estancia
+cbca68d3	Mínimo 2 noches. Nunca alquilamos por una sola noche
+c5caddcf	<strong>Estancia mínima de 2 noches.</strong> Nunca alquilamos por una sola noche.
+80dbbe2b	Salida (mínimo 2 noches)
+11f892f1	<strong>Estancia mínima de 2 noches, nunca por una sola noche.</strong> Llegada entre las 16 h y las 18 h. Limpieza y gastos incluidos. No se admiten animales. Aparcamiento y 2 puntos de recarga en la finca. Los tres gîtes también pueden alquilarse juntos, pero siguen siendo independientes: se pasa de uno a otro por el exterior.

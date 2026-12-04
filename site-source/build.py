@@ -191,7 +191,7 @@ DOCS = {}
 def lodging_ld():
     return {"@context": "https://schema.org", "@type": "LodgingBusiness", "name": "Les Remparts",
             "alternateName": "Gîtes Les Remparts à Ciney",
-            "description": "Gîtes à Ciney, en Wallonie (province de Namur) : trois gîtes de caractère dans une ancienne ferme en carré, de 6 à 12 personnes, ou les trois gîtes ensemble pour un groupe de 26 personnes.",
+            "description": "Gîtes à Ciney, en Wallonie (province de Namur) : trois gîtes de caractère dans une ancienne ferme en carré, de 6 à 12 personnes, ou les trois gîtes ensemble pour un groupe de 26 personnes. Séjour minimum 2 nuits.",
             "url": S['url_base'] + '/', "numberOfRooms": 13, "checkoutTime": "11:00", "email": S['email'], "telephone": S['whatsapp'],
             "image": S['url_base'] + '/assets/img/cour-7458-og.jpg',
             "address": {"@type": "PostalAddress", "streetAddress": S['rue'], "postalCode": S['cp'], "addressLocality": S['ville'], "addressRegion": "Namur", "addressCountry": S['pays']},
@@ -447,6 +447,7 @@ def build_gite(g):
     clean = lambda v: E(v.replace(' (PROVISOIRE)', ''))
     facts = ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in [
         ('Capacité', f"{g['personnes']} personnes · {g['chambres']} chambres · {g['sdb']} salles de bain"),
+        ('Durée du séjour', clean(pr['sejour_min'])),
         ('Arrivée', clean(pr['arrivee'])), ('Départ', clean(pr['depart'])), ('Compris dans le prix', clean(pr['inclus'])),
         ('Animaux', clean(pr['animaux'])), ('Stationnement', clean(pr['stationnement'])), ('Tabac', clean(pr['tabac'])),
         ('Domaine entier', clean(pr['domaine_entier'])), ('Tarifs', 'Sur demande, selon les dates et la durée du séjour')])
@@ -662,13 +663,14 @@ def build_reserver():
   <span class="eyebrow">Réservation</span>
   <h1 class="display">Demander un séjour.</h1>
   <p class="lead">Choisissez votre maison et vos dates. Nous vous répondons personnellement, avec la disponibilité et le tarif exacts.</p>
+  <p class="lead"><strong>Séjour minimum 2 nuits.</strong> Nous ne louons jamais pour une seule nuit.</p>
  </div>
 </section>
 <section class="sec tight" style="padding-top:0">
  <div class="wrap split">
   <form class="form c-1-7 rv" id="booking" novalidate>
    <fieldset class="field"><legend>Votre maison</legend><div class="choice">{choices}</div><span class="small muted" id="cap-hint" aria-live="polite"></span></fieldset>
-   <div class="row"><div class="field"><label for="arrivee">Arrivée (entre 16 h et 18 h)</label><input type="date" id="arrivee" name="arrivee" required></div><div class="field"><label for="depart">Départ</label><input type="date" id="depart" name="depart" required></div></div>
+   <div class="row"><div class="field"><label for="arrivee">Arrivée (entre 16 h et 18 h)</label><input type="date" id="arrivee" name="arrivee" required></div><div class="field"><label for="depart">Départ (minimum 2 nuits)</label><input type="date" id="depart" name="depart" required></div></div>
    <div class="row"><div class="field"><label for="adultes">Adultes</label><select id="adultes" name="adultes">{''.join(f'<option{" selected" if n == 2 else ""}>{n}</option>' for n in range(1, TOT + 1))}</select></div><div class="field"><label for="enfants">Enfants</label><select id="enfants" name="enfants">{''.join(f'<option>{n}</option>' for n in range(0, 21))}</select></div></div>
    <fieldset class="field" id="ages" hidden><legend>Âge des enfants</legend><p class="small muted" style="margin:0">Pour préparer, si besoin, une chaise haute ou une table à langer.</p><div class="ages"></div></fieldset>
    <div class="field"><label for="message">Votre message (occasion, heure d'arrivée, questions)</label><textarea id="message" name="message"></textarea></div>
@@ -682,7 +684,7 @@ def build_reserver():
   <aside class="c-9-4 stack-l rv">
    {ardenne_bloc()}
    <div class="notice"><span class="eyebrow">Comment ça se passe</span><ol class="muted small" style="margin:0;padding-left:1.2em;display:grid;gap:8px"><li>Vous préparez votre demande ici.</li><li>Vous l'envoyez par WhatsApp ou par e-mail.</li><li>Nous vous répondons avec la disponibilité et le tarif.</li><li>Votre réservation est confirmée par écrit.</li></ol></div>
-   <div class="notice"><span class="eyebrow">Bon à savoir</span><p class="muted small">Arrivée entre 16 h et 18 h. Nettoyage inclus et charges comprises. Animaux non admis. Parking et 2 bornes de recharge sur le domaine. Les trois gîtes se louent aussi ensemble, mais restent séparés : on passe de l'un à l'autre par l'extérieur.</p></div>
+   <div class="notice"><span class="eyebrow">Bon à savoir</span><p class="muted small"><strong>Séjour minimum 2 nuits, jamais pour une seule nuit.</strong> Arrivée entre 16 h et 18 h. Nettoyage inclus et charges comprises. Animaux non admis. Parking et 2 bornes de recharge sur le domaine. Les trois gîtes se louent aussi ensemble, mais restent séparés : on passe de l'un à l'autre par l'extérieur.</p></div>
    <div class="notice"><span class="eyebrow">Nous joindre</span><p class="small"><a href="https://wa.me/{S['whatsapp_num']}">WhatsApp {E(S['whatsapp'])}</a><br><a href="mailto:{S['email']}">{S['email']}</a></p></div>
   </aside>
  </div>

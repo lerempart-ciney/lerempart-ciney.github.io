@@ -611,3 +611,10 @@ a4a4ef81	Onze vakantiewoningen in Ciney: drie huizen voor 6 tot 12 personen · L
 f7fe8c4d	Vakantiewoningen in Ciney, Wallonië · Les Remparts, tot 26 personen
 16fe1eca	Vakantiewoningen (gîtes) in Ciney, Wallonië (provincie Namen, Condroz): drie karaktervolle gîtes in een oude vierkantshoeve, voor 6 tot 12 personen, of de drie gîtes samen voor een groep van 26 personen. Binnenzwembad en sauna in gîte 1.
 8e15dffb	Vakantiewoningen (gîtes) in Ciney, Wallonië (provincie Namen): drie karaktervolle gîtes in een oude vierkantshoeve, voor 6 tot 12 personen, of de drie gîtes samen voor een groep van 26 personen.
+# 04/12 : séjour minimum 2 nuits
+0f59426a	Vakantiewoningen (gîtes) in Ciney, Wallonië (provincie Namen): drie karaktervolle gîtes in een oude vierkantshoeve, voor 6 tot 12 personen, of de drie gîtes samen voor een groep van 26 personen. Minimumverblijf 2 nachten.
+702380af	Verblijfsduur
+cbca68d3	Minimaal 2 nachten. Wij verhuren nooit voor één enkele nacht
+c5caddcf	<strong>Minimumverblijf 2 nachten.</strong> Wij verhuren nooit voor één enkele nacht.
+80dbbe2b	Vertrek (minimaal 2 nachten)
+11f892f1	<strong>Minimumverblijf 2 nachten, nooit voor één enkele nacht.</strong> Aankomst tussen 16 en 18 uur. Schoonmaak en kosten inbegrepen. Geen huisdieren. Parking en 2 laadpalen op het domein. De drie gîtes kunnen ook samen gehuurd worden, maar blijven gescheiden: u gaat van de ene naar de andere via buiten.
