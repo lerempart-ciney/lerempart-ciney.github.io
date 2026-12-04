@@ -610,3 +610,10 @@ a4a4ef81	Unsere Ferienhäuser in Ciney: drei Häuser für 6 bis 12 Personen · L
 f7fe8c4d	Ferienhäuser in Ciney, Wallonien · Les Remparts, für bis zu 26 Personen
 16fe1eca	Ferienhäuser (Gîtes) in Ciney, Wallonien (Provinz Namur, Condroz): drei charaktervolle Gîtes in einem ehemaligen Vierkanthof, für 6 bis 12 Personen, oder alle drei Gîtes zusammen für eine Gruppe von 26 Personen. Hallenbad und Sauna in Gîte 1.
 8e15dffb	Ferienhäuser (Gîtes) in Ciney, Wallonien (Provinz Namur): drei charaktervolle Gîtes in einem ehemaligen Vierkanthof, für 6 bis 12 Personen, oder alle drei Gîtes zusammen für eine Gruppe von 26 Personen.
+# 04/12 : séjour minimum 2 nuits
+0f59426a	Ferienhäuser (Gîtes) in Ciney, Wallonien (Provinz Namur): drei charaktervolle Gîtes in einem ehemaligen Vierkanthof, für 6 bis 12 Personen, oder alle drei Gîtes zusammen für eine Gruppe von 26 Personen. Mindestaufenthalt 2 Nächte.
+702380af	Aufenthaltsdauer
+cbca68d3	Mindestens 2 Nächte. Wir vermieten nie für nur eine Nacht
+c5caddcf	<strong>Mindestaufenthalt 2 Nächte.</strong> Wir vermieten nie für nur eine Nacht.
+80dbbe2b	Abreise (mindestens 2 Nächte)
+11f892f1	<strong>Mindestaufenthalt 2 Nächte, nie für nur eine Nacht.</strong> Anreise zwischen 16 und 18 Uhr. Endreinigung und Nebenkosten inbegriffen. Keine Haustiere. Parkplatz und 2 Ladestationen auf dem Anwesen. Die drei Gîtes können auch zusammen gemietet werden, bleiben aber getrennt: Man geht über den Außenbereich von einem zum anderen.

@@ -609,3 +609,10 @@ a4a4ef81	Our gîtes in Ciney: three houses for 6 to 12 guests · Les Remparts, C
 f7fe8c4d	Holiday homes in Ciney, Wallonia · Les Remparts, for up to 26 guests
 16fe1eca	Holiday homes (gîtes) in Ciney, Wallonia (province of Namur, Condroz): three gîtes of character in a former square farmhouse, for 6 to 12 guests, or all three gîtes together for a group of 26 guests. Indoor pool and sauna in gîte 1.
 8e15dffb	Holiday homes (gîtes) in Ciney, Wallonia (province of Namur): three gîtes of character in a former square farmhouse, for 6 to 12 guests, or all three gîtes together for a group of 26 guests.
+# 04/12 : séjour minimum 2 nuits
+0f59426a	Holiday homes (gîtes) in Ciney, Wallonia (province of Namur): three gîtes of character in a former square farmhouse, for 6 to 12 guests, or all three gîtes together for a group of 26 guests. Minimum stay 2 nights.
+702380af	Length of stay
+cbca68d3	Minimum 2 nights. We never rent for a single night
+c5caddcf	<strong>Minimum stay 2 nights.</strong> We never rent for a single night.
+80dbbe2b	Departure (minimum 2 nights)
+11f892f1	<strong>Minimum stay 2 nights, never for a single night.</strong> Arrival between 4 pm and 6 pm. Cleaning and utilities included. No pets. Parking and 2 charging points on the estate. The three gîtes can also be rented together, but they stay separate: you go from one to another outside.

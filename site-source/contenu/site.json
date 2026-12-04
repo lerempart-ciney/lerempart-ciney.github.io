@@ -18,6 +18,7 @@
  "pratique": {
   "arrivee": "Entre 16 h et 18 h",
   "depart": "Avant 11 h",
+  "sejour_min": "Minimum 2 nuits. Nous ne louons jamais pour une seule nuit",
   "inclus": "Nettoyage inclus et charges comprises",
   "animaux": "Non admis",
   "stationnement": "Parking pour chaque groupe. 2 bornes de recharge pour voitures électriques sur le domaine",

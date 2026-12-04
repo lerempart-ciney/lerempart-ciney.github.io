@@ -64,7 +64,7 @@ ed611716	lesremparts@outlook.be
 e9e14d1d	Formulaire de contact
 ff6cc6a8	© <span id="year">2026</span> Les Remparts · <a href="#1">Mentions légales</a> · <a href="#2">Confidentialité et cookies</a>
 623410cc	Vous séjournez chez nous ? Demandez votre guide du séjour
-2cbddfc7	Gîtes à Ciney · Les Remparts, trois gîtes de caractère
+f7fe8c4d	Gîtes à Ciney, Wallonie · Les Remparts, jusqu'à 26 personnes
 5393c417	Les Remparts, accueil
 aa3ac56e	Navigation principale
 6619264a	Langue
@@ -72,8 +72,8 @@ aa3ac56e	Navigation principale
 4af93ab4	La ferme en carré : façades de pierre, portes en arc de briques et toits d'ardoise
 176c2bbe	Gîte 1 : la piscine intérieure
 4aa463d1	Nos trois gîtes
-07c259dd	Gîtes à Ciney, en province de Namur : trois gîtes de caractère dans une ancienne ferme en carré, de 6 à 12 personnes, 26 pour le domaine entier. Piscine intérieure et sauna dans le gîte 1.
-fb144c3d	Gîtes à Ciney : trois gîtes de caractère dans une ancienne ferme en carré, en province de Namur, de 6 à 12 personnes, 26 pour le domaine entier.
+16fe1eca	Gîtes à Ciney, en Wallonie (province de Namur, Condroz) : trois gîtes de caractère dans une ancienne ferme en carré, de 6 à 12 personnes, ou les trois gîtes ensemble pour un groupe de 26 personnes. Piscine intérieure et sauna dans le gîte 1.
+0f59426a	Gîtes à Ciney, en Wallonie (province de Namur) : trois gîtes de caractère dans une ancienne ferme en carré, de 6 à 12 personnes, ou les trois gîtes ensemble pour un groupe de 26 personnes. Séjour minimum 2 nuits.
 c68abaf7	Bonjour, je séjourne aux Remparts. Pourriez-vous m'envoyer le lien de mon guide du séjour ?
 
 Nom de la réservation : 
@@ -159,6 +159,8 @@ e883b6b8	Cour intérieure centrale, au milieu du domaine, réservée aux hôtes 
 68da86ad	Avant de venir
 25bc0fbf	Capacité
 4fcf5eb1	12 personnes · 6 chambres · 6 salles de bain
+702380af	Durée du séjour
+cbca68d3	Minimum 2 nuits. Nous ne louons jamais pour une seule nuit
 b5147ab6	Entre 16 h et 18 h
 2fb998a9	Départ
 4f77c205	Avant 11 h
@@ -354,9 +356,11 @@ a0b41e89	Contacter Les Remparts, trois gîtes à Ciney : WhatsApp, e-mail ou for
 87581b7e	<a href="#1">Accueil</a> · Réservation
 18167a4f	Demander un séjour.
 fcf8b829	Choisissez votre maison et vos dates. Nous vous répondons personnellement, avec la disponibilité et le tarif exacts.
+c5caddcf	<strong>Séjour minimum 2 nuits.</strong> Nous ne louons jamais pour une seule nuit.
 3aacef47	Votre maison
 e6ec8a90	26 personnes · les 3 gîtes
 35daf369	Arrivée (entre 16 h et 18 h)
+80dbbe2b	Départ (minimum 2 nuits)
 53396dce	Adultes
 79f94482	Enfants
 0f0d0fe3	Âge des enfants
@@ -376,7 +380,7 @@ bf2a304d	Vous préparez votre demande ici.
 4f9651c3	Nous vous répondons avec la disponibilité et le tarif.
 87662611	Votre réservation est confirmée par écrit.
 b3950c31	Bon à savoir
-5a3ff171	Arrivée entre 16 h et 18 h. Nettoyage inclus et charges comprises. Animaux non admis. Parking et 2 bornes de recharge sur le domaine. Les trois gîtes se louent aussi ensemble, mais restent séparés : on passe de l'un à l'autre par l'extérieur.
+11f892f1	<strong>Séjour minimum 2 nuits, jamais pour une seule nuit.</strong> Arrivée entre 16 h et 18 h. Nettoyage inclus et charges comprises. Animaux non admis. Parking et 2 bornes de recharge sur le domaine. Les trois gîtes se louent aussi ensemble, mais restent séparés : on passe de l'un à l'autre par l'extérieur.
 5c4d06f8	Nous joindre
 887c5dd8	Réservation : demander un séjour · Les Remparts, Ciney
 87c3c5eb	Demandez votre séjour aux Remparts à Ciney : gîte 1 (12 personnes), gîte 2 (8 personnes), gîte 3 (6 personnes), ou le domaine entier pour 26 personnes. Réponse personnelle.
