@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@300;350;400;500&family=Young+Serif&family=Figtree:wght@400;600&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261130c">
-<link rel="stylesheet" href="assets/luxe.css?v=20261201b">
+<link rel="stylesheet" href="assets/style.css?v=20261210a">
+<link rel="stylesheet" href="assets/luxe.css?v=20261210a">
 <link rel="stylesheet" href="assets/anim.css?v=20261130c">
 </head>
 <body class="lux">
@@ -22,9 +22,9 @@
   <nav class="tabs" id="tabs" hidden><div class="tabs-in" role="tablist" id="tabsIn"></div></nav>
 </div>
 <script src="assets/qrcode.js?v=20261128a"></script>
-<script src="assets/data.js?v=20261201c"></script>
+<script src="assets/data.js?v=20261210a"></script>
 <script src="assets/photos-gites.js?v=20261129a"></script>
-<script src="assets/messages.js?v=20261201b"></script>
+<script src="assets/messages.js?v=20261210a"></script>
 <script src="assets/luxe.js?v=20261130c"></script>
 <script src="assets/dessins.js?v=20261130c"></script>
 <script src="assets/anim.js?v=20261201c"></script>
@@ -149,9 +149,7 @@ function acces(){
       ${qr?`<div class="wifi-qr">${qr}</div>`:''}`:`<p class="muted">${E(L('wifiSoon'))}</p>`}
     ${c.portail?`<div class="row"><span>${E(L('gate'))}</span><span class="nw"><b>${E(c.portail)}</b></span></div><p class="muted" style="margin:0">${E(L('gateTip'))}</p>`:''}
     ${c.porte?`<div class="row"><span>${E(L('door'))}</span><span class="nw"><b>${E(c.porte)}</b></span></div>`:''}
-    ${c.sauna?`<div class="row"><span>${E(L('saunaCode'))}</span><span class="nw"><b>${E(c.sauna)}</b></span></div>`
-      :(etat.gite||G)==='1'?`<div class="row"><span>${E(L('saunaCode'))}</span><span>${E(L('saunaAsk'))}</span></div>`:''}
-    <p class="muted">${E(c.portail||c.porte||c.sauna?L('keepCodes'):L('noCodes'))}</p>`;
+    <p class="muted">${E(c.portail||c.porte?L('keepCodes'):L('noCodes'))}</p>`;
 }
 /* Le bouton d'arrivée (et donc le Wi-Fi et les codes) n'est disponible qu’à partir de 13 h le jour prévu de l'arrivée.
    Le serveur décide (heure belge) ; sans réponse du serveur, on utilise l'heure du téléphone. */
@@ -354,13 +352,17 @@ function lieu(p){
 /* ---------- Guide : bien-être, puis chaque équipement en vidéo ---------- */
 const dureeTxt = s => s ? (s < 60 ? Math.round(s) + ' s' : Math.floor(s / 60) + ' min ' + String(Math.round(s % 60)).padStart(2, '0')) : '';
 function carteEquip(k){
-  const has = RP.videos[k][lang] || RP.videos[k].fr;
-  const inner = `<span class="ph ill">${RP.dessin(k)}${has ? `<span class="play">${ico('tri')}</span>` : ''}</span>
-    <b>${E(RP.t.eq[k][lang])}</b><small>${has ? E(L('watch')) : E(L('soon'))}</small>`;
+  const guide = RP.guidesPhotos[k], has = guide || RP.videos[k][lang] || RP.videos[k].fr;
+  const inner = `<span class="ph ill">${RP.dessin(k)}${has && !guide ? `<span class="play">${ico('tri')}</span>` : ''}</span>
+    <b>${E(RP.t.eq[k][lang])}</b><small>${guide ? E(L('seeSteps')) : has ? E(L('watch')) : E(L('soon'))}</small>`;
   return has ? `<button class="eqc" data-video="${k}" aria-current="${k===video}">${inner}</button>`
              : `<div class="eqc soon">${inner}</div>`;
 }
 function reglePiscine(){ return `<div class="rules open"><div class="eyebrow">${E(L('poolRules'))}</div><ol class="muted" style="padding-left:20px;display:flex;flex-direction:column;gap:8px;margin:8px 0 0">${[L('poolTxt')[RP.poolImportant]].concat(L('poolTxt').filter((t,i)=>i!==RP.poolImportant)).map((t,i)=>i===0?`<li class="important"><strong>${E(t)}</strong></li>`:`<li>${E(t)}</li>`).join('')}</ol></div>`; }
+/* Guide en photos pas à pas (ex. sauna) : une carte par étape, photo puis consigne. */
+function guidePhotos(k){
+  return `<ol class="gsteps">${RP.guidesPhotos[k].map((e,i)=>`<li>${e.img?`<img src="${E(e.img)}" alt="${E(e.t[lang]||e.t.fr)}" loading="lazy">`:''}<div><span class="num">${i+1}.</span> <b>${E(e.t[lang]||e.t.fr)}</b><p class="muted">${E(e.d[lang]||e.d.fr)}</p></div></li>`).join('')}</ol>`;
+}
 function vGuide(){
   const ks = Object.keys(RP.videos).filter(k => RP.dansGite(k, G));
   const bien = ['sauna','piscine','feu'].filter(k => ks.includes(k));
@@ -368,7 +370,7 @@ function vGuide(){
   const src = video && (RP.videos[video][lang] || RP.videos[video].fr);
   return `${top()}
     <header class="pagehead"><div class="eyebrow">${E(L('kicker'))}</div><h1 class="title">${E(L('rGuide'))}</h1><hr class="rule"><p class="muted" style="margin:0">${E(L('guideIntro'))}</p></header>
-    ${video?`<section class="sec player" id="lecteur" style="border-top:0;padding-top:0"><div class="eyebrow">${E(RP.t.eq[video][lang])}</div>${src?`<video src="${E(src)}" controls playsinline autoplay preload="metadata"></video>`:`<p class="muted">${E(L('soon'))}</p>`}${video==='acces'?`<p class="tip"><b>${E(L('gateTip'))}</b></p>`:''}${video==='piscine'?reglePiscine():''}<button class="link" data-act="closeVid">${E(L('close'))}</button></section>`:''}
+    ${video?`<section class="sec player" id="lecteur" style="border-top:0;padding-top:0"><div class="eyebrow">${E(RP.t.eq[video][lang])}</div>${RP.guidesPhotos[video]?guidePhotos(video):src?`<video src="${E(src)}" controls playsinline autoplay preload="metadata"></video>`:`<p class="muted">${E(L('soon'))}</p>`}${video==='acces'?`<p class="tip"><b>${E(L('gateTip'))}</b></p>`:''}${video==='piscine'?reglePiscine():''}<button class="link" data-act="closeVid">${E(L('close'))}</button></section>`:''}
     ${bien.length?`<section class="sec" id="bien"><div class="sec-h"><span class="num">I.</span><h2>${E(L('rBien'))}</h2></div>
       <div class="eqs">${bien.map(carteEquip).join('')}</div>
       ${RP.dansGite('piscine', G) && video!=='piscine'?reglePiscine():''}

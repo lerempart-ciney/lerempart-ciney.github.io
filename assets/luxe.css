@@ -310,3 +310,4 @@ body:has(.zoom) .tabs,body:has(.zoom) .top{visibility:hidden}
 .lux .rules li.important strong{font-weight:500;text-decoration:underline;text-decoration-color:var(--champ);text-decoration-thickness:1.5px;text-underline-offset:4px}
 /* Invitation au livre d'or (onglet Séjour, départ) */
 .lux .avis{display:flex;flex-direction:column;gap:6px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.lux .gsteps img{border-radius:0}
