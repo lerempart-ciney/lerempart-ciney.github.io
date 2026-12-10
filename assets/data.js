@@ -30,7 +30,9 @@ RP.videos = {
   acces: { fr: 'videos/acces-fr.mp4', nl: 'videos/acces-nl.mp4', en: 'videos/acces-en.mp4', de: 'videos/acces-de.mp4', es: 'videos/acces-es.mp4' },
   feu: { fr: 'videos/feu-fr.mp4', nl: 'videos/feu-nl.mp4', en: 'videos/feu-en.mp4', de: 'videos/feu-de.mp4', es: 'videos/feu-es.mp4' },
   piscine: { fr: 'videos/piscine-fr.mp4', nl: 'videos/piscine-nl.mp4', en: 'videos/piscine-en.mp4', de: 'videos/piscine-de.mp4', es: 'videos/piscine-es.mp4' },
-  sauna: { fr: 'videos/sauna-fr.mp4', nl: 'videos/sauna-nl.mp4', en: 'videos/sauna-en.mp4', de: 'videos/sauna-de.mp4', es: 'videos/sauna-es.mp4' },
+  /* Sauna : plus de vidéo ni de code depuis le 10/12/2026 (Sacha). Guide en photos : voir RP.guidesPhotos.sauna.
+     Les anciennes vidéos videos/sauna-*.mp4 restent dans le dépôt mais ne sont plus liées. */
+  sauna: {},
   flipper: { fr: 'videos/flipper-fr.mp4', nl: 'videos/flipper-nl.mp4', en: 'videos/flipper-en.mp4', de: 'videos/flipper-de.mp4', es: 'videos/flipper-es.mp4' },
   lave: { fr: 'videos/lave-fr.mp4', nl: 'videos/lave-nl.mp4', en: 'videos/lave-en.mp4', de: 'videos/lave-de.mp4', es: 'videos/lave-es.mp4' },
   four: { fr: 'videos/four-fr.mp4', nl: 'videos/four-nl.mp4', en: 'videos/four-en.mp4', de: 'videos/four-de.mp4', es: 'videos/four-es.mp4' },
@@ -47,6 +49,42 @@ RP.videoAccueil = { fr: 'videos/accueil-fr.mp4?v=20261128', nl: 'videos/accueil-
    Le Wi-Fi est le même pour les 3 gîtes. */
 RP.seulementGite = { sauna: ['1'], flipper: ['1'], kicker: ['1'], homecinema: ['1'], piscine: ['1'],
   four: ['1'], micro: ['1'], vapeur: ['1'], cafe: ['1'], cuisine23: ['2', '3'] };
+/* Guides en photos pas à pas (à la place d'une vidéo). Une étape = une photo (facultative) + un titre + un texte, 5 langues.
+   Sauna du gîte 1, écran Tylö (Sacha, 10/12/2026) : plus de code, on allume directement. */
+RP.guidesPhotos = {
+  sauna: [
+    { img: 'assets/guides/sauna-1.jpg',
+      t: {fr:'Allumer',en:'Switch on',nl:'Aanzetten',de:'Einschalten',es:'Encender'},
+      d: {fr:'Sur l’écran Tylö, onglet maison (icône maison en bas) : touchez « I » en haut à droite (ON). Le sauna se met à chauffer. Aucun code n’est nécessaire.',
+          en:'On the Tylö screen, home tab (house icon at the bottom): tap “I” at the top right (ON). The sauna starts to heat up. No code is needed.',
+          nl:'Op het Tylö-scherm, tabblad huis (huisje-icoon onderaan): tik rechtsboven op „I” (AAN). De sauna begint op te warmen. Er is geen code nodig.',
+          de:'Auf dem Tylö-Bildschirm, Reiter Haus (Haus-Symbol unten): Tippen Sie oben rechts auf „I“ (EIN). Die Sauna heizt auf. Ein Code ist nicht nötig.',
+          es:'En la pantalla Tylö, pestaña casa (icono de la casa abajo): pulsad «I» arriba a la derecha (ON). La sauna empieza a calentarse. No hace falta ningún código.'} },
+    { img: 'assets/guides/sauna-2.jpg',
+      t: {fr:'Régler la température et l’humidité',en:'Set temperature and humidity',nl:'Temperatuur en vochtigheid instellen',de:'Temperatur und Luftfeuchtigkeit einstellen',es:'Ajustar temperatura y humedad'},
+      d: {fr:'Touchez l’icône thermomètre en bas, au milieu. Température : touchez − ou + (70 °C maximum). Humidité : touchez − ou +.',
+          en:'Tap the thermometer icon at the bottom, in the middle. Temperature: tap − or + (70 °C maximum). Humidity: tap − or +.',
+          nl:'Tik onderaan in het midden op het thermometer-icoon. Temperatuur: tik op − of + (maximaal 70 °C). Vochtigheid: tik op − of +.',
+          de:'Tippen Sie unten in der Mitte auf das Thermometer-Symbol. Temperatur: Tippen Sie auf − oder + (höchstens 70 °C). Luftfeuchtigkeit: Tippen Sie auf − oder +.',
+          es:'Pulsad el icono del termómetro abajo, en el centro. Temperatura: pulsad − o + (70 °C como máximo). Humedad: pulsad − o +.'} },
+    { img: '',
+      t: {fr:'Durée',en:'Duration',nl:'Duur',de:'Dauer',es:'Duración'},
+      d: {fr:'La durée d’une séance est bloquée à 1 h 20 maximum.',
+          en:'A session is limited to 1 h 20 maximum.',
+          nl:'Een sessie duurt maximaal 1 u 20.',
+          de:'Eine Sitzung ist auf höchstens 1 Std. 20 Min. begrenzt.',
+          es:'Una sesión dura como máximo 1 h 20.'} },
+    { img: 'assets/guides/sauna-1.jpg',
+      t: {fr:'Éteindre',en:'Switch off',nl:'Uitzetten',de:'Ausschalten',es:'Apagar'},
+      d: {fr:'Revenez à l’onglet maison (icône maison en bas). Touchez « O » en haut à gauche (OFF).',
+          en:'Go back to the home tab (house icon at the bottom). Tap “O” at the top left (OFF).',
+          nl:'Ga terug naar het tabblad huis (huisje-icoon onderaan). Tik linksboven op „O” (UIT).',
+          de:'Gehen Sie zurück zum Reiter Haus (Haus-Symbol unten). Tippen Sie oben links auf „O“ (AUS).',
+          es:'Volved a la pestaña casa (icono de la casa abajo). Pulsad «O» arriba a la izquierda (OFF).'} }
+  ]
+};
+/* Vrai si l'équipement a une aide (vidéo dans au moins une langue, ou guide en photos). */
+RP.aAide = k => !!((RP.guidesPhotos[k] && RP.guidesPhotos[k].length) || Object.keys(RP.videos[k] || {}).length);
 RP.dansGite = (k, g) => !g || !RP.seulementGite[k] || RP.seulementGite[k].includes(g);
 
 /* ---------- 3. Adresses du livret d'accueil ----------
@@ -176,7 +214,6 @@ RP.t = {
  door:{fr:'Code de la porte',en:'Door code',nl:'Deurcode',de:'Türcode',es:'Código de la puerta'},
  finiTitle:{fr:'Séjour terminé',en:'Stay finished',nl:'Verblijf afgelopen',de:'Aufenthalt beendet',es:'Estancia terminada'},
  finiTxt:{fr:'Le Wi-Fi et les codes ne sont plus affichés depuis 13 h le jour du départ. Merci pour votre séjour !',en:'The Wi-Fi and the codes are no longer shown from 1 pm on the day of departure. Thank you for your stay!',nl:'De wifi en de codes worden niet meer getoond vanaf 13 uur op de dag van vertrek. Bedankt voor jullie verblijf!',de:'WLAN und Codes werden am Abreisetag ab 13 Uhr nicht mehr angezeigt. Vielen Dank für Ihren Aufenthalt!',es:'El wifi y los códigos ya no se muestran desde las 13 h del día de salida. ¡Gracias por vuestra estancia!'},
- saunaAsk:{fr:'Demandez-le à Sam',en:'Ask Sam',nl:'Vraag het aan Sam',de:'Fragen Sie Sam',es:'Pedídselo a Sam'},
  keepCodes:{fr:'Merci de garder ces codes pour votre groupe uniquement.',en:'Please keep these codes within your group.',nl:'Hou deze codes alsjeblieft binnen jullie groep.',de:'Bitte geben Sie diese Codes nur innerhalb Ihrer Gruppe weiter.',es:'Por favor, no compartáis estos códigos fuera de vuestro grupo.'},
  noCodes:{fr:'Sam vous donne les codes sur place.',en:'Sam will give you the codes on site.',nl:'Sam geeft jullie de codes ter plaatse.',de:'Sam gibt Ihnen die Codes vor Ort.',es:'Sam os dará los códigos allí mismo.'},
  wifiSoon:{fr:'Sam vous donne le Wi-Fi sur place.',en:'Sam will give you the Wi-Fi details on site.',nl:'Sam geeft jullie de wifi-gegevens ter plaatse.',de:'Sam gibt Ihnen die WLAN-Daten vor Ort.',es:'Sam os dará los datos del wifi allí mismo.'},
@@ -203,7 +240,6 @@ RP.t = {
  sos2:{fr:'Médecin de garde',en:'Doctor on call',nl:'Huisarts van wacht',de:'Ärztlicher Bereitschaftsdienst',es:'Médico de guardia'},
  sos3:{fr:'Pharmacie de garde',en:'Pharmacy on duty',nl:'Apotheek van wacht',de:'Notdienst-Apotheke',es:'Farmacia de guardia'},
  bike:{fr:'Un souci de vélo électrique ?',en:'E-bike trouble?',nl:'Problemen met een e-bike?',de:'Probleme mit dem E-Bike?',es:'¿Problemas con la bici eléctrica?'},
- saunaCode:{fr:'Code du sauna',en:'Sauna code',nl:'Code van de sauna',de:'Sauna-Code',es:'Código de la sauna'},
  /* Photos des pièces du gîte (fichiers dans site/assets/img, liste dans photos-gites.js) */
  photosTitle:{fr:'Votre gîte en images',en:'Your gîte in pictures',nl:'Uw gîte in beeld',de:'Ihr Gîte in Bildern',es:'Su gîte en imágenes'},
  photosS:{fr:'Chaque pièce, chaque chambre et sa salle de bain',en:'Every room, each bedroom with its bathroom',nl:'Elke ruimte, elke slaapkamer met badkamer',de:'Jeder Raum, jedes Schlafzimmer mit Bad',es:'Cada estancia, cada dormitorio con su baño'},
@@ -339,6 +375,7 @@ RP.t = {
  pepiteJour:{fr:'La pépite du jour',en:'Today’s gem',nl:'Pareltje van de dag',de:'Tipp des Tages',es:'La joya del día'},
  help:{fr:'Vidéos d’aide',en:'Help videos',nl:'Hulpvideo’s',de:'Hilfevideos',es:'Vídeos de ayuda'},
  helpTxt:{fr:'Scannez le QR code près de l’appareil, ou choisissez-le ici.',en:'Scan the QR code next to the appliance, or choose it here.',nl:'Scan de QR-code bij het toestel, of kies het hier.',de:'Scannen Sie den QR-Code am Gerät oder wählen Sie es hier aus.',es:'Escanead el código QR junto al aparato o elegidlo aquí.'},
+ seeSteps:{fr:'Voir le guide en photos',en:'See the photo guide',nl:'Bekijk de fotogids',de:'Fotoanleitung ansehen',es:'Ver la guía con fotos'},
  soon:{fr:'Bientôt disponible',en:'Coming soon',nl:'Binnenkort beschikbaar',de:'Bald verfügbar',es:'Disponible pronto'},
  helpAsk:{fr:'Un appareil ne fonctionne pas ? Écrivez à Sam.',en:'Is an appliance not working? Message Sam.',nl:'Werkt een toestel niet? Stuur Sam een bericht.',de:'Funktioniert ein Gerät nicht? Schreiben Sie Sam.',es:'¿No funciona un aparato? Escribid a Sam.'},
  list:{fr:'Liste de courses',en:'Shopping list',nl:'Boodschappenlijst',de:'Einkaufsliste',es:'Lista de la compra'},

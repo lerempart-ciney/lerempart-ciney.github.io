@@ -40,7 +40,7 @@ body{margin:0;font-family:"Figtree",system-ui,sans-serif;color:var(--ink);backgr
 </div>
 <div class="sheet" id="sheet"></div>
 <script src="assets/qrcode.js?v=20261128a"></script>
-<script src="assets/data.js?v=20261201c"></script>
+<script src="assets/data.js?v=20261210a"></script>
 <script>
 (function(){
 const E = RP.esc, base = new URL('index.html', location.href).href, ordre = Object.keys(RP.langues);
@@ -61,7 +61,7 @@ function dessiner(){
   h += carte(RP.t.shopTitle.fr, autres('shopTitle'), base + '?p=boutique&g=' + g, g);
   if (RP.config.wifi.reseau) h += `<section class="card"><div><div class="eyebrow">Les Remparts</div><h2>Wi-Fi</h2><ul class="langs"><li><b>SSID</b>${E(RP.config.wifi.reseau)}</li><li><b>PW</b>${E(RP.config.wifi.motDePasse)}</li></ul><div class="scan">${E(ordre.map(k=>RP.t.tvWifiScan[k]).join(' · '))}</div></div><div class="qr">${RP.wifiQr()}</div></section>`;
   /* Une étiquette par vidéo présente dans ce gîte (les vidéos pas encore tournées sont ignorées). */
-  Object.keys(RP.videos).filter(k => RP.dansGite(k, g) && Object.keys(RP.videos[k]).length).forEach(k => {
+  Object.keys(RP.videos).filter(k => RP.dansGite(k, g) && RP.aAide(k)).forEach(k => {
     h += carte(RP.t.eq[k].fr, ordre.filter(l=>l!=='fr').map(l=>[l, RP.t.eq[k][l] + ' · ' + aide[l]]), base + '?v=' + k + '&g=' + g, g);
   });
   document.getElementById('sheet').innerHTML = h;
