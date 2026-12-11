@@ -83,6 +83,7 @@ label.f input,label.f select{border:1px solid var(--line);border-radius:10px;pad
     <div class="grid2" id="msgOpts" hidden>
       <label class="f">Langue des messages<select id="lang"></select></label>
       <label class="f">Téléphone du voyageur (facultatif)<input id="tel" type="tel" inputmode="tel" placeholder="+32 …" autocomplete="off"></label>
+      <label class="f">E-mail du voyageur (facultatif)<input id="mail" type="email" inputmode="email" placeholder="nom@exemple.com" autocomplete="off" spellcheck="false"></label>
     </div>
     <div id="msgs" style="display:flex;flex-direction:column;gap:12px"></div>
   </section>
@@ -226,6 +227,11 @@ function texte(m, s, l){
   if (m.multi) return lienDe(s) + '\n\n' + m[l] + '\n\nSam · WhatsApp ' + RP.config.whatsapp;
   return remplir(m, valeurs(s, l), l);
 }
+/* E-mail : ouvre l'application de messagerie du téléphone avec le message déjà écrit. */
+function mailLink(t, s){
+  const a = $('mail').value.trim().replace(/[\s,;]+/g, '');
+  return 'mailto:' + encodeURIComponent(a).replace(/%40/g, '@') + '?subject=' + encodeURIComponent('Les Remparts · Gîte ' + s.gite_id) + '&body=' + encodeURIComponent(t);
+}
 function waLink(t){
   const n = $('tel').value.replace(/[^\d]/g, '').replace(/^00/, '');
   return 'https://wa.me/' + n + '?text=' + encodeURIComponent(t);
@@ -255,20 +261,32 @@ function rendreMsgs(){
       <pre>${E(t)}</pre>
       ${manque.length?`<p class="miss">À remplir (bouton « Changer les codes ») : ${manque.map(c=>NOMS[c]||c).join(', ')}.</p>`:''}
       <div class="acts"><button class="btn small" data-copy="${i}" ${manque.length?'disabled':''}>Copier</button>
-      ${manque.length?'':`<a class="btn small ghost" href="${E(waLink(t))}" target="_blank" rel="noopener">Ouvrir dans WhatsApp</a>`}</div>
+      ${manque.length?'':`<a class="btn small ghost" href="${E(waLink(t))}" target="_blank" rel="noopener">Ouvrir dans WhatsApp</a><a class="btn small ghost" href="${E(mailLink(t, s))}">Envoyer par e-mail</a>`}</div>
     </article>`;
   }).join('');
 }
 
-async function copier(txt, btn){
+/* Copier : 1) presse-papiers moderne ; 2) ancienne méthode (iPhone compris) ;
+   3) si le téléphone refuse encore : le texte est sélectionné à l'écran, il reste à appuyer sur « Copier ». */
+function copieAncienne(txt){
+  const ta = document.createElement('textarea');
+  ta.value = txt; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';
+  document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, txt.length);
+  let ok = false; try { ok = document.execCommand('copy'); } catch (_) {}
+  ta.remove(); return ok;
+}
+function selectionner(el){
+  if (!el) return; const r = document.createRange(); r.selectNodeContents(el);
+  const sl = window.getSelection(); sl.removeAllRanges(); sl.addRange(r);
+}
+async function copier(txt, btn, el){
   const avant = btn.textContent;
-  try { await navigator.clipboard.writeText(txt); btn.textContent = 'Copié ✓'; }
-  catch (e) {
-    const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
-    try { document.execCommand('copy'); btn.textContent = 'Copié ✓'; } catch (_) { btn.textContent = 'Sélectionne et copie'; }
-    ta.remove();
-  }
-  setTimeout(() => { btn.textContent = avant; }, 1800);
+  let ok = false;
+  try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(txt); ok = true; } } catch (_) {}
+  if (!ok) ok = copieAncienne(txt);
+  if (ok) btn.textContent = 'Copié ✓';
+  else { selectionner(el); btn.textContent = 'Texte sélectionné : appuie sur « Copier »'; }
+  setTimeout(() => { btn.textContent = avant; }, ok ? 1800 : 5000);
 }
 
 $('ouvrir').addEventListener('click', charger);
@@ -328,11 +346,12 @@ document.addEventListener('click', e => {
   }
   if (b.dataset.open) { majSejour(b.dataset.open, {debloquer: true}, b.closest('.sej')); return; }
   if (b.dataset.close) { majSejour(b.dataset.close, {debloquer: false}, b.closest('.sej')); return; }
-  if (b.dataset.copy === 'lien') { const s = sel(); if (s) copier(lienDe(s), b); return; }
-  const s = sel(), m = RP.messages[+b.dataset.copy]; if (s && m) copier(texte(m, s, $('lang').value), b);
+  if (b.dataset.copy === 'lien') { const s = sel(); if (s) copier(lienDe(s), b, $('lienBox').querySelector('.link')); return; }
+  const s = sel(), m = RP.messages[+b.dataset.copy]; if (s && m) copier(texte(m, s, $('lang').value), b, b.closest('.msg').querySelector('pre'));
 });
 $('lang').addEventListener('change', () => { langueTouchee = true; rendreMsgs(); });
 $('tel').addEventListener('input', rendreMsgs);
+$('mail').addEventListener('input', rendreMsgs);
 /* WhatsApp demande le numéro avec l’indicatif du pays (+32, +31, +49…). */
 $('tel').addEventListener('change', () => { const v = $('tel').value.trim(); let w = $('telInfo'); if (!w) { w = document.createElement('p'); w.id = 'telInfo'; w.className = 'miss'; $('msgOpts').after(w); } w.textContent = /^0[1-9]/.test(v) ? 'Ajoute l’indicatif du pays au début (ex. +32 475 …), sinon WhatsApp ne trouve pas le numéro.' : ''; });
 if (pin()) charger();
