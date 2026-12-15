@@ -26,9 +26,20 @@ function cacher(r) {
   return new Response(r.body, { status: r.status, statusText: r.statusText, headers: h });
 }
 
+// Lien court d'un séjour : sejour.lesremparts.be/K7P2QX (6 lettres/chiffres) → l'appli voyageurs,
+// qui demande le code personnel (assets/court.js). Un vrai fichier ou dossier du même nom passe avant.
+const LIEN_COURT = /^\/[A-Za-z0-9]{6}\/?$/;
+async function appli(ctx, url) {
+  const r = await ctx.next();
+  if (r.status !== 404 || !LIEN_COURT.test(url.pathname)) return r;
+  const page = await ctx.env.ASSETS.fetch(new Request(url.origin + '/', ctx.request));
+  const h = new Headers(page.headers); h.set('Cache-Control', 'no-store');
+  return new Response(page.body, { status: 200, headers: h });
+}
+
 export async function onRequest(ctx) {
   const url = new URL(ctx.request.url);
-  if (!estSite(url.hostname)) return cacher(await ctx.next());
+  if (!estSite(url.hostname)) return cacher(await appli(ctx, url));
   if (url.hostname.endsWith('.pages.dev')) return cacher(await servir(ctx, url));
   return servir(ctx, url);
 }

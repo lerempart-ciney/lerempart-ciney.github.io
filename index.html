@@ -22,15 +22,17 @@
   <nav class="tabs" id="tabs" hidden><div class="tabs-in" role="tablist" id="tabsIn"></div></nav>
 </div>
 <script src="assets/qrcode.js?v=20261128a"></script>
-<script src="assets/data.js?v=20261210a"></script>
+<script src="assets/data.js?v=20261215a"></script>
 <script src="assets/photos-gites.js?v=20261129a"></script>
-<script src="assets/messages.js?v=20261210a"></script>
+<script src="assets/messages.js?v=20261215a"></script>
+<script src="assets/court.js?v=20261215a"></script>
 <script src="assets/luxe.js?v=20261130c"></script>
 <script src="assets/dessins.js?v=20261130c"></script>
 <script src="assets/anim.js?v=20261201c"></script>
 <script>
 (function(){
-const C = RP.config, Q = new URLSearchParams(location.search);
+if (RP.stop) return; /* lien court : l'écran du code personnel est affiché (assets/court.js) */
+const C = RP.config, Q = RP.lien || new URLSearchParams(location.search);
 const store = {
   get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
   set(k,v){ try { localStorage.setItem(k,v); } catch(e){} },
@@ -41,7 +43,7 @@ const parseDay = s => { if(!/^\d{4}-\d{2}-\d{2}$/.test(s||'')) return null; cons
    Si ce téléphone a déjà ouvert un lien de séjour encore valable, on rouvre ce lien avec la bonne page. */
 const DERNIER = 'rp-sejour', JETON = /^[A-Za-z0-9_-]{16,64}$/;
 if (JETON.test(Q.get('s') || '')) {
-  const k = new URLSearchParams(location.search); k.delete('v'); k.delete('p'); store.set(DERNIER, k.toString());
+  const k = new URLSearchParams(Q.toString()); k.delete('v'); k.delete('p'); store.set(DERNIER, k.toString());
 } else if (Q.get('v') || Q.get('p')) {
   const k = new URLSearchParams(store.get(DERNIER) || ''), fin = parseDay(k.get('d'));
   if (fin) fin.setDate(fin.getDate() + 2);
@@ -165,12 +167,17 @@ async function chargerEtat(){
   try {
     etat = await RP.api('etat', S); lienMort = false;
     /* Le gîte vient du séjour (serveur), jamais seulement du lien : un lien sans « g » ou avec un mauvais « g » est corrigé. */
-    if (['1','2','3'].includes(etat.gite) && etat.gite !== G) { const k = new URLSearchParams(location.search); k.set('g', etat.gite); location.replace('index.html?' + k.toString()); return; }
+    if (['1','2','3'].includes(etat.gite) && etat.gite !== G) {
+      const k = new URLSearchParams(Q.toString()); k.set('g', etat.gite);
+      if (RP.court) { try { localStorage.setItem('rp-c-' + RP.court, k.toString()); } catch(e){} location.reload(); }
+      else location.replace('index.html?' + k.toString());
+      return;
+    }
     if (etat.arrivee && parseDay(etat.arrivee)) arrivee = parseDay(etat.arrivee);
     if (etat.depart && parseDay(etat.depart)) depart = parseDay(etat.depart);
     if (!lang && RP.langues[etat.langue]) { lang = etat.langue; store.set(langKey, lang); }
     else if (lang && !etat.langue && !Q.get('l')) { etat.langue = lang; RP.api('langue', S, {langue: lang}).catch(() => {}); }
-  } catch (e) { if (e.status === 403) { etat = null; lienMort = true; } }
+  } catch (e) { if (e.status === 403) { etat = null; lienMort = true; if (RP.oublierCourt) RP.oublierCourt(); } }
   if (JSON.stringify(etat) + lienMort !== avant) render(true); /* redessine seulement si quelque chose a changé */
 }
 async function annoncerArrivee(heure){
@@ -484,7 +491,9 @@ function vCourses(){
 /* Bouton pour envoyer le lien du séjour (avec liste et album) aux autres voyageurs. */
 const inviter = () => S ? `<button class="btn ghost small" data-act="invite" style="align-self:flex-start">${E(L('invite'))}</button>` : '';
 function partagerLien(){
-  const txt = L('inviteMsg'), url = location.href.split('#')[0].replace(/([?&])v=[^&]*&?/, '$1');
+  /* Lien court : on partage l'adresse courte et le code personnel du groupe. */
+  const url = RP.court ? location.origin + '/' + RP.court : location.href.split('#')[0].replace(/([?&])v=[^&]*&?/, '$1');
+  const txt = L('inviteMsg') + (RP.court && RP.codePerso ? ' (' + L('codePerso') + ' : ' + RP.codePerso + ')' : '');
   if (navigator.share) { navigator.share({title:'Les Remparts', text:txt, url}).catch(()=>{}); return; }
   window.open('https://wa.me/?text=' + encodeURIComponent(txt + ' ' + url), '_blank', 'noopener');
 }

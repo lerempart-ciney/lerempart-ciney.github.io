@@ -402,6 +402,7 @@ RP.t = {
  delPhoto:{fr:'Supprimer',en:'Delete',nl:'Verwijderen',de:'Löschen',es:'Borrar'},
  delSure:{fr:'Confirmer ?',en:'Confirm?',nl:'Bevestigen?',de:'Bestätigen?',es:'¿Confirmar?'},
  photoErr:{fr:'Une photo n’a pas pu être envoyée.',en:'A photo could not be uploaded.',nl:'Een foto kon niet worden geüpload.',de:'Ein Foto konnte nicht hochgeladen werden.',es:'No se ha podido subir una foto.'},
+ codePerso:{fr:'code personnel',en:'personal code',nl:'persoonlijke code',de:'persönlicher Code',es:'código personal'},
  invite:{fr:'Inviter mon groupe',en:'Invite my group',nl:'Mijn groep uitnodigen',de:'Meine Gruppe einladen',es:'Invitar a mi grupo'},
  inviteMsg:{fr:'Notre guide des Remparts (liste de courses commune et album privé) :',en:'Our Les Remparts guide (shared shopping list and private album):',nl:'Onze gids van Les Remparts (gedeelde boodschappenlijst en privé-album):',de:'Unser Les-Remparts-Guide (gemeinsame Einkaufsliste und privates Album):',es:'Nuestra guía de Les Remparts (lista de la compra común y álbum privado):'},
  albTitre:{fr:'Le titre de votre album',en:'Your album title',nl:'De titel van jullie album',de:'Der Titel Ihres Albums',es:'El título de vuestro álbum'},

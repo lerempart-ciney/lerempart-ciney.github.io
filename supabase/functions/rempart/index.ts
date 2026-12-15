@@ -3,6 +3,7 @@
 // Routes (paramètre ?a=) : meteo, purge,
 //   livre d'or (public) : avis (lecture), avis_ajout (dépôt d'un avis, filtres anti-spam),
 //   hôte (code HOTE_PIN) : hote_test, sejour, sejours, sejour_maj, wifi_regler, avis_hote (liste), avis_maj (afficher/masquer),
+//   lien court : ouvrir (lien court + code personnel → jeton),
 //   voyageur (jeton s) : etat, langue, arrivee, liste, album, album_titre, album_legende, album_suppr,
 //                        boutique (déco à vendre du gîte du séjour), casse (signalement → inventaire).
 // Le Wi-Fi, les codes d'accès (portail, porte, sauna) et l'album ne sont donnés qu'après l'annonce de l'arrivée.
@@ -98,6 +99,13 @@ function nouveauToken() {
   const b = new Uint8Array(18); crypto.getRandomValues(b);
   return btoa(String.fromCharCode(...b)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
+// Lien court (sejour.lesremparts.be/K7P2QX) et code personnel à 4 chiffres, propres à chaque séjour (15/12/2026).
+// Alphabet sans I, L, O, 0, 1 : pas de confusion à la lecture.
+const nouveauCourt = () => { const a = new Uint8Array(6); crypto.getRandomValues(a); return [...a].map((x) => "ABCDEFGHJKMNPQRSTUVWXYZ23456789"[x % 31]).join(""); };
+const nouveauCode = () => { const a = new Uint32Array(1); crypto.getRandomValues(a); return String(a[0] % 10000).padStart(4, "0"); };
+// 5 codes faux pour un même séjour → ce séjour est bloqué 15 minutes (contre les essais au hasard).
+const CODE_MAX = 5, CODE_BLOC_MIN = 15;
+
 // Identifiants au format de l'appli inventaire : documents (20 caractères a-z0-9) et photos (32 hex).
 const idDoc = () => { const a = new Uint8Array(20); crypto.getRandomValues(a); return [...a].map((x) => "abcdefghijklmnopqrstuvwxyz0123456789"[x % 36]).join(""); };
 const idPhoto = () => { const a = new Uint8Array(16); crypto.getRandomValues(a); return [...a].map((x) => x.toString(16).padStart(2, "0")).join(""); };
@@ -232,22 +240,27 @@ Deno.serve(async (req) => {
         if (!/^\d{4}-\d{2}-\d{2}$/.test(b.arrivee) || !/^\d{4}-\d{2}-\d{2}$/.test(b.depart) || b.depart < b.arrivee)
           return erreur("Dates invalides.");
         if (!["1", "2", "3"].includes(String(b.gite))) return erreur("Gîte inconnu (1, 2 ou 3).");
-        const token = nouveauToken();
-        const { error } = await db.from("v_sejours").insert({
-          token, gite_id: String(b.gite), langue: b.langue || null, arrivee: b.arrivee, depart: b.depart,
+        const token = nouveauToken(), code_perso = nouveauCode();
+        let lienCourt = "", error: any = null;
+        for (let i = 0; i < 5; i++) { // le lien court doit être unique : on réessaie en cas de doublon
+          lienCourt = nouveauCourt();
+          ({ error } = await db.from("v_sejours").insert({
+          token, court: lienCourt, code_perso, gite_id: String(b.gite), langue: b.langue || null, arrivee: b.arrivee, depart: b.depart,
           nom: court(b.nom, 60), code_portail: court(b.code_portail, 40), code_porte: court(b.code_porte, 40),
           // Le sauna existe seulement dans le gîte 1.
           code_sauna: String(b.gite) === "1" ? court(b.code_sauna, 40) : null,
           heure_arrivee: /^\d{2}:\d{2}$/.test(b.heure ?? "") ? b.heure : null,
-        });
+          }));
+          if (!error || error.code !== "23505") break;
+        }
         if (error) return erreur(error.message, 500);
-        return json({ token });
+        return json({ token, court: lienCourt, code_perso });
       }
 
       // Liste de Sam : un séjour disparaît le lendemain du départ (départ le 26 → plus visible le 27).
       if (a === "sejours") {
         const { data } = await db.from("v_sejours")
-          .select("token, gite_id, nom, langue, langue_le, arrivee, depart, heure_arrivee, arrivee_annoncee, acces_retire, code_portail, code_porte, code_sauna")
+          .select("token, gite_id, nom, langue, langue_le, arrivee, depart, heure_arrivee, arrivee_annoncee, acces_retire, code_portail, code_porte, code_sauna, court, code_perso")
           .gte("depart", aujourdhui()).eq("demo", false).order("arrivee");
         return json({ sejours: data ?? [] });
       }
@@ -292,6 +305,29 @@ Deno.serve(async (req) => {
         ]);
         return json({ ok: true });
       }
+    }
+
+    // ---------- Lien court + code personnel : donne le jeton du séjour si le code est bon ----------
+    if (a === "ouvrir" && req.method === "POST") {
+      const b = await req.json().catch(() => ({}));
+      const c = String(b.c ?? "").toUpperCase(), code = String(b.code ?? "").replace(/\D/g, "");
+      const faux = () => erreur("Code incorrect.", 401);
+      if (!/^[A-Z0-9]{6}$/.test(c)) return erreur("Lien invalide.", 404);
+      const { data: x } = await db.from("v_sejours").select("token, court, code_perso, code_essais, code_bloque, gite_id, arrivee, depart, langue").eq("court", c).maybeSingle();
+      if (!x || !(await sejourActif(x.token))) return erreur("Séjour terminé ou lien invalide.", 404);
+      if (x.code_bloque && new Date(x.code_bloque).getTime() > Date.now()) {
+        const min = Math.max(1, Math.ceil((new Date(x.code_bloque).getTime() - Date.now()) / 60000));
+        return json({ erreur: "Trop d'essais.", bloque_min: min }, 429);
+      }
+      let ok = !!x.code_perso && code.length === x.code_perso.length;
+      if (ok) { let d = 0; for (let i = 0; i < code.length; i++) d |= code.charCodeAt(i) ^ x.code_perso.charCodeAt(i); ok = d === 0; }
+      if (!ok) {
+        const n = (x.code_essais ?? 0) + 1, bloque = n >= CODE_MAX;
+        await db.from("v_sejours").update({ code_essais: bloque ? 0 : n, code_bloque: bloque ? new Date(Date.now() + CODE_BLOC_MIN * 60000).toISOString() : null }).eq("token", x.token);
+        return bloque ? json({ erreur: "Trop d'essais.", bloque_min: CODE_BLOC_MIN }, 429) : faux();
+      }
+      if (x.code_essais) await db.from("v_sejours").update({ code_essais: 0, code_bloque: null }).eq("token", x.token);
+      return json({ s: x.token, g: x.gite_id, a: x.arrivee, d: x.depart, l: x.langue });
     }
 
     // Tout le reste demande un séjour actif.
