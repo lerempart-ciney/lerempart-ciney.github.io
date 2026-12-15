@@ -109,8 +109,8 @@ label.f input,label.f select{border:1px solid var(--line);border-radius:10px;pad
   <p class="muted">Écran TV : <a href="tv.html" target="_blank" rel="noopener">tv.html</a> (5 langues à tour de rôle) ou <a href="tv.html?l=fr" target="_blank" rel="noopener">tv.html?l=fr</a> (une seule langue). Ajoute <code>&amp;g=1</code>, <code>&amp;g=2</code> ou <code>&amp;g=3</code> pour afficher le numéro du gîte, par exemple <code>tv.html?g=2</code>. Étiquettes QR des appareils : <a href="qr.html" target="_blank" rel="noopener">qr.html</a>.</p>
 </div>
 <script src="assets/qrcode.js?v=20261128a"></script>
-<script src="assets/data.js?v=20261210a"></script>
-<script src="assets/messages.js?v=20261210a"></script>
+<script src="assets/data.js?v=20261215a"></script>
+<script src="assets/messages.js?v=20261215a"></script>
 <script>
 (function(){
 const $ = id => document.getElementById(id), E = RP.esc;
@@ -124,7 +124,11 @@ let sejours = null, choisi = null, edite = null, langueTouchee = false;
 const pin = () => $('pin').value.trim();
 const jour = d => { const [y,m,j] = d.split('-').map(Number); return new Intl.DateTimeFormat('fr-BE',{weekday:'short',day:'numeric',month:'short'}).format(new Date(y,m-1,j)); };
 const quand = t => new Intl.DateTimeFormat('fr-BE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).format(new Date(t));
-const lienDe = s => base + '?' + new URLSearchParams({g: s.gite_id, a: s.arrivee, d: s.depart, s: s.token}).toString();
+/* Lien court (15/12/2026) : https://sejour.lesremparts.be/K7P2QX + code personnel à 4 chiffres.
+   Les séjours sans lien court (anciens) gardent le long lien, qui marche toujours. */
+const COURT = 'https://sejour.lesremparts.be/';
+const lienDe = s => s.court ? COURT + s.court : base + '?' + new URLSearchParams({g: s.gite_id, a: s.arrivee, d: s.depart, s: s.token}).toString();
+const lienCode = s => lienDe(s) + (s.court && s.code_perso ? ' (code : ' + s.code_perso + ')' : '');
 const sel = () => sejours && sejours.find(s => s.token === choisi);
 
 async function hote(a, corps){ return RP.api(a, null, Object.assign({pin: pin()}, corps || {})); }
@@ -204,7 +208,7 @@ function rendreListe(){
 
 function valeurs(s, l){
   return {
-    'LIEN DU SÉJOUR': lienDe(s),
+    'LIEN DU SÉJOUR': lienCode(s),
     'DATE/HEURE D’ARRIVÉE': RP.dateHeure(l, s.arrivee, s.heure_arrivee || ''),
     'CODE DU PORTAIL': s.code_portail || '',
     'CODE DE LA PORTE': s.code_porte || '',
@@ -221,10 +225,10 @@ function remplir(m, v, l){
 }
 function texte(m, s, l){
   if (l === 'multi') {
-    if (m.multi) return RP.texteMulti(m, lienDe(s));
+    if (m.multi) return RP.texteMulti(m, lienCode(s));
     return LANGS.map(k => k.toUpperCase() + ' · ' + remplir(m, valeurs(s, k), k)).join('\n\n');
   }
-  if (m.multi) return lienDe(s) + '\n\n' + m[l] + '\n\nSam · WhatsApp ' + RP.config.whatsapp;
+  if (m.multi) return RP.entete + lienCode(s) + '\n\n' + m[l] + '\n\nSam · WhatsApp ' + RP.config.whatsapp;
   return remplir(m, valeurs(s, l), l);
 }
 /* E-mail : ouvre l'application de messagerie du téléphone avec le message déjà écrit. */
@@ -250,6 +254,7 @@ function rendreMsgs(){
     + ' Change la langue ci-dessous si besoin. Les messages partent exactement comme affichés.';
   $('lienBox').innerHTML = `<div class="card" style="gap:10px"><div class="eyebrow">Lien du séjour</div><div class="link">${E(url)}</div>
     <div class="acts"><button class="btn small" data-copy="lien">Copier le lien</button><a class="btn small ghost" href="${E(url)}" target="_blank" rel="noopener">Ouvrir le guide</a></div>
+    ${s.court && s.code_perso ? `<div class="eyebrow">Code personnel du voyageur</div><div style="font-size:2.2rem;letter-spacing:.3em;font-weight:700">${E(s.code_perso)}</div><p class="muted" style="margin:0">Le voyageur tape ce code à la 1re ouverture du lien. Il est déjà écrit dans les messages ci-dessous.</p>` : ''}
     <div class="qrbox">${RP.qrSvg(url)}</div><p class="muted">Ce lien est pour ce groupe seulement. Il s’arrête le lendemain du départ.</p></div>`;
   $('msgs').innerHTML = RP.messages.map((m, i) => {
     if (m.gites && !m.gites.includes(s.gite_id)) return '';

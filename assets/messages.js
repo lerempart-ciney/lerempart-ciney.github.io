@@ -64,7 +64,9 @@ RP.dateHeure = (lang, dateStr, heure) => {
 };
 
 /* Message en 5 langues (le voyageur n'a pas encore choisi sa langue). */
-RP.texteMulti = (m, lien) => (lien || '[LIEN DU SÉJOUR]') + '\n\n' +
+/* En-tête qui présente clairement Les Remparts avant le lien (15/12/2026, lien court rassurant). */
+RP.entete = 'Les Remparts · Gîtes à Ciney\nAvenue de Namur 6, 5590 Ciney · lesremparts.be\n\n';
+RP.texteMulti = (m, lien) => RP.entete + (lien || '[LIEN DU SÉJOUR]') + '\n\n' +
   ['fr','en','nl','de','es'].map(k => k.toUpperCase() + ' · ' + m[k]).join('\n\n') +
   '\n\nSam · WhatsApp ' + RP.config.whatsapp;
 
