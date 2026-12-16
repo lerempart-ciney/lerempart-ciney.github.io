@@ -24,7 +24,8 @@
 <script src="assets/qrcode.js?v=20261128a"></script>
 <script src="assets/data.js?v=20261215a"></script>
 <script src="assets/photos-gites.js?v=20261129a"></script>
-<script src="assets/messages.js?v=20261215a"></script>
+<script src="assets/messages.js?v=20261216a"></script>
+<script src="assets/boutique-i18n.js?v=20261216a"></script>
 <script src="assets/court.js?v=20261215a"></script>
 <script src="assets/luxe.js?v=20261130c"></script>
 <script src="assets/dessins.js?v=20261130c"></script>
@@ -681,16 +682,20 @@ async function chargerBoutique(){
   try { shop = await RP.api('boutique', S); } catch (e) { shopErr = L('shopErr'); }
   if (page) majCasse();
 }
+/* Textes de l'inventaire (en français) traduits dans la langue du voyageur : assets/boutique-i18n.js. */
+const T = s => RP.inv ? RP.inv(s, lang) : s;
 const prix = n => new Intl.NumberFormat(RP.langues[lang], {style:'currency', currency:'EUR'}).format(n);
 const retour = () => `<button class="backbtn" data-act="back">← ${E(L('back'))}</button>`;
 function produit(o){
   const ph = (RP.photosBoutique || {})[o.id] || o.photo;
-  const r = [o.ref ? '#' + o.ref : '', o.prix != null ? prix(o.prix) : ''].filter(Boolean).join(' · ');
-  const msg = (G ? '[Gîte ' + G + '] ' : '') + L('shopMsg').replace('{n}', o.nom).replace('{r}', r ? ' (' + r + ')' : '');
+  const nom = T(o.nom);
+  /* Message à Sam : nom dans la langue du voyageur + nom français de l'inventaire, pour que Sam retrouve l'objet. */
+  const r = [nom !== o.nom ? o.nom : '', o.ref ? '#' + o.ref : '', o.prix != null ? prix(o.prix) : ''].filter(Boolean).join(' · ');
+  const msg = (G ? '[Gîte ' + G + '] ' : '') + L('shopMsg').replace('{n}', nom).replace('{r}', r ? ' (' + r + ')' : '');
   return `<article class="prod">
-    ${ph ? `<img src="${E(ph)}" alt="${E(o.nom)}" loading="lazy"${(RP.photosBoutiqueLarges || []).includes(o.id) ? ' class="large"' : ''}>` : '<div class="ph"></div>'}
-    <div class="pin"><h3>${E(o.nom)}</h3>
-      ${o.localisation ? `<p class="muted">${E(L('shopWhere'))} · ${E(o.localisation)}</p>` : ''}
+    ${ph ? `<img src="${E(ph)}" alt="${E(nom)}" loading="lazy"${(RP.photosBoutiqueLarges || []).includes(o.id) ? ' class="large"' : ''}>` : '<div class="ph"></div>'}
+    <div class="pin"><h3>${E(nom)}</h3>
+      ${o.localisation ? `<p class="muted">${E(L('shopWhere'))} · ${E(T(o.localisation))}</p>` : ''}
       <div class="price">${o.prix != null ? E(prix(o.prix)) : `<span class="muted">${E(L('shopAsk'))}</span>`}</div>
       <a class="btn small" href="${wa(msg)}" target="_blank" rel="noopener">${E(L('shopWant'))}</a>
       <button class="linkbtn" data-brk="${E(o.id)}">${E(L('brkThis'))}</button></div></article>`;
@@ -703,7 +708,7 @@ function vBoutique(){
   else if (!shop.objets.length) corps = `<section class="card"><p class="muted" style="margin:0">${E(L('shopNone'))}</p></section>`;
   else corps = shop.pieces.concat([{id:null, nom:''}]).map(p => {
     const os = shop.objets.filter(o => p.id ? o.piece_id === p.id : !shop.pieces.some(q => q.id === o.piece_id));
-    return os.length ? `<section class="shoproom">${p.nom ? `<div class="eyebrow">${E(p.nom)}</div>` : ''}<div class="prods">${os.map(produit).join('')}</div></section>` : '';
+    return os.length ? `<section class="shoproom">${p.nom ? `<div class="eyebrow">${E(T(p.nom))}</div>` : ''}<div class="prods">${os.map(produit).join('')}</div></section>` : '';
   }).join('');
   return `${top()}${retour()}
     <div class="albhero"><div><div class="eyebrow">${E(lieuNom)}</div><h1>${E(L('shopTitle'))}</h1></div></div>
@@ -723,10 +728,10 @@ function vCasse(){
   return `${tete}
     <form class="card form" id="casseForm">
       ${S ? '' : `<p class="muted" style="margin:0">${E(L('brkNoLink'))}</p>`}
-      ${o ? `<div class="chosen">${o.photo ? `<img src="${E(o.photo)}" alt="">` : ''}<div><div class="eyebrow">${E(L('brkItem'))}</div><b>${E(o.nom)}</b></div></div>
+      ${o ? `<div class="chosen">${o.photo ? `<img src="${E(o.photo)}" alt="">` : ''}<div><div class="eyebrow">${E(L('brkItem'))}</div><b>${E(T(o.nom))}</b></div></div>
         <input type="hidden" name="objet" value="${E(o.id)}">` : ''}
       ${pieces.length && !o ? `<label class="f">${E(L('brkRoom'))}<select name="piece"><option value="">${E(L('brkRoomAny'))}</option>
-        ${pieces.map(p => `<option value="${E(p.id)}" ${v.piece === p.id ? 'selected' : ''}>${E(p.nom)}</option>`).join('')}</select></label>` : ''}
+        ${pieces.map(p => `<option value="${E(p.id)}" ${v.piece === p.id ? 'selected' : ''}>${E(T(p.nom))}</option>`).join('')}</select></label>` : ''}
       ${o ? '' : `<label class="f">${E(L('brkWhat'))}<input name="quoi" maxlength="80" value="${E(v.quoi || '')}" placeholder="${E(L('brkWhatPh'))}"></label>`}
       <label class="f">${E(L('brkQty'))}<input name="quantite" type="number" min="1" max="99" inputmode="numeric" value="${E(v.quantite || '1')}" style="max-width:110px"></label>
       <fieldset class="f"><legend>${E(L('brkWhen'))}</legend>

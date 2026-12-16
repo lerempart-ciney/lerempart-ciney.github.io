@@ -207,6 +207,24 @@ def translate(html, lang, path, depth_fr, url_base, preview, missing):
     for el, a, k in attr_units(soup):
         v = T(k)
         if v is not None: el[a] = v
+    # Carte schématique (SVG) et carte détaillée : noms des lieux traduits quand une traduction existe (16/12/2026).
+    def Tq(k):
+        v = tr.get(hid(norm(k)))
+        return k if (not v or v == '=') else v
+    for svg in soup.find_all('svg'):
+        if svg.get('aria-label') and LETTER.search(svg['aria-label']):
+            svg['aria-label'] = T(norm(svg['aria-label'])) or svg['aria-label']
+        for el in svg.find_all(attrs={'aria-label': True}):
+            el['aria-label'] = Tq(el['aria-label'])
+        for t in svg.find_all('title'):
+            if t.string:
+                n, sep, rest = t.string.rpartition(' · ')
+                t.string = (Tq(n) + sep + rest) if sep else Tq(t.string)
+    for sc in soup.find_all('script', id='places-data'):
+        d = json.loads(sc.string)
+        for pl in d.get('places', []):
+            if isinstance(pl.get('name'), str): pl['name'] = Tq(pl['name'])
+        sc.string = json.dumps(d, ensure_ascii=False)
     for sc in soup.find_all('script'):
         if sc.get('id') == 'booking-config':
             d = json.loads(sc.string)

@@ -616,3 +616,4 @@ cbca68d3	Minimum 2 nights. We never rent for a single night
 c5caddcf	<strong>Minimum stay 2 nights.</strong> We never rent for a single night.
 80dbbe2b	Departure (minimum 2 nights)
 11f892f1	<strong>Minimum stay 2 nights, never for a single night.</strong> Arrival between 4 pm and 6 pm. Cleaning and utilities included. No pets. Parking and 2 charging points on the estate. The three gîtes can also be rented together, but they stay separate: you go from one to another outside.
+01434eec	Schematic map of places around the estate
