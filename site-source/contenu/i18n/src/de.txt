@@ -617,3 +617,4 @@ cbca68d3	Mindestens 2 Nächte. Wir vermieten nie für nur eine Nacht
 c5caddcf	<strong>Mindestaufenthalt 2 Nächte.</strong> Wir vermieten nie für nur eine Nacht.
 80dbbe2b	Abreise (mindestens 2 Nächte)
 11f892f1	<strong>Mindestaufenthalt 2 Nächte, nie für nur eine Nacht.</strong> Anreise zwischen 16 und 18 Uhr. Endreinigung und Nebenkosten inbegriffen. Keine Haustiere. Parkplatz und 2 Ladestationen auf dem Anwesen. Die drei Gîtes können auch zusammen gemietet werden, bleiben aber getrennt: Man geht über den Außenbereich von einem zum anderen.
+01434eec	Schematische Karte der Orte rund um das Anwesen

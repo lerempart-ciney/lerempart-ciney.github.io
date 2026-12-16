@@ -66,6 +66,9 @@ RP.dateHeure = (lang, dateStr, heure) => {
 /* Message en 5 langues (le voyageur n'a pas encore choisi sa langue). */
 /* En-tête qui présente clairement Les Remparts avant le lien (15/12/2026, lien court rassurant). */
 RP.entete = 'Les Remparts · Gîtes à Ciney\nAvenue de Namur 6, 5590 Ciney · lesremparts.be\n\n';
+/* En-tête d'un message dans une seule langue (16/12/2026) : sous-titre traduit. Message en 5 langues : RP.entete (français). */
+RP.enteteSous = {fr:'Gîtes à Ciney', en:'Holiday homes in Ciney', nl:'Vakantiewoningen in Ciney', de:'Ferienhäuser in Ciney', es:'Casas rurales en Ciney'};
+RP.enteteL = l => RP.enteteSous[l] ? 'Les Remparts · ' + RP.enteteSous[l] + '\nAvenue de Namur 6, 5590 Ciney · lesremparts.be\n\n' : RP.entete;
 RP.texteMulti = (m, lien) => RP.entete + (lien || '[LIEN DU SÉJOUR]') + '\n\n' +
   ['fr','en','nl','de','es'].map(k => k.toUpperCase() + ' · ' + m[k]).join('\n\n') +
   '\n\nSam · WhatsApp ' + RP.config.whatsapp;

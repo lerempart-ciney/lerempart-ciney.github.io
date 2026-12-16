@@ -110,7 +110,7 @@ label.f input,label.f select{border:1px solid var(--line);border-radius:10px;pad
 </div>
 <script src="assets/qrcode.js?v=20261128a"></script>
 <script src="assets/data.js?v=20261215a"></script>
-<script src="assets/messages.js?v=20261215a"></script>
+<script src="assets/messages.js?v=20261216a"></script>
 <script>
 (function(){
 const $ = id => document.getElementById(id), E = RP.esc;
@@ -128,7 +128,9 @@ const quand = t => new Intl.DateTimeFormat('fr-BE',{day:'numeric',month:'short',
    Les séjours sans lien court (anciens) gardent le long lien, qui marche toujours. */
 const COURT = 'https://sejour.lesremparts.be/';
 const lienDe = s => s.court ? COURT + s.court : base + '?' + new URLSearchParams({g: s.gite_id, a: s.arrivee, d: s.depart, s: s.token}).toString();
-const lienCode = s => lienDe(s) + (s.court && s.code_perso ? ' (code : ' + s.code_perso + ')' : '');
+/* « (code : 1234) » dans la langue du message (16/12/2026). Message en 5 langues : version française. */
+const MOT_CODE = {fr:'code : ', en:'code: ', nl:'code: ', de:'Code: ', es:'código: '};
+const lienCode = (s, l) => lienDe(s) + (s.court && s.code_perso ? ' (' + (MOT_CODE[l] || MOT_CODE.fr) + s.code_perso + ')' : '');
 const sel = () => sejours && sejours.find(s => s.token === choisi);
 
 async function hote(a, corps){ return RP.api(a, null, Object.assign({pin: pin()}, corps || {})); }
@@ -208,7 +210,7 @@ function rendreListe(){
 
 function valeurs(s, l){
   return {
-    'LIEN DU SÉJOUR': lienCode(s),
+    'LIEN DU SÉJOUR': lienCode(s, l),
     'DATE/HEURE D’ARRIVÉE': RP.dateHeure(l, s.arrivee, s.heure_arrivee || ''),
     'CODE DU PORTAIL': s.code_portail || '',
     'CODE DE LA PORTE': s.code_porte || '',
@@ -228,7 +230,7 @@ function texte(m, s, l){
     if (m.multi) return RP.texteMulti(m, lienCode(s));
     return LANGS.map(k => k.toUpperCase() + ' · ' + remplir(m, valeurs(s, k), k)).join('\n\n');
   }
-  if (m.multi) return RP.entete + lienCode(s) + '\n\n' + m[l] + '\n\nSam · WhatsApp ' + RP.config.whatsapp;
+  if (m.multi) return RP.enteteL(l) + lienCode(s, l) + '\n\n' + m[l] + '\n\nSam · WhatsApp ' + RP.config.whatsapp;
   return remplir(m, valeurs(s, l), l);
 }
 /* E-mail : ouvre l'application de messagerie du téléphone avec le message déjà écrit. */
