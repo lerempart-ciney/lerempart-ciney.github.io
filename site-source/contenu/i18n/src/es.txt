@@ -618,3 +618,7 @@ c5caddcf	<strong>Estancia mínima de 2 noches.</strong> Nunca alquilamos por una
 80dbbe2b	Salida (mínimo 2 noches)
 11f892f1	<strong>Estancia mínima de 2 noches, nunca por una sola noche.</strong> Llegada entre las 16 h y las 18 h. Limpieza y gastos incluidos. No se admiten animales. Aparcamiento y 2 puntos de recarga en la finca. Los tres gîtes también pueden alquilarse juntos, pero siguen siendo independientes: se pasa de uno a otro por el exterior.
 01434eec	Mapa esquemático de los lugares alrededor de la finca
+f1397833	Disponibilidad y precios en directo en Ardennes-Etape, nuestro socio de reservas.
+5bdf1263	La confirmación de la reserva se le envía por correo electrónico.
+bd86dc6f	Reservar el gîte 1 en línea
+8e097dd6	Gîtes 2 y 3: pronto en línea. Mientras tanto, envíenos su solicitud aquí.

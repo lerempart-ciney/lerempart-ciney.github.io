@@ -618,3 +618,7 @@ c5caddcf	<strong>Mindestaufenthalt 2 Nächte.</strong> Wir vermieten nie für nu
 80dbbe2b	Abreise (mindestens 2 Nächte)
 11f892f1	<strong>Mindestaufenthalt 2 Nächte, nie für nur eine Nacht.</strong> Anreise zwischen 16 und 18 Uhr. Endreinigung und Nebenkosten inbegriffen. Keine Haustiere. Parkplatz und 2 Ladestationen auf dem Anwesen. Die drei Gîtes können auch zusammen gemietet werden, bleiben aber getrennt: Man geht über den Außenbereich von einem zum anderen.
 01434eec	Schematische Karte der Orte rund um das Anwesen
+f1397833	Verfügbarkeit und Preise direkt auf Ardennes-Etape, unserem Buchungspartner.
+5bdf1263	Die Buchungsbestätigung erhalten Sie per E-Mail.
+bd86dc6f	Gîte 1 online buchen
+8e097dd6	Gîtes 2 und 3: bald online. Senden Sie uns bis dahin hier Ihre Anfrage.

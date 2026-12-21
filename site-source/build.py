@@ -384,6 +384,14 @@ def build_gites():
 {cta(p)}'''
     page(p, 'Nos gîtes à Ciney : trois maisons de 6 à 12 personnes', f"Les trois gîtes des Remparts à Ciney : gîte 1 pour 12 personnes avec piscine intérieure et sauna, gîte 2 pour 8 personnes, gîte 3 pour 6 personnes. Jusqu'à {TOT} personnes ensemble.", body, jsonld=[lodging_ld()], og='gite-1-02')
 
+def boutons_gite(p, g, style=''):
+    """« Réserver en ligne » (Ardenne Étape, si le gîte y est publié) puis « Demander ce gîte »."""
+    lien = S['liens_reservation'].get(g['id'])
+    dem = f'<a class="btn{" ghost" if lien else ""}" href="{p.rel('reserver/')}?gite={g['id']}">Demander ce gîte</a>'
+    if not lien:
+        return f'<div style="justify-self:start;{style}">{dem}</div>'
+    return f'<div style="justify-self:start;display:flex;flex-wrap:wrap;gap:12px;{style}"><a class="btn" href="{E(lien)}" target="_blank" rel="noopener">Réserver en ligne</a>{dem}</div>'
+
 def build_gite(g):
     p = Page(gite_url(g))
     others = [x for x in G if x is not g]
@@ -463,7 +471,7 @@ def build_gite(g):
 <section class="sec">
  <div class="wrap split">
   <div class="c-1-6 stack-l rv"><span class="eyebrow">L'atmosphère</span><p class="manifesto" style="font-size:clamp(1.6rem,1.1rem + 1.9vw,2.7rem)">{E(g['intro'])}</p></div>
-  <div class="c-8-5 stack rv" style="align-self:end">{''.join(f'<p class="muted">{E(t)}</p>' for t in g['atmosphere'])}<a class="btn" href="{p.rel('reserver/')}?gite={g['id']}" style="justify-self:start;margin-top:12px">Demander ce gîte</a></div>
+  <div class="c-8-5 stack rv" style="align-self:end">{''.join(f'<p class="muted">{E(t)}</p>' for t in g['atmosphere'])}{boutons_gite(p, g, 'margin-top:12px')}</div>
  </div>
 </section>
 <section class="sec">
@@ -487,7 +495,7 @@ def build_gite(g):
 {pieces}
 <section class="sec">
  <div class="wrap split">
-  <div class="c-1-6 stack-l rv"><span class="eyebrow">Réserver le {g['nom'].lower()}</span><h2 class="h2">Vos dates, vos invités.</h2><p class="muted prose">Indiquez vos dates et le nombre de voyageurs. Nous vous répondons personnellement, avec la disponibilité et le tarif exacts.</p><a class="btn" href="{p.rel('reserver/')}?gite={g['id']}" style="justify-self:start">Demander ce gîte</a></div>
+  <div class="c-1-6 stack-l rv"><span class="eyebrow">Réserver le {g['nom'].lower()}</span><h2 class="h2">Vos dates, vos invités.</h2><p class="muted prose">Indiquez vos dates et le nombre de voyageurs. Nous vous répondons personnellement, avec la disponibilité et le tarif exacts.</p>{boutons_gite(p, g)}</div>
   <div class="c-8-5 stack rv" style="align-self:end"><span class="eyebrow">Les autres maisons</span>{other}<a class="link" href="{p.rel('reserver/')}?gite=domaine">Le domaine entier · {TOT} personnes</a></div>
  </div>
 </section>
@@ -645,12 +653,16 @@ def booking_config():
             'liens': {k: v for k, v in S['liens_reservation'].items() if v}}
 
 def ardenne_bloc():
-    """Encadré « Réserver en ligne » : liens des annonces Ardenne Étape (site.json, liens_reservation). Vide = bientôt."""
+    """Encadré « Réserver en ligne » : liens des annonces Ardenne Étape (site.json, liens_reservation). Vide = bientôt.
+    Le lien FR est remplacé par celui de la langue de la page dans main() (ardenne_partenaire)."""
     L = S['liens_reservation']
     noms = {g['id']: g['nom'] for g in G} | {'domaine': 'Le domaine entier'}
-    liens = ''.join(f'<a class="link" href="{E(L[k])}" target="_blank" rel="noopener">{noms[k]} sur Ardenne Étape</a><br>' for k in ['1', '2', '3', 'domaine'] if L.get(k))
-    if liens:
-        return f'<div class="notice" id="ardenne"><span class="eyebrow">Réserver en ligne</span><p class="small">{liens}</p><p class="small muted">La confirmation de réservation vous est envoyée par e-mail.</p></div>'
+    on = [k for k in ['1', '2', '3', 'domaine'] if L.get(k)]
+    off = [noms[k] for k in ['1', '2', '3'] if not L.get(k)]
+    if on:
+        btns = ''.join(f'<a class="btn" href="{E(L[k])}" target="_blank" rel="noopener" style="justify-self:start">Réserver le {noms[k].lower()} en ligne</a>' for k in on)
+        bientot = f'<p class="small muted">{" et ".join(off).replace("Gîte 2 et Gîte 3", "Gîtes 2 et 3")} : bientôt en ligne. En attendant, envoyez-nous votre demande ici.</p>' if off else ''
+        return f'<div class="notice stack" id="ardenne"><span class="eyebrow">Réserver en ligne</span><p class="small muted">Disponibilités et prix en direct sur Ardennes-Etape, notre partenaire de réservation.</p>{btns}<p class="small muted">La confirmation de réservation vous est envoyée par e-mail.</p>{bientot}</div>'
     return '<div class="notice" id="ardenne"><span class="eyebrow">Réserver en ligne</span><p class="muted small">Bientôt : la réservation en ligne de chaque gîte sur Ardenne Étape. En attendant, envoyez-nous votre demande ici.</p></div>'
 
 def build_reserver():
@@ -784,6 +796,11 @@ def build_404():
     page(p, 'Page introuvable', 'Page introuvable.', body)
 
 # =====================================================================
+def ardenne_langue(html, lang):
+    """Lien partenaire Ardenne Étape dans la langue de la page (mail d'Ardenne Étape du 21/12/2026 ; pas d'ES -> EN)."""
+    A = S.get('ardenne_partenaire', {})
+    return html.replace(A['fr'], A.get(lang, A['en'])) if A.get('fr') else html
+
 def main():
     # Les photos optimisées vivent dans site/assets/img : on les garde.
     imgs = os.path.join(HERE, '..', 'site', 'assets', 'img')
@@ -811,7 +828,7 @@ def main():
         for lang in i18n.LANGS:
             d2 = os.path.join(OUT, lang, path, 'index.html')
             os.makedirs(os.path.dirname(d2), exist_ok=True)
-            open(d2, 'w', encoding='utf-8').write(i18n.translate(doc, lang, path, depth, base, PREVIEW, missing))
+            open(d2, 'w', encoding='utf-8').write(ardenne_langue(i18n.translate(doc, lang, path, depth, base, PREVIEW, missing), lang))
     for lang, ks in missing.items():
         print(f'  {lang} : {len(ks)} textes encore en français')
         if len(ks) < 20:
