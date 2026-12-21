@@ -26,7 +26,8 @@
   "equipements": {
    "couchages": [
     "6 chambres",
-    "Jusqu'à 12 personnes"
+    "Jusqu'à 12 personnes",
+    "Lit bébé et chaise enfant"
    ],
    "salle_de_bain": [
     "6 salles de bain"
@@ -36,12 +37,12 @@
     "Four et four vapeur",
     "Micro-ondes combiné",
     "Machine à café à grains",
-    "Petit électroménager : grille-pain, bouilloire électrique, appareils à fondue et à raclette, batteur, presse-fruits",
+    "Petit électroménager : grille-pain, bouilloire électrique, appareils à fondue et à raclette, batteur, presse-fruits, mix-soupe",
     "Table pour 12 convives"
    ],
    "bien_etre": [
-    "Piscine intérieure",
-    "Sauna"
+    "Piscine intérieure chauffée à 28 °C, 8 × 3 m, ouverte toute l'année",
+    "Sauna pour 4 personnes"
    ],
    "divertissement": [
     "Flipper",
@@ -57,7 +58,8 @@
     "Parking · 2 bornes de recharge sur le domaine"
    ],
    "exterieur": [
-    "Cour intérieure centrale, au milieu du domaine, réservée aux hôtes du gîte 1"
+    "Jardin et terrasse privés dans la cour intérieure, au milieu du domaine, réservés aux hôtes du gîte 1",
+    "Barbecue"
    ]
   }
  },
@@ -85,7 +87,8 @@
   "equipements": {
    "couchages": [
     "4 chambres",
-    "Jusqu'à 8 personnes"
+    "Jusqu'à 8 personnes",
+    "Lit bébé et chaise enfant"
    ],
    "salle_de_bain": [
     "4 salles de bain"
@@ -107,7 +110,8 @@
     "Parking · 2 bornes de recharge sur le domaine"
    ],
    "exterieur": [
-    "Espace extérieur à l'arrière, derrière les garages (partie gauche), réservé aux hôtes du gîte 2"
+    "Jardin et terrasse privés à l'arrière, derrière les garages (partie gauche), réservés aux hôtes du gîte 2",
+    "Barbecue"
    ]
   }
  },
@@ -131,7 +135,8 @@
   "equipements": {
    "couchages": [
     "3 chambres",
-    "Jusqu'à 6 personnes"
+    "Jusqu'à 6 personnes",
+    "Lit bébé et chaise enfant"
    ],
    "salle_de_bain": [
     "3 salles de bain"
@@ -153,7 +158,8 @@
     "Parking · 2 bornes de recharge sur le domaine"
    ],
    "exterieur": [
-    "Espace extérieur à l'arrière, derrière les garages (partie droite), réservé aux hôtes du gîte 3"
+    "Jardin et terrasse privés à l'arrière, derrière les garages (partie droite), réservés aux hôtes du gîte 3",
+    "Barbecue"
    ]
   }
  }

@@ -26,10 +26,17 @@
   "domaine_entier": "Les trois gîtes peuvent se louer ensemble, jusqu'à 26 personnes. Ils restent séparés : aucun passage intérieur entre eux, on passe d'un gîte à l'autre par l'extérieur"
  },
  "liens_reservation": {
-  "1": "",
+  "1": "https://fr.ardennes-etape.be/redirectPartner.do?ApiKey=4a722b946843e4cf2be51d7f8fcbab17",
   "2": "",
   "3": "",
   "domaine": ""
+ },
+ "ardenne_partenaire": {
+  "fr": "https://fr.ardennes-etape.be/redirectPartner.do?ApiKey=4a722b946843e4cf2be51d7f8fcbab17",
+  "nl": "https://www.ardennes-etape.be/redirectPartner.do?ApiKey=4a722b946843e4cf2be51d7f8fcbab17",
+  "en": "https://en.ardennes-etape.be/redirectPartner.do?ApiKey=4a722b946843e4cf2be51d7f8fcbab17",
+  "de": "https://de.ardennes-etape.be/redirectPartner.do?ApiKey=4a722b946843e4cf2be51d7f8fcbab17",
+  "es": "https://en.ardennes-etape.be/redirectPartner.do?ApiKey=4a722b946843e4cf2be51d7f8fcbab17"
  },
  "exploitant": {
   "nom": "M.B. 19 SRL",
@@ -38,5 +45,5 @@
   "tva": "BE 0726.978.970",
   "_note": "Donné par Sacha le 01/12/2026 (BCE). Dénomination, forme, siège et TVA lus dans la BCE publique (kbopub) le 01/12/2026."
  },
- "_note_liens_reservation": "Liens des annonces Ardenne Étape (1, 2, 3, domaine). Vide = « bientôt disponible » sur la page Réservation."
+ "_note_liens_reservation": "Liens Ardenne Étape (1, 2, 3, domaine). Vide = « bientôt disponible ». Mettre le lien FR (partenaire, commission 10 %) : build.py le remplace par ardenne_partenaire[<langue>] dans chaque traduction (ES -> EN). 21/12/2026 : seul le gîte 1 (réf. 108013-01) est en ligne."
 }

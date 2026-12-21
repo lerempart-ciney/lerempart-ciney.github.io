@@ -617,3 +617,15 @@ c5caddcf	<strong>Minimum stay 2 nights.</strong> We never rent for a single nigh
 80dbbe2b	Departure (minimum 2 nights)
 11f892f1	<strong>Minimum stay 2 nights, never for a single night.</strong> Arrival between 4 pm and 6 pm. Cleaning and utilities included. No pets. Parking and 2 charging points on the estate. The three gîtes can also be rented together, but they stay separate: you go from one to another outside.
 01434eec	Schematic map of places around the estate
+f1397833	Availability and prices live on Ardennes-Etape, our booking partner.
+5bdf1263	Your booking confirmation is sent to you by e-mail.
+bd86dc6f	Book gîte 1 online
+8e097dd6	Gîtes 2 and 3: online soon. In the meantime, send us your request here.
+bdc0f312	Indoor pool heated to 28 °C, 8 × 3 m, open all year
+f2b0d7ad	Sauna for 4 people
+da872c2b	Private garden and terrace in the inner courtyard, in the middle of the estate, for gîte 1 guests only
+5ae8ae98	Private garden and terrace at the back, behind the garages (left part), for gîte 2 guests only
+f544d99f	Private garden and terrace at the back, behind the garages (right part), for gîte 3 guests only
+4ee61f36	Baby cot and high chair
+6a766e7c	Small appliances: toaster, electric kettle, fondue and raclette sets, hand mixer, juicer, soup maker
+74df3da1	Barbecue
