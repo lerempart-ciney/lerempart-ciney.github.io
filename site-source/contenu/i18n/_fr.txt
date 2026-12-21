@@ -128,6 +128,7 @@ b26bc680	Arrivée
 46906ffe	L'atmosphère
 4f30c5b9	Le gîte 1 est fait pour les familles qui se retrouvent et les amis qui reviennent. On vit autour de la longue table, sous les voûtains de brique, près du feu de bois. La cuisine est une pièce à part, fermée, avec son îlot.
 fa122f11	Le soir, l'espace bien-être prend le relais : une piscine intérieure à la lumière douce, un sauna de bois clair. Plus loin, la salle de jeux avec flipper et kicker, et la bibliothèque avec son billard. Ces équipements sont réservés aux hôtes du gîte 1.
+c727d9b5	Réserver en ligne
 d3323d60	Demander ce gîte
 f1cb8988	Équipements
 783d645a	Ce que vous trouverez
@@ -135,15 +136,18 @@ f1cb8988	Équipements
 824c14d5	Couchages
 39aaf605	6 chambres
 4f20654a	Jusqu'à 12 personnes
+4ee61f36	Lit bébé et chaise enfant
 6c123bd5	6 salles de bain
 acef9c91	Cuisine
 ab6200ce	Cuisine fermée, équipée, avec îlot
 af458434	Four et four vapeur
 0a1ba2a6	Micro-ondes combiné
 e0bcb1f1	Machine à café à grains
-70e33a2b	Petit électroménager : grille-pain, bouilloire électrique, appareils à fondue et à raclette, batteur, presse-fruits
+6a766e7c	Petit électroménager : grille-pain, bouilloire électrique, appareils à fondue et à raclette, batteur, presse-fruits, mix-soupe
 17aff9bf	Table pour 12 convives
 29e69c36	Bien-être
+bdc0f312	Piscine intérieure chauffée à 28 °C, 8 × 3 m, ouverte toute l'année
+f2b0d7ad	Sauna pour 4 personnes
 2f922962	Divertissement
 3893ea53	Flipper
 4a31bf61	Kicker
@@ -154,7 +158,8 @@ a9f70338	Home cinéma<span class="soon">Bientôt</span>
 780ff71c	Wi-Fi
 18f694c4	Lave-linge et sèche-linge
 9a19da1a	Parking · 2 bornes de recharge sur le domaine
-e883b6b8	Cour intérieure centrale, au milieu du domaine, réservée aux hôtes du gîte 1
+da872c2b	Jardin et terrasse privés dans la cour intérieure, au milieu du domaine, réservés aux hôtes du gîte 1
+74df3da1	Barbecue
 0844152f	Informations pratiques
 68da86ad	Avant de venir
 25bc0fbf	Capacité
@@ -247,9 +252,10 @@ c3ebf2c5	Ces équipements sont propres au gîte 2 et réservés à ses hôtes. R
 03156ef6	4 salles de bain
 aadf5b8d	Cuisine équipée
 f503676a	Four et micro-ondes combinés
+70e33a2b	Petit électroménager : grille-pain, bouilloire électrique, appareils à fondue et à raclette, batteur, presse-fruits
 11b0bd28	Table pour 8 convives
 d2287cc1	Bibliothèque
-e084cb49	Espace extérieur à l'arrière, derrière les garages (partie gauche), réservé aux hôtes du gîte 2
+5ae8ae98	Jardin et terrasse privés à l'arrière, derrière les garages (partie gauche), réservés aux hôtes du gîte 2
 7f4fba9e	8 personnes · 4 chambres · 4 salles de bain
 6e27274c	Dressing
 539d478e	Réserver le gîte 2
@@ -280,7 +286,7 @@ d8d939a1	On y trouve les mêmes attentions que dans le gîte 2 : une cuisine éq
 d784a6a6	Jusqu'à 6 personnes
 5e227a91	3 salles de bain
 9e542f2e	Table pour 6 convives
-2f9dae2c	Espace extérieur à l'arrière, derrière les garages (partie droite), réservé aux hôtes du gîte 3
+f544d99f	Jardin et terrasse privés à l'arrière, derrière les garages (partie droite), réservés aux hôtes du gîte 3
 468d07a0	6 personnes · 3 chambres · 3 salles de bain
 7b3ac36f	Le gîte 3 est en travaux : en attendant ses photographies, ces cadres restent vides plutôt que de montrer une autre maison.
 b71fb907	Chambres · photographie à venir
@@ -372,8 +378,10 @@ a7de6fc3	Pays de provenance
 e37f46fe	Préparer ma demande
 afba342f	Votre demande
 d1f37708	Le message s'ouvre dans votre application : c'est vous qui l'envoyez. Ce site n'enregistre aucune donnée.
-c727d9b5	Réserver en ligne
-558c53ea	Bientôt : la réservation en ligne de chaque gîte sur Ardenne Étape. En attendant, envoyez-nous votre demande ici.
+f1397833	Disponibilités et prix en direct sur Ardennes-Etape, notre partenaire de réservation.
+bd86dc6f	Réserver le gîte 1 en ligne
+5bdf1263	La confirmation de réservation vous est envoyée par e-mail.
+8e097dd6	Gîtes 2 et 3 : bientôt en ligne. En attendant, envoyez-nous votre demande ici.
 d0168876	Comment ça se passe
 bf2a304d	Vous préparez votre demande ici.
 78bf2741	Vous l'envoyez par WhatsApp ou par e-mail.

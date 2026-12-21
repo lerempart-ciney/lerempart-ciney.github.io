@@ -622,3 +622,11 @@ f1397833	Disponibilidad y precios en directo en Ardennes-Etape, nuestro socio de
 5bdf1263	La confirmación de la reserva se le envía por correo electrónico.
 bd86dc6f	Reservar el gîte 1 en línea
 8e097dd6	Gîtes 2 y 3: pronto en línea. Mientras tanto, envíenos su solicitud aquí.
+bdc0f312	Piscina cubierta climatizada a 28 °C, 8 × 3 m, abierta todo el año
+f2b0d7ad	Sauna para 4 personas
+da872c2b	Jardín y terraza privados en el patio interior, en el centro de la finca, solo para los huéspedes del gîte 1
+5ae8ae98	Jardín y terraza privados en la parte trasera, detrás de los garajes (parte izquierda), solo para los huéspedes del gîte 2
+f544d99f	Jardín y terraza privados en la parte trasera, detrás de los garajes (parte derecha), solo para los huéspedes del gîte 3
+4ee61f36	Cuna y trona
+6a766e7c	Pequeños electrodomésticos: tostadora, hervidor eléctrico, aparatos de fondue y raclette, batidora, exprimidor, robot de sopa
+74df3da1	Barbacoa

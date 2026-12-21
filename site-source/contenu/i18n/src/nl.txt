@@ -623,3 +623,11 @@ f1397833	Beschikbaarheid en prijzen rechtstreeks op Ardennes-Etape, onze boeking
 5bdf1263	De bevestiging van uw reservering ontvangt u per e-mail.
 bd86dc6f	Gîte 1 online boeken
 8e097dd6	Gîtes 2 en 3: binnenkort online. Stuur ons intussen hier uw aanvraag.
+bdc0f312	Binnenzwembad verwarmd tot 28 °C, 8 × 3 m, het hele jaar open
+f2b0d7ad	Sauna voor 4 personen
+da872c2b	Privétuin en -terras op de binnenplaats, midden op het domein, alleen voor de gasten van gîte 1
+5ae8ae98	Privétuin en -terras aan de achterkant, achter de garages (linkerdeel), alleen voor de gasten van gîte 2
+f544d99f	Privétuin en -terras aan de achterkant, achter de garages (rechterdeel), alleen voor de gasten van gîte 3
+4ee61f36	Babybedje en kinderstoel
+6a766e7c	Klein huishoudtoestellen: broodrooster, waterkoker, fondue- en raclettetoestel, mixer, fruitpers, soepmaker
+74df3da1	Barbecue
