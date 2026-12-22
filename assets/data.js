@@ -551,7 +551,7 @@ RP.api = async (a, s, corps) => {
     : corps ? {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify(Object.assign({s}, corps))} : {};
   const r = await fetch(u, o);
   const j = await r.json().catch(() => ({}));
-  if (!r.ok) { const e = new Error(j.erreur || ('HTTP ' + r.status)); e.status = r.status; throw e; }
+  if (!r.ok) { const e = new Error(j.erreur || ('HTTP ' + r.status)); e.status = r.status; e.donnees = j; throw e; }
   return j;
 };
 /* Météo de Ciney. Renvoie {temp, type, min, max, mm, heure} ou null. */

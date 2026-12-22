@@ -476,7 +476,7 @@ edb3637f	Formularios
 7488d843	Los formularios de solicitud de estancia y de contacto preparan un mensaje en su propia aplicación (WhatsApp o correo). No se envía ni se guarda nada mientras usted no envíe ese mensaje. Los datos que nos envía solo sirven para responder a su solicitud y organizar su estancia.
 4de06f18	Servicios externos
 65a656f8	Tipografías: Google Fonts (su navegador contacta con los servidores de Google para cargarlas).
-41985e17	Mapa detallado: OpenStreetMap, Waymarked Trails (rutas ciclistas y de senderismo) y la biblioteca Leaflet (cdnjs), cargados solo si hace clic en «Mapa detallado».
+150b8f93	Mapa detallado: OpenStreetMap, Waymarked Trails (rutas ciclistas y de senderismo) y la biblioteca Leaflet, cargados solo si hace clic en «Mapa detallado».
 c4d73786	Alojamiento web: GitHub Pages, que puede conservar registros técnicos (dirección IP) para la seguridad del servicio.
 a97b2663	Sus derechos
 010070e4	Puede solicitar el acceso, la rectificación o la supresión de los datos que nos ha enviado escribiendo a <a href="#1">lerempartciney@gmail.com</a>. También puede presentar una reclamación ante la Autoridad de Protección de Datos (Bélgica).

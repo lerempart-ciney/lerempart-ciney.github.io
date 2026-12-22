@@ -58,7 +58,7 @@
       }).catch(function(e){
         delete f.dataset.busy; i.value = ''; i.focus();
         if (e.status === 401) dire(L.e);
-        else if (e.status === 429) dire(L.x.replace('{n}', '15'));
+        else if (e.status === 429) dire(L.x.replace('{n}', (e.donnees && e.donnees.bloque_min) || 15));
         else if (e.status === 404) dire(L.f);
         else dire(L.r);
       });

@@ -476,7 +476,7 @@ edb3637f	Forms
 7488d843	The stay request and contact forms prepare a message in your own app (WhatsApp or e-mail). Nothing is sent or stored until you send that message yourself. The data you send us is used only to answer your request and to organise your stay.
 4de06f18	External services
 65a656f8	Fonts: Google Fonts (your browser contacts Google's servers to load them).
-41985e17	Detailed map: OpenStreetMap, Waymarked Trails (cycle and walking routes) and the Leaflet library (cdnjs), loaded only if you click "Detailed map".
+150b8f93	Detailed map: OpenStreetMap, Waymarked Trails (cycle and walking routes) and the Leaflet library, loaded only if you click "Detailed map".
 c4d73786	Hosting: GitHub Pages, which may keep technical logs (IP address) for the security of the service.
 a97b2663	Your rights
 010070e4	You can ask for access to, correction or deletion of the data you have sent us by writing to <a href="#1">lerempartciney@gmail.com</a>. You can also lodge a complaint with the Data Protection Authority (Belgium).

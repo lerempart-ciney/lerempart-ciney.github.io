@@ -476,7 +476,7 @@ edb3637f	Formulieren
 7488d843	De formulieren voor verblijfsaanvraag en contact bereiden een bericht voor in uw eigen app (WhatsApp of e-mail). Niets wordt verzonden of bewaard zolang u dat bericht niet zelf verstuurt. De gegevens die u ons stuurt, dienen alleen om uw aanvraag te beantwoorden en uw verblijf te organiseren.
 4de06f18	Externe diensten
 65a656f8	Lettertypen: Google Fonts (uw browser contacteert de servers van Google om ze te laden).
-41985e17	Gedetailleerde kaart: OpenStreetMap, Waymarked Trails (fiets- en wandelroutes) en de bibliotheek Leaflet (cdnjs), alleen geladen als u op "Gedetailleerde kaart" klikt.
+150b8f93	Gedetailleerde kaart: OpenStreetMap, Waymarked Trails (fiets- en wandelroutes) en de bibliotheek Leaflet, alleen geladen als u op "Gedetailleerde kaart" klikt.
 c4d73786	Hosting: GitHub Pages, dat technische logbestanden (IP-adres) kan bijhouden voor de veiligheid van de dienst.
 a97b2663	Uw rechten
 010070e4	U kunt inzage, verbetering of verwijdering vragen van de gegevens die u ons stuurde, door te schrijven naar <a href="#1">lerempartciney@gmail.com</a>. U kunt ook een klacht indienen bij de Gegevensbeschermingsautoriteit (België).
