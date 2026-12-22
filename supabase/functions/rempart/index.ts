@@ -21,6 +21,8 @@ const CORS = {
 const json = (b: unknown, s = 200) =>
   new Response(JSON.stringify(b), { status: s, headers: { ...CORS, "Content-Type": "application/json" } });
 const erreur = (m: string, s = 400) => json({ erreur: m }, s);
+// Panne interne : le détail va dans les journaux du serveur, jamais au visiteur.
+const panne = (e: any) => { console.error("rempart:", e?.code ?? "", e?.message ?? String(e)); return erreur("Le serveur a un problème. Réessayez dans un moment.", 500); };
 
 // Coordonnées de Ciney (centre), arrondies : la météo est celle de la commune.
 const LAT = 50.29, LON = 5.1;
@@ -30,6 +32,9 @@ const MAX_ARTICLES = 200, MAX_PHOTOS = 300, MAX_CASSES = 20;
 // Numéro du gîte (site voyageurs) → identifiant du gîte dans l'appli inventaire (table inv_docs).
 const INV_GITE: Record<string, string> = { "1": "y1kloy31rjo0cj19bot4", "2": "2d0pe52c9nwnui86t7d6", "3": "fcmv7epgr5buisewizq5" };
 const INV_BUCKET = "inventaire";
+// Formats de photo acceptés (jamais de SVG ni de HTML), comme dans les réglages des deux dossiers de stockage.
+const EXT_PHOTO: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/heic": "heic", "image/heif": "heif" };
+const photoAcceptee = (t: string) => Object.hasOwn(EXT_PHOTO, t);
 
 const aujourdhui = () =>
   new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Brussels" }).format(new Date()); // AAAA-MM-JJ
@@ -47,6 +52,8 @@ async function sejourActif(token: string | null) {
 }
 
 const LANGUES: Record<string, string> = { fr: "français", en: "anglais", nl: "néerlandais", de: "allemand", es: "espagnol" };
+// Vraie clé de LANGUES seulement (« constructor », « toString »… ne passent pas).
+const langueConnue = (l: unknown): l is string => typeof l === "string" && Object.hasOwn(LANGUES, l);
 const court = (v: unknown, n: number) => { const t = String(v ?? "").trim().slice(0, n); return t || null; };
 
 async function config(cle: string) {
@@ -63,27 +70,54 @@ function pinOk(b: any) {
   return diff === 0;
 }
 
-// Blocage du code hôte (demande de Sacha, 30/11/2026) : après 5 codes faux, toutes adresses confondues,
+// Blocage du code hôte (demande de Sacha, 30/11/2026) : après 5 codes faux en 15 minutes, toutes adresses confondues,
 // la page de Sam est bloquée 15 minutes. (Un compteur par adresse IP ne marche pas : l'adresse vue par le serveur change.)
-// Un bon code remet le compteur à zéro. Compteur gardé dans v_config (clé pin_global), effacé par la purge de la nuit.
-const PIN_MAX = 5, PIN_BLOC_MIN = 15;
-async function lirePin() {
-  try { return JSON.parse((await config("pin_global")) ?? "null") ?? { n: 0, t0: 0, bloque: 0 }; } catch { return { n: 0, t0: 0, bloque: 0 }; }
+// Chaque demande RÉSERVE un essai avant la vérification du code, puis le rend si le code est bon. La réservation est
+// atomique (la ligne n'est écrite que si elle n'a pas changé depuis la lecture) : des demandes envoyées en même temps
+// ne peuvent pas dépasser la limite. Un bon code rend seulement son propre essai : il n'efface pas les codes faux des autres.
+// Compteur gardé dans v_config (clé pin_global), effacé par la purge de la nuit.
+const PIN_MAX = 5, PIN_BLOC_MIN = 15, CLE_PIN = "pin_global";
+type CompteurPin = { n: number; t0: number; bloque: number };
+const lirePin = (v: string | null): CompteurPin => {
+  try { const g = JSON.parse(v ?? "null"); return { n: +g.n || 0, t0: +g.t0 || 0, bloque: +g.bloque || 0 }; } catch { return { n: 0, t0: 0, bloque: 0 }; }
+};
+// Écrit le compteur seulement si personne ne l'a changé depuis la lecture (avant = valeur lue, null = pas de ligne).
+async function ecrirePin(avant: string | null, g: CompteurPin) {
+  const valeur = JSON.stringify(g);
+  if (avant === null) {
+    const { error } = await db.from("v_config").insert({ cle: CLE_PIN, valeur });
+    if (error && error.code !== "23505") throw error;
+    return !error;
+  }
+  const { data, error } = await db.from("v_config").update({ valeur }).eq("cle", CLE_PIN).eq("valeur", avant).select("cle");
+  if (error) throw error;
+  return (data ?? []).length === 1;
 }
-async function pinBloque() {
-  const g = await lirePin(), now = Date.now();
-  return (g.bloque || 0) > now ? Math.max(1, Math.ceil((g.bloque - now) / 60000)) : 0;
+async function lireBrutPin(): Promise<string | null> {
+  const { data, error } = await db.from("v_config").select("valeur").eq("cle", CLE_PIN).maybeSingle();
+  if (error) throw error; // compteur illisible : on refuse, on ne laisse pas passer
+  return data?.valeur ?? null;
 }
-async function pinEchec() {
-  const now = Date.now(), g = await lirePin();
-  if (now - (g.t0 || 0) > PIN_BLOC_MIN * 60000) { g.n = 0; g.t0 = now; }
-  g.n++;
-  if (g.n >= PIN_MAX) { g.bloque = now + PIN_BLOC_MIN * 60000; g.n = 0; g.t0 = now; }
-  await db.from("v_config").upsert({ cle: "pin_global", valeur: JSON.stringify(g) });
-  return g.bloque > now ? 0 : PIN_MAX - g.n; // essais restants (0 = bloqué)
+const COLLISIONS_MAX = 25;
+async function reserverEssaiPin(): Promise<{ bloque: number; reste: number }> {
+  for (let i = 0; i < COLLISIONS_MAX; i++) {
+    const avant = await lireBrutPin(), now = Date.now();
+    let g = lirePin(avant);
+    if (g.bloque > now) return { bloque: Math.max(1, Math.ceil((g.bloque - now) / 60000)), reste: 0 };
+    if (g.bloque || now - g.t0 > PIN_BLOC_MIN * 60000) g = { n: 0, t0: now, bloque: 0 };
+    g.n++;
+    if (g.n >= PIN_MAX) g.bloque = now + PIN_BLOC_MIN * 60000;
+    if (await ecrirePin(avant, g)) return { bloque: 0, reste: PIN_MAX - g.n };
+  }
+  return { bloque: 1, reste: 0 };
 }
-async function pinReussi() {
-  await db.from("v_config").delete().eq("cle", "pin_global");
+async function rendreEssaiPin() {
+  for (let i = 0; i < COLLISIONS_MAX; i++) {
+    const avant = await lireBrutPin();
+    if (avant === null) return;
+    const g = lirePin(avant);
+    if (await ecrirePin(avant, { n: Math.max(0, g.n - 1), t0: g.t0, bloque: 0 })) return;
+  }
 }
 
 // Le voyageur peut annoncer son arrivée seulement à partir de 13 h (heure belge) le jour prévu de l'arrivée.
@@ -103,8 +137,26 @@ function nouveauToken() {
 // Alphabet sans I, L, O, 0, 1 : pas de confusion à la lecture.
 const nouveauCourt = () => { const a = new Uint8Array(6); crypto.getRandomValues(a); return [...a].map((x) => "ABCDEFGHJKMNPQRSTUVWXYZ23456789"[x % 31]).join(""); };
 const nouveauCode = () => { const a = new Uint32Array(1); crypto.getRandomValues(a); return String(a[0] % 10000).padStart(4, "0"); };
-// 5 codes faux pour un même séjour → ce séjour est bloqué 15 minutes (contre les essais au hasard).
-const CODE_MAX = 5, CODE_BLOC_MIN = 15;
+// 5 codes faux pour un même séjour → ce séjour est bloqué 15 minutes, puis 30, 60… (24 h au plus) à chaque nouvelle
+// série de 5 codes faux : un code à 4 chiffres ne peut pas être deviné par essais répétés. Un bon code remet tout à zéro.
+const CODE_MAX = 5, CODE_BLOC_MIN = 15, CODE_BLOC_MAX_MIN = 24 * 60;
+const minutesBlocage = (n: number) => Math.min(CODE_BLOC_MAX_MIN, CODE_BLOC_MIN * 2 ** Math.min(10, Math.floor(n / CODE_MAX) - 1));
+// Réserve un essai avant la vérification du code, de façon atomique (voir reserverEssaiPin).
+async function reserverEssaiCode(token: string): Promise<{ bloque: number; bloqueApres: number }> {
+  for (let i = 0; i < COLLISIONS_MAX; i++) {
+    const { data: x, error } = await db.from("v_sejours").select("code_essais, code_bloque").eq("token", token).maybeSingle();
+    if (error) throw error;
+    const now = Date.now(), fin = x?.code_bloque ? new Date(x.code_bloque).getTime() : 0;
+    if (!x || fin > now) return { bloque: Math.max(1, Math.ceil((fin - now) / 60000)), bloqueApres: 0 };
+    const lu = x.code_essais, n = (lu ?? 0) + 1, min = n % CODE_MAX === 0 ? minutesBlocage(n) : 0;
+    let q = db.from("v_sejours").update({ code_essais: n, code_bloque: min ? new Date(now + min * 60000).toISOString() : null }).eq("token", token);
+    q = lu === null ? q.is("code_essais", null) : q.eq("code_essais", lu);
+    const { data: ecrit, error: e2 } = await q.select("token");
+    if (e2) throw e2;
+    if ((ecrit ?? []).length === 1) return { bloque: 0, bloqueApres: min };
+  }
+  return { bloque: 1, bloqueApres: 0 };
+}
 
 // Identifiants au format de l'appli inventaire : documents (20 caractères a-z0-9) et photos (32 hex).
 const idDoc = () => { const a = new Uint8Array(20); crypto.getRandomValues(a); return [...a].map((x) => "abcdefghijklmnopqrstuvwxyz0123456789"[x % 36]).join(""); };
@@ -203,7 +255,7 @@ Deno.serve(async (req) => {
       const texte = String(b.texte ?? "").replace(/[ \t]+/g, " ").trim().slice(0, 1000);
       const note = Math.round(+b.note);
       const gite = ["1", "2", "3", "domaine"].includes(String(b.gite)) ? String(b.gite) : null;
-      const langue = LANGUES[b.langue] ? b.langue : null;
+      const langue = langueConnue(b.langue) ? b.langue : null;
       if (nom.length < 2) return erreur("Indiquez votre prénom ou votre nom.");
       if (!(note >= 1 && note <= 5)) return erreur("Choisissez une note de 1 à 5 étoiles.");
       if (texte.length < 10) return erreur("Votre avis est trop court.");
@@ -215,28 +267,28 @@ Deno.serve(async (req) => {
       // Modération : si v_config « avis_moderation » vaut « 1 », l'avis attend la validation de Sam (page hôte).
       const publie = (await config("avis_moderation")) !== "1";
       const { error } = await db.from("v_avis").insert({ nom, texte, note, gite, langue, publie });
-      if (error) return erreur(error.message, 500);
+      if (error) return panne(error);
       return json({ ok: true, publie });
     }
 
     // ---------- Routes de l'hôte (code HOTE_PIN) ----------
     if (["hote_test", "sejour", "sejours", "sejour_maj", "wifi_regler", "avis_hote", "avis_maj"].includes(a ?? "") && req.method === "POST") {
       if (!Deno.env.get("HOTE_PIN")) return erreur("Le code hôte n'est pas encore réglé dans Supabase.", 503);
-      const bloque = await pinBloque();
+      const b = await req.json().catch(() => null);
+      if (!b || typeof b !== "object") return erreur("Demande illisible.");
+      const { bloque, reste } = await reserverEssaiPin();
       if (bloque) return erreur(`Trop de codes faux. Réessaie dans ${bloque} min.`, 429);
-      const b = await req.json();
       if (!pinOk(b)) {
-        const reste = await pinEchec();
         return reste > 0
           ? erreur(`Code hôte incorrect. Encore ${reste} essai${reste > 1 ? "s" : ""}, puis blocage de ${PIN_BLOC_MIN} min.`, 401)
           : erreur(`Code hôte incorrect. Trop d'essais : réessaie dans ${PIN_BLOC_MIN} min.`, 429);
       }
-      await pinReussi();
+      await rendreEssaiPin();
 
       if (a === "hote_test") return json({ ok: true, wifi: { reseau: await config("wifi_reseau"), motDePasse: await config("wifi_mdp") } });
 
       if (a === "sejour") {
-        if (b.langue && !LANGUES[b.langue]) return erreur("Langue inconnue.");
+        if (b.langue && !langueConnue(b.langue)) return erreur("Langue inconnue.");
         if (!/^\d{4}-\d{2}-\d{2}$/.test(b.arrivee) || !/^\d{4}-\d{2}-\d{2}$/.test(b.depart) || b.depart < b.arrivee)
           return erreur("Dates invalides.");
         if (!["1", "2", "3"].includes(String(b.gite))) return erreur("Gîte inconnu (1, 2 ou 3).");
@@ -253,7 +305,7 @@ Deno.serve(async (req) => {
           }));
           if (!error || error.code !== "23505") break;
         }
-        if (error) return erreur(error.message, 500);
+        if (error) return panne(error);
         return json({ token, court: lienCourt, code_perso });
       }
 
@@ -274,12 +326,12 @@ Deno.serve(async (req) => {
           if (x?.gite_id !== "1") maj.code_sauna = null;
         }
         if ("heure" in b) maj.heure_arrivee = /^\d{2}:\d{2}$/.test(b.heure ?? "") ? b.heure : null;
-        if ("langue" in b) { maj.langue = LANGUES[b.langue] ? b.langue : null; maj.langue_le = maj.langue ? new Date().toISOString() : null; }
+        if ("langue" in b) { maj.langue = langueConnue(b.langue) ? b.langue : null; maj.langue_le = maj.langue ? new Date().toISOString() : null; }
         // Sam ouvre (true) ou referme (false) l'accès au Wi-Fi, aux codes et à l'album, à tout moment.
         if (b.debloquer === true) { maj.arrivee_annoncee = new Date().toISOString(); maj.acces_retire = false; }
         if (b.debloquer === false) { maj.arrivee_annoncee = null; maj.acces_retire = true; }
         const { error } = await db.from("v_sejours").update(maj).eq("token", String(b.token ?? ""));
-        if (error) return erreur(error.message, 500);
+        if (error) return panne(error);
         return json({ ok: true });
       }
 
@@ -293,7 +345,7 @@ Deno.serve(async (req) => {
         if ("moderation" in b) await db.from("v_config").upsert({ cle: "avis_moderation", valeur: b.moderation ? "1" : "0" });
         if (b.id != null) {
           const { error } = await db.from("v_avis").update({ publie: !!b.publie }).eq("id", +b.id);
-          if (error) return erreur(error.message, 500);
+          if (error) return panne(error);
         }
         return json({ ok: true });
       }
@@ -313,27 +365,21 @@ Deno.serve(async (req) => {
       const c = String(b.c ?? "").toUpperCase(), code = String(b.code ?? "").replace(/\D/g, "");
       const faux = () => erreur("Code incorrect.", 401);
       if (!/^[A-Z0-9]{6}$/.test(c)) return erreur("Lien invalide.", 404);
-      const { data: x } = await db.from("v_sejours").select("token, court, code_perso, code_essais, code_bloque, gite_id, arrivee, depart, langue").eq("court", c).maybeSingle();
+      const { data: x } = await db.from("v_sejours").select("token, code_perso, gite_id, arrivee, depart, langue").eq("court", c).maybeSingle();
       if (!x || !(await sejourActif(x.token))) return erreur("Séjour terminé ou lien invalide.", 404);
-      if (x.code_bloque && new Date(x.code_bloque).getTime() > Date.now()) {
-        const min = Math.max(1, Math.ceil((new Date(x.code_bloque).getTime() - Date.now()) / 60000));
-        return json({ erreur: "Trop d'essais.", bloque_min: min }, 429);
-      }
+      const { bloque, bloqueApres } = await reserverEssaiCode(x.token);
+      if (bloque) return json({ erreur: "Trop d'essais.", bloque_min: bloque }, 429);
       let ok = !!x.code_perso && code.length === x.code_perso.length;
       if (ok) { let d = 0; for (let i = 0; i < code.length; i++) d |= code.charCodeAt(i) ^ x.code_perso.charCodeAt(i); ok = d === 0; }
-      if (!ok) {
-        const n = (x.code_essais ?? 0) + 1, bloque = n >= CODE_MAX;
-        await db.from("v_sejours").update({ code_essais: bloque ? 0 : n, code_bloque: bloque ? new Date(Date.now() + CODE_BLOC_MIN * 60000).toISOString() : null }).eq("token", x.token);
-        return bloque ? json({ erreur: "Trop d'essais.", bloque_min: CODE_BLOC_MIN }, 429) : faux();
-      }
-      if (x.code_essais) await db.from("v_sejours").update({ code_essais: 0, code_bloque: null }).eq("token", x.token);
+      if (!ok) return bloqueApres ? json({ erreur: "Trop d'essais.", bloque_min: bloqueApres }, 429) : faux();
+      await db.from("v_sejours").update({ code_essais: 0, code_bloque: null }).eq("token", x.token);
       return json({ s: x.token, g: x.gite_id, a: x.arrivee, d: x.depart, l: x.langue });
     }
 
     // Tout le reste demande un séjour actif.
     const s = url.searchParams.get("s"); // pour l'envoi de photo (multipart), le jeton passe dans l'URL
     let corps: any = null;
-    if (req.method === "POST" && req.headers.get("content-type")?.includes("application/json")) corps = await req.json();
+    if (req.method === "POST" && req.headers.get("content-type")?.includes("application/json")) corps = await req.json().catch(() => null);
     const sejour = await sejourActif(s ?? corps?.s ?? null);
     if (!sejour) return erreur("Séjour terminé ou lien invalide.", 403);
 
@@ -355,7 +401,7 @@ Deno.serve(async (req) => {
     }
 
     if (a === "langue" && req.method === "POST") {
-      if (!LANGUES[corps?.langue]) return erreur("Langue inconnue.");
+      if (!langueConnue(corps?.langue)) return erreur("Langue inconnue.");
       // Seul le premier choix du groupe est enregistré ; Sam peut le corriger dans sa page.
       if (!sejour.langue_le) {
         await db.from("v_sejours").update({ langue: corps.langue, langue_le: new Date().toISOString() }).eq("token", sejour.token);
@@ -428,11 +474,11 @@ Deno.serve(async (req) => {
       let photo: string | null = null;
       const fichier = f.get("photo");
       if (fichier instanceof File && fichier.size) {
-        if (!/^image\//.test(fichier.type)) return erreur("Ce fichier n'est pas une image.");
+        if (!photoAcceptee(fichier.type)) return erreur("Format non accepté : envoyez une photo JPEG, PNG, WebP ou HEIC.");
         if (fichier.size > 8 * 1024 * 1024) return erreur("Photo trop lourde (8 Mo max).");
         const pid = idPhoto();
         const up = await db.storage.from(INV_BUCKET).upload(pid, fichier, { contentType: fichier.type, upsert: false });
-        if (up.error) return erreur(up.error.message, 500);
+        if (up.error) return panne(up.error);
         photo = pid;
       }
       const qte = Math.min(99, Math.max(1, Math.round(+String(f.get("quantite") ?? "1")) || 1));
@@ -448,7 +494,7 @@ Deno.serve(async (req) => {
         a_confirmer: true, controle_id: null, cree_le: maintenant, par: "voyageur",
       };
       const { error } = await db.from("inv_docs").insert({ col: "anomalies", id: idDoc(), data, maj_le: maintenant, maj_par: "voyageur" });
-      if (error) return erreur(error.message, 500);
+      if (error) return panne(error);
       return json({ ok: true });
     }
 
@@ -460,14 +506,13 @@ Deno.serve(async (req) => {
         const f = await req.formData();
         const fichier = f.get("photo");
         if (!(fichier instanceof File)) return erreur("Aucune photo.");
-        if (!/^image\//.test(fichier.type)) return erreur("Ce fichier n'est pas une image.");
+        if (!photoAcceptee(fichier.type)) return erreur("Format non accepté : envoyez une photo JPEG, PNG, WebP ou HEIC.");
         if (fichier.size > 8 * 1024 * 1024) return erreur("Photo trop lourde (8 Mo max).");
         const { count } = await db.from("v_photos").select("id", { count: "exact", head: true }).eq("sejour", sejour.token);
         if ((count ?? 0) >= MAX_PHOTOS) return erreur("Album plein.");
-        const ext = (fichier.type.split("/")[1] || "jpg").replace("jpeg", "jpg");
-        const chemin = `${sejour.token}/${crypto.randomUUID()}.${ext}`;
+        const chemin = `${sejour.token}/${crypto.randomUUID()}.${EXT_PHOTO[fichier.type]}`;
         const up = await db.storage.from("album").upload(chemin, fichier, { contentType: fichier.type });
-        if (up.error) return erreur(up.error.message, 500);
+        if (up.error) return panne(up.error);
         await db.from("v_photos").insert({ sejour: sejour.token, chemin });
       }
       const { data: ph } = await db.from("v_photos").select("id, chemin, cree_le, legende").eq("sejour", sejour.token).order("cree_le");
@@ -504,6 +549,6 @@ Deno.serve(async (req) => {
 
     return erreur("Route inconnue.", 404);
   } catch (e) {
-    return erreur(String(e), 500);
+    return panne(e);
   }
 });
