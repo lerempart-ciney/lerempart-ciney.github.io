@@ -37,8 +37,47 @@ async function appli(ctx, url) {
   return new Response(page.body, { status: 200, headers: h });
 }
 
+// En-têtes de sécurité, ajoutés à toutes les réponses.
+// CSP : les scripts viennent seulement de ce site ; les données partent seulement vers notre serveur Supabase.
+// Un nouveau service externe (police, carte, statistiques…) doit être ajouté ici, sinon le navigateur le bloque.
+const SUPABASE = 'https://pnqhxoemzprhcnomlkyk.supabase.co';
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' https://fonts.gstatic.com",
+  `img-src 'self' data: blob: ${SUPABASE} https://lerempart-ciney.github.io https://tile.openstreetmap.org https://tile.waymarkedtrails.org`,
+  "media-src 'self' blob:",
+  `connect-src 'self' ${SUPABASE}`,
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join('; ');
+function securiser(r, chemin, version) {
+  const h = new Headers(r.headers);
+  // L'écran TV peut être affiché dans l'interface d'une TV ; toutes les autres pages ne s'ouvrent jamais dans un autre site.
+  const tv = /^\/tv(\.html)?$/.test(chemin);
+  h.set('Content-Security-Policy', tv ? CSP : CSP + "; frame-ancestors 'none'");
+  if (!tv) h.set('X-Frame-Options', 'DENY');
+  h.set('Strict-Transport-Security', 'max-age=31536000');
+  h.set('X-Content-Type-Options', 'nosniff');
+  // Le lien d'un séjour contient son jeton : l'adresse complète ne part jamais vers un autre site.
+  h.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+  // Vitesse : un fichier avec un numéro de version (?v=…) ne change jamais ; une photo est gardée un jour.
+  if (r.status === 200 && /\/assets\//.test(chemin)) {
+    if (version && /\.(js|css)$/.test(chemin)) h.set('Cache-Control', 'public, max-age=31536000, immutable');
+    else if (/\.(webp|jpg|png|svg)$/.test(chemin)) h.set('Cache-Control', 'public, max-age=86400');
+  }
+  h.set('Permissions-Policy', 'geolocation=(), microphone=(), payment=(), usb=()');
+  return new Response(r.body, { status: r.status, statusText: r.statusText, headers: h });
+}
+
 export async function onRequest(ctx) {
-  const url = new URL(ctx.request.url);
+  const url = new URL(ctx.request.url), chemin = url.pathname, version = url.searchParams.has('v');
+  return securiser(await repondre(ctx, url), chemin, version);
+}
+
+async function repondre(ctx, url) {
   if (!estSite(url.hostname)) return cacher(await appli(ctx, url));
   if (url.hostname.endsWith('.pages.dev')) return cacher(await servir(ctx, url));
   return servir(ctx, url);

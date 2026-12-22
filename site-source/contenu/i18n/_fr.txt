@@ -668,7 +668,7 @@ edb3637f	Formulaires
 076673a3	Quand vous publiez un avis, nous enregistrons le prénom ou le nom que vous indiquez, votre note, votre texte, le gîte choisi et la date. Ces informations sont visibles par tous les visiteurs du site. Elles sont stockées chez Supabase (serveurs dans l'Union européenne, Francfort). Votre adresse IP n'est pas enregistrée. Pour faire retirer votre avis, écrivez-nous.
 4de06f18	Services externes
 65a656f8	Polices de caractères : Google Fonts (votre navigateur contacte les serveurs de Google pour les charger).
-41985e17	Carte détaillée : OpenStreetMap, Waymarked Trails (itinéraires vélo et promenades) et la bibliothèque Leaflet (cdnjs), chargés seulement si vous cliquez sur « Carte détaillée ».
+150b8f93	Carte détaillée : OpenStreetMap, Waymarked Trails (itinéraires vélo et promenades) et la bibliothèque Leaflet, chargés seulement si vous cliquez sur « Carte détaillée ».
 d2e08411	Hébergement : Cloudflare (et GitHub Pages pour la copie de secours), qui peut enregistrer des journaux techniques (adresse IP) pour la sécurité du service. Cloudflare protège aussi notre adresse e-mail contre les robots avec un petit script, sans cookie.
 a97b2663	Vos droits
 dab4757b	Vous pouvez demander l'accès, la correction ou l'effacement des données que vous nous avez transmises, en écrivant à <a href="#1">lesremparts@outlook.be</a>. Vous pouvez aussi introduire une réclamation auprès de l'Autorité de protection des données (Belgique).

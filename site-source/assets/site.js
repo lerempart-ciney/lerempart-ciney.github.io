@@ -3,6 +3,8 @@
   'use strict';
   var d = document, root = d.documentElement;
   root.classList.remove('noscript');
+  /* Dossier de ce script : les fichiers voisins (Leaflet) sont chargés depuis ce site, jamais depuis un autre. */
+  var ICI = (d.currentScript ? d.currentScript.src : '').replace(/[^/]*$/, '');
 
   /* Textes de l'interface, par langue (attribut lang de la page) */
   var LG = (root.getAttribute('lang') || 'fr').slice(0, 2);
@@ -124,14 +126,15 @@
     pin.addEventListener('click', go);
     pin.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
   });
-  if (location.hash && d.querySelector(location.hash + '.place')) openPlace(d.querySelector(location.hash), true);
+  var lieu = location.hash.length > 1 && d.getElementById(location.hash.slice(1));
+  if (lieu && lieu.classList.contains('place')) openPlace(lieu, true);
 
-  /* Carte détaillée : chargée seulement au clic (aucune requête externe avant) */
+  /* Carte détaillée : chargée seulement au clic (aucune requête externe avant). Leaflet 1.9.4 est une copie locale. */
   var mapBtn = d.getElementById('load-map');
   if (mapBtn) mapBtn.addEventListener('click', function () {
     mapBtn.disabled = true; mapBtn.textContent = '…';
-    var css = d.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';
-    var s = d.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
+    var css = d.createElement('link'); css.rel = 'stylesheet'; css.href = ICI + 'leaflet/leaflet.css';
+    var s = d.createElement('script'); s.src = ICI + 'leaflet/leaflet.js';
     /* Le style et le script doivent être chargés tous les deux avant de créer la carte */
     var ready = 0, both = function () { if (++ready === 2) build(); };
     css.onload = both; css.onerror = both; s.onload = both;
@@ -192,7 +195,7 @@
   if (form) {
     var cfg = JSON.parse(d.getElementById('booking-config').textContent);
     var q = new URLSearchParams(location.search);
-    if (q.get('gite')) { var r = form.querySelector('input[name="gite"][value="' + q.get('gite') + '"]'); if (r) r.checked = true; }
+    if (/^(1|2|3|domaine)$/.test(q.get('gite') || '')) { var r = form.querySelector('input[name="gite"][value="' + q.get('gite') + '"]'); if (r) r.checked = true; }
     var today = new Date(); today.setHours(0, 0, 0, 0);
     var iso = function (dt) { return new Date(dt.getTime() - dt.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
     form.arrivee.min = iso(today);
