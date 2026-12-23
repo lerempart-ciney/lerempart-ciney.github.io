@@ -10,6 +10,7 @@ Site mobile pour les voyageurs des Remparts (Avenue de Namur 6, 5590 Ciney), qui
 | Écran TV | Les TV du gîte (plein écran) | `tv.html?g=2` (5 langues à tour de rôle) ou `tv.html?g=2&l=fr` |
 | Messages du séjour | Sam, Sacha, Anne, Manu | `hote.html` |
 | QR à imprimer | À coller près des appareils | `qr.html` |
+| Règles du 421 | Voyageurs, via le QR collé sur le jeu | `421.html` (adresse imprimée : `/421`) |
 
 - `l` = langue, `g` = gîte (1, 2 ou 3), `a` = date d'arrivée, `d` = date de départ, `s` = jeton du lien partagé. Le lien s'arrête le lendemain du départ et la liste de courses est effacée.
 - QR près d'un appareil : `index.html?v=sauna` (valeurs : `tv`, `lave`, `sauna`, `four`, `micro`, `taque`, `flipper`, `kicker`, `piscine`). Machine à laver, sauna, flipper, kicker et piscine sont seulement dans le gîte 1 (`RP.seulementGite` dans `assets/data.js`). Le Wi-Fi est le même pour les 3 gîtes.
