@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F7F4EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
+<title>Les Remparts · 421</title>
+<link rel="icon" href="site/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@350;400;500&display=swap">
+<style>
+/* Règles du 421 en 5 langues. Le QR collé sur le jeu ouvre cette page : sejour.lesremparts.be/421 (ne pas renommer ce fichier). */
+:root{--bg:#F7F4EE;--panel:#FCFAF6;--ink:#171717;--muted:#6f655a;--line:#E3DCD0;--champ:#C6AD83;--champ-ink:#7a6340;
+  --f-display:"Cormorant Garamond",Didot,Georgia,serif;--f-body:"Jost","Avenir Next","Helvetica Neue",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--panel:#1B1B1A;--ink:#F2EEE6;--muted:#ADA394;--line:#2E2C28;--champ-ink:#D4BD93;color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:350 17px/1.55 var(--f-body)}
+:focus-visible{outline:2px solid var(--champ);outline-offset:3px}
+main{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 22px 48px}
+.langs{display:flex;gap:8px;margin-bottom:34px}
+.langs button{flex:1;min-height:44px;border:1px solid var(--line);background:transparent;color:inherit;font:500 14px/1 var(--f-body);letter-spacing:.12em;cursor:pointer}
+.langs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.lieu{margin:0;color:var(--champ-ink);font-size:15px}
+h1{font:300 clamp(76px,25vw,128px)/.9 var(--f-display);font-variant-numeric:lining-nums;margin:6px 0 14px}
+.but{font:400 24px/1.35 var(--f-display);margin:0 0 20px}
+.mat{margin:0;padding:14px 0;border-top:1px solid var(--line);color:var(--muted)}
+h2{font:400 32px/1.1 var(--f-display);font-variant-numeric:lining-nums;margin:38px 0 12px}
+ol{margin:0;padding:0;list-style:none;counter-reset:e}
+ol li{counter-increment:e;display:grid;grid-template-columns:30px 1fr;padding:11px 0;border-top:1px solid var(--line)}
+ol li::before{content:counter(e);font:400 23px/1.1 var(--f-display);font-variant-numeric:lining-nums;color:var(--champ-ink)}
+p.note{margin:0 0 14px;color:var(--muted)}
+table{width:100%;border-collapse:collapse}
+caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+th{font-weight:400;font-size:14px;text-align:left;color:var(--muted);padding:0 0 8px}
+th:last-child,td:last-child{text-align:right}
+td{border-top:1px solid var(--line);padding:9px 0;vertical-align:middle}
+td:last-child{font:500 27px/1 var(--f-display);padding-left:14px;font-variant-numeric:lining-nums}
+.combi{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.des{display:inline-flex;gap:4px}
+.de{width:29px;height:29px;display:block}
+.de rect{fill:var(--panel);stroke:var(--ink);stroke-width:1.2}
+.de circle{fill:var(--ink)}
+.mot{color:var(--muted);font-size:16px}
+.bon{margin-top:38px;padding:18px 20px;background:var(--panel);border:1px solid var(--line)}
+.bon p{margin:0}
+.retour{display:block;margin-top:28px;padding:15px;text-align:center;border:1px solid var(--ink);color:inherit;text-decoration:none}
+</style>
+</head>
+<body>
+<main id="page"></main>
+<script>
+(function(){
+const LANGUES = ['fr','en','nl','de','es'];
+const T = {
+ fr:{ but:'Débarrassez-vous de tous vos jetons. Le dernier joueur qui en garde a perdu.',
+  mat:'2 joueurs ou plus · 3 dés · 21 jetons',
+  h1:'1. La charge', charge:['Posez les 21 jetons au milieu de la table.','Chacun lance les 3 dés, une seule fois.','Le plus faible prend des jetons au milieu. Leur nombre dépend de la meilleure combinaison du tour (voir le tableau).','Le perdant du tour commence le suivant. Continuez jusqu’à ce qu’il n’y ait plus de jetons au milieu.'],
+  h2:'2. La décharge', decharge:['Les joueurs sans jeton sont sauvés. Les autres continuent.','Le premier lance les dés 1, 2 ou 3 fois. Il peut garder certains dés et relancer les autres.','Les autres joueurs ont droit au même nombre de lancers que lui, au maximum.','Le meilleur donne au plus faible autant de jetons que vaut sa combinaison. S’il en a moins, il donne tout ce qui lui reste.','Qui n’a plus de jetons est sauvé et sort du jeu. Le dernier joueur avec des jetons a perdu.'],
+  h3:'Les combinaisons', ordre:'De la plus forte à la plus faible. L’ordre des dés ne compte pas.', c:'Combinaison', j:'Jetons',
+  as:'Trois as', suite:'Les suites', autre:'Tout le reste', autreD:'Comparez le dé le plus haut, puis le suivant.', nen:'La « nénette » : le plus mauvais lancer',
+  eg:'Égalité ? Les joueurs concernés relancent les 3 dés une fois.', va:'Il existe d’autres variantes du 421. Mettez-vous d’accord avant de commencer.', retour:'Ouvrir le guide du séjour' },
+ en:{ but:'Get rid of all your tokens. The last player still holding any loses.',
+  mat:'2 or more players · 3 dice · 21 tokens',
+  h1:'1. The charge', charge:['Put the 21 tokens in the middle of the table.','Everyone rolls the 3 dice, once only.','The lowest roll takes tokens from the middle. How many depends on the best combination of the round (see the table).','The loser of the round starts the next one. Keep going until there are no tokens left in the middle.'],
+  h2:'2. The discharge', decharge:['Players with no tokens are safe. The others play on.','The first player rolls the dice 1, 2 or 3 times. They may keep some dice and roll the others again.','The other players may roll up to the same number of times.','The best roll gives the lowest roll as many tokens as its combination is worth. If that player has fewer, they give all they have left.','Once you have no tokens, you are safe and out of the game. The last player with tokens loses.'],
+  h3:'The combinations', ordre:'From strongest to weakest. The order of the dice does not matter.', c:'Combination', j:'Tokens',
+  as:'Three aces', suite:'Straights', autre:'Everything else', autreD:'Compare the highest die, then the next one.', nen:'The “nénette”: the worst roll of all',
+  eg:'A tie? The players involved roll all 3 dice once more.', va:'There are other versions of 421. Agree on the rules before you start.', retour:'Open your stay guide' },
+ nl:{ but:'Speel al jullie fiches kwijt. De laatste speler die er nog heeft, verliest.',
+  mat:'2 of meer spelers · 3 dobbelstenen · 21 fiches',
+  h1:'1. Het laden', charge:['Leg de 21 fiches in het midden van de tafel.','Iedereen gooit één keer met de 3 dobbelstenen.','De laagste worp neemt fiches uit het midden. Hoeveel, hangt af van de beste combinatie van de ronde (zie de tabel).','De verliezer van de ronde begint de volgende. Ga door tot er geen fiches meer in het midden liggen.'],
+  h2:'2. Het ontladen', decharge:['Spelers zonder fiches zijn veilig. De anderen spelen verder.','De eerste speler gooit 1, 2 of 3 keer. Hij of zij mag dobbelstenen laten liggen en de andere opnieuw gooien.','De andere spelers mogen hoogstens even vaak gooien.','De beste worp geeft de laagste worp zoveel fiches als de combinatie waard is. Heeft die speler er minder, dan geeft hij of zij alles wat overblijft.','Wie geen fiches meer heeft, is veilig en stopt. De laatste speler met fiches verliest.'],
+  h3:'De combinaties', ordre:'Van sterk naar zwak. De volgorde van de dobbelstenen telt niet.', c:'Combinatie', j:'Fiches',
+  as:'Drie azen', suite:'Straten', autre:'Al de rest', autreD:'Vergelijk de hoogste dobbelsteen, dan de volgende.', nen:'De „nénette”: de slechtste worp',
+  eg:'Gelijk? De betrokken spelers gooien de 3 dobbelstenen nog één keer.', va:'Er bestaan andere varianten van 421. Spreek de regels af voor jullie beginnen.', retour:'Open jullie verblijfsgids' },
+ de:{ but:'Werden Sie alle Ihre Chips los. Wer als Letzter noch welche hat, verliert.',
+  mat:'Ab 2 Spielern · 3 Würfel · 21 Chips',
+  h1:'1. Das Aufladen', charge:['Legen Sie die 21 Chips in die Mitte des Tisches.','Jeder würfelt genau einmal mit den 3 Würfeln.','Der schwächste Wurf nimmt Chips aus der Mitte. Wie viele, bestimmt die beste Kombination der Runde (siehe Tabelle).','Wer die Runde verliert, beginnt die nächste. Spielen Sie weiter, bis keine Chips mehr in der Mitte liegen.'],
+  h2:'2. Das Abladen', decharge:['Wer keine Chips hat, ist gerettet. Die anderen spielen weiter.','Der erste Spieler würfelt 1, 2 oder 3 Mal. Er darf Würfel liegen lassen und die anderen neu werfen.','Die anderen Spieler dürfen höchstens genauso oft würfeln.','Der beste Wurf gibt dem schwächsten so viele Chips, wie seine Kombination wert ist. Sind es weniger, gibt der Spieler alle ab, die er noch hat.','Wer keine Chips mehr hat, ist gerettet und scheidet aus. Der letzte Spieler mit Chips verliert.'],
+  h3:'Die Kombinationen', ordre:'Von stark nach schwach. Die Reihenfolge der Würfel spielt keine Rolle.', c:'Kombination', j:'Chips',
+  as:'Drei Asse', suite:'Straßen', autre:'Alles andere', autreD:'Vergleichen Sie den höchsten Würfel, dann den nächsten.', nen:'Die „Nénette“: der schlechteste Wurf',
+  eg:'Gleichstand? Die betroffenen Spieler werfen alle 3 Würfel noch einmal.', va:'Es gibt andere Varianten von 421. Einigen Sie sich vor dem Start auf die Regeln.', retour:'Ihren Aufenthaltsführer öffnen' },
+ es:{ but:'Deshaceos de todas vuestras fichas. Pierde el último jugador que aún tenga alguna.',
+  mat:'2 jugadores o más · 3 dados · 21 fichas',
+  h1:'1. La carga', charge:['Poned las 21 fichas en el centro de la mesa.','Cada jugador lanza los 3 dados una sola vez.','La tirada más baja coge fichas del centro. Cuántas, depende de la mejor combinación de la ronda (ved la tabla).','Quien pierde la ronda empieza la siguiente. Seguid hasta que no queden fichas en el centro.'],
+  h2:'2. La descarga', decharge:['Quien no tiene fichas está salvado. Los demás siguen jugando.','El primer jugador lanza los dados 1, 2 o 3 veces. Puede guardar algunos dados y volver a lanzar los demás.','Los demás jugadores pueden lanzar, como máximo, el mismo número de veces.','La mejor tirada da a la más baja tantas fichas como vale su combinación. Si ese jugador tiene menos, da todas las que le quedan.','Quien se queda sin fichas está salvado y sale del juego. Pierde el último jugador con fichas.'],
+  h3:'Las combinaciones', ordre:'De la más fuerte a la más débil. El orden de los dados no importa.', c:'Combinación', j:'Fichas',
+  as:'Tres ases', suite:'Las escaleras', autre:'Todo lo demás', autreD:'Comparad el dado más alto y luego el siguiente.', nen:'La «nénette»: la peor tirada',
+  eg:'¿Empate? Los jugadores empatados lanzan los 3 dados una vez más.', va:'Existen otras variantes del 421. Poneos de acuerdo antes de empezar.', retour:'Abrir la guía de la estancia' }
+};
+
+/* Langue : bouton choisi, sinon langue du séjour déjà ouvert sur ce téléphone, sinon langue du téléphone. */
+const lire = k => { try { return localStorage.getItem(k); } catch(e){ return null; } };
+const q = new URLSearchParams(location.search).get('l');
+const sejour = new URLSearchParams(lire('rp-sejour') || '');
+let lang = [q, lire('rp-421-lang'), lire('rp-lang-' + sejour.get('s')), sejour.get('l'), lire('rp-lang')]
+  .concat((navigator.languages || []).map(x => x.slice(0,2).toLowerCase())).find(x => LANGUES.includes(x)) || 'fr';
+
+const PTS = {1:[[2,2]],2:[[1,1],[3,3]],3:[[1,1],[2,2],[3,3]],4:[[1,1],[3,1],[1,3],[3,3]],5:[[1,1],[3,1],[2,2],[1,3],[3,3]],6:[[1,1],[3,1],[1,2],[3,2],[1,3],[3,3]]};
+const de = n => `<svg class="de" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="5"/>${PTS[n].map(([x,y]) => `<circle cx="${x*7}" cy="${y*7}" r="2.5"/>`).join('')}</svg>`;
+const des = s => `<span class="des" role="img" aria-label="${s.split('').join('-')}">${s.split('').map(de).join('')}</span>`;
+
+function dessiner(){
+  const t = T[lang], ol = a => `<ol>${a.map(x => `<li><span>${x}</span></li>`).join('')}</ol>`;
+  const ligne = (combis, n, mot) => `<tr><td><div class="combi">${combis.map(des).join('')}${mot ? `<span class="mot">${mot}</span>` : ''}</div></td><td>${n}</td></tr>`;
+  document.documentElement.lang = lang;
+  document.getElementById('page').innerHTML = `
+  <div class="langs">${LANGUES.map(l => `<button type="button" data-l="${l}" lang="${l}" aria-pressed="${l === lang}">${l.toUpperCase()}</button>`).join('')}</div>
+  <p class="lieu">Les Remparts · Ciney</p>
+  <h1>421</h1>
+  <p class="but">${t.but}</p>
+  <p class="mat">${t.mat}</p>
+  <h2>${t.h1}</h2>${ol(t.charge)}
+  <h2>${t.h2}</h2>${ol(t.decharge)}
+  <h2>${t.h3}</h2><p class="note">${t.ordre}</p>
+  <table><caption>${t.h3}</caption><thead><tr><th scope="col">${t.c}</th><th scope="col">${t.j}</th></tr></thead><tbody>
+  ${ligne(['421'], 10)}${ligne(['111'], 7, t.as)}
+  ${[6,5,4,3,2].map(n => ligne(['11' + n, String(n).repeat(3)], n)).join('')}
+  ${ligne(['654','543','432','321'], 2, t.suite)}
+  <tr><td><b style="font-weight:400">${t.autre}</b><br><span class="mot">${t.autreD}</span></td><td>1</td></tr>
+  ${ligne(['221'], 1, t.nen)}
+  </tbody></table>
+  <div class="bon"><p>${t.eg}</p><p style="margin-top:10px">${t.va}</p></div>
+  <a class="retour" href="./">${t.retour}</a>`;
+}
+document.getElementById('page').addEventListener('click', e => {
+  const b = e.target.closest('[data-l]'); if (!b) return;
+  lang = b.dataset.l;
+  try { localStorage.setItem('rp-421-lang', lang); } catch(err){}
+  dessiner();
+  document.querySelector(`[data-l="${lang}"]`).focus();
+});
+dessiner();
+})();
+</script>
+</body>
+</html>
