@@ -22,13 +22,13 @@
   <nav class="tabs" id="tabs" hidden><div class="tabs-in" role="tablist" id="tabsIn"></div></nav>
 </div>
 <script src="assets/qrcode.js?v=20261128a"></script>
-<script src="assets/data.js?v=20261222a"></script>
+<script src="assets/data.js?v=20261223a"></script>
 <script src="assets/photos-gites.js?v=20261129a"></script>
-<script src="assets/messages.js?v=20261216a"></script>
+<script src="assets/messages.js?v=20261223a"></script>
 <script src="assets/boutique-i18n.js?v=20261216a"></script>
 <script src="assets/court.js?v=20261222a"></script>
 <script src="assets/luxe.js?v=20261130c"></script>
-<script src="assets/dessins.js?v=20261130c"></script>
+<script src="assets/dessins.js?v=20261223a"></script>
 <script src="assets/anim.js?v=20261201c"></script>
 <script>
 (function(){
@@ -150,7 +150,7 @@ function acces(){
     ${w.reseau?`<div class="row"><span>Wi-Fi · ${E(L('network'))}</span><span>${E(w.reseau)}</span></div>
       <div class="row"><span>Wi-Fi · ${E(L('pass'))}</span><span class="nw">${E(w.motDePasse||'')}</span></div>
       ${qr?`<div class="wifi-qr">${qr}</div>`:''}`:`<p class="muted">${E(L('wifiSoon'))}</p>`}
-    ${c.portail?`<div class="row"><span>${E(L('gate'))}</span><span class="nw"><b>${E(c.portail)}</b></span></div><p class="muted" style="margin:0">${E(L('gateTip'))}</p>`:''}
+    ${c.portail?`<div class="row"><span>${E(L('gate'))}</span><span class="nw"><b>${E(c.portail)}</b></span></div><button class="btn ghost" data-video="portail">${E(L('gateHow'))}</button>`:''}
     ${c.porte?`<div class="row"><span>${E(L('door'))}</span><span class="nw"><b>${E(c.porte)}</b></span></div>`:''}
     <p class="muted">${E(c.portail||c.porte?L('keepCodes'):L('noCodes'))}</p>`;
 }
@@ -275,6 +275,7 @@ function vSejour(){
         ${arrivee?`<button class="btn ghost" data-act="ics">${E(L('remind'))}</button><p class="muted">${E(L('remindNote'))}</p>`:''}
       </div>`}
       ${acces()}
+      ${etat&&(etat.fini||(etat.debloque&&etat.codes&&etat.codes.portail))?'':`<button class="btn ghost" data-video="portail">${E(L('gateHow'))}</button>`}
     </section>
     <section class="sec">
       <div class="sec-h"><span class="num">III.</span><h2>${E(L('extras'))}</h2></div>
@@ -369,7 +370,14 @@ function carteEquip(k){
 function reglePiscine(){ return `<div class="rules open"><div class="eyebrow">${E(L('poolRules'))}</div><ol class="muted" style="padding-left:20px;display:flex;flex-direction:column;gap:8px;margin:8px 0 0">${[L('poolTxt')[RP.poolImportant]].concat(L('poolTxt').filter((t,i)=>i!==RP.poolImportant)).map((t,i)=>i===0?`<li class="important"><strong>${E(t)}</strong></li>`:`<li>${E(t)}</li>`).join('')}</ol></div>`; }
 /* Guide en photos pas à pas (ex. sauna) : une carte par étape, photo puis consigne. */
 function guidePhotos(k){
-  return `<ol class="gsteps">${RP.guidesPhotos[k].map((e,i)=>`<li>${e.img?`<img src="${E(e.img)}" alt="${E(e.t[lang]||e.t.fr)}" loading="lazy">`:''}<div><span class="num">${i+1}.</span> <b>${E(e.t[lang]||e.t.fr)}</b><p class="muted">${E(e.d[lang]||e.d.fr)}</p></div></li>`).join('')}</ol>`;
+  return `<ol class="gsteps">${RP.etapes(k, G, lang).map((e,i)=>`<li>${e.img?`<img src="${E(e.img)}" alt="${E(e.t)}" loading="lazy">`:''}<div><span class="num">${i+1}.</span> <b>${E(e.t)}</b><p class="muted">${E(e.d)}</p></div></li>`).join('')}</ol>`;
+}
+/* Code du portail en haut de son guide : le code s'il est débloqué, sinon quand il apparaîtra. */
+function codePortail(){
+  if (S && etat && (etat.fini || etat.retire)) return '';
+  const c = S && etat && etat.debloque && etat.codes && etat.codes.portail;
+  return c ? `<div class="row"><span>${E(L('gate'))}</span><span class="nw"><b style="font-size:1.6rem">${E(c)}</b></span></div>`
+           : `<p class="muted" style="margin:0">${E(L(S ? 'gateWait' : 'guideOnly'))}</p>`;
 }
 function vGuide(){
   const ks = Object.keys(RP.videos).filter(k => RP.dansGite(k, G));
@@ -378,7 +386,7 @@ function vGuide(){
   const src = video && (RP.videos[video][lang] || RP.videos[video].fr);
   return `${top()}
     <header class="pagehead"><div class="eyebrow">${E(L('kicker'))}</div><h1 class="title">${E(L('rGuide'))}</h1><hr class="rule"><p class="muted" style="margin:0">${E(L('guideIntro'))}</p></header>
-    ${video?`<section class="sec player" id="lecteur" style="border-top:0;padding-top:0"><div class="eyebrow">${E(RP.t.eq[video][lang])}</div>${RP.guidesPhotos[video]?guidePhotos(video):src?`<video src="${E(src)}" controls playsinline autoplay preload="metadata"></video>`:`<p class="muted">${E(L('soon'))}</p>`}${video==='acces'?`<p class="tip"><b>${E(L('gateTip'))}</b></p>`:''}${video==='piscine'?reglePiscine():''}<button class="link" data-act="closeVid">${E(L('close'))}</button></section>`:''}
+    ${video?`<section class="sec player" id="lecteur" style="border-top:0;padding-top:0"><div class="eyebrow">${E(RP.t.eq[video][lang])}</div>${video==='portail'?codePortail():''}${RP.guidesPhotos[video]?guidePhotos(video):src?`<video src="${E(src)}" controls playsinline autoplay preload="metadata"></video>`:`<p class="muted">${E(L('soon'))}</p>`}${video==='acces'?`<p class="tip"><b>${E(L('gateTip'))}</b></p>`:''}${video==='piscine'?reglePiscine():''}<button class="link" data-act="closeVid">${E(L('close'))}</button></section>`:''}
     ${bien.length?`<section class="sec" id="bien"><div class="sec-h"><span class="num">I.</span><h2>${E(L('rBien'))}</h2></div>
       <div class="eqs">${bien.map(carteEquip).join('')}</div>
       ${RP.dansGite('piscine', G) && video!=='piscine'?reglePiscine():''}
@@ -872,7 +880,7 @@ document.addEventListener('click', e => {
   }
   if (b.dataset.tab){ tab = +b.dataset.tab; page = null; ancre = b.dataset.ancre || null; render(); return; }
   if (b.dataset.cat){ cat = b.dataset.cat; render(true); return; }
-  if (b.dataset.video){ video = b.dataset.video; ancre = 'lecteur'; render(); return; }
+  if (b.dataset.video){ video = b.dataset.video; tab = 3; page = null; ancre = 'lecteur'; render(); return; }
   if (b.dataset.act === 'son'){ toucherAccueil(); return; }
   if (b.dataset.act === 'lang'){ lang = null; render(); return; }
   if (b.dataset.act === 'arr'){ const box = document.getElementById('arrBox'); box.hidden = !box.hidden; b.setAttribute('aria-expanded', String(!box.hidden)); majArrivee(); return; }
