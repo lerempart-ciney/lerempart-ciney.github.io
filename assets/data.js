@@ -27,6 +27,7 @@ RP.config = {
    Exemple quand une vidéo existe :  sauna: { fr: 'videos/sauna-fr.mp4', en: 'videos/sauna-en.mp4' }
    Lien du QR à coller près de l'appareil :  index.html?v=sauna  */
 RP.videos = {
+  portail: {}, // guide en photos : voir RP.guidesPhotos.portail
   acces: { fr: 'videos/acces-fr.mp4', nl: 'videos/acces-nl.mp4', en: 'videos/acces-en.mp4', de: 'videos/acces-de.mp4', es: 'videos/acces-es.mp4' },
   feu: { fr: 'videos/feu-fr.mp4', nl: 'videos/feu-nl.mp4', en: 'videos/feu-en.mp4', de: 'videos/feu-de.mp4', es: 'videos/feu-es.mp4' },
   piscine: { fr: 'videos/piscine-fr.mp4', nl: 'videos/piscine-nl.mp4', en: 'videos/piscine-en.mp4', de: 'videos/piscine-de.mp4', es: 'videos/piscine-es.mp4' },
@@ -83,6 +84,52 @@ RP.guidesPhotos = {
           es:'Volved a la pestaña casa (icono de la casa abajo). Pulsad «O» arriba a la izquierda (OFF).'} }
   ]
 };
+/* Portail d'ENTRÉE (Sacha, 23/12/2026) : écran 2N à l'entrée du domaine, commun aux 3 gîtes.
+   À ne pas confondre avec la commande de SORTIE (en bas à gauche : RP.t.gateTip).
+   Sur l'écran, gîte 1 = « Gîte 6A », gîte 2 = « Gîte 6B », gîte 3 = « Gîte 6C ».
+   {n} = numéro du gîte, {p} = nom sur l'écran ; imgG = photo propre au gîte. Jamais de code ici. */
+RP.portail = {1:'6A', 2:'6B', 3:'6C'};
+RP.guidesPhotos.portail = [
+  { img: 'assets/guides/portail-1.jpg',
+    t: {fr:'Touchez l’écran',en:'Touch the screen',nl:'Raak het scherm aan',de:'Bildschirm berühren',es:'Tocad la pantalla'},
+    d: {fr:'L’écran se trouve à l’entrée, devant le portail. Touchez le rond blanc avec la main.',
+        en:'The screen is at the entrance, in front of the gate. Touch the white circle with the hand.',
+        nl:'Het scherm bevindt zich aan de ingang, voor de poort. Raak de witte cirkel met het handje aan.',
+        de:'Der Bildschirm befindet sich am Eingang, vor dem Tor. Berühren Sie den weißen Kreis mit der Hand.',
+        es:'La pantalla está en la entrada, delante del portón. Tocad el círculo blanco con la mano.'} },
+  { img: 'assets/guides/portail-2.jpg', imgG: 'assets/guides/portail-2-{n}.jpg',
+    t: {fr:'Choisissez votre gîte',en:'Choose your house',nl:'Kies jullie gîte',de:'Ihr Haus wählen',es:'Elegid vuestra casa'},
+    d: {fr:'Gîte 1 = « Gîte 6A ». Gîte 2 = « Gîte 6B ». Gîte 3 = « Gîte 6C ». Si les chiffres n’apparaissent pas, touchez le bouton bleu « Enter PIN ».',
+        en:'Gîte 1 = “Gîte 6A”. Gîte 2 = “Gîte 6B”. Gîte 3 = “Gîte 6C”. If the numbers do not appear, touch the blue “Enter PIN” button.',
+        nl:'Gîte 1 = ‘Gîte 6A’. Gîte 2 = ‘Gîte 6B’. Gîte 3 = ‘Gîte 6C’. Verschijnen de cijfers niet? Raak dan de blauwe knop ‘Enter PIN’ aan.',
+        de:'Gîte 1 = „Gîte 6A“. Gîte 2 = „Gîte 6B“. Gîte 3 = „Gîte 6C“. Wenn die Ziffern nicht erscheinen, berühren Sie die blaue Schaltfläche „Enter PIN“.',
+        es:'Gîte 1 = «Gîte 6A». Gîte 2 = «Gîte 6B». Gîte 3 = «Gîte 6C». Si no aparecen los números, tocad el botón azul «Enter PIN».'},
+    dG: {fr:'Vous êtes dans le gîte {n} : touchez « Gîte {p} ». Si les chiffres n’apparaissent pas, touchez le bouton bleu « Enter PIN ».',
+        en:'You are staying in Gîte {n}: touch “Gîte {p}”. If the numbers do not appear, touch the blue “Enter PIN” button.',
+        nl:'Jullie verblijven in gîte {n}: raak ‘Gîte {p}’ aan. Verschijnen de cijfers niet? Raak dan de blauwe knop ‘Enter PIN’ aan.',
+        de:'Sie wohnen in Gîte {n}: Berühren Sie „Gîte {p}“. Wenn die Ziffern nicht erscheinen, berühren Sie die blaue Schaltfläche „Enter PIN“.',
+        es:'Estáis en el gîte {n}: tocad «Gîte {p}». Si no aparecen los números, tocad el botón azul «Enter PIN».'} },
+  { img: 'assets/guides/portail-3.jpg',
+    t: {fr:'Tapez le code du portail',en:'Enter the gate code',nl:'Typ de code van de poort',de:'Tor-Code eingeben',es:'Marcad el código del portón'},
+    d: {fr:'C’est le « Code du portail » affiché dans ce guide, le jour de votre arrivée.',
+        en:'This is the “Gate code” shown in this guide on your arrival day.',
+        nl:'Dit is de ‘Code van de poort’ die op de aankomstdag in deze gids staat.',
+        de:'Das ist der „Code für das Tor“, der am Anreisetag in diesem Führer steht.',
+        es:'Es el «Código del portón» que aparece en esta guía el día de vuestra llegada.'} },
+  { img: 'assets/guides/portail-4.jpg',
+    t: {fr:'Touchez le cadenas bleu',en:'Touch the blue padlock',nl:'Raak het blauwe hangslot aan',de:'Blaues Schloss berühren',es:'Tocad el candado azul'},
+    d: {fr:'Il est juste en dessous des chiffres. Le portail s’ouvre.',
+        en:'It is just below the numbers. The gate opens.',
+        nl:'Het staat net onder de cijfers. De poort gaat open.',
+        de:'Es ist direkt unter den Ziffern. Das Tor öffnet sich.',
+        es:'Está justo debajo de los números. El portón se abre.'} }
+];
+/* Étapes d'un guide, prêtes à afficher pour un gîte et une langue. */
+RP.etapes = (k, g, l) => RP.guidesPhotos[k].map(e => {
+  const r = s => String(s).split('{n}').join(g).split('{p}').join(RP.portail[g] || '');
+  const d = g && e.dG ? e.dG : e.d;
+  return {img: g && e.imgG ? r(e.imgG) : e.img, t: r(e.t[l] || e.t.fr), d: r(d[l] || d.fr)};
+});
 /* Vrai si l'équipement a une aide (vidéo dans au moins une langue, ou guide en photos). */
 RP.aAide = k => !!((RP.guidesPhotos[k] && RP.guidesPhotos[k].length) || Object.keys(RP.videos[k] || {}).length);
 RP.dansGite = (k, g) => !g || !RP.seulementGite[k] || RP.seulementGite[k].includes(g);
@@ -380,7 +427,9 @@ RP.t = {
  helpAsk:{fr:'Un appareil ne fonctionne pas ? Écrivez à Sam.',en:'Is an appliance not working? Message Sam.',nl:'Werkt een toestel niet? Stuur Sam een bericht.',de:'Funktioniert ein Gerät nicht? Schreiben Sie Sam.',es:'¿No funciona un aparato? Escribid a Sam.'},
  list:{fr:'Liste de courses',en:'Shopping list',nl:'Boodschappenlijst',de:'Einkaufsliste',es:'Lista de la compra'},
  mapsTip:{fr:'Pour venir, utilisez Google Maps plutôt que Waze : l’adresse indiquée par Waze n’est pas correcte.',en:'To get here, use Google Maps rather than Waze: the location shown by Waze is not correct.',nl:'Gebruik Google Maps in plaats van Waze om hier te komen: de locatie in Waze klopt niet.',de:'Nutzen Sie für die Anfahrt Google Maps statt Waze: Die Position in Waze ist nicht korrekt.',es:'Para llegar, usad Google Maps en lugar de Waze: la ubicación que indica Waze no es correcta.'},
- gateTip:{fr:'Portail : la commande se trouve en bas à gauche.',en:'Gate: the control is at the bottom left.',nl:'Poort: de bediening zit linksonder.',de:'Tor: Die Bedienung befindet sich unten links.',es:'Portón: el mando está abajo a la izquierda.'},
+ gateTip:{fr:'Pour sortir : la commande du portail se trouve en bas à gauche.',en:'To leave: the gate control is at the bottom left.',nl:'Om buiten te gaan: de bediening van de poort zit linksonder.',de:'Zum Hinausfahren: Die Torbedienung befindet sich unten links.',es:'Para salir: el mando del portón está abajo a la izquierda.'},
+ gateHow:{fr:'Comment ouvrir le portail ? (photos)',en:'How do I open the gate? (photos)',nl:'Hoe open ik de poort? (foto’s)',de:'Wie öffne ich das Tor? (Fotos)',es:'¿Cómo se abre el portón? (fotos)'},
+ gateWait:{fr:'Le code s’affiche ici le jour de votre arrivée, à partir de 13 h, quand vous prévenez Sam (page « Votre séjour »).',en:'The code appears here on your arrival day, from 1 p.m., once you let Sam know (“Your stay” page).',nl:'De code verschijnt hier op de aankomstdag, vanaf 13 uur, zodra jullie Sam verwittigen (pagina ‘Jullie verblijf’).',de:'Der Code erscheint hier am Anreisetag ab 13 Uhr, sobald Sie Sam Bescheid geben (Seite „Ihr Aufenthalt“).',es:'El código aparece aquí el día de llegada, a partir de las 13 h, cuando aviséis a Sam (página «Vuestra estancia»).'},
  listHome:{fr:'Votre liste et les supermarchés proches.',en:'Your list and the nearby supermarkets.',nl:'Jullie lijst en de supermarkten in de buurt.',de:'Ihre Liste und die Supermärkte in der Nähe.',es:'Vuestra lista y los supermercados cercanos.'},
  listTxt:{fr:'Gardée sur ce téléphone. Effacée automatiquement à la fin du séjour.',en:'Kept on this phone. Cleared automatically at the end of your stay.',nl:'Bewaard op deze telefoon. Wordt automatisch gewist aan het einde van jullie verblijf.',de:'Auf diesem Handy gespeichert. Wird am Ende Ihres Aufenthalts automatisch gelöscht.',es:'Se guarda en este móvil. Se borra automáticamente al final de la estancia.'},
  listShared:{fr:'Liste partagée : tout le groupe la voit avec le lien du séjour. Effacée automatiquement après le départ.',en:'Shared list: everyone with the stay link sees it. Deleted automatically after you leave.',nl:'Gedeelde lijst: iedereen met de verblijfslink ziet hem. Wordt na vertrek automatisch gewist.',de:'Gemeinsame Liste: Alle mit dem Aufenthaltslink sehen sie. Wird nach der Abreise automatisch gelöscht.',es:'Lista compartida: la ve todo el grupo con el enlace de la estancia. Se borra automáticamente tras la salida.'},
@@ -478,6 +527,7 @@ RP.t = {
   taque:{fr:'Taque de cuisson',en:'Hob',nl:'Kookplaat',de:'Kochfeld',es:'Placa de cocina'},
   flipper:{fr:'Flipper',en:'Pinball machine',nl:'Flipperkast',de:'Flipper',es:'Máquina de pinball'},
   homecinema:{fr:'Home cinéma',en:'Home cinema',nl:'Thuisbioscoop',de:'Heimkino',es:'Cine en casa'},
+  portail:{fr:'Ouvrir le portail en arrivant',en:'Opening the gate on arrival',nl:'De poort openen bij aankomst',de:'Das Tor bei der Ankunft öffnen',es:'Abrir el portón al llegar'},
   acces:{fr:'Entrer et sortir',en:'Getting in and out',nl:'Binnenkomen en buitengaan',de:'Ein- und Ausgang',es:'Entrar y salir'},
   feu:{fr:'Feu de bois',en:'Wood fire',nl:'Houtvuur',de:'Kaminfeuer',es:'Fuego de leña'},
   vapeur:{fr:'Four vapeur',en:'Steam oven',nl:'Stoomoven',de:'Dampfgarer',es:'Horno de vapor'},
