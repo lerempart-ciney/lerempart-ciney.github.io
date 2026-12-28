@@ -163,8 +163,7 @@ def page(p, title, desc, body, over=False, jsonld=None, og='cour-7458'):
 <meta property="og:image" content="{E(S['url_base'].rstrip('/') + '/assets/img/' + og + '-og.jpg')}">
 <meta name="theme-color" content="#F7F4EE" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="{p.rel('assets/favicon.svg')}" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;350;400;450;500&display=swap">
+<link rel="stylesheet" href="{p.rel('assets/fonts/fonts.css')}?v=1">
 <link rel="stylesheet" href="{p.rel('assets/site.css')}?v={VER['site.css']}">
 {ld}
 </head>
@@ -256,7 +255,7 @@ def build_home():
 </section>
 <section class="sec tight" aria-labelledby="avis-t">
  <div class="wrap stack-l">
-  <div class="split rv"><div class="c-1-6 stack"><span class="eyebrow" id="avis-t">Livre d'or</span><h2 class="h2">Ils ont séjourné ici.</h2></div><p class="c-8-5 muted small" style="align-self:end" id="avis-resume-acc" hidden></p></div>
+  <div class="split rv"><div class="c-1-6 stack"><span class="eyebrow" id="avis-t">Livre d'or</span><h2 class="h2">Vos mots, vos souvenirs.</h2><p class="muted small">Une sélection d'avis de 4 et 5 étoiles, non vérifiés. <a href="{p.rel('livre-dor/')}">Lire tous les avis</a></p></div><p class="c-8-5 muted small" style="align-self:end" id="avis-resume-acc" hidden></p></div>
   <div class="avis-accueil" id="avis-accueil" data-api="{API}" hidden></div>
   <div class="notice rv avis-invite"><p>Vous avez séjourné chez nous ? Votre avis compte : c'est ici que vous pouvez le laisser.</p><a class="btn" href="{p.rel('livre-dor/')}">Laisser mon avis</a></div>
  </div>
@@ -692,6 +691,7 @@ def build_reserver():
    <p class="err" id="form-err" role="alert"></p>
    <div class="sendrow"><button class="btn" type="submit">Préparer ma demande</button><span id="ext-links"></span></div>
    <div class="summary" id="summary" aria-live="polite"><span class="eyebrow">Votre demande</span><pre></pre><div class="sendrow"><a class="btn" data-wa target="_blank" rel="noopener" href="#">Envoyer par WhatsApp</a><a class="btn ghost" data-mail href="#">Envoyer par e-mail</a></div><p class="small muted">Le message s'ouvre dans votre application : c'est vous qui l'envoyez. Ce site n'enregistre aucune donnée.</p></div>
+   <p class="small muted">Vos données servent seulement à répondre à votre demande et à organiser votre séjour. <a href="{p.rel('confidentialite/')}">Confidentialité</a></p>
   </form>
   <aside class="c-9-4 stack-l rv">
    {ardenne_bloc()}
@@ -716,8 +716,9 @@ def build_livre():
  <div class="wrap">
   <nav class="crumbs" aria-label="Fil d'Ariane"><a href="{p.rel('')}">Accueil</a> · Livre d'or</nav>
   <span class="eyebrow">Livre d'or</span>
-  <h1 class="display">Ils ont séjourné ici.</h1>
-  <p class="lead">Les mots de nos voyageurs, tels qu'ils les ont écrits. Vous avez séjourné chez nous ? Laissez à votre tour un avis et une note.</p>
+  <h1 class="display">Vos mots, vos souvenirs.</h1>
+  <p class="lead">Vous avez séjourné chez nous ? Laissez un avis et une note.</p>
+  <p class="small muted">Tout visiteur du site peut publier un avis. Nous ne vérifions pas que son auteur a séjourné chez nous. Nous ne modifions aucun texte et nous ne masquons pas un avis parce qu'il est négatif.</p>
  </div>
 </section>
 <section class="sec tight" style="padding-top:0">
@@ -737,13 +738,13 @@ def build_livre():
     <p class="err" id="avis-err" role="alert"></p>
     <button class="btn" type="submit">Publier mon avis</button>
     <p class="small muted" id="avis-ok" role="status"></p>
-    <p class="small muted">Votre prénom, votre note et votre avis sont visibles par tous. Pas de lien ni de donnée personnelle, s'il vous plaît.</p>
+    <p class="small muted">Votre prénom, votre note et votre avis sont visibles par tous. Pas de lien ni de donnée personnelle, s'il vous plaît. Pour faire retirer votre avis, écrivez-nous. <a href="{p.rel('confidentialite/')}">Confidentialité</a></p>
    </form>
   </aside>
  </div>
 </section>
 <script type="application/json" id="avis-config">{json.dumps({'api': API, 'gites': {g['id']: g['nom'] for g in G}}, ensure_ascii=False)}</script>'''
-    page(p, "Livre d'or : les avis de nos voyageurs", "Livre d'or des Remparts à Ciney : les avis et les notes laissés par nos voyageurs, et un formulaire pour laisser le vôtre.", body, jsonld=[lodging_ld()], og='cour-7458')
+    page(p, "Livre d'or : vos avis", "Livre d'or des Remparts à Ciney : les avis et les notes laissés sur le site, et un formulaire pour laisser le vôtre.", body, jsonld=[lodging_ld()], og='cour-7458')
 
 def build_contact():
     p = Page('contact/')
@@ -754,7 +755,7 @@ def build_contact():
   <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" name="message"></textarea></div>
   <p class="err" id="contact-err" role="alert"></p>
   <div class="sendrow"><button class="btn" type="submit" value="mail">Envoyer par e-mail</button><button class="btn ghost" type="submit" value="wa">Envoyer par WhatsApp</button></div>
-  <p class="small muted">Le message s'ouvre dans votre application : ce site n'enregistre aucune donnée.</p>
+  <p class="small muted">Le message s'ouvre dans votre application : ce site n'enregistre aucune donnée. Vos données servent seulement à vous répondre. <a href="{p.rel('confidentialite/')}">Confidentialité</a></p>
  </form>
  <aside class="c-9-4 stack-l"><div class="notice"><span class="eyebrow">Adresse</span><p>{E(S['rue'])}<br>{S['cp']} {S['ville']}, Belgique</p></div><div class="notice"><span class="eyebrow">WhatsApp</span><p><a href="https://wa.me/{S['whatsapp_num']}">{E(S['whatsapp'])}</a></p></div><div class="notice"><span class="eyebrow">E-mail</span><p><a href="mailto:{S['email']}">{S['email']}</a></p></div></aside>
 </div></section>
@@ -766,11 +767,14 @@ def build_legal():
     ex = S['exploitant']
     bce = ex['bce'] or 'à compléter'
     tva = f" · TVA : {E(ex['tva'])}" if ex.get('tva') else ''
+    rpm = f"<br>{E(ex['forme'])} · {E(ex['rpm'])}" if ex.get('rpm') else ''
+    enreg = f"<h2>Hébergement touristique</h2><p>Numéro d'enregistrement auprès de Tourisme Wallonie (Les Remparts) : {E(ex['enregistrement'])}</p>" if ex.get('enregistrement') else ''
     siege = f"<br>Siège social : {E(ex['siege'])}" if ex.get('siege') else ''
     body = f'''<section class="pagehead"><div class="wrap"><nav class="crumbs"><a href="{p.rel('')}">Accueil</a> · Mentions légales</nav><h1 class="h2">Mentions légales</h1></div></section>
 <section class="sec tight legal" style="padding-top:0"><div class="wrap">
-<h2>Éditeur du site</h2><p>Le domaine Les Remparts est exploité par {E(ex['nom'])}.{siege}<br>Numéro d'entreprise (BCE) : {E(bce)}{tva}<br>Adresse des gîtes : {E(S['adresse'])}<br>E-mail : <a href="mailto:{S['email']}">{S['email']}</a> · WhatsApp : {E(S['whatsapp'])}</p>
-<h2>Hébergement</h2><p>Cloudflare Pages, service de Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis. Copie de secours : GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+<h2>Éditeur du site</h2><p>Le domaine Les Remparts est exploité par {E(ex['nom'])}.{siege}<br>Numéro d'entreprise (BCE) : {E(bce)}{tva}{rpm}<br>Adresse des gîtes : {E(S['adresse'])}<br>E-mail : <a href="mailto:{S['email']}">{S['email']}</a> · Téléphone et WhatsApp : {E(S['whatsapp'])}</p>
+{enreg}
+<h2>Hébergement du site</h2><p>Cloudflare Pages, service de Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis. Copie de secours : GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
 <h2>Propriété intellectuelle</h2><p>Les textes et photographies de ce site appartiennent aux Remparts, sauf mention contraire. Toute reproduction demande une autorisation écrite.</p>
 <h2>Sources et histoire</h2><p>Les informations historiques de la page « La demeure » citent leurs sources. Seuls les faits vérifiables sont présentés. Toute correction est la bienvenue.</p>
 <h2>Informations pratiques</h2><p>Les informations sur les lieux de la région (adresses, durées de trajet) sont données à titre indicatif. Les horaires et tarifs des lieux cités ne sont pas reproduits : consultez leur site officiel.</p>
@@ -780,14 +784,20 @@ def build_legal():
     p = Page('confidentialite/')
     body = f'''<section class="pagehead"><div class="wrap"><nav class="crumbs"><a href="{p.rel('')}">Accueil</a> · Confidentialité</nav><h1 class="h2">Confidentialité et cookies</h1></div></section>
 <section class="sec tight legal" style="padding-top:0"><div class="wrap">
-<h2>En bref</h2><p>Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience. C'est pourquoi aucun bandeau de cookies ne s'affiche. Il n'enregistre aucune donnée personnelle, sauf les avis que vous publiez vous-même dans le livre d'or.</p>
-<h2>Formulaires</h2><p>Les formulaires de demande de séjour et de contact préparent un message dans votre propre application (WhatsApp ou messagerie e-mail). Rien n'est envoyé ni stocké tant que vous n'avez pas vous-même envoyé ce message. Les données que vous nous envoyez servent uniquement à répondre à votre demande et à organiser votre séjour.</p>
-<h2>Livre d'or</h2><p>Quand vous publiez un avis, nous enregistrons le prénom ou le nom que vous indiquez, votre note, votre texte, le gîte choisi et la date. Ces informations sont visibles par tous les visiteurs du site. Elles sont stockées chez Supabase (serveurs dans l'Union européenne, Francfort). Votre adresse IP n'est pas enregistrée. Pour faire retirer votre avis, écrivez-nous.</p>
-<h2>Services externes</h2><ul><li>Polices de caractères : Google Fonts (votre navigateur contacte les serveurs de Google pour les charger).</li><li>Carte détaillée : OpenStreetMap, Waymarked Trails (itinéraires vélo et promenades) et la bibliothèque Leaflet, chargés seulement si vous cliquez sur « Carte détaillée ».</li><li>Hébergement : Cloudflare (et GitHub Pages pour la copie de secours), qui peut enregistrer des journaux techniques (adresse IP) pour la sécurité du service. Cloudflare protège aussi notre adresse e-mail contre les robots avec un petit script, sans cookie.</li></ul>
-<h2>Vos droits</h2><p>Vous pouvez demander l'accès, la correction ou l'effacement des données que vous nous avez transmises, en écrivant à <a href="mailto:{S['email']}">{S['email']}</a>. Vous pouvez aussi introduire une réclamation auprès de l'Autorité de protection des données (Belgique).</p>
-<p class="muted small">Mis à jour le 01/12/2026.</p>
+<h2>En bref</h2><p>Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience. C'est pourquoi aucun bandeau de cookies ne s'affiche. Il n'enregistre aucune donnée personnelle, sauf les avis que vous publiez vous-même dans le livre d'or. Nous n'envoyons pas de publicité et nous ne vendons aucune donnée.</p>
+<h2>Qui est responsable de vos données ?</h2><p>{E(S['exploitant']['nom'])}, {E(S['exploitant']['siege'])}, numéro d'entreprise {E(S['exploitant']['bce'])}. Pour toute question : <a href="mailto:{S['email']}">{S['email']}</a> ou {E(S['whatsapp'])}.</p>
+<h2>Demandes de séjour et messages</h2><p>Les formulaires de demande de séjour et de contact préparent un message dans votre propre application (WhatsApp ou messagerie e-mail). Rien n'est envoyé ni stocké tant que vous n'avez pas vous-même envoyé ce message.</p>
+<ul><li>Données : votre nom, vos coordonnées, vos dates, le nombre de voyageurs, l'âge des enfants et votre message.</li><li>But : répondre à votre demande et organiser votre séjour.</li><li>Base légale : les démarches faites à votre demande avant un contrat, puis le contrat de séjour (article 6.1.b du RGPD).</li><li>Durée : le temps de traiter la demande et le séjour. Les documents comptables sont gardés pendant la durée imposée par la loi.</li><li>Sans ces données, nous ne pouvons pas vous répondre ni confirmer un séjour.</li></ul>
+<h2>Livre d'or</h2><p>Quand vous publiez un avis, nous enregistrons le prénom ou le nom que vous indiquez, votre note, votre texte, le gîte choisi, la langue et la date. Ces informations sont visibles par tous les visiteurs du site. Votre adresse IP n'est pas enregistrée avec l'avis. Base légale : votre consentement (article 6.1.a du RGPD), que vous pouvez retirer à tout moment. L'avis reste en ligne jusqu'à ce que vous demandiez son retrait : écrivez-nous et nous l'effaçons.</p>
+<h2 id="guide">Guide du séjour (application des voyageurs)</h2><p>Si vous séjournez chez nous, vous recevez un lien personnel vers notre guide, sur sejour.lesremparts.be.</p>
+<ul><li>Séjour : nom de la réservation, gîte, dates, heure d'arrivée, langue et codes d'accès. But : vous accueillir et vous donner les accès. Base légale : le contrat de séjour (article 6.1.b du RGPD).</li><li>Liste de courses et album photo : ce que votre groupe y ajoute. Seules les personnes qui ont votre lien les voient dans le guide. Demandez l'accord des personnes photographiées. Base légale : le service que vous demandez (article 6.1.b du RGPD).</li><li>Effacement automatique : le séjour, la liste et l'album sont effacés de notre serveur dans les 3 jours qui suivent le départ. Une copie de sauvegarde privée peut garder plus longtemps les données du séjour et la liste, mais jamais l'album. Nous effaçons aussi cette copie si vous le demandez.</li><li>Signalement de casse : votre description, votre photo, le nom de la réservation et les dates. But : réparer et suivre l'état des gîtes. Base légale : notre intérêt légitime à entretenir les gîtes (article 6.1.f du RGPD). Durée : le temps de régler et de suivre le dégât.</li><li>Mémoire de votre téléphone : le guide y garde votre langue, votre lien et vos réglages. Ces informations sont nécessaires à son fonctionnement et ne servent pas à vous suivre.</li></ul>
+<h2>Qui reçoit vos données ?</h2><ul><li>Notre équipe, pour préparer et suivre votre séjour.</li><li>Supabase : base de données du livre d'or et du guide (serveurs à Francfort, dans l'Union européenne).</li><li>Cloudflare et GitHub : hébergement du site et du guide, et copie de sauvegarde privée. Ils peuvent enregistrer des journaux techniques (adresse IP) pour la sécurité du service. Cloudflare protège aussi notre adresse e-mail contre les robots avec un petit script, sans cookie.</li><li>WhatsApp (Meta) ou Microsoft Outlook, selon le moyen que vous choisissez pour nous écrire.</li><li>Ardennes-Etape, si vous réservez sur son site : sa propre politique de confidentialité s'applique.</li></ul><p>Certains de ces services sont des entreprises américaines et peuvent traiter des données hors de l'Union européenne. Ces transferts s'appuient sur les garanties prévues par le RGPD : le cadre de protection des données UE-États-Unis ou les clauses contractuelles types de la Commission européenne. Vous pouvez nous demander plus d'informations.</p>
+<h2>Polices et carte</h2><p>Les polices de caractères sont hébergées sur notre site : votre navigateur ne contacte pas Google pour les afficher. La carte détaillée charge des images d'OpenStreetMap et de Waymarked Trails, seulement si vous cliquez sur « Carte détaillée ». Ces services reçoivent alors votre adresse IP.</p>
+<h2>Vos droits</h2><p>Vous pouvez demander l'accès à vos données, leur correction, leur effacement, leur portabilité ou la limitation de leur utilisation. Vous pouvez aussi vous opposer à leur utilisation ou retirer votre consentement. Écrivez à <a href="mailto:{S['email']}">{S['email']}</a> : nous répondons dans un délai d'un mois. Nous ne prenons aucune décision automatisée.</p>
+<p>Vous pouvez aussi introduire une plainte auprès de l'Autorité de protection des données, rue de la Presse 35, 1000 Bruxelles, <a href="https://www.autoriteprotectiondonnees.be" target="_blank" rel="noopener">autoriteprotectiondonnees.be</a>.</p>
+<p class="muted small">Mis à jour le 28/12/2026.</p>
 </div></section>'''
-    page(p, 'Confidentialité et cookies', "Politique de confidentialité du site des Remparts : aucun cookie, aucune mesure d'audience, seulement les avis publiés dans le livre d'or.", body)
+    page(p, 'Confidentialité et cookies', "Politique de confidentialité des Remparts : aucun cookie, aucune mesure d'audience, vos données et vos droits.", body)
 
 def build_404():
     p = Page('404.html')

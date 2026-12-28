@@ -630,3 +630,48 @@ f544d99f	Privater Garten und Terrasse hinten, hinter den Garagen (rechter Teil),
 4ee61f36	Babybett und Kinderstuhl
 6a766e7c	Kleingeräte: Toaster, Wasserkocher, Fondue- und Raclettegerät, Handrührgerät, Saftpresse, Suppenbereiter
 74df3da1	Grill
+# Conformité légale (28/12/2026)
+e805c612	Ihre Worte, Ihre Erinnerungen.
+e92afe47	Eine Auswahl von Bewertungen mit 4 und 5 Sternen, nicht überprüft. <a href="#1">Alle Bewertungen lesen</a>
+46f886f5	Das Anwesen Les Remparts wird von M.B. 19 SRL betrieben.<br/>Gesellschaftssitz: Avenue de Namur 59B, 5590 Ciney, Belgien<br/>Unternehmensnummer (ZUD): 0726.978.970 · MwSt.: BE 0726.978.970<br/>Gesellschaft mit beschränkter Haftung (SRL) · RJP Lüttich, Abteilung Dinant<br/>Adresse der Gîtes: Avenue de Namur 6, 5590 Ciney, Belgien<br/>E-Mail: <a href="#1">lesremparts@outlook.be</a> · Telefon und WhatsApp: +32 475 72 88 67
+54067aa5	Touristische Unterkunft
+caa02b8d	Registrierungsnummer bei Tourisme Wallonie (Les Remparts): BELWAL001/001/0002144
+5c079078	Hosting der Website
+cf070e16	Die Nachricht öffnet sich in Ihrer eigenen App: Diese Website speichert keine Daten. Ihre Daten dienen nur dazu, Ihnen zu antworten. <a href="#1">Datenschutz</a>
+009da31a	Ihre Daten dienen nur dazu, Ihre Anfrage zu beantworten und Ihren Aufenthalt zu organisieren. <a href="#1">Datenschutz</a>
+061c9833	Diese Website setzt keine Cookies und verwendet kein Werkzeug zur Reichweitenmessung. Deshalb erscheint kein Cookie-Banner. Sie speichert keine personenbezogenen Daten, außer den Bewertungen, die Sie selbst im Gästebuch veröffentlichen. Wir versenden keine Werbung und verkaufen keine Daten.
+56f1778f	Wer ist für Ihre Daten verantwortlich?
+f2a1a089	M.B. 19 SRL, Avenue de Namur 59B, 5590 Ciney, Belgien, Unternehmensnummer 0726.978.970. Bei Fragen: <a href="#1">lesremparts@outlook.be</a> oder +32 475 72 88 67.
+c6069b4e	Aufenthaltsanfragen und Nachrichten
+d699f289	Die Formulare für Aufenthaltsanfragen und Kontakt bereiten eine Nachricht in Ihrer eigenen App vor (WhatsApp oder E-Mail). Nichts wird gesendet oder gespeichert, solange Sie diese Nachricht nicht selbst senden.
+e1c08432	Daten: Ihr Name, Ihre Kontaktdaten, Ihre Reisedaten, die Zahl der Gäste, das Alter der Kinder und Ihre Nachricht.
+bb0c2aa0	Zweck: Ihre Anfrage beantworten und Ihren Aufenthalt organisieren.
+6df879d5	Rechtsgrundlage: vorvertragliche Maßnahmen auf Ihre Anfrage, dann der Aufenthaltsvertrag (Artikel 6 Abs. 1 Buchst. b DSGVO).
+c4dd1524	Dauer: die Zeit, die für die Anfrage und den Aufenthalt nötig ist. Buchhaltungsunterlagen werden so lange aufbewahrt, wie das Gesetz es verlangt.
+cce19355	Ohne diese Daten können wir Ihnen nicht antworten und keinen Aufenthalt bestätigen.
+cea3a9d8	Wenn Sie eine Bewertung veröffentlichen, speichern wir den angegebenen Vornamen oder Namen, Ihre Note, Ihren Text, das gewählte Gîte, die Sprache und das Datum. Diese Angaben sind für alle Besucher der Website sichtbar. Ihre IP-Adresse wird nicht mit der Bewertung gespeichert. Rechtsgrundlage: Ihre Einwilligung (Artikel 6 Abs. 1 Buchst. a DSGVO), die Sie jederzeit widerrufen können. Die Bewertung bleibt online, bis Sie ihre Entfernung verlangen: Schreiben Sie uns und wir löschen sie.
+81f55c3c	Aufenthaltsguide (App für Gäste)
+d4e83923	Wenn Sie bei uns übernachten, erhalten Sie einen persönlichen Link zu unserem Guide auf sejour.lesremparts.be.
+0a236445	Aufenthalt: Name der Buchung, Gîte, Daten, Ankunftszeit, Sprache und Zugangscodes. Zweck: Sie empfangen und Ihnen Zugang geben. Rechtsgrundlage: der Aufenthaltsvertrag (Artikel 6 Abs. 1 Buchst. b DSGVO).
+90c5254e	Einkaufsliste und Fotoalbum: was Ihre Gruppe hinzufügt. Nur Personen mit Ihrem Link sehen sie im Guide. Bitten Sie die fotografierten Personen um ihr Einverständnis. Rechtsgrundlage: der von Ihnen gewünschte Dienst (Artikel 6 Abs. 1 Buchst. b DSGVO).
+b0af5331	Automatische Löschung: Der Aufenthalt, die Liste und das Album werden innerhalb von 3 Tagen nach der Abreise von unserem Server gelöscht. Eine private Sicherungskopie kann die Aufenthaltsdaten und die Liste länger enthalten, aber niemals das Album. Auf Ihren Wunsch löschen wir auch diese Kopie.
+d0a4ad6d	Schadensmeldung: Ihre Beschreibung, Ihr Foto, der Name der Buchung und die Daten. Zweck: reparieren und den Zustand der Gîtes verfolgen. Rechtsgrundlage: unser berechtigtes Interesse an der Instandhaltung der Gîtes (Artikel 6 Abs. 1 Buchst. f DSGVO). Dauer: die Zeit, die für die Regelung und Nachverfolgung des Schadens nötig ist.
+8ad7ef20	Speicher Ihres Telefons: Der Guide speichert dort Ihre Sprache, Ihren Link und Ihre Einstellungen. Diese Angaben sind für die Funktion nötig und dienen nicht dazu, Sie zu verfolgen.
+8b34cef0	Wer erhält Ihre Daten?
+e3a0c9be	Unser Team, um Ihren Aufenthalt vorzubereiten und zu begleiten.
+b97d7064	Supabase: Datenbank des Gästebuchs und des Guides (Server in Frankfurt, in der Europäischen Union).
+dbbc9c1d	Cloudflare und GitHub: Hosting der Website und des Guides sowie private Sicherungskopie. Sie können technische Protokolle (IP-Adresse) für die Sicherheit des Dienstes speichern. Cloudflare schützt auch unsere E-Mail-Adresse mit einem kleinen Skript vor Robotern, ohne Cookies.
+b938d77f	WhatsApp (Meta) oder Microsoft Outlook, je nachdem, wie Sie uns schreiben.
+e6eb7fd3	Ardennes-Etape, wenn Sie auf dessen Website buchen: Es gilt die Datenschutzerklärung von Ardennes-Etape.
+77e40225	Einige dieser Dienste sind amerikanische Unternehmen und können Daten außerhalb der Europäischen Union verarbeiten. Diese Übermittlungen stützen sich auf die Garantien der DSGVO: den Datenschutzrahmen EU-USA oder die Standardvertragsklauseln der Europäischen Kommission. Sie können uns um weitere Informationen bitten.
+0ec40593	Schriften und Karte
+df88a046	Die Schriften liegen auf unserer eigenen Website: Ihr Browser kontaktiert Google nicht, um sie anzuzeigen. Die Detailkarte lädt Bilder von OpenStreetMap und Waymarked Trails nur, wenn Sie auf „Detailkarte · RAVeL und Wanderungen“ klicken. Diese Dienste erhalten dann Ihre IP-Adresse.
+4f2b9d0d	Sie können Auskunft über Ihre Daten, deren Berichtigung, Löschung, Übertragbarkeit oder die Einschränkung ihrer Verarbeitung verlangen. Sie können der Verarbeitung auch widersprechen oder Ihre Einwilligung widerrufen. Schreiben Sie an <a href="#1">lesremparts@outlook.be</a>: Wir antworten innerhalb eines Monats. Wir treffen keine automatisierten Entscheidungen.
+54c40aa1	Sie können auch eine Beschwerde bei der belgischen Datenschutzbehörde einreichen, rue de la Presse 35, 1000 Brüssel, <a href="#1" rel="noopener" target="_blank">autoriteprotectiondonnees.be</a>.
+589bff38	Aktualisiert am 28.12.2026.
+0c64be29	Datenschutzerklärung von Les Remparts: keine Cookies, keine Reichweitenmessung, Ihre Daten und Ihre Rechte.
+d02640fb	Haben Sie bei uns übernachtet? Hinterlassen Sie eine Bewertung und eine Note.
+503542a4	Jeder Besucher der Website kann eine Bewertung veröffentlichen. Wir prüfen nicht, ob der Verfasser bei uns übernachtet hat. Wir ändern keinen Text und blenden keine Bewertung aus, weil sie negativ ist.
+f00d474e	Ihr Vorname, Ihre Note und Ihre Bewertung sind für alle sichtbar. Bitte keine Links oder persönlichen Daten. Um Ihre Bewertung entfernen zu lassen, schreiben Sie uns. <a href="#1">Datenschutz</a>
+2cc1c294	Gästebuch: Ihre Bewertungen · Les Remparts, Ciney
+3ed9963a	Gästebuch von Les Remparts in Ciney: die Bewertungen und Noten auf der Website und ein Formular für Ihre eigene.

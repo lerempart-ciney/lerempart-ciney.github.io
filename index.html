@@ -8,9 +8,7 @@
 <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
 <title>Les Remparts · Guide du séjour</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235f7a5c'/%3E%3Cpath d='M7 25V13l9-6 9 6v12h-6v-7h-6v7z' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@300;350;400;500&family=Young+Serif&family=Figtree:wght@400;600&display=swap">
+<link rel="stylesheet" href="site/assets/fonts/fonts.css?v=1">
 <link rel="stylesheet" href="assets/style.css?v=20261210a">
 <link rel="stylesheet" href="assets/luxe.css?v=20261210a">
 <link rel="stylesheet" href="assets/anim.css?v=20261130c">
@@ -22,7 +20,7 @@
   <nav class="tabs" id="tabs" hidden><div class="tabs-in" role="tablist" id="tabsIn"></div></nav>
 </div>
 <script src="assets/qrcode.js?v=20261128a"></script>
-<script src="assets/data.js?v=20261223a"></script>
+<script src="assets/data.js?v=20261228a"></script>
 <script src="assets/photos-gites.js?v=20261129a"></script>
 <script src="assets/messages.js?v=20261228a"></script>
 <script src="assets/boutique-i18n.js?v=20261216a"></script>
@@ -124,6 +122,9 @@ function vLangue(){
 }
 
 /* Livre d'or du site officiel, dans la langue du voyageur. */
+/* Page « Confidentialité » du site officiel, partie « Guide du séjour », dans la langue du voyageur. */
+const pageVie = () => 'https://lesremparts.be/' + (lang && lang !== 'fr' ? lang + '/' : '') + 'confidentialite/#guide';
+const lienVie = () => `<a href="${pageVie()}" target="_blank" rel="noopener">${E(L('vie'))}</a>`;
 const livreOr = () => 'https://lesremparts.be/' + (lang && lang !== 'fr' ? lang + '/' : '') + 'livre-dor/';
 
 function vFin(){
@@ -239,7 +240,7 @@ function vAccueil(){
     </section>
     ${pied()}`;
 }
-const pied = () => `<footer class="foot"><span class="mono" aria-hidden="true">R</span><span>Les Remparts · ${E(C.adresse)}</span>${C.email?`<a href="mailto:${E(C.email)}">${E(C.email)}</a>`:''}</footer>`;
+const pied = () => `<footer class="foot"><span class="mono" aria-hidden="true">R</span><span>Les Remparts · ${E(C.adresse)}</span>${C.email?`<a href="mailto:${E(C.email)}">${E(C.email)}</a>`:''}${lienVie()}</footer>`;
 
 /* ---------- Séjour : dates, accès, arrivée, liste et album, départ ---------- */
 function vSejour(){
@@ -750,6 +751,7 @@ function vCasse(){
         <input type="file" id="casPhoto" accept="image/*" hidden></label>` : ''}
       ${c.err ? `<p class="miss">${E(c.err)}</p>` : ''}
       <button class="btn" ${c.envoi ? 'disabled' : ''}>${E(c.envoi ? L('brkSending') : (S ? L('brkSend') : L('arrSend')))}</button>
+      ${S ? `<p class="muted" style="margin:0">${E(L('brkVie'))} ${lienVie()}</p>` : ''}
     </form>`;
 }
 function lireCasse(f){ const fd = new FormData(f); casse.v = {}; fd.forEach((x, k) => { if (typeof x === 'string') casse.v[k] = x; }); }

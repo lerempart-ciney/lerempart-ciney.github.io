@@ -44,8 +44,8 @@ const SUPABASE = 'https://pnqhxoemzprhcnomlkyk.supabase.co';
 const CSP = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline'",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' https://fonts.gstatic.com",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self'",
   `img-src 'self' data: blob: ${SUPABASE} https://lerempart-ciney.github.io https://tile.openstreetmap.org https://tile.waymarkedtrails.org`,
   "media-src 'self' blob:",
   `connect-src 'self' ${SUPABASE}`,
@@ -65,7 +65,7 @@ function securiser(r, chemin, version) {
   h.set('Referrer-Policy', 'strict-origin-when-cross-origin');
   // Vitesse : un fichier avec un numéro de version (?v=…) ne change jamais ; une photo est gardée un jour.
   if (r.status === 200 && /\/assets\//.test(chemin)) {
-    if (version && /\.(js|css)$/.test(chemin)) h.set('Cache-Control', 'public, max-age=31536000, immutable');
+    if ((version && /\.(js|css)$/.test(chemin)) || /\.woff2$/.test(chemin)) h.set('Cache-Control', 'public, max-age=31536000, immutable');
     else if (/\.(webp|jpg|png|svg)$/.test(chemin)) h.set('Cache-Control', 'public, max-age=86400');
   }
   h.set('Permissions-Policy', 'geolocation=(), microphone=(), payment=(), usb=()');

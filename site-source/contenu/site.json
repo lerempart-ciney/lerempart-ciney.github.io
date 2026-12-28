@@ -43,6 +43,9 @@
   "siege": "Avenue de Namur 59B, 5590 Ciney, Belgique",
   "bce": "0726.978.970",
   "tva": "BE 0726.978.970",
+  "forme": "Société à responsabilité limitée",
+  "rpm": "RPM Liège, division Dinant",
+  "enregistrement": "BELWAL001/001/0002144",
   "_note": "Donné par Sacha le 01/12/2026 (BCE). Dénomination, forme, siège et TVA lus dans la BCE publique (kbopub) le 01/12/2026."
  },
  "_note_liens_reservation": "Liens Ardenne Étape (1, 2, 3, domaine). Vide = « bientôt disponible ». Mettre le lien FR (partenaire, commission 10 %) : build.py le remplace par ardenne_partenaire[<langue>] dans chaque traduction (ES -> EN). 21/12/2026 : seul le gîte 1 (réf. 108013-01) est en ligne."
