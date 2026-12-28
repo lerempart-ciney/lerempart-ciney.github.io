@@ -631,3 +631,48 @@ f544d99f	Privétuin en -terras aan de achterkant, achter de garages (rechterdeel
 4ee61f36	Babybedje en kinderstoel
 6a766e7c	Klein huishoudtoestellen: broodrooster, waterkoker, fondue- en raclettetoestel, mixer, fruitpers, soepmaker
 74df3da1	Barbecue
+# Conformité légale (28/12/2026)
+e805c612	Jullie woorden, jullie herinneringen.
+e92afe47	Een selectie van beoordelingen met 4 en 5 sterren, niet geverifieerd. <a href="#1">Lees alle beoordelingen</a>
+46f886f5	Het domein Les Remparts wordt uitgebaat door M.B. 19 SRL.<br/>Maatschappelijke zetel: Avenue de Namur 59B, 5590 Ciney, België<br/>Ondernemingsnummer (KBO): 0726.978.970 · Btw: BE 0726.978.970<br/>Besloten vennootschap (SRL) · RPR Luik, afdeling Dinant<br/>Adres van de gîtes: Avenue de Namur 6, 5590 Ciney, België<br/>E-mail: <a href="#1">lesremparts@outlook.be</a> · Telefoon en WhatsApp: +32 475 72 88 67
+54067aa5	Toeristisch logies
+caa02b8d	Registratienummer bij Tourisme Wallonie (Les Remparts): BELWAL001/001/0002144
+5c079078	Hosting van de website
+cf070e16	Het bericht opent in uw eigen app: deze site bewaart geen gegevens. Uw gegevens dienen alleen om u te antwoorden. <a href="#1">Privacy</a>
+009da31a	Uw gegevens dienen alleen om uw aanvraag te beantwoorden en uw verblijf te organiseren. <a href="#1">Privacy</a>
+061c9833	Deze site plaatst geen cookies en gebruikt geen meetinstrument voor bezoekersaantallen. Daarom verschijnt er geen cookiebanner. De site bewaart geen persoonsgegevens, behalve de beoordelingen die u zelf in het gastenboek publiceert. Wij versturen geen reclame en verkopen geen gegevens.
+56f1778f	Wie is verantwoordelijk voor uw gegevens?
+f2a1a089	M.B. 19 SRL, Avenue de Namur 59B, 5590 Ciney, België, ondernemingsnummer 0726.978.970. Voor vragen: <a href="#1">lesremparts@outlook.be</a> of +32 475 72 88 67.
+c6069b4e	Verblijfsaanvragen en berichten
+d699f289	De formulieren voor een verblijfsaanvraag en voor contact bereiden een bericht voor in uw eigen app (WhatsApp of e-mail). Er wordt niets verzonden of bewaard zolang u dit bericht niet zelf verstuurt.
+e1c08432	Gegevens: uw naam, uw contactgegevens, uw data, het aantal reizigers, de leeftijd van de kinderen en uw bericht.
+bb0c2aa0	Doel: uw aanvraag beantwoorden en uw verblijf organiseren.
+6df879d5	Rechtsgrond: de stappen op uw verzoek vóór een overeenkomst, daarna de verblijfsovereenkomst (artikel 6.1.b AVG).
+c4dd1524	Bewaartermijn: de tijd die nodig is voor de aanvraag en het verblijf. Boekhoudkundige documenten worden bewaard zolang de wet dat oplegt.
+cce19355	Zonder deze gegevens kunnen wij u niet antwoorden en geen verblijf bevestigen.
+cea3a9d8	Wanneer u een beoordeling publiceert, bewaren wij de voornaam of naam die u invult, uw score, uw tekst, de gekozen gîte, de taal en de datum. Deze informatie is zichtbaar voor alle bezoekers van de site. Uw IP-adres wordt niet bij de beoordeling bewaard. Rechtsgrond: uw toestemming (artikel 6.1.a AVG), die u op elk moment kunt intrekken. De beoordeling blijft online tot u vraagt om ze te verwijderen: schrijf ons en wij wissen ze.
+81f55c3c	Verblijfsgids (app voor gasten)
+d4e83923	Als u bij ons verblijft, krijgt u een persoonlijke link naar onze gids, op sejour.lesremparts.be.
+0a236445	Verblijf: naam van de reservering, gîte, data, aankomstuur, taal en toegangscodes. Doel: u ontvangen en u toegang geven. Rechtsgrond: de verblijfsovereenkomst (artikel 6.1.b AVG).
+90c5254e	Boodschappenlijst en fotoalbum: wat uw groep eraan toevoegt. Alleen wie uw link heeft, ziet ze in de gids. Vraag de toestemming van de mensen op de foto's. Rechtsgrond: de dienst die u vraagt (artikel 6.1.b AVG).
+b0af5331	Automatisch wissen: het verblijf, de lijst en het album worden binnen 3 dagen na het vertrek van onze server gewist. Een privé back-up kan de verblijfsgegevens en de lijst langer bewaren, maar nooit het album. Op uw verzoek wissen wij ook die kopie.
+d0a4ad6d	Schademelding: uw beschrijving, uw foto, de naam van de reservering en de data. Doel: herstellen en de staat van de gîtes opvolgen. Rechtsgrond: ons gerechtvaardigd belang om de gîtes te onderhouden (artikel 6.1.f AVG). Bewaartermijn: de tijd die nodig is om de schade te regelen en op te volgen.
+8ad7ef20	Geheugen van uw telefoon: de gids bewaart er uw taal, uw link en uw instellingen. Die informatie is nodig voor de werking en dient niet om u te volgen.
+8b34cef0	Wie ontvangt uw gegevens?
+e3a0c9be	Ons team, om uw verblijf voor te bereiden en op te volgen.
+b97d7064	Supabase: databank van het gastenboek en de gids (servers in Frankfurt, in de Europese Unie).
+dbbc9c1d	Cloudflare en GitHub: hosting van de site en de gids, en privé back-up. Zij kunnen technische logbestanden (IP-adres) bijhouden voor de veiligheid van de dienst. Cloudflare beschermt ook ons e-mailadres tegen robots met een klein script, zonder cookies.
+b938d77f	WhatsApp (Meta) of Microsoft Outlook, naargelang het middel dat u kiest om ons te schrijven.
+e6eb7fd3	Ardennes-Etape, als u op zijn site boekt: het eigen privacybeleid van Ardennes-Etape is dan van toepassing.
+77e40225	Sommige van deze diensten zijn Amerikaanse bedrijven en kunnen gegevens buiten de Europese Unie verwerken. Deze doorgiften steunen op de waarborgen van de AVG: het EU-VS-kader voor gegevensbescherming (Data Privacy Framework) of de standaardcontractbepalingen van de Europese Commissie. U kunt ons meer informatie vragen.
+0ec40593	Lettertypes en kaart
+df88a046	De lettertypes staan op onze eigen site: uw browser neemt geen contact op met Google om ze te tonen. De gedetailleerde kaart laadt beelden van OpenStreetMap en Waymarked Trails, alleen als u op “Gedetailleerde kaart · RAVeL en wandelingen” klikt. Die diensten ontvangen dan uw IP-adres.
+4f2b9d0d	U kunt vragen om toegang tot uw gegevens, om verbetering, om wissing, om overdraagbaarheid of om beperking van het gebruik. U kunt ook bezwaar maken tegen het gebruik of uw toestemming intrekken. Schrijf naar <a href="#1">lesremparts@outlook.be</a>: wij antwoorden binnen een maand. Wij nemen geen geautomatiseerde beslissingen.
+54c40aa1	U kunt ook een klacht indienen bij de Gegevensbeschermingsautoriteit, Drukpersstraat 35, 1000 Brussel, <a href="https://www.gegevensbeschermingsautoriteit.be" rel="noopener" target="_blank">gegevensbeschermingsautoriteit.be</a>.
+589bff38	Bijgewerkt op 28/12/2026.
+0c64be29	Privacybeleid van Les Remparts: geen cookies, geen bezoekersmeting, uw gegevens en uw rechten.
+d02640fb	Hebt u bij ons verbleven? Laat een beoordeling en een score achter.
+503542a4	Elke bezoeker van de site kan een beoordeling publiceren. Wij controleren niet of de auteur bij ons heeft verbleven. Wij wijzigen geen enkele tekst en verbergen geen beoordeling omdat ze negatief is.
+f00d474e	Uw voornaam, uw score en uw beoordeling zijn voor iedereen zichtbaar. Geen links of persoonsgegevens, alstublieft. Wilt u uw beoordeling laten verwijderen? Schrijf ons. <a href="#1">Privacy</a>
+2cc1c294	Gastenboek: uw beoordelingen · Les Remparts, Ciney
+3ed9963a	Gastenboek van Les Remparts in Ciney: de beoordelingen en scores op de site, en een formulier om er zelf een achter te laten.

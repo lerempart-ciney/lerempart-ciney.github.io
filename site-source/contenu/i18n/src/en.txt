@@ -629,3 +629,48 @@ f544d99f	Private garden and terrace at the back, behind the garages (right part)
 4ee61f36	Baby cot and high chair
 6a766e7c	Small appliances: toaster, electric kettle, fondue and raclette sets, hand mixer, juicer, soup maker
 74df3da1	Barbecue
+# Conformité légale (28/12/2026)
+e805c612	Your words, your memories.
+e92afe47	A selection of 4 and 5-star reviews, not verified. <a href="#1">Read all reviews</a>
+46f886f5	The Les Remparts estate is operated by M.B. 19 SRL.<br/>Registered office: Avenue de Namur 59B, 5590 Ciney, Belgium<br/>Company number (BCE): 0726.978.970 · VAT: BE 0726.978.970<br/>Private limited company (SRL) · RPM Liège, division Dinant (register of legal entities)<br/>Address of the gîtes: Avenue de Namur 6, 5590 Ciney, Belgium<br/>E-mail: <a href="#1">lesremparts@outlook.be</a> · Phone and WhatsApp: +32 475 72 88 67
+54067aa5	Tourist accommodation
+caa02b8d	Registration number with Tourisme Wallonie (Les Remparts): BELWAL001/001/0002144
+5c079078	Website hosting
+cf070e16	The message opens in your own app: this site does not store any data. Your data are used only to reply to you. <a href="#1">Privacy</a>
+009da31a	Your data are used only to reply to your request and to organise your stay. <a href="#1">Privacy</a>
+061c9833	This site sets no cookies and uses no audience measurement tool. That is why no cookie banner is shown. It stores no personal data, except the reviews that you publish yourself in the guestbook. We send no advertising and we do not sell any data.
+56f1778f	Who is responsible for your data?
+f2a1a089	M.B. 19 SRL, Avenue de Namur 59B, 5590 Ciney, Belgium, company number 0726.978.970. For any question: <a href="#1">lesremparts@outlook.be</a> or +32 475 72 88 67.
+c6069b4e	Stay requests and messages
+d699f289	The stay request and contact forms prepare a message in your own app (WhatsApp or e-mail). Nothing is sent or stored until you send this message yourself.
+e1c08432	Data: your name, your contact details, your dates, the number of guests, the age of the children and your message.
+bb0c2aa0	Purpose: to reply to your request and organise your stay.
+6df879d5	Legal basis: steps taken at your request before a contract, then the contract for the stay (Article 6(1)(b) GDPR).
+c4dd1524	Retention: the time needed to handle the request and the stay. Accounting documents are kept for the period required by law.
+cce19355	Without these data, we cannot reply to you or confirm a stay.
+cea3a9d8	When you publish a review, we store the first name or name you enter, your rating, your text, the gîte chosen, the language and the date. This information is visible to all visitors to the site. Your IP address is not stored with the review. Legal basis: your consent (Article 6(1)(a) GDPR), which you can withdraw at any time. The review stays online until you ask for its removal: write to us and we delete it.
+81f55c3c	Stay guide (guest app)
+d4e83923	If you stay with us, you receive a personal link to our guide, on sejour.lesremparts.be.
+0a236445	Stay: booking name, gîte, dates, arrival time, language and access codes. Purpose: to welcome you and give you access. Legal basis: the contract for the stay (Article 6(1)(b) GDPR).
+90c5254e	Shopping list and photo album: whatever your group adds. Only people who have your link see them in the guide. Ask the people in the photos for their agreement. Legal basis: the service you request (Article 6(1)(b) GDPR).
+b0af5331	Automatic deletion: the stay, the list and the album are deleted from our server within 3 days after departure. A private backup copy may keep the stay data and the list for longer, but never the album. We also delete this copy if you ask us to.
+d0a4ad6d	Breakage report: your description, your photo, the booking name and the dates. Purpose: to repair and to monitor the condition of the gîtes. Legal basis: our legitimate interest in maintaining the gîtes (Article 6(1)(f) GDPR). Retention: the time needed to settle and follow up the damage.
+8ad7ef20	Your phone's memory: the guide keeps your language, your link and your settings there. This information is necessary for the guide to work and is not used to track you.
+8b34cef0	Who receives your data?
+e3a0c9be	Our team, to prepare and follow your stay.
+b97d7064	Supabase: database for the guestbook and the guide (servers in Frankfurt, in the European Union).
+dbbc9c1d	Cloudflare and GitHub: hosting of the site and the guide, and private backup copy. They may record technical logs (IP address) for the security of the service. Cloudflare also protects our e-mail address from robots with a small script, without cookies.
+b938d77f	WhatsApp (Meta) or Microsoft Outlook, depending on how you choose to write to us.
+e6eb7fd3	Ardennes-Etape, if you book on its site: its own privacy policy applies.
+77e40225	Some of these services are American companies and may process data outside the European Union. These transfers rely on the safeguards provided by the GDPR: the EU-US Data Privacy Framework or the European Commission's standard contractual clauses. You can ask us for more information.
+0ec40593	Fonts and map
+df88a046	The fonts are hosted on our own site: your browser does not contact Google to display them. The detailed map loads images from OpenStreetMap and Waymarked Trails only if you click on “Detailed map · RAVeL and walks”. These services then receive your IP address.
+4f2b9d0d	You can ask for access to your data, their correction, their deletion, their portability or the restriction of their use. You can also object to their use or withdraw your consent. Write to <a href="#1">lesremparts@outlook.be</a>: we reply within one month. We make no automated decisions.
+54c40aa1	You can also lodge a complaint with the Belgian Data Protection Authority, rue de la Presse 35, 1000 Brussels, <a href="#1" rel="noopener" target="_blank">autoriteprotectiondonnees.be</a>.
+589bff38	Updated on 28/12/2026.
+0c64be29	Privacy policy of Les Remparts: no cookies, no audience measurement, your data and your rights.
+d02640fb	Have you stayed with us? Leave a review and a rating.
+503542a4	Any visitor to the site can publish a review. We do not check that its author has stayed with us. We do not edit any text and we do not hide a review because it is negative.
+f00d474e	Your first name, your rating and your review are visible to everyone. No links or personal data, please. To have your review removed, write to us. <a href="#1">Privacy</a>
+2cc1c294	Guestbook: your reviews · Les Remparts, Ciney
+3ed9963a	Guestbook of Les Remparts in Ciney: the reviews and ratings left on the site, and a form to leave your own.

@@ -630,3 +630,48 @@ f544d99f	Jardín y terraza privados en la parte trasera, detrás de los garajes 
 4ee61f36	Cuna y trona
 6a766e7c	Pequeños electrodomésticos: tostadora, hervidor eléctrico, aparatos de fondue y raclette, batidora, exprimidor, robot de sopa
 74df3da1	Barbacoa
+# Conformité légale (28/12/2026)
+e805c612	Sus palabras, sus recuerdos.
+e92afe47	Una selección de opiniones de 4 y 5 estrellas, sin verificar. <a href="#1">Leer todas las opiniones</a>
+46f886f5	La finca Les Remparts está explotada por M.B. 19 SRL.<br/>Domicilio social: Avenue de Namur 59B, 5590 Ciney, Bélgica<br/>Número de empresa (BCE): 0726.978.970 · IVA: BE 0726.978.970<br/>Sociedad de responsabilidad limitada (SRL) · RPM Liège, division Dinant (registro de personas jurídicas)<br/>Dirección de los gîtes: Avenue de Namur 6, 5590 Ciney, Bélgica<br/>Correo electrónico: <a href="#1">lesremparts@outlook.be</a> · Teléfono y WhatsApp: +32 475 72 88 67
+54067aa5	Alojamiento turístico
+caa02b8d	Número de registro en Tourisme Wallonie (Les Remparts): BELWAL001/001/0002144
+5c079078	Alojamiento del sitio web
+cf070e16	El mensaje se abre en su propia aplicación: este sitio no guarda ningún dato. Sus datos sirven solo para responderle. <a href="#1">Privacidad</a>
+009da31a	Sus datos sirven solo para responder a su solicitud y organizar su estancia. <a href="#1">Privacidad</a>
+061c9833	Este sitio no instala ninguna cookie y no utiliza ninguna herramienta de medición de audiencia. Por eso no aparece ningún aviso de cookies. No guarda ningún dato personal, salvo las opiniones que usted mismo publica en el libro de visitas. No enviamos publicidad y no vendemos ningún dato.
+56f1778f	¿Quién es responsable de sus datos?
+f2a1a089	M.B. 19 SRL, Avenue de Namur 59B, 5590 Ciney, Bélgica, número de empresa 0726.978.970. Para cualquier pregunta: <a href="#1">lesremparts@outlook.be</a> o +32 475 72 88 67.
+c6069b4e	Solicitudes de estancia y mensajes
+d699f289	Los formularios de solicitud de estancia y de contacto preparan un mensaje en su propia aplicación (WhatsApp o correo electrónico). No se envía ni se guarda nada mientras usted no envíe ese mensaje.
+e1c08432	Datos: su nombre, sus datos de contacto, sus fechas, el número de viajeros, la edad de los niños y su mensaje.
+bb0c2aa0	Finalidad: responder a su solicitud y organizar su estancia.
+6df879d5	Base jurídica: las gestiones realizadas a petición suya antes de un contrato y, después, el contrato de estancia (artículo 6.1.b del RGPD).
+c4dd1524	Plazo: el tiempo necesario para tramitar la solicitud y la estancia. Los documentos contables se conservan durante el plazo que exige la ley.
+cce19355	Sin estos datos, no podemos responderle ni confirmar una estancia.
+cea3a9d8	Cuando publica una opinión, guardamos el nombre que indica, su nota, su texto, el gîte elegido, el idioma y la fecha. Estos datos son visibles para todos los visitantes del sitio. Su dirección IP no se guarda con la opinión. Base jurídica: su consentimiento (artículo 6.1.a del RGPD), que puede retirar en cualquier momento. La opinión permanece en línea hasta que usted pida su retirada: escríbanos y la borramos.
+81f55c3c	Guía de la estancia (aplicación de los viajeros)
+d4e83923	Si se aloja con nosotros, recibe un enlace personal a nuestra guía, en sejour.lesremparts.be.
+0a236445	Estancia: nombre de la reserva, gîte, fechas, hora de llegada, idioma y códigos de acceso. Finalidad: recibirle y darle acceso. Base jurídica: el contrato de estancia (artículo 6.1.b del RGPD).
+90c5254e	Lista de la compra y álbum de fotos: lo que añade su grupo. Solo quienes tienen su enlace los ven en la guía. Pida el acuerdo de las personas fotografiadas. Base jurídica: el servicio que usted solicita (artículo 6.1.b del RGPD).
+b0af5331	Borrado automático: la estancia, la lista y el álbum se borran de nuestro servidor en los 3 días siguientes a la salida. Una copia de seguridad privada puede conservar más tiempo los datos de la estancia y la lista, pero nunca el álbum. También borramos esa copia si nos lo pide.
+d0a4ad6d	Aviso de rotura: su descripción, su foto, el nombre de la reserva y las fechas. Finalidad: reparar y seguir el estado de los gîtes. Base jurídica: nuestro interés legítimo en mantener los gîtes (artículo 6.1.f del RGPD). Plazo: el tiempo necesario para resolver y seguir el daño.
+8ad7ef20	Memoria de su teléfono: la guía guarda en ella su idioma, su enlace y sus ajustes. Estos datos son necesarios para su funcionamiento y no sirven para rastrearle.
+8b34cef0	¿Quién recibe sus datos?
+e3a0c9be	Nuestro equipo, para preparar y seguir su estancia.
+b97d7064	Supabase: base de datos del libro de visitas y de la guía (servidores en Fráncfort, en la Unión Europea).
+dbbc9c1d	Cloudflare y GitHub: alojamiento del sitio y de la guía, y copia de seguridad privada. Pueden guardar registros técnicos (dirección IP) para la seguridad del servicio. Cloudflare también protege nuestra dirección de correo frente a los robots con un pequeño script, sin cookies.
+b938d77f	WhatsApp (Meta) o Microsoft Outlook, según el medio que elija para escribirnos.
+e6eb7fd3	Ardennes-Etape, si reserva en su sitio: se aplica su propia política de privacidad.
+77e40225	Algunos de estos servicios son empresas estadounidenses y pueden tratar datos fuera de la Unión Europea. Estas transferencias se basan en las garantías previstas por el RGPD: el Marco de Privacidad de Datos UE-EE. UU. o las cláusulas contractuales tipo de la Comisión Europea. Puede pedirnos más información.
+0ec40593	Fuentes y mapa
+df88a046	Las fuentes están alojadas en nuestro propio sitio: su navegador no contacta con Google para mostrarlas. El mapa detallado carga imágenes de OpenStreetMap y Waymarked Trails solo si hace clic en «Mapa detallado · RAVeL y paseos». Esos servicios reciben entonces su dirección IP.
+4f2b9d0d	Puede pedir el acceso a sus datos, su corrección, su supresión, su portabilidad o la limitación de su uso. También puede oponerse a su uso o retirar su consentimiento. Escriba a <a href="#1">lesremparts@outlook.be</a>: respondemos en el plazo de un mes. No tomamos ninguna decisión automatizada.
+54c40aa1	También puede presentar una reclamación ante la Autoridad de Protección de Datos belga, rue de la Presse 35, 1000 Bruselas, <a href="#1" rel="noopener" target="_blank">autoriteprotectiondonnees.be</a>.
+589bff38	Actualizado el 28/12/2026.
+0c64be29	Política de privacidad de Les Remparts: sin cookies, sin medición de audiencia, sus datos y sus derechos.
+d02640fb	¿Se ha alojado con nosotros? Deje una opinión y una nota.
+503542a4	Cualquier visitante del sitio puede publicar una opinión. No comprobamos que su autor se haya alojado con nosotros. No modificamos ningún texto y no ocultamos una opinión por ser negativa.
+f00d474e	Su nombre, su nota y su opinión son visibles para todos. Sin enlaces ni datos personales, por favor. Para retirar su opinión, escríbanos. <a href="#1">Privacidad</a>
+2cc1c294	Libro de visitas: sus opiniones · Les Remparts, Ciney
+3ed9963a	Libro de visitas de Les Remparts en Ciney: las opiniones y notas dejadas en el sitio, y un formulario para dejar la suya.

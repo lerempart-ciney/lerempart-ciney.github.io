@@ -322,6 +322,8 @@ RP.t = {
  brkCom:{fr:'Un mot de plus (facultatif)',en:'Anything to add (optional)',nl:'Nog iets toe te voegen (optioneel)',de:'Noch etwas hinzuzufügen (freiwillig)',es:'¿Algo más? (opcional)'},
  brkPhoto:{fr:'Ajouter une photo (facultatif)',en:'Add a photo (optional)',nl:'Foto toevoegen (optioneel)',de:'Foto hinzufügen (freiwillig)',es:'Añadir una foto (opcional)'},
  brkPhotoOk:{fr:'Photo ajoutée ✓',en:'Photo added ✓',nl:'Foto toegevoegd ✓',de:'Foto hinzugefügt ✓',es:'Foto añadida ✓'},
+ vie:{fr:'Confidentialité',en:'Privacy',nl:'Privacy',de:'Datenschutz',es:'Privacidad'},
+ brkVie:{fr:'Votre signalement (texte, photo, nom de la réservation et dates) sert seulement à réparer et à suivre l’état du gîte.',en:'Your report (text, photo, booking name and dates) is used only to repair and monitor the condition of the gîte.',nl:'Jullie melding (tekst, foto, naam van de reservering en data) dient alleen om te herstellen en de staat van de gîte op te volgen.',de:'Ihre Meldung (Text, Foto, Name der Buchung und Daten) dient nur dazu, den Schaden zu beheben und den Zustand des Gîtes zu verfolgen.',es:'Vuestro aviso (texto, foto, nombre de la reserva y fechas) sirve solo para reparar y seguir el estado del gîte.'},
  brkSend:{fr:'Envoyer le signalement',en:'Send the report',nl:'Melding versturen',de:'Meldung senden',es:'Enviar el aviso'},
  brkSending:{fr:'Envoi…',en:'Sending…',nl:'Versturen…',de:'Wird gesendet…',es:'Enviando…'},
  brkNeed:{fr:'Dites-nous ce qui est cassé.',en:'Please tell us what is broken.',nl:'Laat ons weten wat er kapot is.',de:'Bitte sagen Sie uns, was kaputt ist.',es:'Decidnos qué se ha roto.'},
