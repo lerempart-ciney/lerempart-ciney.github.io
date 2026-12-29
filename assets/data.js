@@ -86,9 +86,7 @@ RP.guidesPhotos = {
 };
 /* Portail d'ENTRÉE (Sacha, 23/12/2026) : écran 2N à l'entrée du domaine, commun aux 3 gîtes.
    À ne pas confondre avec la commande de SORTIE (en bas à gauche : RP.t.gateTip).
-   Sur l'écran, gîte 1 = « Gîte 6A », gîte 2 = « Gîte 6B », gîte 3 = « Gîte 6C ».
-   {n} = numéro du gîte, {p} = nom sur l'écran ; imgG = photo propre au gîte. Jamais de code ici. */
-RP.portail = {1:'6A', 2:'6B', 3:'6C'};
+   Étape 2 (Sacha, 29/12/2026) : « Enter PIN », sans choisir son gîte. Jamais de code ici. */
 RP.guidesPhotos.portail = [
   { img: 'assets/guides/portail-1.jpg',
     t: {fr:'Touchez l’écran',en:'Touch the screen',nl:'Raak het scherm aan',de:'Bildschirm berühren',es:'Tocad la pantalla'},
@@ -97,18 +95,13 @@ RP.guidesPhotos.portail = [
         nl:'Het scherm bevindt zich aan de ingang, voor de poort. Raak de witte cirkel met het handje aan.',
         de:'Der Bildschirm befindet sich am Eingang, vor dem Tor. Berühren Sie den weißen Kreis mit der Hand.',
         es:'La pantalla está en la entrada, delante del portón. Tocad el círculo blanco con la mano.'} },
-  { img: 'assets/guides/portail-2.jpg', imgG: 'assets/guides/portail-2-{n}.jpg',
-    t: {fr:'Choisissez votre gîte',en:'Choose your house',nl:'Kies jullie gîte',de:'Ihr Haus wählen',es:'Elegid vuestra casa'},
-    d: {fr:'Gîte 1 = « Gîte 6A ». Gîte 2 = « Gîte 6B ». Gîte 3 = « Gîte 6C ». Si les chiffres n’apparaissent pas, touchez le bouton bleu « Enter PIN ».',
-        en:'Gîte 1 = “Gîte 6A”. Gîte 2 = “Gîte 6B”. Gîte 3 = “Gîte 6C”. If the numbers do not appear, touch the blue “Enter PIN” button.',
-        nl:'Gîte 1 = ‘Gîte 6A’. Gîte 2 = ‘Gîte 6B’. Gîte 3 = ‘Gîte 6C’. Verschijnen de cijfers niet? Raak dan de blauwe knop ‘Enter PIN’ aan.',
-        de:'Gîte 1 = „Gîte 6A“. Gîte 2 = „Gîte 6B“. Gîte 3 = „Gîte 6C“. Wenn die Ziffern nicht erscheinen, berühren Sie die blaue Schaltfläche „Enter PIN“.',
-        es:'Gîte 1 = «Gîte 6A». Gîte 2 = «Gîte 6B». Gîte 3 = «Gîte 6C». Si no aparecen los números, tocad el botón azul «Enter PIN».'},
-    dG: {fr:'Vous êtes dans le gîte {n} : touchez « Gîte {p} ». Si les chiffres n’apparaissent pas, touchez le bouton bleu « Enter PIN ».',
-        en:'You are staying in Gîte {n}: touch “Gîte {p}”. If the numbers do not appear, touch the blue “Enter PIN” button.',
-        nl:'Jullie verblijven in gîte {n}: raak ‘Gîte {p}’ aan. Verschijnen de cijfers niet? Raak dan de blauwe knop ‘Enter PIN’ aan.',
-        de:'Sie wohnen in Gîte {n}: Berühren Sie „Gîte {p}“. Wenn die Ziffern nicht erscheinen, berühren Sie die blaue Schaltfläche „Enter PIN“.',
-        es:'Estáis en el gîte {n}: tocad «Gîte {p}». Si no aparecen los números, tocad el botón azul «Enter PIN».'} },
+  { img: 'assets/guides/portail-pin.jpg',
+    t: {fr:'Accès code portail',en:'Gate code access',nl:'Toegang met poortcode',de:'Zugang mit Tor-Code',es:'Acceso con código del portón'},
+    d: {fr:'Touchez le bouton bleu « Enter PIN ».',
+        en:'Touch the blue “Enter PIN” button.',
+        nl:'Raak de blauwe knop ‘Enter PIN’ aan.',
+        de:'Berühren Sie die blaue Schaltfläche „Enter PIN“.',
+        es:'Tocad el botón azul «Enter PIN».'} },
   { img: 'assets/guides/portail-3.jpg',
     t: {fr:'Tapez le code du portail',en:'Enter the gate code',nl:'Typ de code van de poort',de:'Tor-Code eingeben',es:'Marcad el código del portón'},
     d: {fr:'C’est le « Code du portail » affiché dans ce guide, le jour de votre arrivée.',
@@ -124,12 +117,6 @@ RP.guidesPhotos.portail = [
         de:'Es ist direkt unter den Ziffern. Das Tor öffnet sich.',
         es:'Está justo debajo de los números. El portón se abre.'} }
 ];
-/* Étapes d'un guide, prêtes à afficher pour un gîte et une langue. */
-RP.etapes = (k, g, l) => RP.guidesPhotos[k].map(e => {
-  const r = s => String(s).split('{n}').join(g).split('{p}').join(RP.portail[g] || '');
-  const d = g && e.dG ? e.dG : e.d;
-  return {img: g && e.imgG ? r(e.imgG) : e.img, t: r(e.t[l] || e.t.fr), d: r(d[l] || d.fr)};
-});
 /* Vrai si l'équipement a une aide (vidéo dans au moins une langue, ou guide en photos). */
 RP.aAide = k => !!((RP.guidesPhotos[k] && RP.guidesPhotos[k].length) || Object.keys(RP.videos[k] || {}).length);
 RP.dansGite = (k, g) => !g || !RP.seulementGite[k] || RP.seulementGite[k].includes(g);

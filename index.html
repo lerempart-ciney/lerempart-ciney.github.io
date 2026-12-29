@@ -20,9 +20,9 @@
   <nav class="tabs" id="tabs" hidden><div class="tabs-in" role="tablist" id="tabsIn"></div></nav>
 </div>
 <script src="assets/qrcode.js?v=20261128a"></script>
-<script src="assets/data.js?v=20261228a"></script>
+<script src="assets/data.js?v=20261229a"></script>
 <script src="assets/photos-gites.js?v=20261129a"></script>
-<script src="assets/messages.js?v=20261228a"></script>
+<script src="assets/messages.js?v=20261229a"></script>
 <script src="assets/boutique-i18n.js?v=20261216a"></script>
 <script src="assets/court.js?v=20261222a"></script>
 <script src="assets/luxe.js?v=20261130c"></script>
@@ -371,7 +371,7 @@ function carteEquip(k){
 function reglePiscine(){ return `<div class="rules open"><div class="eyebrow">${E(L('poolRules'))}</div><ol class="muted" style="padding-left:20px;display:flex;flex-direction:column;gap:8px;margin:8px 0 0">${[L('poolTxt')[RP.poolImportant]].concat(L('poolTxt').filter((t,i)=>i!==RP.poolImportant)).map((t,i)=>i===0?`<li class="important"><strong>${E(t)}</strong></li>`:`<li>${E(t)}</li>`).join('')}</ol></div>`; }
 /* Guide en photos pas à pas (ex. sauna) : une carte par étape, photo puis consigne. */
 function guidePhotos(k){
-  return `<ol class="gsteps">${RP.etapes(k, G, lang).map((e,i)=>`<li>${e.img?`<img src="${E(e.img)}" alt="${E(e.t)}" loading="lazy">`:''}<div><span class="num">${i+1}.</span> <b>${E(e.t)}</b><p class="muted">${E(e.d)}</p></div></li>`).join('')}</ol>`;
+  return `<ol class="gsteps">${RP.guidesPhotos[k].map((e,i)=>`<li>${e.img?`<img src="${E(e.img)}" alt="${E(e.t[lang]||e.t.fr)}" loading="lazy">`:''}<div><span class="num">${i+1}.</span> <b>${E(e.t[lang]||e.t.fr)}</b><p class="muted">${E(e.d[lang]||e.d.fr)}</p></div></li>`).join('')}</ol>`;
 }
 /* Code du portail en haut de son guide : le code s'il est débloqué, sinon quand il apparaîtra. */
 function codePortail(){
