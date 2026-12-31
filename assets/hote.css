@@ -1,0 +1,77 @@
+/* Les Remparts · « Mes séjours », la page de Sam (31/12/2026). Chargé après style.css, seulement par hote.html.
+   Même famille que l'appli voyageurs : ivoire, brun, champagne. Textes d'au moins 16 px, boutons d'au moins 48 px. */
+body.h{
+  --bg:#F7F4EE;--panel:#FCFAF6;--ink:#1c1916;--muted:#5f564c;--line:#E3DCD0;--sage:#1F1A17;--sage-ink:#F7F4EE;--sage-soft:#EFEAE1;--brass:#7a6340;--brass-soft:#F1EBDF;
+  --ok:#2f6243;--ok-soft:#E2ECE3;--no:#96412c;--no-soft:#F6E4DD;--warn:#755613;--warn-soft:#F5EBD3;
+  --f-display:"Cormorant Garamond",Georgia,serif;--f-body:"Jost","Helvetica Neue",system-ui,sans-serif;
+  background:var(--bg);color:var(--ink);font-size:17px;line-height:1.5}
+@media (prefers-color-scheme:dark){body.h{--bg:#141414;--panel:#1C1B1A;--ink:#F2EEE6;--muted:#b9afa0;--line:#35312b;--sage:#EDE6DA;--sage-ink:#171717;--sage-soft:#26231f;--brass:#D4BD93;--brass-soft:#2a251d;--ok:#9CC5A6;--ok-soft:#1F2A22;--no:#E9A58F;--no-soft:#38241d;--warn:#E2C98C;--warn-soft:#30280f}}
+.h .wrap{max-width:760px;margin:0 auto;padding:max(22px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 70px max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:26px}
+.h h1{font-size:2.5rem;line-height:1.05}
+.h h2{font-size:1.75rem;line-height:1.15}
+.h .muted{font-size:.96rem}
+.h .haut{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.h .eyebrow{font-size:.9rem;letter-spacing:0;text-transform:none;font-weight:500}
+.h .card{border-radius:18px;padding:18px;gap:14px}
+.h .btn,.h .btn.small{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 20px;border-radius:12px;font-size:1.02rem;font-weight:500;line-height:1.2}
+.h .btn.ghost{border:1px solid var(--line);color:var(--ink);background:transparent}
+.h .btn.grand{width:100%;min-height:58px;font-size:1.12rem}
+.h .btn.wa{background:#1c7a48;color:#fff}
+.h .acts{display:flex;gap:10px;flex-wrap:wrap}
+.h label.f{font-size:.98rem;font-weight:500;color:var(--ink);gap:6px;display:flex;flex-direction:column}
+.h label.f input,.h label.f select{min-height:50px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:1.05rem;background:var(--bg);color:var(--ink);min-width:0;width:100%;box-sizing:border-box}
+.h .coche{display:flex;gap:10px;align-items:center;font-size:1rem;min-height:44px}
+.h .coche input{width:22px;height:22px;flex:none}
+.h .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.h .bloc{display:flex;flex-direction:column;gap:14px;scroll-margin-top:12px}
+.h .miss{color:var(--no);font-weight:500;font-size:1rem;margin:0}
+.h .okc{color:var(--ok);font-weight:500}
+.h details.pli{border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+.h details.pli > summary{list-style:none;cursor:pointer;min-height:62px;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:1.12rem;font-weight:500}
+.h details.pli > summary::-webkit-details-marker{display:none}
+.h details.pli > summary::after{content:"+";font-size:1.7rem;font-weight:300;line-height:1;color:var(--brass)}
+.h details.pli[open] > summary::after{content:"–"}
+.h details.pli > .in{padding:2px 18px 20px;display:flex;flex-direction:column;gap:14px}
+.h details.neuf{background:var(--sage);border-color:var(--sage)}
+.h details.neuf > summary{color:var(--sage-ink)}
+.h details.neuf[open]{background:var(--panel);border-color:var(--line)}
+.h details.neuf[open] > summary{color:var(--ink)}
+/* Un séjour */
+.h .sej{display:flex;flex-direction:column;gap:14px}
+.h .sej.sel{outline:2px solid var(--brass);outline-offset:2px}
+.h .sej .t{display:flex;flex-direction:column;gap:2px}
+.h .sej h3{font-family:var(--f-display);font-weight:500;font-size:1.65rem;line-height:1.15;overflow-wrap:anywhere}
+.h .quandj{align-self:flex-start;border-radius:999px;padding:4px 13px;font-size:.92rem;font-weight:500;background:var(--brass-soft);color:var(--brass)}
+.h .quandj.auj{background:var(--sage);color:var(--sage-ink)}
+.h .etats{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.h .etats > div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.h .etats span:first-child{color:var(--muted);font-size:.96rem}
+.h .etats b{font-weight:500;overflow-wrap:anywhere}
+.h .etats small{display:block;color:var(--muted);font-size:.92rem}
+.h .etats .v{color:var(--ok)}.h .etats .o{color:var(--warn)}.h .etats .r{color:var(--no)}
+.h .edit{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:14px}
+/* Langue : boutons bien visibles */
+.h .langues{display:flex;flex-wrap:wrap;gap:8px}
+.h .langues button{min-height:48px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font:500 1rem/1 var(--f-body);cursor:pointer}
+.h .langues button[aria-pressed=true]{background:var(--sage);color:var(--sage-ink);border-color:var(--sage)}
+/* Messages */
+.h .msg .hd{display:flex;flex-direction:column;gap:2px;align-items:flex-start}
+.h .msg h3{font-family:var(--f-body);font-weight:500;font-size:1.14rem}
+.h .msg.now{border:2px solid var(--brass)}
+.h .msg pre{white-space:pre-wrap;font-family:var(--f-body);font-size:1rem;margin:10px 0 0;background:var(--bg);border-radius:12px;padding:14px;border:1px solid var(--line);overflow-wrap:anywhere}
+.h .msg summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--brass)}
+.h .tag{font-size:.9rem;font-weight:500;letter-spacing:0;padding:4px 12px;white-space:normal}
+.h .link{font-family:var(--f-body);font-size:1.12rem;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
+.h .codep{font-size:2.2rem;letter-spacing:.25em;font-weight:500;line-height:1.2}
+.h .qrbox{width:170px;max-width:100%;background:#fff;padding:8px;border-radius:12px}
+.h .qrbox svg{display:block;width:100%;height:auto}
+.h [hidden]{display:none!important}
+@media (max-width:520px){.h .acts .btn{flex:1 1 100%}.h .msg .acts .btn.ghost{flex:1 1 0;min-width:0;padding:12px 8px}.h .link{font-size:1rem;padding:13px 10px}}
+.h h1,.h h2,.h h3{font-variant-numeric:lining-nums}
+.h .msg{scroll-margin-top:14px}
+/* Suivi des envois */
+.h .envoi{display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px;font-size:.98rem}
+.h .envoi .okc{font-size:.98rem}
+.h .lien{background:none;border:0;padding:0;min-height:44px;font:400 .98rem/1.3 var(--f-body);color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--brass);cursor:pointer}
+.h .etats .env{display:block;color:inherit;font-size:inherit}
+.h .etats .env + .env{margin-top:6px}

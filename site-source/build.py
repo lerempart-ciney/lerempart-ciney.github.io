@@ -280,9 +280,55 @@ def bande(p):
  <div class="bande" tabindex="0" role="region" aria-labelledby="visite-t">{vues}</div>
 </section>'''
 
+def maisons(p):
+    """Accueil : les trois maisons en grandes photos. Le gîte 3, en travaux, n'a pas de photo."""
+    out = ''
+    for g in G:
+        num = g['id']
+        infos = f'<span class="mz-t"><b>{g["nom"]}</b><em>{E(g["signature"])}</em><small>{g["personnes"]} personnes · {g["chambres"]} chambres</small></span>'
+        if num == '1': fond = img(p, 'pro-19', '(max-width:900px) 100vw, 58vw', alt='Gîte 1 : le séjour, sous les voûtains de brique')
+        elif num == '2': fond = img(p, g['hero'], '(max-width:900px) 100vw, 40vw')
+        else: fond = f'<span class="mz-d" aria-hidden="true">{dessin("ferme")}</span>'
+        tag = '<span class="mz-tag">En travaux, bientôt disponible</span>' if num == '3' else ''
+        out += f'<a class="mz mz-{num} rv" href="{p.rel(gite_url(g))}">{fond}{tag}{infos}</a>'
+    return f'''<section class="sec maisons" aria-labelledby="maisons-t">
+ <div class="wrap stack-l">
+  <div class="rv stack"><span class="eyebrow">Nos gîtes</span><h2 class="h2" id="maisons-t">Choisissez votre maison.</h2></div>
+  <div class="mzs">{out}</div>
+ </div>
+</section>'''
+
+def equipements_accueil(p):
+    """Accueil : ce qui attend les voyageurs. Photos du gîte 1 ; la liste vaut pour les trois gîtes (gites.json)."""
+    T = [('pro-20', 'Une table pour douze'), ('pro-03', 'Un sauna de bois clair'), ('pro-05', 'Une salle de billard'), ('pro-06', 'Flipper et kicker'), ('pro-10', 'Un jardin privé')]
+    tuiles = ''.join(f'<figure class="eq eq-{i} rv">{img(p, k, "(max-width:700px) 100vw, " + ("56vw" if i == 1 else "40vw" if i == 2 else "32vw"))}<figcaption><b>{t}</b><small>Gîte 1</small></figcaption></figure>' for i, (k, t) in enumerate(T, 1))
+    tous = ['Feu de bois', 'Cuisine équipée', 'Jardin, terrasse et barbecue', 'Smart TV', 'Wi-Fi', 'Lave-linge et sèche-linge', 'Lit bébé et chaise enfant', '2 bornes de recharge sur le domaine']
+    return f'''<section class="sec equip" aria-labelledby="equip-t">
+ <div class="wrap stack-l">
+  <div class="rv stack"><span class="eyebrow">Équipements</span><h2 class="h2" id="equip-t">Il ne reste qu'à poser les valises.</h2></div>
+  <div class="eqs">{tuiles}</div>
+  <div class="eq-tous rv"><h3>Dans chaque gîte</h3><ul>{''.join(f'<li>{x}</li>' for x in tous)}</ul></div>
+ </div>
+</section>'''
+
+def resa_accueil(p):
+    """Accueil : choix du gîte et des dates, puis la page Réservation déjà remplie (simple formulaire GET, rien n'est enregistré)."""
+    opts = ''.join(f'<option value="{g["id"]}">{g["nom"]} · {g["personnes"]} personnes</option>' for g in G) + f'<option value="domaine">Le domaine · {TOT} personnes</option>'
+    return f'''<section class="band resa" aria-labelledby="resa-t">
+ {plein(p, '74', '')}
+ <div class="wrap"><div class="resa-c rv">
+  <span class="eyebrow">Réservation</span><h2 class="h2" id="resa-t">Votre séjour commence par une date.</h2>
+  <form class="form" id="resa" action="{p.rel('reserver/')}" method="get">
+   <div class="field"><label for="r-gite">Votre maison</label><select id="r-gite" name="gite">{opts}</select></div>
+   <div class="row"><div class="field"><label for="r-a">Arrivée</label><input type="date" id="r-a" name="arrivee"></div><div class="field"><label for="r-d">Départ</label><input type="date" id="r-d" name="depart"></div></div>
+   <button class="btn" type="submit">Demander un séjour</button>
+  </form>
+  <p class="small muted">Séjour minimum 2 nuits. Nous vous répondons personnellement.</p>
+ </div></div>
+</section>'''
+
 def build_home():
     p = Page('')
-    cards = ''.join(f'<a class="gcard rv" href="{p.rel(gite_url(g))}"><span class="roman">{g["roman"]}</span><b>{g["nom"]}</b><small>{g["personnes"]} personnes · {g["chambres"]} chambres</small></a>' for g in G)
     body = f'''<section class="hero">
  {plein(p, '01', ALT.get('pro-01', ''), eager=True)}
  <div class="hero-suite" data-diapo aria-hidden="true">{''.join(f'<img data-src="{p.rel(f'assets/img/hero-{n}-2400.webp')}" data-src-p="{p.rel(f'assets/img/hero-{n}-p-1450.webp')}" alt="" width="1375" height="917">' for n in ('02', '19', '20', '74'))}</div>
@@ -310,18 +356,14 @@ def build_home():
  </div>
 </section>
 
+{maisons(p)}
 <section class="band pool">
  {plein(p, '30', "Gîte 1 : la piscine intérieure")}
  <div class="wrap rv"><span class="eyebrow">Gîte 1 · Espace bien-être</span><blockquote>Une piscine intérieure et un sauna, rien que pour vous.</blockquote><a class="btn light" href="{p.rel('gites/gite-1/')}">Découvrir le gîte 1</a></div>
 </section>
 {bande(p)}
 
-<section class="sec">
- <div class="wrap stack-l">
-  <div class="rv stack"><span class="eyebrow">Nos gîtes</span><h2 class="h2">Choisissez votre maison.</h2></div>
-  <nav class="gcards" aria-label="Nos trois gîtes">{cards}</nav>
- </div>
-</section>
+{equipements_accueil(p)}
 <section class="sec tight" aria-labelledby="avis-t">
  <div class="wrap stack-l">
   <div class="split rv"><div class="c-1-6 stack"><span class="eyebrow" id="avis-t">Livre d'or</span><h2 class="h2">Vos mots, vos souvenirs.</h2><p class="muted small">Une sélection d'avis de 4 et 5 étoiles, non vérifiés. <a href="{p.rel('livre-dor/')}">Lire tous les avis</a></p></div><p class="c-8-5 muted small" style="align-self:end" id="avis-resume-acc" hidden></p></div>
@@ -329,7 +371,7 @@ def build_home():
   <div class="notice rv avis-invite"><p>Vous avez séjourné chez nous ? Votre avis compte : c'est ici que vous pouvez le laisser.</p><a class="btn" href="{p.rel('livre-dor/')}">Laisser mon avis</a></div>
  </div>
 </section>
-{cta(p)}'''
+{resa_accueil(p)}'''
     page(p, 'Gîtes à Ciney, Wallonie · Les Remparts, jusqu\'à 26 personnes', f"Gîtes à Ciney, en Wallonie (province de Namur, Condroz) : trois gîtes de caractère dans une ancienne ferme en carré, de 6 à 12 personnes, ou les trois gîtes ensemble pour un groupe de {TOT} personnes. Piscine intérieure et sauna dans le gîte 1.", body, over=True, jsonld=[website_ld(), lodging_ld()], og='pro-01')
 
 # =====================================================================

@@ -11,7 +11,8 @@
 <link rel="stylesheet" href="site/assets/fonts/fonts.css?v=1">
 <link rel="stylesheet" href="assets/style.css?v=20261210a">
 <link rel="stylesheet" href="assets/luxe.css?v=20261210a">
-<link rel="stylesheet" href="assets/anim.css?v=20261130c">
+<link rel="stylesheet" href="assets/anim.css?v=20261231b">
+<link rel="stylesheet" href="assets/simple.css?v=20261231b">
 </head>
 <body class="lux">
 <div class="splash" aria-hidden="true"><div><span class="mono">R</span><b>Les Remparts</b></div></div>
@@ -20,14 +21,14 @@
   <nav class="tabs" id="tabs" hidden><div class="tabs-in" role="tablist" id="tabsIn"></div></nav>
 </div>
 <script src="assets/qrcode.js?v=20261128a"></script>
-<script src="assets/data.js?v=20261229b"></script>
-<script src="assets/photos-gites.js?v=20261129a"></script>
+<script src="assets/data.js?v=20261231b"></script>
+<script src="assets/photos-gites.js?v=20261231b"></script>
 <script src="assets/messages.js?v=20261229b"></script>
 <script src="assets/boutique-i18n.js?v=20261216a"></script>
 <script src="assets/court.js?v=20261222a"></script>
-<script src="assets/luxe.js?v=20261130c"></script>
+<script src="assets/luxe.js?v=20261231b"></script>
 <script src="assets/dessins.js?v=20261223a"></script>
-<script src="assets/anim.js?v=20261201c"></script>
+<script src="assets/anim.js?v=20261231b"></script>
 <script>
 (function(){
 if (RP.stop) return; /* lien court : l'écran du code personnel est affiché (assets/court.js) */
@@ -106,12 +107,17 @@ const ICONS = {
  pin:'<path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>',
  lock:'<rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
  son:'<path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10"/>',
- check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>'
+ check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.800 6 3.800 9s-.8 6-3.800 9c-3-3-3.800-6-3.800-9S9 6 12 3z"/>',
+ wifi:'<path d="M3 9.5a13 13 0 0 1 18 0M6.2 13a8.4 8.4 0 0 1 11.6 0M9.3 16.4a4 4 0 0 1 5.4 0"/><circle cx="12" cy="19.4" r=".6" fill="currentColor"/>',
+ gate:'<path d="M4 21V9a8 8 0 0 1 16 0v12M2.5 21h19M12 1.5V21M8 5.5V21M16 5.5V21M4 13h16"/>',
+ fork:'<path d="M7 3v7a2.5 2.5 0 0 0 5 0V3M9.5 3v18M17 21v-7c-2 0-3-1.500-3-5 0-3.500 1.500-6 3-6z"/>',
+ chat:'<path d="M20.500 11.500a8.500 8.500 0 0 1-12.600 7.400L3.500 20.500l1.600-4.400a8.500 8.500 0 1 1 15.400-4.600z"/>'
 };
 const ico = (k, extra='') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${ICONS[k]}</svg>`;
 const fmt = (d,o) => new Intl.DateTimeFormat(RP.langues[lang], o).format(d);
 const wa = text => 'https://wa.me/' + RP.waNumber() + (text ? '?text=' + encodeURIComponent(text) : '');
-const top = over => `<div class="top${over ? ' over' : ''}"><div class="brand"><span class="mono" aria-hidden="true">R</span><span class="wordmark"><b>Les Remparts</b><small>${E(G ? 'Gîte ' + G : 'Ciney')}</small></span></div><button class="langbtn" data-act="lang" aria-label="${E(L('choose'))}">${lang.toUpperCase()}</button></div>`;
+const top = over => `<div class="top${over ? ' over' : ''}"><div class="brand"><span class="mono" aria-hidden="true">R</span><span class="wordmark"><b>Les Remparts</b><small>${E(G ? 'Gîte ' + G : 'Ciney')}</small></span></div><button class="langbtn" data-act="lang" aria-label="${E(L('choose'))}">${ico('globe')}${E(RP.nomsLangues[lang])}</button></div>`;
 
 /* ---------- Écrans ---------- */
 function vLangue(){
@@ -139,21 +145,39 @@ function vFin(){
   </div>`;
 }
 
-/* Wi-Fi et codes : seulement avec un lien de séjour, après l'annonce de l'arrivée. */
-function acces(){
-  if (!S) return `<p class="muted">${E(L('guideOnly'))}</p>`;
-  if (lienMort) return `<div class="lock"><b class="lockt">${ico('lock')} ${E(L('linkDeadTitle'))}</b><p class="muted" style="margin:0">${E(L('linkDead'))}</p><a class="btn ghost" href="${wa(G ? '[Gîte ' + G + '] ' : '')}" target="_blank" rel="noopener">${E(L('writeWa'))}</a></div>`;
-  if (!etat) return '';
-  if (etat.fini) return `<div class="lock"><b class="lockt">${ico('lock')} ${E(L('finiTitle'))}</b><p class="muted" style="margin:0">${E(L('finiTxt'))}</p></div>`;
-  if (!etat.debloque) return `<div class="lock"><b class="lockt">${ico('lock')} ${E(L('lockTitle'))}</b><p class="muted" style="margin:0">${E(L(etat.retire?'retireTxt':'lockTxt'))}</p></div>`;
-  const w = etat.wifi || {}, c = etat.codes || {}, qr = RP.wifiQr(w.reseau ? w : null);
-  return `<div class="eyebrow" style="margin-top:6px">${E(L('accessTitle'))}</div>
-    ${w.reseau?`<div class="row"><span>Wi-Fi · ${E(L('network'))}</span><span>${E(w.reseau)}</span></div>
-      <div class="row"><span>Wi-Fi · ${E(L('pass'))}</span><span class="nw">${E(w.motDePasse||'')}</span></div>
-      ${qr?`<div class="wifi-qr">${qr}</div>`:''}`:`<p class="muted">${E(L('wifiSoon'))}</p>`}
-    ${c.portail?`<div class="row"><span>${E(L('gate'))}</span><span class="nw"><b>${E(c.portail)}</b></span></div><button class="btn ghost" data-video="portail">${E(L('gateHow'))}</button>`:''}
-    ${c.porte?`<div class="row"><span>${E(L('door'))}</span><span class="nw"><b>${E(c.porte)}</b></span></div>`:''}
-    <p class="muted">${E(c.portail||c.porte?L('keepCodes'):L('noCodes'))}</p>`;
+/* Carte « Maintenant » : ce dont le voyageur a besoin selon le moment du séjour. La même sur l'accueil et sur « Séjour ».
+   Avant : quand les codes arrivent. Jour J : 3 étapes pour les recevoir. Pendant : les codes et le Wi-Fi. */
+let etatErr = false, heureArr = '16:00';
+const carteNow = (ic, titre, corps) => `<section class="now" id="arrivee"><h2>${ico(ic)}<span>${E(titre)}</span></h2>${corps}</section>`;
+const btnSam = () => `<a class="btn" href="${wa(G ? '[Gîte ' + G + '] ' : '')}" target="_blank" rel="noopener">${ico('chat')}${E(L('writeWa'))}</a>`;
+function maintenant(){
+  if (!S) return carteNow('key', L('accessTitle'), `<p>${E(L('guideOnly'))}</p>${btnSam()}`);
+  if (lienMort) return carteNow('lock', L('linkDeadTitle'), `<p>${E(L('linkDead'))}</p>${btnSam()}`);
+  if (etat && etat.fini) return carteNow('lock', L('finiTitle'), `<p>${E(L('finiTxt'))}</p>`);
+  if (etat && etat.debloque) return codes();
+  if (etat && etat.retire) return carteNow('key', L('nowCodes'), `<p>${E(L('retireTxt'))}</p>${btnSam()}`);
+  if (!etat && !etatErr) return carteNow('key', L('nowCodes'), `<p class="attente">${E(L('charge'))}</p>`);
+  if (tropTot()) return carteNow('key', L('nowSoon'), `<p class="quand">${E(L('nowSoonTxt').replace('{d}', fmt(arrivee,{weekday:'long',day:'numeric',month:'long'})))}</p>
+    <button class="btn ghost" data-act="ics">${E(L('remind'))}</button>`);
+  if (!etat) return carteNow('key', L('nowSoon'), `<p>${E(L('essai'))}</p>${btnSam()}`);
+  return carteNow('key', L('nowGet'), `<ol class="etapes">${L('nowSteps').map((t, i) => `<li><span class="n">${i + 1}</span><div><span>${E(t)}</span>${i === 0 ? `<label class="heure"><span class="vh">${E(L('arrTime'))}</span><input type="time" id="arrT" value="${E(heureArr)}" aria-label="${E(L('arrTime'))}"></label>` : ''}</div></li>`).join('')}</ol>
+    ${arrErr ? `<p class="miss">${E(arrErr)}</p>` : ''}
+    <a class="btn" id="arrGo" href="#" target="_blank" rel="noopener">${ico('chat')}${E(L('arrBtn'))}</a>
+    <p class="petit">${E(L('arrHint'))}</p>`);
+}
+function codes(){
+  const w = etat.wifi || {}, c = etat.codes || {};
+  const jourDepart = depart && now().toDateString() === depart.toDateString();
+  return (jourDepart ? `<button class="bandeau" data-tab="1" data-ancre="depart"><b>${E(L('depJour'))}</b><span>${E(L('depVoir'))}</span></button>` : '') +
+    carteNow('key', L('nowCodes'), `${c.portail || c.porte ? `<div class="codes">
+      ${c.portail ? `<div><small>${E(L('cGate'))}</small><b>${E(c.portail)}</b></div>` : ''}${c.porte ? `<div><small>${E(L('cDoor'))}</small><b>${E(c.porte)}</b></div>` : ''}</div>` : `<p>${E(L('noCodes'))}</p>`}
+    ${c.portail ? `<button class="btn ghost" data-video="portail">${E(L('gateHow'))}</button>` : ''}
+    ${w.reseau ? `<div class="wifi"><div class="wl">${ico('wifi')}<div><small>Wi-Fi</small><b>${E(w.reseau)}</b></div></div>
+      <div class="wl2"><div><small>${E(L('pass'))}</small><b>${E(w.motDePasse || '')}</b></div><button class="copier" data-act="copie" data-txt="${E(w.motDePasse || '')}">${E(L('copier'))}</button></div>
+      <p class="petit">${E(L('wifiAide'))}</p>
+</div>` : `<p>${E(L('wifiSoon'))}</p>`}
+    ${c.portail || c.porte ? `<p class="petit">${E(L('keepCodes'))}</p>` : ''}
+    ${S ? `<div class="wifi"><button class="btn ghost" data-act="invite">${ico('chat')}${E(L('invite'))}</button><p class="petit">${E(L('inviteAide'))}</p></div>` : ''}`);
 }
 /* Le bouton d'arrivée (et donc le Wi-Fi et les codes) n'est disponible qu’à partir de 13 h le jour prévu de l'arrivée.
    Le serveur décide (heure belge) ; sans réponse du serveur, on utilise l'heure du téléphone. */
@@ -165,9 +189,9 @@ function tropTot(){
 }
 async function chargerEtat(){
   if (!S) return;
-  const avant = JSON.stringify(etat) + lienMort;
+  const avant = JSON.stringify(etat) + lienMort + etatErr;
   try {
-    etat = await RP.api('etat', S); lienMort = false;
+    etat = await RP.api('etat', S); lienMort = false; etatErr = false;
     /* Le gîte vient du séjour (serveur), jamais seulement du lien : un lien sans « g » ou avec un mauvais « g » est corrigé. */
     if (['1','2','3'].includes(etat.gite) && etat.gite !== G) {
       const k = new URLSearchParams(Q.toString()); k.set('g', etat.gite);
@@ -179,8 +203,8 @@ async function chargerEtat(){
     if (etat.depart && parseDay(etat.depart)) depart = parseDay(etat.depart);
     if (!lang && RP.langues[etat.langue]) { lang = etat.langue; store.set(langKey, lang); }
     else if (lang && !etat.langue && !Q.get('l')) { etat.langue = lang; RP.api('langue', S, {langue: lang}).catch(() => {}); }
-  } catch (e) { if (e.status === 403) { etat = null; lienMort = true; if (RP.oublierCourt) RP.oublierCourt(); } }
-  if (JSON.stringify(etat) + lienMort !== avant) render(true); /* redessine seulement si quelque chose a changé */
+  } catch (e) { if (e.status === 403) { etat = null; lienMort = true; if (RP.oublierCourt) RP.oublierCourt(); } else etatErr = true; }
+  if (JSON.stringify(etat) + lienMort + etatErr !== avant) render(true); /* redessine seulement si quelque chose a changé */
 }
 async function annoncerArrivee(heure){
   arrErr = '';
@@ -192,51 +216,53 @@ async function annoncerArrivee(heure){
 /* ---------- Accueil : grande photo, mot de Sam, sommaire ---------- */
 const nbNuits = () => arrivee && depart ? Math.round((depart - arrivee) / 864e5) : 0;
 const datesCourtes = () => arrivee && depart ? fmt(arrivee,{day:'numeric',month:'long'}) + ' — ' + fmt(depart,{day:'numeric',month:'long'}) : '';
-const ROMAIN = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
+/* Photo d'ouverture : celle du gîte du séjour, en hauteur sur téléphone. */
+const FOND = () => G === '2' ? 'g2' : '01';
+const LIENMAPS = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(C.gps.replace(/\s/g,''));
+function besoins(){
+  const x = (i, t, attr, lien) => lien ? `<a class="besoin" href="${lien}" target="_blank" rel="noopener">${ico(i)}<b>${E(t)}</b></a>` : `<button class="besoin" ${attr}>${ico(i)}<b>${E(t)}</b></button>`;
+  return `<section class="bloc"><h2>${E(L('quoi'))}</h2><div class="besoins">
+    ${x('pin', L('qRoute'), '', LIENMAPS)}${x('gate', L('qGate'), 'data-video="portail"')}
+    ${x('play', L('qVid'), 'data-tab="3"')}${x('fork', L('qOut'), 'data-tab="2"')}
+    ${x('cart', L('qList'), 'data-page="liste"')}${x('photo', L('qAlb'), 'data-page="album"')}</div>
+    <a class="sam" href="${wa(G ? '[Gîte ' + G + '] ' : '')}" target="_blank" rel="noopener"><img src="assets/accueil.jpg?v=20261128a" alt="" width="56" height="56"><span><b>${E(L('qSam'))}</b><small>${E(L('qSamS'))}</small></span>${ico('chat')}</a></section>`;
+}
+/* Quelques photos du gîte à faire glisser, puis toutes les photos. */
+function apercuPhotos(){
+  const P = photosDuGite(); if (!P.length) return '';
+  const l = P.flatMap(([, ps]) => ps.slice(0, G ? 8 : 4).map(r => [r.p, (r.f.find(x => x[0] === 'g2-salle-a-manger-et-salon-04-r') || r.f[0])[0]]));
+  return `<section class="bloc"><h2>${E(L('photosTitle'))}</h2><div class="glisse">${l.map(([p, k]) => `<button data-page="photos" aria-label="${E(nomPiece(p))}"><img src="${IMGP}${E(k)}-640.webp" alt="" loading="lazy" decoding="async" width="640" height="427"><span>${E(nomPiece(p))}</span></button>`).join('')}</div>
+    <button class="btn ghost" data-page="photos">${E(L('toutVoir'))}</button></section>`;
+}
 function vAccueil(){
-  const g1 = !G || G === '1';
-  const tuiles = [
-    {t:1, des:'sejour', b:L('rSejour'), s:L('rSejourS')},
-    {t:2, des:'experiences', b:L('rExp'), s:L('rExpS')},
-    {t:3, des:g1 ? 'sauna' : 'feu', b:L('rBien'), s:L(g1 ? 'rBienS1' : 'rBienS'), ancre:'bien'},
-    {t:3, des:g1 ? 'cafe' : 'cuisine23', b:L('rGuide'), s:L('rGuideS'), ancre:'equip'}
-  ];
-  const lignes = (photosDuGite().length ? [{pg:'photos', b:L('photosTitle'), s:L('photosS')}] : []).concat([
-    {pg:'liste', b:L('list'), s:L('listHome')}],
-    [{pg:'album', b:L('album'), s:L('albIntro')}], [
-    {t:4, b:L('rServ'), s:L('rServS')},
-    {t:1, b:L('rDep'), s:L('rDepS'), ancre:'depart'}
-  ]).concat(S ? [{act:'shop', b:L('shopTitle'), s:L('rShopS')}] : []);
-  const annonce = S && etat && !etat.debloque && !tropTot();
+  const g1 = !G || G === '1', f = IMGP + 'hero-' + FOND();
+  const lignes = [
+    {t:1, b:L('rSejour'), s:L('rSejourS')},
+    {t:3, b:L('rBien'), s:L(g1 ? 'rBienS1' : 'rBienS'), ancre:'bien'},
+    {t:1, b:L('rDep'), s:L('rDepS'), ancre:'depart'},
+    {act:'casse', b:L('brkTitle'), s:''},
+    {t:4, b:L('practical'), s:L('emerg')+' : 112', ancre:'pratique'}
+  ].concat(S ? [{act:'shop', b:L('shopTitle'), s:L('rShopS')}] : []);
   return `${top(true)}
     <header class="hero">
-      <img src="assets/img/hero-m.jpg" srcset="assets/img/hero-m.jpg 900w, assets/img/hero-l.jpg 1600w" sizes="100vw" alt="${E(L('alt'))}" fetchpriority="high">
+      <picture><source media="(max-aspect-ratio: 1/1)" srcset="${f}-p-1000.webp 1000w, ${f}-p-1450.webp 1450w" sizes="100vw"><img src="${f}-2400.webp" alt="${E(L('alt'))}" fetchpriority="high"></picture>
       <div class="hero-in">
-        <div class="eyebrow">${E(L('kicker'))}${G ? ' · Gîte ' + G : ''}</div>
-        <h1 class="title">${E(L('heroTitle'))}</h1>
-        <hr class="rule">
+        <h1 class="title">${E(G ? L('bienvG').replace('{n}', G) : L('welcome'))}</h1>
         ${datesCourtes() ? `<div class="dates">${E(datesCourtes())}</div>` : ''}
-        <p>${E(L('heroLine'))}</p>
-        <button class="btn ghost" data-tab="1">${E(L('heroBtn'))}</button>
       </div>
     </header>
-    ${lienMort ? `<div class="sec" style="padding:22px 0;border-top:0"><p class="notice">${E(L('linkDead'))}</p></div>` : ''}
-    ${annonce ? `<div class="sec" style="padding:22px 0;border-top:0"><button class="link" data-tab="1" data-ancre="arrivee">${E(L('arrLink'))}</button></div>` : ''}
-    <section class="sec">
-      <div class="eyebrow">${E(L('wordFrom'))}</div>
+    <div class="duo">${maintenant()}${besoins()}</div>
+    ${apercuPhotos()}
+    <section class="bloc">
+      <h2>${E(L('wordFrom'))}</h2>
       <div class="note">
-        <div class="vbox"><video id="vAcc" src="${E(RP.videoAccueil[lang] || RP.videoAccueil.fr)}" poster="assets/accueil.jpg?v=20261128a" playsinline preload="auto" aria-label="Sam"></video><button class="son" data-act="son" type="button" aria-label="${E(L('sound'))}" hidden>${ico('son')}</button></div>
-        <div><blockquote>${E(L('intro'))}</blockquote><div class="sign">— ${E(L('host'))}</div></div>
+        <div class="vbox"><video id="vAcc" src="${E(RP.videoAccueil[lang] || RP.videoAccueil.fr)}" poster="assets/accueil.jpg?v=20261128a" playsinline preload="metadata" aria-label="Sam"></video><button class="son" data-act="son" type="button" aria-label="${E(L('sound'))}" hidden>${ico('son')}</button></div>
+        <div><blockquote>${E(L('intro'))}</blockquote><div class="sign">${E(L('host'))}</div></div>
       </div>
-      ${inviter()}
+      ${inviterBas()}
     </section>
-    <section class="sec">
-      <div class="sec-h"><h2>${E(L('index'))}</h2></div>
-      <div class="tiles">${tuiles.map((x, i) => `<button class="tile" data-tab="${x.t}" ${x.ancre ? `data-ancre="${x.ancre}"` : ''}>
-        <span class="ph${x.des ? ' ill' : ''}">${x.des ? RP.dessin(x.des) : `<img src="${x.img}" alt="" loading="lazy">`}</span>
-        <span class="num">${ROMAIN[i]}.</span><b>${E(x.b)}</b><span class="s">${E(x.s)}</span></button>`).join('')}</div>
-      <div class="idx">${lignes.map((x, i) => `<button ${x.pg ? `data-page="${x.pg}"` : x.act ? `data-act="${x.act}"` : `data-tab="${x.t}"`} ${x.ancre ? `data-ancre="${x.ancre}"` : ''}>
-        <span class="num">${ROMAIN[i + tuiles.length]}.</span><span><b>${E(x.b)}</b><small>${E(x.s)}</small></span><span class="arrow">→</span></button>`).join('')}</div>
+    <section class="bloc"><h2>${E(L('plus'))}</h2>
+      <div class="idx">${lignes.map(x => `<button ${x.act ? `data-act="${x.act}"` : `data-tab="${x.t}"`} ${x.ancre ? `data-ancre="${x.ancre}"` : ''}><span><b>${E(x.b)}</b>${x.s ? `<small>${E(x.s)}</small>` : ''}</span><span class="arrow">→</span></button>`).join('')}</div>
     </section>
     ${pied()}`;
 }
@@ -253,41 +279,25 @@ function vSejour(){
         <div class="mid">${n} ${E(L('nights')[n > 1 ? 1 : 0])}</div>
         <div><small>${E(L('leave'))}</small><b>${E(fmt(depart,{day:'numeric'}))}</b><small>${E(fmt(depart,{weekday:'long'}))} · ${E(fmt(depart,{month:'long'}))}</small></div>
       </div></section>` : ''}
+    ${maintenant()}
+    ${etat && etat.debloque ? '' : `<button class="btn ghost" data-video="portail">${E(L('gateHow'))}</button>`}
     <section class="sec">
-      <div class="sec-h"><span class="num">I.</span><h2>${E(L('findUs'))}</h2></div>
+      <div class="sec-h"><h2>${E(L('findUs'))}</h2></div>
       <div class="row"><span>${E(L('address'))}</span><span>${E(C.adresse)}</span></div>
       <div class="row"><span>GPS</span><span class="nw">${E(C.gps)}</span></div>
       <a class="btn ghost route" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(C.gps.replace(/\s/g,''))}" target="_blank" rel="noopener">${ico('pin')}${E(L('route'))}</a>
       <p class="muted" style="margin:0">${E(L('mapsTip'))}</p>
     </section>
-    <section class="sec" id="arrivee">
-      <div class="sec-h"><span class="num">II.</span><h2>${E(L('arrive'))}</h2></div>
-      ${etat&&etat.debloque?`<span class="tag t-ok" style="align-self:flex-start">${E(L('arrDone'))}</span>`:''}
-      ${etat&&etat.fini?'':`<p class="muted">${E(L('arrHint'))}</p>
-      <button class="btn${tropTot()?' wait':''}" data-act="arr" aria-expanded="false" aria-controls="arrBox" ${tropTot()?'disabled':''}>${tropTot()?ico('lock'):''}${E(L('arrBtn'))}</button>
-      ${tropTot()?`<p class="muted"><b>${E(L('lockFrom').replace('{d}', fmt(arrivee,{weekday:'long',day:'numeric',month:'long'})))}</b></p>
-        <button class="btn ghost" data-act="ics">${E(L('remind'))}</button><p class="muted">${E(L('remindNote'))}</p>`:''}
-      ${arrErr?`<p class="miss">${E(arrErr)}</p>`:''}
-      <div id="arrBox" hidden style="display:flex;flex-direction:column;gap:12px">
-        <div class="field"><label for="arrT">${E(L('arrTime'))}</label><input type="time" id="arrT" value="16:00"></div>
-        <div class="bubble" id="arrMsg"></div>
-        <a class="btn" id="arrGo" href="#" target="_blank" rel="noopener">${E(L('arrSend'))}</a>
-        <p class="muted">${E(L('arrNote'))}</p>
-        ${arrivee?`<button class="btn ghost" data-act="ics">${E(L('remind'))}</button><p class="muted">${E(L('remindNote'))}</p>`:''}
-      </div>`}
-      ${acces()}
-      ${etat&&(etat.fini||(etat.debloque&&etat.codes&&etat.codes.portail))?'':`<button class="btn ghost" data-video="portail">${E(L('gateHow'))}</button>`}
-    </section>
     <section class="sec">
-      <div class="sec-h"><span class="num">III.</span><h2>${E(L('extras'))}</h2></div>
+      <div class="sec-h"><h2>${E(L('extras'))}</h2></div>
       <div class="idx">
-        <button data-page="liste"><span class="num">—</span><span><b>${E(L('rList'))}</b><small>${E(L(S ? 'listShared' : 'listTxt'))}</small></span><span class="arrow">→</span></button>
-        ${true ? `<button data-page="album"><span class="num">—</span><span><b>${E(L('album'))}</b><small>${E(L('albumTxt'))}</small></span><span class="arrow">→</span></button>` : ''}
+        <button data-page="liste"><span><b>${E(L('rList'))}</b><small>${E(L(S ? 'listShared' : 'listTxt'))}</small></span><span class="arrow">→</span></button>
+        ${true ? `<button data-page="album"><span><b>${E(L('album'))}</b><small>${E(L('albumTxt'))}</small></span><span class="arrow">→</span></button>` : ''}
       </div>
-      ${inviter()}
+      ${inviterBas()}
     </section>
     <section class="sec" id="depart">
-      <div class="sec-h"><span class="num">IV.</span><h2>${E(L('rDep'))}</h2></div>
+      <div class="sec-h"><h2>${E(L('rDep'))}</h2></div>
       <p class="lead">${E(L('depThanks'))}</p>
       ${dep.important ? `<p class="notice">${E(dep.important)}</p>` : ''}
       ${dep.items.length ? `<div class="eyebrow" style="margin-top:8px">${E(L('depCheck'))}</div>
@@ -388,13 +398,13 @@ function vGuide(){
   return `${top()}
     <header class="pagehead"><div class="eyebrow">${E(L('kicker'))}</div><h1 class="title">${E(L('rGuide'))}</h1><hr class="rule"><p class="muted" style="margin:0">${E(L('guideIntro'))}</p></header>
     ${video?`<section class="sec player" id="lecteur" style="border-top:0;padding-top:0"><div class="eyebrow">${E(RP.t.eq[video][lang])}</div>${video==='portail'?codePortail():''}${RP.guidesPhotos[video]?guidePhotos(video):src?`<video src="${E(src)}" controls playsinline autoplay preload="metadata"></video>`:`<p class="muted">${E(L('soon'))}</p>`}${video==='acces'?`<p class="tip"><b>${E(L('gateTip'))}</b></p>`:''}${video==='piscine'?reglePiscine():''}<button class="link" data-act="closeVid">${E(L('close'))}</button></section>`:''}
-    ${bien.length?`<section class="sec" id="bien"><div class="sec-h"><span class="num">I.</span><h2>${E(L('rBien'))}</h2></div>
+    ${bien.length?`<section class="sec" id="bien"><div class="sec-h"><h2>${E(L('rBien'))}</h2></div>
       <div class="eqs">${bien.map(carteEquip).join('')}</div>
       ${RP.dansGite('piscine', G) && video!=='piscine'?reglePiscine():''}
     </section>`:''}
-    <section class="sec" id="equip"><div class="sec-h"><span class="num">${bien.length?'II.':'I.'}</span><h2>${E(L('equip'))}</h2></div>
+    <section class="sec" id="equip"><div class="sec-h"><h2>${E(L('equip'))}</h2></div>
       <div class="eqs">${autres.map(carteEquip).join('')}</div></section>
-    <section class="sec" id="infos"><div class="sec-h"><span class="num">${bien.length?'III.':'II.'}</span><h2>${E(L('infoT'))}</h2></div>
+    <section class="sec" id="infos"><div class="sec-h"><h2>${E(L('infoT'))}</h2></div>
       <ul class="muted" style="padding-left:20px;display:flex;flex-direction:column;gap:8px;margin:8px 0 0">${[L('infoExt')[G||''] || L('infoExt')['']].concat(L('infoL')).map(t=>`<li>${E(t)}</li>`).join('')}</ul></section>
     <section class="sec"><p class="muted" style="margin:0">${E(L('helpTxt'))}</p><a class="link" href="${wa((G?'[Gîte '+G+'] ':'') + L('askMsgs')[2])}" target="_blank" rel="noopener">${E(L('helpAsk'))}</a></section>
     ${pied()}`;
@@ -405,22 +415,22 @@ function vServices(){
   return `${top()}
     <header class="pagehead"><div class="eyebrow">${E(L('kicker'))}</div><h1 class="title">${E(L('rServ'))}</h1><hr class="rule"></header>
     <section class="sec" style="border-top:0;padding-top:0" id="contact">
-      <div class="sec-h"><span class="num">I.</span><h2>${E(L('write'))}</h2></div>
+      <div class="sec-h"><h2>${E(L('write'))}</h2></div>
       <p class="muted" style="margin:0">${E(L('servIntro'))}</p>
-      <div class="idx">${L('askTopics').map((s,i)=>`<a href="${wa((G?'[Gîte '+G+'] ':'') + L('askMsgs')[i])}" target="_blank" rel="noopener"><span class="num">—</span><span><b>${E(s)}</b></span><span class="arrow">→</span></a>`).join('')}</div>
+      <div class="idx">${L('askTopics').map((s,i)=>`<a href="${wa((G?'[Gîte '+G+'] ':'') + L('askMsgs')[i])}" target="_blank" rel="noopener"><span><b>${E(s)}</b></span><span class="arrow">→</span></a>`).join('')}</div>
       <div class="row"><span>WhatsApp</span><span class="nw">${E(C.whatsapp)}</span></div>
       ${C.email?`<div class="row"><span>E-mail</span><a href="mailto:${E(C.email)}">${E(C.email)}</a></div>`:''}
     </section>
     <section class="sec">
-      <div class="sec-h"><span class="num">II.</span><h2>${E(L('assist'))}</h2></div>
+      <div class="sec-h"><h2>${E(L('assist'))}</h2></div>
       <div class="idx">
-        <button data-act="casse"><span class="num">—</span><span><b>${E(L('brkTitle'))}</b><small>${E(L('brkTeaser'))}</small></span><span class="arrow">→</span></button>
-        ${S?`<button data-act="shop"><span class="num">—</span><span><b>${E(L('shopTitle'))}</b><small>${E(L('shopTeaser'))}</small></span><span class="arrow">→</span></button>`:''}
-        <button data-tab="3"><span class="num">—</span><span><b>${E(L('rGuide'))}</b><small>${E(L('rGuideS'))}</small></span><span class="arrow">→</span></button>
+        <button data-act="casse"><span><b>${E(L('brkTitle'))}</b><small>${E(L('brkTeaser'))}</small></span><span class="arrow">→</span></button>
+        ${S?`<button data-act="shop"><span><b>${E(L('shopTitle'))}</b><small>${E(L('shopTeaser'))}</small></span><span class="arrow">→</span></button>`:''}
+        <button data-tab="3"><span><b>${E(L('rGuide'))}</b><small>${E(L('rGuideS'))}</small></span><span class="arrow">→</span></button>
       </div>
     </section>
     <section class="sec">
-      <div class="sec-h"><span class="num">III.</span><h2>${E(L('practical'))}</h2></div>
+      <div class="sec-h" id="pratique"><h2>${E(L('practical'))}</h2></div>
       <div class="eyebrow">${E(L('emerg'))}</div>
       <div class="row"><span>${E(L('sos1'))}</span><span class="nw">112</span></div>
       <div class="row"><span>${E(L('sos2'))}</span><span class="nw">1733</span></div>
@@ -500,6 +510,8 @@ function vCourses(){
 
 /* Bouton pour envoyer le lien du séjour (avec liste et album) aux autres voyageurs. */
 const inviter = () => S ? `<button class="btn ghost small" data-act="invite" style="align-self:flex-start">${E(L('invite'))}</button>` : '';
+/* Une fois les codes affichés, le bouton est déjà dans leur carte : pas deux fois sur la même page. */
+const inviterBas = () => etat && etat.debloque && !etat.fini ? '' : inviter();
 function partagerLien(){
   /* Lien court : on partage l'adresse courte et le code personnel du groupe. */
   const url = RP.court ? location.origin + '/' + RP.court : location.href.split('#')[0].replace(/([?&])v=[^&]*&?/, '$1');
@@ -546,9 +558,9 @@ function vAlbum(){
 function chargerImg(url){
   return new Promise((ok, ko) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => ok(i); i.onerror = ko; i.src = url; });
 }
-function couvrir(x, img, dx, dy, w, h){
+function couvrir(x, img, dx, dy, w, h, ay = .5){
   const k = Math.max(w / img.naturalWidth, h / img.naturalHeight), sw = w / k, sh = h / k;
-  x.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) / 2, sw, sh, dx, dy, w, h);
+  x.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) * ay, sw, sh, dx, dy, w, h);
 }
 function arrondi(x, X, Y, w, h, r){ x.beginPath(); x.moveTo(X+r,Y); x.arcTo(X+w,Y,X+w,Y+h,r); x.arcTo(X+w,Y+h,X,Y+h,r); x.arcTo(X,Y+h,X,Y,r); x.arcTo(X,Y,X+w,Y,r); x.closePath(); }
 function lignes(x, txt, maxW, maxL){
@@ -559,7 +571,7 @@ function lignes(x, txt, maxW, maxL){
   return out;
 }
 /* Album souvenir : couverture (la cour des Remparts), puis pages de photos des voyageurs. Tout est créé sur le téléphone. */
-const COUV = 'assets/rempart-cour.jpg', PW = 1080, PH = 1350, MAXP = 40;
+const COUV = 'site/assets/img/hero-01-p-1450.webp', PW = 1080, PH = 1350, MAXP = 40;
 function oublierSouv(){ if (!souv) return; souv.pages.forEach(p => URL.revokeObjectURL(p.url)); URL.revokeObjectURL(souv.pdf); souv = null; }
 function espace(x, txt, X, Y, px){ x.save(); if ('letterSpacing' in x) { x.letterSpacing = px + 'px'; x.fillText(txt, X, Y); } else x.fillText(txt.split('').join(String.fromCharCode(8202)), X, Y); x.restore(); }
 /* Cases d'une page (1 à 4 photos), avec 2 variantes pour alterner d'une page à l'autre. */
@@ -606,11 +618,11 @@ async function creerSouvenir(){
     const dates = arrivee && depart ? fmt(arrivee,{day:'numeric',month:'long'}) + ' – ' + fmt(depart,{day:'numeric',month:'long',year:'numeric'}) : '';
     // Page 1 : couverture.
     let c = nouvellePage(), x = c.getContext('2d');
-    couvrir(x, cour, 0, 0, PW, PH);
-    let g = x.createLinearGradient(0, 0, 0, 700); g.addColorStop(0, 'rgba(247,245,240,.55)'); g.addColorStop(1, 'rgba(247,245,240,0)');
+    couvrir(x, cour, 0, 0, PW, PH, 0);
+    let g = x.createLinearGradient(0, 0, 0, 640); g.addColorStop(0, 'rgba(247,245,240,.82)'); g.addColorStop(1, 'rgba(247,245,240,0)');
     x.fillStyle = g; x.fillRect(0, 0, PW, 700);
     x.textAlign = 'center'; x.fillStyle = GOLD; x.font = '700 22px Figtree, sans-serif'; espace(x, 'CINEY · BELGIQUE' + (G ? ' · GÎTE ' + G : ''), PW/2, 150, 6);
-    x.fillStyle = INK; x.font = '150px "Young Serif", Georgia, serif'; x.fillText('Les Remparts', PW/2, 300);
+    x.fillStyle = INK; x.font = '128px "Young Serif", Georgia, serif'; x.fillText('Les Remparts', PW/2, 300);
     x.fillStyle = '#3d4741'; x.font = '400 32px Figtree, sans-serif'; x.fillText(L('ourStay') + (dates ? '  ·  ' + dates : ''), PW/2, 362);
     /* Sous-titre de la couverture : le titre choisi par le groupe (rien s'il est vide). */
     const titre = (album.titre || '').trim();
@@ -780,14 +792,17 @@ let zoom = null;
 const photosDuGite = () => { const P = RP.photosGites || {}; return G ? (P[G] ? [[G, P[G]]] : []) : Object.keys(P).sort().map(g => [g, P[g]]); };
 const nomPiece = p => { const m = /^Chambre (\d+)$/.exec(p); return m ? RP.piecesT.chambre[lang] + ' ' + m[1] : (RP.piecesT[p] ? RP.piecesT[p][lang] : p); };
 const IMGP = 'site/assets/img/';
+/* Photos « pro- » : 1375 px au plus ; les autres vont jusqu'à 2000 px. */
+const pro = k => k.startsWith('pro-'), grand = k => IMGP + k + (pro(k) ? '-1375' : '-2000') + '.webp', moyen = k => IMGP + k + (pro(k) ? '-1375.webp 1375w' : '-1280.webp 1280w');
 function vPhotos(){
   const gites = photosDuGite();
   return `${top()}${retour()}
     <div><h1 style="font-size:1.6rem">${E(L('photosTitle'))}</h1><p class="muted">${E(L('photosS'))}. ${E(L('photosHint'))}</p></div>
     ${gites.map(([g, pieces]) => `${gites.length > 1 ? `<h2 class="pg-gite">Gîte ${E(g)}</h2>` : ''}
       ${pieces.map(r => `<section class="piece-app"><div class="piece-h"><h3>${E(nomPiece(r.p))}</h3><small>${r.f.length} ${E(L('photosNb')[r.f.length > 1 ? 1 : 0])}</small></div>
-        <div class="pgrid">${r.f.map(([k]) => `<button data-zoom="${E(k)}" aria-label="${E(nomPiece(r.p))}"><img src="${IMGP}${E(k)}-640.webp" srcset="${IMGP}${E(k)}-640.webp 640w, ${IMGP}${E(k)}-1280.webp 1280w" sizes="(max-width:600px) 50vw, 300px" alt="${E(nomPiece(r.p))}" loading="lazy" decoding="async"></button>`).join('')}</div></section>`).join('')}`).join('')}
-    ${zoom ? `<div class="zoom" role="dialog" aria-label="${E(L('photosTitle'))}"><img src="${IMGP}${E(zoom)}-2000.webp" alt=""><button class="zclose" data-act="unzoom">${E(L('photosClose'))}</button>${navZoom()}</div>` : ''}`;
+        <div class="pgrid">${r.f.map(([k]) => `<button data-zoom="${E(k)}" aria-label="${E(nomPiece(r.p))}"><img src="${IMGP}${E(k)}-640.webp" srcset="${IMGP}${E(k)}-640.webp 640w, ${moyen(E(k))}" sizes="(max-width:600px) 50vw, 300px" alt="${E(nomPiece(r.p))}" loading="lazy" decoding="async"></button>`).join('')}</div></section>`).join('')}`).join('')}
+    <p class="petit">${E(L('photosCred'))}</p>
+    ${zoom ? `<div class="zoom" role="dialog" aria-label="${E(L('photosTitle'))}"><img src="${grand(E(zoom))}" alt=""><button class="zclose" data-act="unzoom">${E(L('photosClose'))}</button>${navZoom()}</div>` : ''}`;
 }
 addEventListener('keydown', e => { if (!zoom) return; const l = listeZoom(), i = l.indexOf(zoom), y = scrollY;
   if (e.key === 'Escape') zoom = null; else if (e.key === 'ArrowRight') zoom = l[(i + 1) % l.length]; else if (e.key === 'ArrowLeft') zoom = l[(i - 1 + l.length) % l.length]; else return;
@@ -809,18 +824,23 @@ function render(keepScroll){
   if (!lang) { v.innerHTML = vLangue(); tabs.hidden = true; return; }
   tabs.hidden = false;
   document.body.classList.toggle('home', tab === 0 && !page);
+  document.body.classList.toggle('souspage', !!page);
   document.getElementById('tabsIn').innerHTML = L('nav2').map((n,i)=>`<button role="tab" aria-selected="${i===tab}" data-tab="${i}">${ico(TABICO[i])}<span>${E(n)}</span></button>`).join('');
   const vieille = document.getElementById('vAcc');
+  /* Choix de photo : la même case reste en place si la page se redessine pendant que le voyageur choisit ses photos (sinon l'envoi serait perdu). */
+  const cases = ['photoIn', 'casPhoto'].map(id => document.getElementById(id)).filter(Boolean);
   v.innerHTML = page ? PAGES[page]() : VUES[tab]();
   /* La vidéo d'accueil continue sans recommencer quand la page se redessine. */
   const neuve = document.getElementById('vAcc');
   if (vieille && neuve && vieille.src === neuve.src) neuve.replaceWith(vieille);
+  cases.forEach(o => { const n = document.getElementById(o.id); if (n && !(o.id === 'casPhoto' && !casse.photo && o.value)) { o.disabled = n.disabled; n.replaceWith(o); } });
   if (!keepScroll) {
     v.classList.remove('enter'); void v.offsetWidth; v.classList.add('enter');
     const cible = ancre && document.getElementById(ancre); ancre = null;
     if (cible) requestAnimationFrame(() => cible.scrollIntoView({block:'start'})); else window.scrollTo(0,0);
   }
   majHaut();
+  majArrivee();
   lancerAccueil();
   if (RP.anim) RP.anim(!keepScroll);
 }
@@ -836,6 +856,10 @@ function lancerAccueil(){
   if (!vd) return;
   vd.onvolumechange = majSon;
   if (accueilLance) { majSon(); return; }
+  if ('IntersectionObserver' in window && !vd.dataset.vue) {
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); vd.dataset.vue = '1'; if (document.contains(vd)) lancerAccueil(); } }, {threshold: .6});
+    io.observe(vd); return;
+  }
   accueilLance = true; vd.muted = false;
   const p = vd.play();
   if (p) p.catch(() => { vd.muted = true; majSon(); vd.play().catch(() => {}); });
@@ -850,10 +874,10 @@ function toucherAccueil(){
 }
 
 function majArrivee(){
-  const t = document.getElementById('arrT'), m = document.getElementById('arrMsg'), go = document.getElementById('arrGo');
-  if (!t) return;
-  const msg = L('arrMsg').replace('{t}', t.value || '…');
-  m.textContent = msg; go.href = wa(msg);
+  const t = document.getElementById('arrT'), go = document.getElementById('arrGo');
+  if (!t || !go) return;
+  heureArr = t.value || heureArr;
+  go.href = wa((G ? '[Gîte ' + G + '] ' : '') + L('arrMsg').replace('{t}', heureArr));
 }
 
 document.addEventListener('click', e => {
@@ -885,7 +909,7 @@ document.addEventListener('click', e => {
   if (b.dataset.video){ video = b.dataset.video; tab = 3; page = null; ancre = 'lecteur'; render(); return; }
   if (b.dataset.act === 'son'){ toucherAccueil(); return; }
   if (b.dataset.act === 'lang'){ lang = null; render(); return; }
-  if (b.dataset.act === 'arr'){ const box = document.getElementById('arrBox'); box.hidden = !box.hidden; b.setAttribute('aria-expanded', String(!box.hidden)); majArrivee(); return; }
+  if (b.dataset.act === 'copie'){ copier(b); return; }
   if (b.dataset.act === 'ics'){ ics(); return; }
   if (b.dataset.act === 'invite'){ partagerLien(); return; }
   if (b.dataset.act === 'souv'){ creerSouvenir(); return; }
@@ -916,7 +940,7 @@ document.addEventListener('change', e => {
   if (e.target.dataset && e.target.dataset.dep !== undefined){ depFait[e.target.dataset.dep] = e.target.checked; store.set(depKey, JSON.stringify(depFait)); return; }
   if (e.target.id === 'albTitre'){ if (souv) { oublierSouv(); render(true); } return; }
   if (e.target.id === 'casPhoto'){ casse.photo = e.target.files[0] || null; const t = document.getElementById('casPhotoTxt'); if (t) t.textContent = L(casse.photo ? 'brkPhotoOk' : 'brkPhoto'); return; }
-  if (e.target.id === 'photoIn' && e.target.files.length){ envoyer(Array.from(e.target.files)); return; }
+  if (e.target.id === 'photoIn' && e.target.files.length){ const fs = Array.from(e.target.files); e.target.value = ''; envoyer(fs); return; }
   if (e.target.dataset && e.target.dataset.cap){
     const id = e.target.dataset.cap, v = e.target.value.trim().slice(0, 140), p = album && album.photos.find(q => q.id === id);
     if (p) p.legende = v;
@@ -939,6 +963,12 @@ document.addEventListener('submit', e => {
   const n = document.getElementById('addInput'); if (n) n.focus();
 });
 
+/* Copie du mot de passe Wi-Fi. Si le téléphone refuse, le texte est sélectionné pour le copier à la main. */
+function copier(b){
+  const dit = () => { b.textContent = L('copie'); setTimeout(() => { b.textContent = L('copier'); }, 2000); };
+  const main = () => { const r = document.createRange(); r.selectNodeContents(b.previousElementSibling.querySelector('b')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+  if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.txt).then(dit, main); else main();
+}
 /* Barre du haut transparente sur la photo d'accueil, puis pleine dès qu'on descend. */
 function majHaut(){ const h = document.querySelector('.hero'); document.body.classList.toggle('scrolled', !h || window.scrollY > h.offsetHeight - 80); }
 window.addEventListener('scroll', majHaut, {passive:true});

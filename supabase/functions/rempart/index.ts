@@ -54,6 +54,8 @@ async function sejourActif(token: string | null) {
 const LANGUES: Record<string, string> = { fr: "français", en: "anglais", nl: "néerlandais", de: "allemand", es: "espagnol" };
 // Vraie clé de LANGUES seulement (« constructor », « toString »… ne passent pas).
 const langueConnue = (l: unknown): l is string => typeof l === "string" && Object.hasOwn(LANGUES, l);
+// Messages de la page de Sam et façons de les envoyer (suivi des envois).
+const ENVOI_IDS = ["lien", "reservation", "avant", "arrivee", "portail", "porte", "au_revoir"], ENVOI_PAR = ["whatsapp", "mail", "copie", "main"];
 const court = (v: unknown, n: number) => { const t = String(v ?? "").trim().slice(0, n); return t || null; };
 
 async function config(cle: string) {
@@ -312,7 +314,7 @@ Deno.serve(async (req) => {
       // Liste de Sam : un séjour disparaît le lendemain du départ (départ le 26 → plus visible le 27).
       if (a === "sejours") {
         const { data } = await db.from("v_sejours")
-          .select("token, gite_id, nom, langue, langue_le, arrivee, depart, heure_arrivee, arrivee_annoncee, acces_retire, code_portail, code_porte, code_sauna, court, code_perso")
+          .select("token, cree_le, envois, gite_id, nom, langue, langue_le, arrivee, depart, heure_arrivee, arrivee_annoncee, acces_retire, code_portail, code_porte, code_sauna, court, code_perso")
           .gte("depart", aujourdhui()).eq("demo", false).order("arrivee");
         return json({ sejours: data ?? [] });
       }
@@ -330,6 +332,16 @@ Deno.serve(async (req) => {
         // Sam ouvre (true) ou referme (false) l'accès au Wi-Fi, aux codes et à l'album, à tout moment.
         if (b.debloquer === true) { maj.arrivee_annoncee = new Date().toISOString(); maj.acces_retire = false; }
         if (b.debloquer === false) { maj.arrivee_annoncee = null; maj.acces_retire = true; }
+        // Suivi des envois (31/12/2026) : Sam note quel message est parti, quand et comment. par = null : « pas envoyé ».
+        if (b.envoi && typeof b.envoi === "object") {
+          const id = String(b.envoi.id ?? ""), par = b.envoi.par;
+          if (!ENVOI_IDS.includes(id) || !(par === null || ENVOI_PAR.includes(par))) return erreur("Envoi inconnu.");
+          const { data: x, error: e1 } = await db.from("v_sejours").select("envois").eq("token", String(b.token ?? "")).maybeSingle();
+          if (e1) return panne(e1);
+          const envois: Record<string, unknown> = { ...(x?.envois ?? {}) };
+          if (par === null) delete envois[id]; else envois[id] = { le: new Date().toISOString(), par };
+          maj.envois = envois;
+        }
         const { error } = await db.from("v_sejours").update(maj).eq("token", String(b.token ?? ""));
         if (error) return panne(error);
         return json({ ok: true });

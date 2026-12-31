@@ -7,107 +7,90 @@
 <title>Les Remparts · Mes séjours</title>
 <link rel="stylesheet" href="site/assets/fonts/fonts.css?v=1">
 <link rel="stylesheet" href="assets/style.css?v=20261210a">
-<style>
-.wrap{max-width:720px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 60px max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:16px}
-.step{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
-.num{width:34px;height:34px;border-radius:50%;background:var(--sage);color:var(--sage-ink);display:grid;place-items:center;font-weight:700}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-label.f{display:flex;flex-direction:column;gap:4px;font-size:.85rem;font-weight:600;color:var(--muted)}
-label.f input,label.f select{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);font-size:1rem;color:var(--ink);min-width:0}
-.warnbox{background:var(--warn-soft);color:var(--warn);border-radius:14px;padding:12px 14px;font-weight:600}
-.msg pre{white-space:pre-wrap;font-family:var(--f-body);font-size:.95rem;margin:0;background:var(--bg);border-radius:12px;padding:12px;border:1px solid var(--line);overflow-wrap:anywhere}
-.msg .hd{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
-.msg h3{font-family:var(--f-body);font-weight:700;font-size:1.02rem}
-.acts{display:flex;gap:8px;flex-wrap:wrap}
-.link{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;overflow-wrap:anywhere}
-.qrbox{width:160px;max-width:100%;background:#fff;padding:8px;border-radius:12px}
-.qrbox svg{display:block;width:100%;height:auto}
-.miss{color:var(--no);font-weight:600;font-size:.88rem}
-.sej{display:flex;flex-direction:column;gap:8px}
-.sej.sel{outline:3px solid var(--sage)}
-.sej .t{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
-.sej h3{font-family:var(--f-body);font-weight:700;font-size:1.05rem}
-.st{display:flex;gap:6px;flex-wrap:wrap}
-.okc{color:var(--ok);font-weight:600}
-.edit{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:10px}
-</style>
+<link rel="stylesheet" href="assets/hote.css?v=20261231b">
+<meta name="theme-color" content="#F7F4EE">
 </head>
-<body>
+<body class="h">
 <div class="wrap">
-  <header>
-    <div class="eyebrow">Les Remparts · page de Sam</div>
-    <h1 style="font-size:1.9rem">Mes séjours</h1>
-    <p class="muted">Ici, tu crées le lien de chaque séjour et tu vois la langue choisie par le voyageur et son arrivée. Rien n'est envoyé par cette page : c'est toi qui envoies les messages.</p>
+  <header class="haut">
+    <div><div class="eyebrow">Les Remparts · page de Sam</div><h1>Mes séjours</h1></div>
+    <button class="btn small ghost" id="actu" type="button" hidden>Actualiser</button>
   </header>
 
-  <section class="card"><div class="step"><div class="num">1</div><div style="display:flex;flex-direction:column;gap:10px">
-    <h2 style="font-size:1.2rem">Ton code hôte</h2>
-    <div class="grid2" style="align-items:end">
-      <label class="f">Code hôte<input id="pin" type="password" autocomplete="off" inputmode="numeric"></label>
-      <label style="display:flex;gap:8px;align-items:center;font-size:.85rem;color:var(--muted)"><input type="checkbox" id="pinMem"> Se souvenir du code sur cet appareil</label>
-    </div>
-    <button class="btn small" id="ouvrir" type="button" style="align-self:flex-start">Ouvrir mes séjours</button>
-    <p class="muted" id="pinInfo"></p>
-  </div></div></section>
-
-  <section style="display:flex;flex-direction:column;gap:12px">
-    <div class="step"><div class="num">2</div><div><h2 style="font-size:1.2rem">Séjours en cours et à venir</h2><p class="muted">La langue et l'arrivée se mettent à jour quand le voyageur utilise l'appli. La page se met à jour toute seule toutes les 20 secondes. À tout moment, tu peux changer les codes, les envoyer dans l’appli du groupe ou les retirer.</p></div></div>
-    <button class="btn small ghost" id="actu" type="button" style="align-self:flex-start">Actualiser</button>
-    <div id="liste" style="display:flex;flex-direction:column;gap:12px"><p class="muted">Tape ton code hôte, puis « Ouvrir mes séjours ».</p></div>
+  <section class="card" id="porte">
+    <h2>Ton code hôte</h2>
+    <label class="f">Code hôte<input id="pin" type="password" autocomplete="off" inputmode="numeric"></label>
+    <label class="coche"><input type="checkbox" id="pinMem"> Se souvenir du code sur cet appareil</label>
+    <button class="btn grand" id="ouvrir" type="button">Ouvrir mes séjours</button>
+    <p class="muted" id="pinInfo" role="status"></p>
   </section>
 
-  <section class="card"><div class="step"><div class="num">3</div><div style="display:flex;flex-direction:column;gap:10px">
-    <h2 style="font-size:1.2rem">Nouveau séjour</h2>
-    <p class="muted">À faire dès qu'une réservation arrive. Le voyageur choisira lui-même sa langue en ouvrant le lien.</p>
-    <div class="grid2">
-      <label class="f">Gîte<select id="gite"><option value="">Choisir…</option><option value="1">Gîte 1</option><option value="2">Gîte 2</option><option value="3">Gîte 3</option></select></label>
-      <label class="f">Nom (pour toi, facultatif)<input id="nom" maxlength="60" placeholder="Famille Dupont" autocomplete="off"></label>
-      <label class="f">Date d'arrivée<input id="a" type="date"></label>
-      <label class="f">Heure prévue<input id="h" type="time" value="16:00"></label>
-      <label class="f">Date de départ<input id="d" type="date"></label>
-    </div>
-    <div class="grid2">
-      <label class="f">Code du portail<input id="cp" maxlength="40" autocomplete="off" spellcheck="false"></label>
-      <label class="f">Code de la porte<input id="cd" maxlength="40" autocomplete="off" spellcheck="false"></label>
-    </div>
-    <p class="muted">Les codes sont gardés avec ce séjour. Le voyageur les voit le jour de son arrivée, quand il te prévient (ou plus tôt si tu appuies sur « Envoyer les codes maintenant »). Ils sont effacés 2 jours après le départ. Tu peux les remplir plus tard.</p>
-    <button class="btn small" id="creer" type="button" style="align-self:flex-start">Créer le séjour</button>
-    <p class="muted" id="creerInfo"></p>
-  </div></div></section>
+  <div class="bloc" id="espace" hidden>
+    <details class="pli neuf" id="neuf"><summary>Créer un nouveau séjour</summary><div class="in">
+      <p class="muted">À faire dès qu'une réservation arrive. Le voyageur choisira lui-même sa langue en ouvrant le lien.</p>
+      <div class="grid2">
+        <label class="f">Gîte<select id="gite"><option value="">Choisir…</option><option value="1">Gîte 1</option><option value="2">Gîte 2</option><option value="3">Gîte 3</option></select></label>
+        <label class="f">Nom (pour toi, facultatif)<input id="nom" maxlength="60" placeholder="Famille Dupont" autocomplete="off"></label>
+        <label class="f">Date d'arrivée<input id="a" type="date"></label>
+        <label class="f">Date de départ<input id="d" type="date"></label>
+        <label class="f">Heure d'arrivée prévue<input id="h" type="time" value="16:00"></label>
+        <label class="f">Code du portail<input id="cp" maxlength="40" autocomplete="off" spellcheck="false"></label>
+        <label class="f">Code de la porte<input id="cd" maxlength="40" autocomplete="off" spellcheck="false"></label>
+      </div>
+      <p class="muted">Tu peux remplir les codes plus tard. Le voyageur les voit le jour de son arrivée, quand il te prévient. Ils sont effacés 2 jours après le départ.</p>
+      <button class="btn grand" id="creer" type="button">Créer le séjour</button>
+    </div></details>
+    <p id="creerInfo" role="status" style="margin:0"></p>
 
-  <section style="display:flex;flex-direction:column;gap:12px" id="msgZone">
-    <div class="step"><div class="num">4</div><div><h2 style="font-size:1.2rem">Le lien et les messages</h2><p class="muted" id="msgInfo">Choisis un séjour dans la liste (bouton « Lien et messages »).</p></div></div>
-    <div id="lienBox"></div>
-    <div class="grid2" id="msgOpts" hidden>
-      <label class="f">Langue des messages<select id="lang"></select></label>
-      <label class="f">Téléphone du voyageur (facultatif)<input id="tel" type="tel" inputmode="tel" placeholder="+32 …" autocomplete="off"></label>
-      <label class="f">E-mail du voyageur (facultatif)<input id="mail" type="email" inputmode="email" placeholder="nom@exemple.com" autocomplete="off" spellcheck="false"></label>
-    </div>
-    <div id="msgs" style="display:flex;flex-direction:column;gap:12px"></div>
-  </section>
+    <section class="bloc">
+      <h2>Séjours en cours et à venir</h2>
+      <div id="liste" class="bloc"></div>
+      <p class="muted">Cette page se met à jour toute seule toutes les 20 secondes.</p>
+    </section>
 
-  <section class="card"><div class="step"><div class="num">5</div><div style="display:flex;flex-direction:column;gap:10px">
-    <h2 style="font-size:1.2rem">Wi-Fi (les 3 gîtes)</h2>
-    <p class="muted">Gardé sur le serveur, pas sur le site public. Le voyageur le voit seulement après avoir annoncé son arrivée.</p>
-    <div class="grid2">
-      <label class="f">Nom du réseau<input id="wr" maxlength="64" autocomplete="off" spellcheck="false"></label>
-      <label class="f">Mot de passe<input id="wp" maxlength="64" autocomplete="off" spellcheck="false"></label>
-    </div>
-    <button class="btn small" id="wifiOk" type="button" style="align-self:flex-start">Enregistrer le Wi-Fi</button>
-    <p class="muted" id="wifiInfo"></p>
-  </div></div></section>
+    <section class="bloc" id="msgZone" hidden>
+      <h2 id="msgTitre">Le lien et les messages</h2>
+      <p class="muted" id="msgInfo" style="margin:0"></p>
+      <div id="lienBox"></div>
+      <div id="msgOpts" class="bloc" hidden>
+        <h3 style="font-size:1.35rem">Langue des messages</h3>
+        <div class="langues" id="langues" role="group" aria-label="Langue des messages"></div>
+        <select id="lang" hidden aria-hidden="true" tabindex="-1"></select>
+        <div class="grid2">
+          <label class="f">Téléphone du voyageur (facultatif)<input id="tel" type="tel" inputmode="tel" placeholder="+32 …" autocomplete="off"></label>
+          <label class="f">E-mail du voyageur (facultatif)<input id="mail" type="email" inputmode="email" placeholder="nom@exemple.com" autocomplete="off" spellcheck="false"></label>
+        </div>
+      </div>
+      <div id="msgs" class="bloc"></div>
+    </section>
 
-  <section class="card"><div class="step"><div class="num">6</div><div style="display:flex;flex-direction:column;gap:10px">
-    <h2 style="font-size:1.2rem">Livre d'or (site officiel)</h2>
-    <p class="muted">Les avis laissés par les voyageurs sur la page « Livre d'or » du site. Tu peux masquer un avis (il n'est pas effacé) ou le remontrer.</p>
-    <label style="display:flex;gap:8px;align-items:center;font-size:.9rem"><input type="checkbox" id="avisModo"> Relire les nouveaux avis avant qu'ils apparaissent</label>
-    <div id="avisListe" style="display:flex;flex-direction:column;gap:10px"><p class="muted">Tape ton code hôte, puis « Ouvrir mes séjours ».</p></div>
-  </div></div></section>
-
-  <p class="muted">Écran TV : <a href="tv.html" target="_blank" rel="noopener">tv.html</a> (5 langues à tour de rôle) ou <a href="tv.html?l=fr" target="_blank" rel="noopener">tv.html?l=fr</a> (une seule langue). Ajoute <code>&amp;g=1</code>, <code>&amp;g=2</code> ou <code>&amp;g=3</code> pour afficher le numéro du gîte, par exemple <code>tv.html?g=2</code>. Étiquettes QR des appareils : <a href="qr.html" target="_blank" rel="noopener">qr.html</a>.</p>
+    <h2 style="margin-top:18px">Réglages</h2>
+    <details class="pli"><summary>Wi-Fi des 3 gîtes</summary><div class="in">
+      <p class="muted">Gardé sur le serveur, pas sur le site public. Le voyageur le voit seulement après avoir annoncé son arrivée.</p>
+      <div class="grid2">
+        <label class="f">Nom du réseau<input id="wr" maxlength="64" autocomplete="off" spellcheck="false"></label>
+        <label class="f">Mot de passe<input id="wp" maxlength="64" autocomplete="off" spellcheck="false"></label>
+      </div>
+      <button class="btn small" id="wifiOk" type="button">Enregistrer le Wi-Fi</button>
+      <p class="muted" id="wifiInfo" role="status"></p>
+    </div></details>
+    <details class="pli"><summary>Avis du livre d'or</summary><div class="in">
+      <p class="muted">Les avis laissés sur le site. Tu peux masquer un avis (il n'est pas effacé) ou le remontrer.</p>
+      <label class="coche"><input type="checkbox" id="avisModo"> Relire les nouveaux avis avant qu'ils apparaissent</label>
+      <div id="avisListe" class="bloc"></div>
+    </div></details>
+    <details class="pli"><summary>Écran TV et QR codes</summary><div class="in">
+      <p style="margin:0">Écran TV : <a href="tv.html" target="_blank" rel="noopener">5 langues à tour de rôle</a>, ou <a href="tv.html?l=fr" target="_blank" rel="noopener">une seule langue</a>. Avec le numéro du gîte : <a href="tv.html?g=1" target="_blank" rel="noopener">gîte 1</a>, <a href="tv.html?g=2" target="_blank" rel="noopener">gîte 2</a>, <a href="tv.html?g=3" target="_blank" rel="noopener">gîte 3</a>.</p>
+      <p style="margin:0"><a href="qr.html" target="_blank" rel="noopener">Étiquettes QR des appareils</a></p>
+    </div></details>
+    <details class="pli"><summary>Mon code hôte sur cet appareil</summary><div class="in">
+      <p class="muted">Pour changer de code, ou pour que cet appareil l'oublie (décoche la case).</p>
+      <button class="btn small ghost" id="pinVoir" type="button">Revoir la case du code</button>
+    </div></details>
+  </div>
 </div>
 <script src="assets/qrcode.js?v=20261128a"></script>
-<script src="assets/data.js?v=20261229b"></script>
+<script src="assets/data.js?v=20261231b"></script>
 <script src="assets/messages.js?v=20261229b"></script>
 <script>
 (function(){
@@ -131,6 +114,29 @@ const lienDe = s => s.court ? COURT + s.court : base + '?' + new URLSearchParams
 /* « (code : 1234) » dans la langue du message (16/12/2026). Message en 5 langues : version française. */
 const MOT_CODE = {fr:'code : ', en:'code: ', nl:'code: ', de:'Code: ', es:'código: '};
 const lienCode = (s, l) => lienDe(s) + (s.court && s.code_perso ? ' (' + (MOT_CODE[l] || MOT_CODE.fr) + s.code_perso + ')' : '');
+/* Suivi des envois : gardé sur le serveur, donc le même sur tous les appareils de l'équipe.
+   La page sait quand on appuie sur WhatsApp, e-mail ou Copier ; « Pas envoyé » corrige si le message n'est pas parti. */
+const PAR = {whatsapp:'WhatsApp', mail:'e-mail', copie:'copié', main:'noté à la main'};
+const fait = (s, id) => (s.envois || {})[id];
+const etatEnvoi = (s, id) => { const v = fait(s, id); return v
+  ? `<span class="okc">✓ ${v.par === 'copie' ? 'Copié' : 'Envoyé'} le ${E(quand(v.le))}${v.par === 'copie' ? '' : ' · ' + PAR[v.par]}</span><button type="button" class="lien" data-envoi="${id}" data-par="">Pas envoyé</button>`
+  : `<span class="muted">Pas encore envoyé</span><button type="button" class="lien" data-envoi="${id}" data-par="main">Marquer comme envoyé</button>`; };
+const attente = [];
+let enCours = false;
+function noter(s, id, par){
+  s.envois = Object.assign({}, s.envois); if (par) s.envois[id] = {le: new Date().toISOString(), par}; else delete s.envois[id];
+  attente.push({token: s.token, envoi: {id, par: par || null}});
+  const z = document.querySelector(`[data-ez="${id}"]`); if (z) z.innerHTML = etatEnvoi(s, id);
+  if (!edite) rendreListe();
+  envoyerNotes();
+}
+/* L'un après l'autre. Sans réseau (ou si WhatsApp passe devant), la note reste en attente et repart à la mise à jour suivante. */
+async function envoyerNotes(){
+  if (enCours) return; enCours = true;
+  try { while (attente.length) { await hote('sejour_maj', attente[0]); attente.shift(); } }
+  catch (e) { if (e.status === 400) attente.shift(); }
+  enCours = false;
+}
 const sel = () => sejours && sejours.find(s => s.token === choisi);
 
 async function hote(a, corps){ return RP.api(a, null, Object.assign({pin: pin()}, corps || {})); }
@@ -143,8 +149,9 @@ async function charger(){
     if ($('pinMem').checked) store.set('rp-hote-pin', pin()); else store.del('rp-hote-pin');
     if (t.wifi) { if (!$('wr').value) $('wr').value = t.wifi.reseau || ''; if (!$('wp').value) $('wp').value = t.wifi.motDePasse || ''; }
     sejours = (await hote('sejours')).sejours;
-    $('pinInfo').innerHTML = '<span class="okc">✓ Code correct.</span>';
-  } catch (e) { $('pinInfo').innerHTML = '<span class="miss">' + E(e.message || 'Pas de connexion.') + '</span>'; return; }
+    $('pinInfo').textContent = '';
+    $('porte').hidden = true; $('espace').hidden = false; $('actu').hidden = false;
+  } catch (e) { $('porte').hidden = false; $('pinInfo').innerHTML = '<span class="miss">' + E(e.message || 'Pas de connexion.') + '</span>'; return; }
   rendreListe(); rendreMsgs(); chargerAvis();
 }
 
@@ -171,28 +178,39 @@ document.addEventListener('click', async e => {
   catch (err) { b.disabled = false; $('avisListe').insertAdjacentHTML('afterbegin', '<p class="miss">' + E(err.message || 'Pas de connexion.') + '</p>'); }
 });
 
+/* Nombre de jours entre deux dates AAAA-MM-JJ (négatif si b est passé). */
+const jours = (a, b) => Math.round((Date.parse(b + 'T12:00:00Z') - Date.parse(a + 'T12:00:00Z')) / 864e5);
+/* Message conseillé selon la date (une aide : rien ne part tout seul). */
+function conseil(s){
+  const auj = new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Brussels'}).format(new Date()), j = jours(auj, s.arrivee), f = jours(auj, s.depart);
+  if (j < 0) return f >= 0 && f <= 1 ? 'au_revoir' : '';
+  if (j <= 2) return s.arrivee_annoncee ? '' : 'arrivee';
+  return j <= 8 ? 'avant' : 'reservation';
+}
 function rendreListe(){
   if (!sejours) return;
-  if (!sejours.length) { $('liste').innerHTML = '<p class="muted">Aucun séjour en cours ou à venir.</p>'; return; }
+  if (!sejours.length) { $('liste').innerHTML = '<p class="muted">Aucun séjour en cours ou à venir. Appuie sur « Créer un nouveau séjour ».</p>'; return; }
   $('liste').innerHTML = sejours.map(s => {
-    const langue = s.langue && s.langue_le ? `<span class="tag t-ok">Langue : ${E(LANG_FR[s.langue])}</span><span class="muted">choisie le ${E(quand(s.langue_le))}</span>`
-      : s.langue ? `<span class="tag t-warn">Langue : ${E(LANG_FR[s.langue])} (pas encore confirmée)</span>` : '<span class="tag t-warn">Langue : pas encore choisie</span>';
+    const langue = s.langue && s.langue_le ? `<b class="v">${E(LANG_FR[s.langue])}</b><small>choisie le ${E(quand(s.langue_le))}</small>`
+      : s.langue ? `<b class="o">${E(LANG_FR[s.langue])}</b><small>pas encore confirmée par le voyageur</small>` : '<b class="o">pas encore choisie</b><small>le voyageur la choisit en ouvrant son lien</small>';
     const auj = new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Brussels'}).format(new Date());
     const hBxl = +new Intl.DateTimeFormat('en-GB', {timeZone: 'Europe/Brussels', hour: '2-digit', hourCycle: 'h23'}).format(new Date());
     const fini = auj > s.depart || (auj === s.depart && hBxl >= 13);
-    const arr = fini ? `<span class="tag t-no">🔒 Séjour terminé</span><span class="muted">codes et Wi-Fi retirés de l’appli depuis 13 h le jour du départ</span>`
-      : s.arrivee_annoncee ? `<span class="tag t-ok">🔓 Codes et Wi-Fi visibles dans l’appli</span><span class="muted">depuis le ${E(quand(s.arrivee_annoncee))}${s.heure_arrivee?' · arrivée vers '+E(s.heure_arrivee):''}</span>`
-      : s.acces_retire ? `<span class="tag t-no">🔒 Codes retirés de l’appli par toi</span><span class="muted">le bouton d’arrivée ne les rouvre pas</span>`
-      : `<span class="tag t-warn">🔒 Codes et Wi-Fi cachés</span><span class="muted">s’ouvrent quand le groupe annonce son arrivée (le ${E(jour(s.arrivee))}, dès 13 h)</span>`;
-    const codes = `<span class="tag ${s.code_portail?'t-ok':'t-no'}">Portail : ${s.code_portail?E(s.code_portail):'vide'}</span><span class="tag ${s.code_porte?'t-ok':'t-no'}">Porte : ${s.code_porte?E(s.code_porte):'vide'}</span>`;
+    const arr = fini ? `<b class="r">plus visibles</b><small>séjour terminé : retirés de l’appli depuis 13 h le jour du départ</small>`
+      : s.arrivee_annoncee ? `<b class="v">visibles dans l’appli du voyageur</b><small>depuis le ${E(quand(s.arrivee_annoncee))}${s.heure_arrivee?' · arrivée vers '+E(s.heure_arrivee):''}</small>`
+      : s.acces_retire ? `<b class="r">retirés de l’appli par toi</b><small>le bouton d’arrivée du voyageur ne les rouvre pas</small>`
+      : `<b class="o">cachés pour l’instant</b><small>ils s’affichent quand le voyageur annonce son arrivée, le ${E(jour(s.arrivee))} dès 13 h</small>`;
+    const code = c => c ? `<b>${E(c)}</b>` : '<b class="r">à remplir</b>';
+    const j = jours(auj, s.arrivee), qd = fini ? 'Séjour terminé' : auj === s.depart ? 'Départ aujourd’hui' : j === 0 ? 'Arrivée aujourd’hui' : j < 0 ? 'Séjour en cours' : j === 1 ? 'Arrivée demain' : 'Arrivée dans ' + j + ' jours';
     return `<article class="card sej ${s.token===choisi?'sel':''}">
-      <div class="t"><h3>Gîte ${E(s.gite_id)}${s.nom?' · '+E(s.nom):''}</h3><span class="muted">${E(jour(s.arrivee))} → ${E(jour(s.depart))}</span></div>
-      <div class="st">${langue}</div><div class="st">${arr}</div><div class="st">${codes}</div>
-      <div class="acts"><button class="btn small" data-msg="${E(s.token)}">Lien et messages</button>
-        <button class="btn small ghost" data-edit="${E(s.token)}">Changer les codes</button>
-        ${s.arrivee_annoncee?`<button class="btn small ghost" data-close="${E(s.token)}">Retirer les codes de l’appli</button>`
-          :`<button class="btn small ghost" data-open="${E(s.token)}">Envoyer les codes maintenant</button>`}</div>
-      <p class="muted" data-einfo></p>
+      <span class="quandj ${j <= 0 && !fini ? 'auj' : ''}">${qd}</span>
+      <div class="t"><h3>Gîte ${E(s.gite_id)}${s.nom?' · '+E(s.nom):''}</h3><span class="muted">${E(jour(s.arrivee))} → ${E(jour(s.depart))}</span>${s.cree_le ? `<small class="muted">Séjour créé le ${E(quand(s.cree_le))}</small>` : ''}</div>
+      <div class="etats"><div><span>Langue</span><span>${langue}</span></div><div><span>Portail</span><span>${code(s.code_portail)}</span></div><div><span>Porte</span><span>${code(s.code_porte)}</span></div><div><span>Codes et Wi-Fi</span><span>${arr}</span></div><div><span>Messages envoyés</span><span>${envoyes(s)}</span></div></div>
+      <button class="btn grand" data-msg="${E(s.token)}">Lien et messages</button>
+      <div class="acts"><button class="btn small ghost" data-edit="${E(s.token)}" aria-expanded="${edite===s.token}">Changer les codes ou la langue</button>
+        ${fini ? '' : s.arrivee_annoncee?`<button class="btn small ghost" data-close="${E(s.token)}">Retirer les codes de l’appli</button>`
+          :`<button class="btn small ghost" data-open="${E(s.token)}">Afficher les codes maintenant</button>`}</div>
+      <p class="muted" data-einfo style="margin:0"></p>
       ${edite===s.token?`<div class="edit">
         <div class="grid2">
           <label class="f">Nom<input data-f="nom" maxlength="60" value="${E(s.nom||'')}"></label>
@@ -206,6 +224,13 @@ function rendreListe(){
       </div>`:''}
     </article>`;
   }).join('');
+}
+
+/* Résumé dans la carte du séjour : ce qui est déjà parti, avec la date. */
+const COURTS = {lien:'Lien seul', reservation:'1. Réservation (avec le lien)', avant:'2. Avant l’arrivée', arrivee:'3. Arrivée', portail:'4. Code du portail', porte:'5. Code de la porte', au_revoir:'6. Fin de séjour'};
+function envoyes(s){
+  const l = Object.keys(COURTS).filter(k => fait(s, k));
+  return l.length ? l.map(k => `<span class="env"><b class="v">✓ ${COURTS[k]}</b><small>${fait(s, k).par === 'copie' ? 'copié ' : ''}le ${E(quand(fait(s, k).le))}</small></span>`).join('') : '<b class="o">aucun pour l’instant</b>';
 }
 
 function valeurs(s, l){
@@ -246,31 +271,39 @@ function waLink(t){
 }
 const NOMS = {'CODE DU PORTAIL':'le code du portail', 'CODE DE LA PORTE':'le code de la porte'};
 
+const lus = new Set();
+document.addEventListener('toggle', e => { const k = e.target.dataset && e.target.dataset.lu; if (k) lus[e.target.open ? 'add' : 'delete'](k); }, true);
 function rendreMsgs(){
   const s = sel();
-  if (!s) { $('lienBox').innerHTML = ''; $('msgs').innerHTML = ''; $('msgOpts').hidden = true; $('msgInfo').textContent = 'Choisis un séjour dans la liste (bouton « Lien et messages »).'; return; }
+  if (!s) { $('lienBox').innerHTML = ''; $('msgs').innerHTML = ''; $('msgOpts').hidden = true; $('msgZone').hidden = true; return; }
+  $('msgZone').hidden = false;
   if (!langueTouchee) $('lang').value = s.langue || 'multi';
   const l = $('lang').value, v = valeurs(s, l === 'multi' ? 'fr' : l), url = lienDe(s);
   $('msgOpts').hidden = false;
-  $('msgInfo').innerHTML = `Gîte ${E(s.gite_id)}${s.nom?' · '+E(s.nom):''}, du ${E(jour(s.arrivee))} au ${E(jour(s.depart)).replace(/\.$/, '')}. `
-    + (s.langue ? `Langue choisie par le voyageur : <b>${E(LANG_FR[s.langue])}</b>. ` : 'Le voyageur n’a pas encore choisi sa langue. ')
-    + (l === 'multi' ? 'Messages affichés : <b>les 5 langues ensemble</b>.' : `Messages affichés : <b>${E(LANG_FR[l])}</b> seulement.`)
-    + ' Change la langue ci-dessous si besoin. Les messages partent exactement comme affichés.';
+  const cs = RP.messages.find(m => m.id === conseil(s) && (!fait(s, m.id) || m.id === 'au_revoir'));
+  $('msgTitre').textContent = 'Messages · Gîte ' + s.gite_id + (s.nom ? ' · ' + s.nom : '');
+  $('msgInfo').innerHTML = `Du ${E(jour(s.arrivee))} au ${E(jour(s.depart)).replace(/\.$/, '')}. `
+    + (s.langue ? `Langue choisie par le voyageur : <b>${E(LANG_FR[s.langue])}</b>.` : 'Le voyageur n’a pas encore choisi sa langue : les messages sont dans les 5 langues.')
+    + (cs ? ` Message conseillé maintenant : <a href="#msg-${cs.id}">${E(cs.titre)}</a>.` : '');
+  $('langues').innerHTML = [...$('lang').options].map(o => `<button type="button" data-lm="${o.value}" aria-pressed="${o.value === l}">${E(o.textContent)}</button>`).join('');
   $('lienBox').innerHTML = `<div class="card" style="gap:10px"><div class="eyebrow">Lien du séjour</div><div class="link">${E(url)}</div>
-    <div class="acts"><button class="btn small" data-copy="lien">Copier le lien</button><a class="btn small ghost" href="${E(url)}" target="_blank" rel="noopener">Ouvrir le guide</a></div>
-    ${s.court && s.code_perso ? `<div class="eyebrow">Code personnel du voyageur</div><div style="font-size:2.2rem;letter-spacing:.3em;font-weight:700">${E(s.code_perso)}</div><p class="muted" style="margin:0">Le voyageur tape ce code à la 1re ouverture du lien. Il est déjà écrit dans les messages ci-dessous.</p>` : ''}
-    <div class="qrbox">${RP.qrSvg(url)}</div><p class="muted">Ce lien est pour ce groupe seulement. Il s’arrête le lendemain du départ.</p></div>`;
+    <div class="acts"><button class="btn small" data-copy="lien">Copier le lien</button><a class="btn small ghost" href="${E(url)}" target="_blank" rel="noopener">Voir l’appli du voyageur</a></div>
+    <div class="envoi" data-ez="lien">${etatEnvoi(s, 'lien')}</div>
+    ${s.court && s.code_perso ? `<div class="eyebrow">Code personnel du voyageur</div><div class="codep">${E(s.code_perso)}</div><p class="muted" style="margin:0">Le voyageur tape ce code à la 1re ouverture du lien. Il est déjà écrit dans les messages ci-dessous.</p>` : ''}
+    <details class="qr" data-lu="qr" ${lus.has('qr') ? 'open' : ''}><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px">Montrer le QR code du lien</summary><div class="qrbox">${RP.qrSvg(url)}</div></details><p class="muted">Ce lien est pour ce groupe seulement. Il s’arrête le lendemain du départ.</p></div>`;
   $('msgs').innerHTML = RP.messages.map((m, i) => {
     if (m.gites && !m.gites.includes(s.gite_id)) return '';
     const manque = m.champs.filter(c => !v[c]);
     const t = texte(m, s, l);
-    return `<article class="card msg"><div class="hd"><h3>${E(m.titre)}</h3><span class="muted">${E(m.quand)}</span></div>
+    const now = conseil(s) === m.id && (!fait(s, m.id) || m.id === 'au_revoir');
+    return `<article id="msg-${m.id}" class="card msg${now ? ' now' : ''}">${now ? '<span class="quandj auj">Conseillé maintenant</span>' : ''}<div class="hd"><h3>${E(m.titre)}</h3><span class="muted">${E(m.quand)}</span></div>
       ${m.brouillon?'<span class="tag t-warn" style="align-self:flex-start">Brouillon : à valider par Sacha</span>':''}
       ${m.code?'<span class="tag t-no" style="align-self:flex-start">Contient un code : envoyer seulement à ce voyageur</span>':''}
-      <pre>${E(t)}</pre>
-      ${manque.length?`<p class="miss">À remplir (bouton « Changer les codes ») : ${manque.map(c=>NOMS[c]||c).join(', ')}.</p>`:''}
-      <div class="acts"><button class="btn small" data-copy="${i}" ${manque.length?'disabled':''}>Copier</button>
-      ${manque.length?'':`<a class="btn small ghost" href="${E(waLink(t))}" target="_blank" rel="noopener">Ouvrir dans WhatsApp</a><a class="btn small ghost" href="${E(mailLink(t, s))}">Envoyer par e-mail</a>`}</div>
+      ${manque.length?`<p class="miss">À remplir (bouton « Changer les codes ou la langue ») : ${manque.map(c=>NOMS[c]||c).join(', ')}.</p>`:''}
+      <div class="acts">${manque.length?'':`<a class="btn small wa" data-note="whatsapp" href="${E(waLink(t))}" target="_blank" rel="noopener">Ouvrir dans WhatsApp</a>`}
+        <button class="btn small ghost" data-copy="${i}" ${manque.length?'disabled':''}>Copier</button>${manque.length?'':`<a class="btn small ghost" data-note="mail" href="${E(mailLink(t, s))}">Envoyer par e-mail</a>`}</div>
+      <div class="envoi" data-ez="${m.id}">${etatEnvoi(s, m.id)}</div>
+      <details data-lu="${m.id}" ${lus.has(m.id) ? 'open' : ''}><summary>Lire le message</summary><pre>${E(t)}</pre></details>
     </article>`;
   }).join('');
 }
@@ -288,24 +321,27 @@ function selectionner(el){
   if (!el) return; const r = document.createRange(); r.selectNodeContents(el);
   const sl = window.getSelection(); sl.removeAllRanges(); sl.addRange(r);
 }
-async function copier(txt, btn, el){
+async function copier(txt, btn, el, pli){
   const avant = btn.textContent;
   let ok = false;
   try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(txt); ok = true; } } catch (_) {}
   if (!ok) ok = copieAncienne(txt);
   if (ok) btn.textContent = 'Copié ✓';
-  else { selectionner(el); btn.textContent = 'Texte sélectionné : appuie sur « Copier »'; }
+  else { if (pli) pli.open = true; selectionner(el); btn.textContent = 'Texte sélectionné : appuie sur « Copier »'; }
   setTimeout(() => { btn.textContent = avant; }, ok ? 1800 : 5000);
 }
 
 $('ouvrir').addEventListener('click', charger);
+$('pinVoir').addEventListener('click', () => { $('porte').hidden = false; $('porte').scrollIntoView({behavior:'smooth'}); });
 $('actu').addEventListener('click', charger);
+$('pin').addEventListener('keydown', e => { if (e.key === 'Enter') charger(); });
 /* Mise à jour automatique : la langue choisie et l'annonce d'arrivée du voyageur apparaissent seules
    (toutes les 20 s quand la page est ouverte, et dès que papa revient sur la page). Pas pendant une modification. */
 async function rafraichir(){
   if (!sejours || !pin() || document.hidden || edite) return;
   if (document.activeElement && document.activeElement.closest && document.activeElement.closest('#liste')) return;
-  try { sejours = (await hote('sejours')).sejours; rendreListe(); if (sel()) rendreMsgs(); } catch (e) {}
+  await envoyerNotes(); if (attente.length || enCours) return;
+  try { const r = (await hote('sejours')).sejours; if (attente.length || enCours) return; sejours = r; rendreListe(); if (sel()) rendreMsgs(); } catch (e) {}
 }
 setInterval(rafraichir, 20000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) rafraichir(); });
@@ -313,7 +349,7 @@ $('pinMem').addEventListener('change', () => { if (!$('pinMem').checked) store.d
 
 $('creer').addEventListener('click', async () => {
   const a = $('a').value, d = $('d').value, b = $('creer');
-  if (!pin()) { $('creerInfo').innerHTML = '<span class="miss">Tape d’abord ton code hôte (étape 1).</span>'; return; }
+  if (!pin()) { $('creerInfo').innerHTML = '<span class="miss">Tape d’abord ton code hôte.</span>'; return; }
   if (!$('gite').value) { $('creerInfo').innerHTML = '<span class="miss">Choisis le gîte (1, 2 ou 3).</span>'; return; }
   if (!a || !d || d < a) { $('creerInfo').innerHTML = '<span class="miss">Vérifie les dates d’arrivée et de départ.</span>'; return; }
   if (d < new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Brussels'}).format(new Date())) { $('creerInfo').innerHTML = '<span class="miss">Ce départ est déjà passé : vérifie l’année et les dates.</span>'; return; }
@@ -321,8 +357,8 @@ $('creer').addEventListener('click', async () => {
   try {
     const j = await hote('sejour', {gite: $('gite').value, nom: $('nom').value, arrivee: a, depart: d, heure: $('h').value, code_portail: $('cp').value, code_porte: $('cd').value});
     ['nom','cp','cd','a','d'].forEach(k => $(k).value = ''); $('gite').value = '';
-    choisi = j.token; langueTouchee = false;
-    $('creerInfo').innerHTML = '<span class="okc">✓ Séjour créé. Le lien et les messages sont à l’étape 4.</span>';
+    choisi = j.token; langueTouchee = false; $('neuf').open = false;
+    $('creerInfo').innerHTML = '<span class="okc">✓ Séjour créé. Son lien et ses messages sont plus bas.</span>';
     await charger();
     $('msgZone').scrollIntoView({behavior:'smooth'});
   } catch (e) { $('creerInfo').innerHTML = '<span class="miss">' + E(e.message || 'Pas de connexion.') + '</span>'; }
@@ -330,9 +366,9 @@ $('creer').addEventListener('click', async () => {
 });
 
 $('wifiOk').addEventListener('click', async () => {
-  if (!pin()) { $('wifiInfo').innerHTML = '<span class="miss">Tape d’abord ton code hôte (étape 1).</span>'; return; }
+  if (!pin()) { $('wifiInfo').innerHTML = '<span class="miss">Tape d’abord ton code hôte.</span>'; return; }
   /* Jamais de Wi-Fi vide : sinon les 3 gîtes perdraient le Wi-Fi dans l'appli. */
-  if (!$('wr').value.trim() || !$('wp').value.trim()) { $('wifiInfo').innerHTML = '<span class="miss">Remplis le nom du réseau et le mot de passe (ou appuie d’abord sur « Ouvrir mes séjours » pour les voir).</span>'; return; }
+  if (!$('wr').value.trim() || !$('wp').value.trim()) { $('wifiInfo').innerHTML = '<span class="miss">Remplis le nom du réseau et le mot de passe.</span>'; return; }
   try { await hote('wifi_regler', {reseau: $('wr').value, motDePasse: $('wp').value}); $('wifiInfo').innerHTML = '<span class="okc">✓ Wi-Fi enregistré.</span>'; }
   catch (e) { $('wifiInfo').innerHTML = '<span class="miss">' + E(e.message || 'Pas de connexion.') + '</span>'; }
 });
@@ -355,9 +391,16 @@ document.addEventListener('click', e => {
   }
   if (b.dataset.open) { majSejour(b.dataset.open, {debloquer: true}, b.closest('.sej')); return; }
   if (b.dataset.close) { majSejour(b.dataset.close, {debloquer: false}, b.closest('.sej')); return; }
-  if (b.dataset.copy === 'lien') { const s = sel(); if (s) copier(lienDe(s), b, $('lienBox').querySelector('.link')); return; }
-  const s = sel(), m = RP.messages[+b.dataset.copy]; if (s && m) copier(texte(m, s, $('lang').value), b, b.closest('.msg').querySelector('pre'));
+  if (b.dataset.copy === 'lien') { const s = sel(); if (s) noter(s, 'lien', 'copie'); if (s) copier(lienDe(s), b, $('lienBox').querySelector('.link')); return; }
+  const s = sel(), m = RP.messages[+b.dataset.copy]; if (s && m) { const d = b.closest('.msg').querySelector('details'); noter(s, m.id, 'copie'); copier(texte(m, s, $('lang').value), b, b.closest('.msg').querySelector('pre'), d); }
 });
+/* WhatsApp, e-mail, « Marquer comme envoyé », « Pas envoyé ». Le lien s'ouvre normalement. */
+$('msgZone').addEventListener('click', e => {
+  const s = sel(); if (!s) return;
+  const a = e.target.closest('[data-note]'); if (a) { noter(s, a.closest('.msg').id.slice(4), a.dataset.note); return; }
+  const b = e.target.closest('[data-envoi]'); if (b) noter(s, b.dataset.envoi, b.dataset.par);
+});
+$('langues').addEventListener('click', e => { const b = e.target.closest('[data-lm]'); if (!b) return; $('lang').value = b.dataset.lm; langueTouchee = true; rendreMsgs(); const n = $('langues').querySelector('[aria-pressed=true]'); if (n) n.focus({preventScroll:true}); });
 $('lang').addEventListener('change', () => { langueTouchee = true; rendreMsgs(); });
 $('tel').addEventListener('input', rendreMsgs);
 $('mail').addEventListener('input', rendreMsgs);

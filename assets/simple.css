@@ -1,0 +1,167 @@
+/* Les Remparts · appli voyageurs : présentation simple (31/12/2026). Chargé en dernier, seulement par index.html.
+   Principes : téléphone d'abord, l'essentiel en premier, textes d'au moins 16 px, boutons d'au moins 48 px,
+   phrases normales (peu de capitales), animations limitées à « opacity » et « transform » (toujours fluides). */
+body.lux{--muted:#5f564c;--r:18px;font-weight:400;font-size:17px}
+@media (prefers-color-scheme:dark){body.lux{--muted:#b9afa0}}
+.lux .view{max-width:680px;gap:0;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right));padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+.lux .muted,.lux .petit{font-size:.94rem;line-height:1.55;font-weight:400;color:var(--muted)}
+.lux p{margin:0}
+.lux .petit{font-size:.88rem}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* Ouverture : courte, sans écran d'attente */
+.splash{animation:splashOut .35s ease .25s forwards}
+.splash div{animation:none}
+.lux .view.enter{animation:luxFade .35s ease both}
+
+/* Boutons lisibles */
+.lux .btn,.lux .btn.small{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:14px 20px;border-radius:14px;font-size:1.02rem;font-weight:500;letter-spacing:0;text-transform:none;line-height:1.25;text-align:center}
+.lux .btn.small{min-height:48px;padding:11px 18px;font-size:.96rem}
+.lux .btn svg{width:20px;height:20px;flex:none}
+.lux .btn.ghost{border:1px solid var(--stone)}
+.lux .btn.ghost:hover{border-color:var(--ink)}
+.lux .btn:hover{background-color:#4A3E33;color:#F7F4EE}
+.lux .link{font-size:1rem;letter-spacing:0;text-transform:none;min-height:44px;align-items:center}
+.lux .backbtn{font-size:1rem;letter-spacing:0;text-transform:none;min-height:48px;padding:8px 0;color:var(--ink)}
+.lux .eyebrow{font-size:.84rem;letter-spacing:.04em;text-transform:none}
+.lux .langbtn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border-radius:999px;font-size:.95rem;letter-spacing:.02em;font-weight:500}
+.lux .langbtn svg{width:18px;height:18px}
+.lux .wordmark b{letter-spacing:.16em}
+.lux .wordmark small{letter-spacing:.04em;text-transform:none;font-size:.82rem}
+.lux .row > :first-child{letter-spacing:0;text-transform:none;font-size:1rem}
+.lux .row{font-size:1.02rem}
+.lux .tag{font-size:.8rem;letter-spacing:0;text-transform:none;border-radius:999px;padding:4px 11px}
+.lux .chips{top:calc(env(safe-area-inset-top) + 72px)}
+.lux .chips button{font-size:.96rem;letter-spacing:0;text-transform:none;min-height:46px}
+.lux .place h3,.lux .idx b,.lux .idea b{font-size:1.42rem}
+.lux .place .sub,.lux .place .meta{font-size:.94rem}
+.lux .mins small{font-size:.74rem;letter-spacing:0;text-transform:none}
+.lux .pep{font-size:1.1rem}
+.lux .pep b{font-size:.86rem;letter-spacing:0;text-transform:none}
+.lux .idea .k{font-size:.88rem;letter-spacing:0;text-transform:none}
+.lux .idx button,.lux .idx a{grid-template-columns:minmax(0,1fr) auto;align-items:center;min-height:64px;padding:14px 0}
+.lux .idx small{font-size:.94rem;line-height:1.4}
+.lux .pagehead{padding:22px 0 20px}
+.lux .pagehead .eyebrow,.lux .pagehead .rule{display:none}
+.lux .sec{padding:30px 0}
+.lux .sec-h h2,.lux .bloc h2,.lux .now h2{font-weight:400;font-size:1.85rem;line-height:1.12}
+.lux .eqc b{font-size:1.3rem}
+.lux .eqc small{font-size:.9rem;letter-spacing:0;text-transform:none}
+.eqc .ph,.lux .player video,.lux .gsteps img,.lux .pgrid button{border-radius:14px}
+.lux .lockt{font-size:1rem;letter-spacing:0;text-transform:none}
+.lux details.rules summary{font-size:1rem;letter-spacing:0;text-transform:none}
+.lux .lock,.lux .bubble,.lux .prod img,.lux .chosen{border-radius:14px}
+.lux .add button{border-radius:12px;font-size:1rem;letter-spacing:0;text-transform:none;min-height:48px}
+.lux .field input,.lux .add input,.lux .form input:not([type=radio]),.lux .form select,.lux .form textarea,.lux .souv .f input{font-size:1.02rem;min-height:48px}
+.lux .foot{font-size:.94rem}
+.lux .notice{font-size:1.02rem}
+
+/* Menu du bas */
+.lux .tabs{background:var(--panel);-webkit-backdrop-filter:none;backdrop-filter:none}
+.lux .top{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+.lux .top.over{background:transparent}
+.lux .tabs button{font-size:.8rem;letter-spacing:0;text-transform:none;padding:10px 1px 11px;min-height:60px}
+.lux .tabs svg{width:24px;height:24px;stroke-width:1.4}
+.lux .tabs button[aria-selected="true"]{font-weight:600}
+.lux .tabs button[aria-selected="true"]::before{height:3px;width:30px;margin-left:-15px;border-radius:0 0 3px 3px}
+
+/* Accueil */
+.hero{min-height:min(52svh,470px)}
+.hero picture{position:absolute;inset:0}
+.hero img{animation:heroIn 1s ease both;transform:none}
+@keyframes heroIn{from{opacity:0}to{opacity:1}}
+.hero-in{padding-bottom:58px;gap:6px;max-width:680px;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.hero .title{font-size:clamp(2.5rem,11vw,3.6rem);font-weight:400;text-shadow:0 1px 24px rgba(0,0,0,.35)}
+.hero .dates{font-size:1.35rem;text-shadow:0 1px 14px rgba(0,0,0,.5)}
+.duo{position:relative;z-index:2;margin-top:-32px}
+.now{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 22px 50px -32px rgba(40,30,20,.55);padding:22px 20px;display:flex;flex-direction:column;gap:16px;scroll-margin-top:90px}
+.now h2{display:flex;align-items:center;gap:12px}
+.now h2 svg{width:26px;height:26px;color:var(--champ-ink);stroke-width:1.4;flex:none}
+.now .quand{font-family:var(--f-display);font-size:1.5rem;line-height:1.25}
+.now .quand::first-letter{text-transform:uppercase}
+.attente{min-height:150px;color:var(--muted)}
+.etapes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.etapes li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;line-height:1.45}
+.etapes .n{width:34px;height:34px;border-radius:50%;background:var(--brass-soft);color:var(--champ-ink);display:grid;place-items:center;font-weight:600}
+.etapes li > div{padding-top:4px}
+.heure{display:block;margin-top:10px}
+.heure input{font:inherit;font-size:1.35rem;min-height:52px;padding:8px 16px;border:1px solid var(--stone);border-radius:12px;background:var(--bg);color:var(--ink);min-width:150px}
+.codes{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.codes > div{background:var(--brass-soft);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.now small{color:var(--muted);font-size:.92rem}
+.codes b{font-size:clamp(1.9rem,9vw,2.4rem);font-weight:500;letter-spacing:.08em;line-height:1.15;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.wifi{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--line);padding-top:16px}
+.wl,.wl2{display:flex;align-items:center;gap:14px}
+.wl svg{width:26px;height:26px;color:var(--champ-ink);stroke-width:1.5;flex:none}
+.wl > div,.wl2 > div{display:flex;flex-direction:column;min-width:0;flex:1}
+.wl b,.wl2 b{font-weight:500;font-size:1.2rem;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
+.copier{min-height:48px;padding:0 18px;border:1px solid var(--stone);border-radius:12px;background:transparent;color:var(--ink);font:500 1rem/1 var(--f-body);cursor:pointer}
+.qr summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-decoration-color:var(--champ);text-underline-offset:4px;list-style:none}
+.qr summary::-webkit-details-marker{display:none}
+.bandeau{width:100%;margin-bottom:12px;text-align:left;border:0;border-radius:var(--r);background:#1F1A17;color:#F7F4EE;padding:16px 20px;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:64px}
+.bandeau b{font-weight:500}.bandeau span{text-decoration:underline;text-decoration-color:var(--champ);text-underline-offset:4px;opacity:.9}
+.bloc{display:flex;flex-direction:column;gap:16px;padding:34px 0 0}
+.besoins{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.besoin{display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:118px;padding:16px;text-align:left;text-decoration:none!important;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);color:var(--ink);font:inherit;cursor:pointer;transition:transform .25s var(--ease),border-color .25s}
+.besoin svg{width:30px;height:30px;color:var(--champ-ink);stroke-width:1.35}
+.besoin b{font-weight:500;font-size:1.08rem;line-height:1.2;overflow-wrap:anywhere;hyphens:auto}
+.besoin:active{transform:scale(.98)}
+@media (hover:hover){.besoin:hover{border-color:var(--champ);transform:translateY(-2px)}}
+.sam{display:grid;grid-template-columns:56px minmax(0,1fr) 26px;gap:14px;align-items:center;background:#1F1A17;color:#F7F4EE!important;border-radius:var(--r);padding:14px 18px 14px 14px;text-decoration:none!important}
+.sam img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 12%}
+.sam b{display:block;font-weight:500;font-size:1.12rem}
+.sam small{display:block;font-size:.92rem;line-height:1.35;opacity:.85}
+.sam svg{width:26px;height:26px;color:#C6AD83}
+.glisse{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 calc(-1 * max(20px,env(safe-area-inset-left)));padding:0 max(20px,env(safe-area-inset-left));scroll-padding-left:20px}
+.glisse::-webkit-scrollbar{display:none}
+.glisse button{flex:0 0 min(74vw,330px);scroll-snap-align:start;border:0;padding:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:8px}
+.glisse img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r);background:var(--stone);display:block}
+.note{align-items:center}
+.note .vbox,.note video{border-radius:var(--r)}
+.note .son{width:44px;height:44px}
+.lux .note .sign{letter-spacing:0;text-transform:none;font-size:.95rem}
+
+/* Album : photo du gîte en couverture */
+.lux .albhero{border-radius:0 0 var(--r) var(--r)}
+
+/* Grand écran : tout reste centré, les codes à gauche et les besoins à droite */
+@media (min-width:860px){
+  .lux.home .view,.hero-in{max-width:1080px}
+  .lux .view{max-width:760px}
+  .duo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 40px;align-items:start}
+  .duo .bandeau{grid-column:1 / -1}
+  .duo .bloc{padding-top:54px}
+  .besoins{grid-template-columns:repeat(3,1fr)}
+  .now{padding:28px}
+  .hero{min-height:min(56vh,560px)}
+  .glisse{margin:0;padding:0}
+  .glisse button{flex-basis:300px}
+}
+@media (min-width:1040px){
+  .lux .tabs{background:transparent}
+  .lux .view{padding-bottom:60px}
+  .lux.scrolled .top.over{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .lux .tabs button{font-size:.98rem;min-height:0}
+  .lux .tabs button[aria-selected="true"]::before{height:2px;border-radius:2px}
+  .lux .chips{top:72px}
+}
+/* Règles de style.css / luxe.css remplacées par des mouvements légers (fluidité) */
+.lux .rv{transform:translate3d(0,12px,0)}
+.lux .rv.in{transition:opacity .5s ease var(--d,0s),transform .6s var(--lent) var(--d,0s)}
+@media (prefers-reduced-motion:reduce){.besoin,.besoin:active,.besoin:hover{transform:none;transition:none}}
+
+/* Pages ouvertes depuis un bouton (liste, album, photos, déco, casse) et étapes en photos : de l'air entre les blocs. */
+.lux.souspage .view{gap:18px}
+.lux .gsteps{gap:30px}
+.lux .gsteps li{gap:14px}
+.lux .gsteps .num{display:inline-grid;place-items:center;min-width:34px;height:34px;margin-right:8px;border-radius:50%;background:var(--brass-soft);font:600 1.05rem/1 var(--f-body)}
+.lux h1,.lux h2,.lux h3{font-variant-numeric:lining-nums}
+.lux .albhero{background-image:url(../site/assets/img/hero-01-p-1000.webp);background-position:center 72%}
+@media (min-width:700px){.lux .albhero{background-image:url(../site/assets/img/hero-01-2400.webp)}}
+/* Aucun texte trop petit, aucune petite cible. */
+.lux .tag,.lux .stay-dates small,.lux .piece-h small,.lux .langs small{font-size:.9rem}
+.lux .wx + p,.lux .sec p[style*=".74rem"],.lux .place small,.lux .meta small{font-size:.88rem!important}
+.lux .gal .del{min-height:42px;padding:0 14px;font-size:.92rem}
+.lux .now + .btn{margin-top:16px}
+.lux .langs button small{font-size:.9rem!important}
+@media (max-width:374px){.lux .wordmark b{letter-spacing:.06em;font-size:.95rem}.lux .top .mono{display:none}.lux .langbtn{padding-left:12px;padding-right:12px}}
