@@ -4,9 +4,10 @@
 Lit contenu/*.json et écrit des pages HTML statiques dans ../out (ou un dossier donné).
     python3 build.py            -> out/ (adresses propres : /gites/gite-1/)
     python3 build.py --preview  -> preview/ (liens vers .../index.html, pour un aperçu sans serveur)
-Aucune dépendance externe. Les textes des pages sont dans ce fichier ; les données dans contenu/.
+Seule dépendance : Pillow (aperçus des grandes photos). Les textes des pages sont dans ce fichier ; les données dans contenu/.
 """
-import json, os, shutil, sys, html, re
+import base64, io, json, os, shutil, sys, html, re
+from PIL import Image
 from datetime import date
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -114,12 +115,20 @@ def img(p, k, sizes='100vw', eager=False, alt=None):
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
     return f'<img src="{p.rel(f"assets/img/{k}-{min(big, 1280) if not k.startswith('pro-') else big}.webp")}" srcset="{ss}" sizes="{sizes}" width="{w}" height="{h}" alt="{E(alt if alt is not None else ALT.get(k, ""))}" {load}>'
 
+def apercu(nom):
+    """Aperçu minuscule (24 px, quelques centaines d'octets) mis dans la page : jamais d'écran vide avant la grande photo."""
+    im = Image.open(os.path.join(OUT, 'assets', 'img', nom + '-640.webp')).convert('RGB')
+    im = im.resize((24, round(24 * im.height / im.width)), Image.LANCZOS)
+    b = io.BytesIO(); im.save(b, 'WEBP', quality=50, method=6)
+    return 'data:image/webp;base64,' + base64.b64encode(b.getvalue()).decode()
+
 def plein(p, n, alt, eager=False):
     """Photo plein écran : cadrage en hauteur sur téléphone, grande taille sur ordinateur (voir photos_hero.py)."""
     a = lambda f: p.rel('assets/img/' + f + '.webp')
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
     pl = 'hero-g2' if n == 'g2' else f'pro-{n}'
-    return (f'<picture><source media="(max-aspect-ratio: 4/5)" srcset="{a(f"hero-{n}-p-1000")} 1000w, {a(f"hero-{n}-p-1450")} 1450w" sizes="130vw">'
+    fond = f" style=\"background-image:url('{apercu(pl)}')\"" if eager else ''
+    return (f'<picture{fond}><source media="(max-aspect-ratio: 4/5)" srcset="{a(f"hero-{n}-p-1000")} 1000w, {a(f"hero-{n}-p-1450")} 1450w" sizes="130vw">'
             f'<img src="{a(f"{pl}-1375")}" srcset="{a(f"{pl}-640")} 640w, {a(f"{pl}-1375")} 1375w, {a(f"hero-{n}-2400")} 2400w" sizes="100vw" width="1375" height="917" alt="{E(alt)}" {load}></picture>')
 
 def todo(label='Photographie à venir', ratio='r-34', cls=''):
@@ -188,6 +197,8 @@ def page(p, title, desc, body, over=False, jsonld=None, og='cour-7458'):
 <meta property="og:image" content="{E(S['url_base'].rstrip('/') + '/assets/img/' + og + '-og.jpg')}">
 <meta name="theme-color" content="#F7F4EE" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="{p.rel('assets/favicon.svg')}" type="image/svg+xml">
+<link rel="preload" href="{p.rel('assets/fonts/cormorant-garamond-latin-wght-normal.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{p.rel('assets/fonts/jost-latin-wght-normal.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{p.rel('assets/fonts/fonts.css')}?v=1">
 <link rel="stylesheet" href="{p.rel('assets/site.css')}?v={VER['site.css']}">
 {ld}
@@ -228,7 +239,7 @@ def rental_ld(g):
     return {"@context": "https://schema.org", "@type": "VacationRental", "name": f"Les Remparts · {g['nom']}",
             "description": g['intro'], "url": S['url_base'] + '/' + gite_url(g),
             "identifier": f"lerempart-{g['slug']}",
-            "image": [S['url_base'] + f'/assets/img/{k}-og.jpg' for k in (g['galerie'] or ['cour-7458'])][:4],
+            "image": [S['url_base'] + f'/assets/img/{k}-og.jpg' for k in (g['galerie'] or ['cour-7458']) if os.path.exists(os.path.join(HERE, '..', 'site', 'assets', 'img', k + '-og.jpg'))][:4],
             "containsPlace": {"@type": "Accommodation", "occupancy": {"@type": "QuantitativeValue", "maxValue": g['personnes']},
                               "numberOfBedrooms": g['chambres'], "numberOfBathroomsTotal": g['sdb'],
                               "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": n, "value": True} for n in eq]},

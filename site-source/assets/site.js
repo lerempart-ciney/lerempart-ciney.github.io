@@ -69,10 +69,17 @@
   d.querySelectorAll('[data-close-menu]').forEach(function (b) { b.addEventListener('click', function () { setMenu(false); }); });
   d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu && menu.classList.contains('open')) setMenu(false); });
 
+  /* Grande photo d'ouverture : montrée en fondu une fois entièrement décodée, jamais ligne par ligne. */
+  d.querySelectorAll('.hero > picture img, .ghero > picture img').forEach(function (im) {
+    var voir = function () { im.classList.add('vu'); };
+    if (im.decode) im.decode().then(voir, voir);
+    else if (im.complete) voir(); else im.onload = im.onerror = voir;
+  });
+
   /* Apparitions douces */
   var rv = d.querySelectorAll('.rv');
   /* Cascade : les blocs voisins apparaissent l'un après l'autre (70 ms, 3 au plus).
-     Le dévoilement commence un peu AVANT que le bloc entre à l'écran (marge 15 %) :
+     Le dévoilement commence un peu AVANT que le bloc entre à l'écran (marge 25 %) :
      même en défilant vite, les photos ne s'affichent pas en retard (remarque de Sacha, 01/12). */
   rv.forEach(function (el) {
     var i = 0, s = el.previousElementSibling;
@@ -82,7 +89,7 @@
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px 15% 0px', threshold: 0 });
+    }, { rootMargin: '0px 0px 25% 0px', threshold: 0 });
     rv.forEach(function (el) { io.observe(el); });
   } else rv.forEach(function (el) { el.classList.add('in'); });
 
@@ -141,8 +148,10 @@
       if (arret || d.hidden || window.scrollY > window.innerHeight) return;
       var i = n + 1 >= vues.length ? -1 : n + 1;
       if (i >= 0 && !(vues[i].complete && vues[i].naturalWidth)) { charge(i); return; }
-      vues.forEach(function (v, j) { v.classList.toggle('on', j === i); });
-      n = i; charge(i + 1);
+      n = i;
+      var montre = function () { vues.forEach(function (v, j) { v.classList.toggle('on', j === i); }); charge(i + 1); };
+      /* Photo décodée avant le fondu : sinon le fondu saccade à la première apparition. */
+      if (i >= 0 && vues[i].decode) vues[i].decode().then(montre, montre); else montre();
     }, 6000);
   });
 

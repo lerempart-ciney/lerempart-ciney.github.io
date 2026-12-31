@@ -65,7 +65,7 @@ p{margin:0}
 /* En-tête */
 .hd{position:fixed;inset:0 0 auto 0;z-index:40;transition:background .5s var(--ease),color .5s var(--ease),border-color .5s var(--ease),transform .5s var(--ease);border-bottom:1px solid transparent}
 .hd .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:84px}
-.hd.solid{background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.hd.solid{background:var(--bg);border-bottom-color:var(--line)}
 .hd.over{color:#fff}
 .hd.over.solid{color:var(--ink)}
 .hd.hide{transform:translateY(-100%)}
@@ -127,7 +127,7 @@ p{margin:0}
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#2a2723}
 .hero picture,.hero video{position:absolute;inset:0}
 .hero img,.hero video{width:100%;height:100%;object-fit:cover}
-.hero img{animation:heroZoom 14s var(--ease) both}
+.hero img{will-change:transform;animation:heroZoom 14s var(--ease) both}
 @keyframes heroZoom{from{transform:scale(1.06)}to{transform:scale(1)}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,16,.55) 0%,rgba(20,18,16,.08) 22%,rgba(20,18,16,.1) 40%,rgba(20,18,16,.72) 100%)}
 .hero-in{position:relative;z-index:2;width:100%;padding-bottom:clamp(40px,9vh,96px);display:grid;gap:28px}
@@ -456,21 +456,19 @@ fieldset.field{border:0;margin:0;padding:0}
 
 /* Apparitions plus lentes et plus douces */
 .rv{transform:translateY(20px);transition:opacity .9s var(--ease-lux),transform 1.1s var(--ease-lux)}
-.rv h1,.rv h2,.rv blockquote{filter:blur(6px);transition:filter 1s var(--ease-lux)}
-.rv.in h1,.rv.in h2,.rv.in blockquote{filter:none}
 
-/* Photos qui se dévoilent de bas en haut, avec un léger recul.
-   Le découpage est sur l'image, jamais sur le bloc observé : un bloc découpé
-   à zéro n'est pas « vu » par le navigateur et la photo resterait cachée. */
-.ph.rv,.rv > a.ph{opacity:1;transform:none;background:transparent}
-.ph.rv img,.rv > a.ph img{clip-path:inset(100% 0 0 0);transform:scale(1.08);transition:clip-path 1.1s var(--ease-lux),transform 1.6s var(--ease-lux)}
-.ph.rv.in img,.rv.in > a.ph img{clip-path:inset(0 0 0 0);transform:none}
+/* Photos : fondu et léger recul.
+   FLUIDITÉ (31/12) : on anime seulement « opacity » et « transform », que la carte graphique calcule seule.
+   Pas de « filter: blur » ni de « clip-path » animés : le navigateur redessine alors toute la photo à chaque image, et ça saccade. */
+.ph.rv,.rv > a.ph{opacity:1;transform:none}
+.ph.rv img,.rv > a.ph img{opacity:0;transform:scale(1.05);transition:opacity .8s var(--ease-lux),transform 1.4s var(--ease-lux)}
+.ph.rv.in img,.rv.in > a.ph img{opacity:1;transform:none}
 .rv.in > a.ph:hover img{transform:scale(1.035);transition-duration:1.6s}
 
 /* Arche douce sur les photos des gîtes (page « Nos gîtes ») */
 article.rv > a.ph,article.rv > a > .ph{border-radius:50% 50% 0 0 / 20% 20% 0 0}
 article.rv > a.ph{opacity:0;transition:opacity 1s var(--ease-lux)}
-article.rv > a.ph img{clip-path:none}
+article.rv > a.ph img{opacity:1}
 article.rv.in > a.ph{opacity:1}
 
 /* Filet champagne qui se dessine */
@@ -478,13 +476,22 @@ article.rv.in > a.ph{opacity:1}
 .rv.in .rule{transform:none}
 
 /* Accueil : entrée en cascade du titre */
-.hero-in > *{animation:luxUp 1.8s var(--ease-lux) both}
-.hero-in > :nth-child(1){animation-delay:.35s}
-.hero-in > :nth-child(2){animation-delay:.6s}
-.hero-in > :nth-child(3){animation-delay:.9s}
-.hero-scroll{animation:luxFade 2s var(--ease-lux) 1.4s both}
+.hero-in > *{animation:luxUp 1.1s var(--ease-lux) both;will-change:transform,opacity}
+.hero-in > :nth-child(1){animation-delay:.05s}
+.hero-in > :nth-child(2){animation-delay:.15s}
+.hero-in > :nth-child(3){animation-delay:.28s}
+.hero-scroll{animation:luxFade 1.2s var(--ease-lux) .6s both}
 .hero img{animation-duration:18s}
-@keyframes luxUp{from{opacity:0;transform:translateY(22px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes luxUp{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:none}}
+/* Grande photo : son aperçu (quelques octets dans la page) est là tout de suite, puis la photo nette arrive en fondu
+   quand elle est entièrement prête (classe « vu », site.js). Sans JavaScript, elle apparaît d'elle-même. */
+.hero > picture,.ghero > picture{background-size:cover;background-position:center;transition:opacity .7s ease}
+.hero > picture img,.ghero > picture img{opacity:0}
+.hero > picture img{animation:heroZoom 18s var(--ease) both,luxFade .5s ease 2.5s forwards}
+.ghero > picture img{animation:luxFade .5s ease 2.5s forwards}
+.hero > picture img.vu,.ghero > picture img.vu{opacity:1;transition:opacity .7s ease}
+.hero > picture img.vu{animation:heroZoom 18s var(--ease) both}
+.ghero > picture img.vu{animation:none}
 @keyframes luxFade{from{opacity:0}to{opacity:1}}
 
 /* Boutons : remplissage qui glisse de gauche à droite */
@@ -501,14 +508,12 @@ article.rv.in > a.ph{opacity:1}
 .link::after{transition:width .9s var(--ease-lux)}
 
 @media (prefers-reduced-motion: reduce){
-  .rv h1,.rv h2,.rv blockquote{filter:none}
-  .ph.rv img,.rv > a.ph img{clip-path:none}
+  .ph.rv img,.rv > a.ph img,.hero > picture img,.ghero > picture img{opacity:1}
   .ph.rv img,.rv > a.ph img,.rv .rule{transform:none}
   article.rv > a.ph{opacity:1}
-  .hero-in > *,.hero-scroll{animation:none}
+  .hero-in > *,.hero-scroll,.hero > picture img,.ghero > picture img{animation:none}
 }
-.noscript .rv h1,.noscript .rv h2,.noscript .rv blockquote{filter:none}
-.noscript .ph.rv img,.noscript .rv > a.ph img{clip-path:none}
+.noscript .ph.rv img,.noscript .rv > a.ph img{opacity:1}
 .noscript .ph.rv img,.noscript .rv > a.ph img,.noscript .rv .rule{transform:none}
 .noscript article.rv > a.ph{opacity:1}
 
@@ -538,12 +543,11 @@ article.rv.in > a.ph{opacity:1}
    Photos professionnelles et mouvement (31/12)
    Tout mouvement s'arrête si l'appareil demande « réduire les animations ».
    ===================================================================== */
-@view-transition{navigation:auto}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
 
 /* Accueil : diaporama en fondu, derrière le titre */
 .hero-suite{position:absolute;inset:0}
 .hero .hero-suite img{position:absolute;inset:0;opacity:0;animation:none;transform:scale(1.07);transition:opacity 1.8s ease,transform 9s linear}
+.hero .hero-suite img[src]{will-change:opacity,transform}
 .hero .hero-suite img.on{opacity:1;transform:none}
 .hero-pause{position:absolute;z-index:3;right:var(--gut);top:clamp(92px,14vh,130px);width:44px;height:44px;border:1px solid rgba(255,255,255,.55);border-radius:50%;background:rgba(20,18,16,.25);color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
 .hero-pause[hidden]{display:none}
@@ -591,18 +595,13 @@ article.rv.in > a.ph{opacity:1}
 /* Mouvement lié au défilement : sans JavaScript, ignoré par les navigateurs plus anciens */
 @media (prefers-reduced-motion: no-preference){
   @supports (animation-timeline: view()){
-    .band.pool picture{animation:ouvrir linear both;animation-timeline:view();animation-range:entry 15% cover 48%}
-    .band.pool{background:var(--bg)}
-    .band.pool::after{animation:ouvrir linear both;animation-timeline:view();animation-range:entry 15% cover 48%}
     .band.pool img{animation:glisser linear both;animation-timeline:view()}
     .ghero picture{animation:reculer linear both;animation-timeline:scroll();animation-range:0 92svh}
   }
 }
-@keyframes ouvrir{from{clip-path:inset(14% 16% 14% 16% round 3px)}to{clip-path:inset(0 0 0 0 round 0)}}
 @keyframes glisser{from{transform:scale(1.16) translateY(-4%)}to{transform:scale(1.02) translateY(3%)}}
 @keyframes reculer{from{transform:none}to{transform:scale(1.08) translateY(6%)}}
 @media (prefers-reduced-motion: reduce){
-  @view-transition{navigation:none}
   .hero .hero-suite,.hero-pause{display:none}
 }
 
