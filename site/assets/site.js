@@ -272,6 +272,14 @@
   });
 
   /* Demande de séjour : prépare un message, que le visiteur envoie lui-même */
+  /* Accueil : dates cohérentes (départ au moins 2 nuits après l'arrivée) */
+  var ra = d.getElementById('r-a'), rd = d.getElementById('r-d');
+  if (ra && rd) {
+    var jour = function (v, n) { var x = v ? new Date(v + 'T12:00:00') : new Date(); x.setDate(x.getDate() + n); return new Date(x.getTime() - x.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+    ra.min = jour('', 0); rd.min = jour('', 2);
+    ra.addEventListener('change', function () { if (!ra.value) return; rd.min = jour(ra.value, 2); if (rd.value && rd.value < rd.min) rd.value = rd.min; });
+  }
+
   var form = d.getElementById('booking');
   if (form) {
     var cfg = JSON.parse(d.getElementById('booking-config').textContent);
@@ -280,6 +288,8 @@
     var today = new Date(); today.setHours(0, 0, 0, 0);
     var iso = function (dt) { return new Date(dt.getTime() - dt.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
     form.arrivee.min = iso(today);
+    /* Dates choisies sur l'accueil */
+    ['arrivee', 'depart'].forEach(function (k) { var v = q.get(k) || ''; if (/^\d{4}-\d{2}-\d{2}$/.test(v) && v >= iso(today)) form[k].value = v; });
     form.arrivee.addEventListener('change', function () { if (form.arrivee.value) { var n = new Date(form.arrivee.value); n.setDate(n.getDate() + 2); form.depart.min = iso(n); } });
     function capFor(g) { return cfg.capacites[g] || 0; }
     function update() {

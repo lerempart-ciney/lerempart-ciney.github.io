@@ -689,3 +689,53 @@ article.rv.in > a.ph{opacity:1}
 .h1-sous{display:block;font-family:Jost,sans-serif;font-size:clamp(1.02rem,.95rem + .5vw,1.4rem);line-height:1.35;letter-spacing:.01em;margin-top:.7em}
 .faq h3{font-size:clamp(1.25rem,1.1rem + .6vw,1.6rem);line-height:1.2}
 .faq p a{text-decoration:underline;text-underline-offset:3px}
+
+/* Accueil : les trois maisons, les équipements, la réservation (31/12/2026). Ordinateur et tablette d'abord. */
+.mzs{display:grid;grid-template-columns:7fr 5fr;grid-template-rows:repeat(2,minmax(300px,37vh));gap:clamp(12px,1.4vw,22px)}
+.mz{position:relative;overflow:hidden;display:flex;align-items:flex-end;color:#fff;text-decoration:none;background:var(--forest);isolation:isolate}
+.mz-1{grid-row:span 2}
+.mz img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.4s var(--ease)}
+.mz::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,16,12,0) 38%,rgba(20,16,12,.74))}
+.mz-t{display:grid;gap:8px;padding:clamp(20px,2.4vw,38px);width:100%}
+.mz-t b{font-family:var(--f-display);font-weight:300;font-size:clamp(2.1rem,1.5rem + 1.7vw,3.4rem);line-height:1}
+.mz-1 .mz-t b{font-size:clamp(2.4rem,1.6rem + 2.8vw,4.6rem)}
+.mz-t em{font-family:var(--f-display);font-size:clamp(1.2rem,1rem + .5vw,1.5rem);line-height:1.2}
+.mz-t small{font-size:.92rem;letter-spacing:.03em}
+.mz-d{position:absolute;inset:0;z-index:-2;display:grid;place-items:center;color:var(--champ);opacity:.5}
+.mz-d svg{width:min(46%,230px);height:auto}
+.mz-tag{position:absolute;top:clamp(16px,1.8vw,26px);left:clamp(20px,2.4vw,38px);border:1px solid rgba(247,244,238,.5);border-radius:999px;padding:7px 15px;font-size:.88rem;line-height:1.2}
+.eqs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,1.4vw,22px)}
+.eq{margin:0;position:relative;overflow:hidden;grid-column:span 4;aspect-ratio:4/3;color:#fff;background:var(--stone);isolation:isolate}
+.eq-1{grid-column:span 7;aspect-ratio:auto;height:clamp(320px,38vw,540px)}
+.eq-2{grid-column:span 5;aspect-ratio:auto;height:clamp(320px,38vw,540px)}
+.eq img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.4s var(--ease)}
+.eq::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,16,12,0) 48%,rgba(20,16,12,.7))}
+.eq figcaption{position:absolute;inset:auto 0 0 0;padding:clamp(16px,1.8vw,28px);display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.eq b{font-family:var(--f-display);font-weight:400;font-size:clamp(1.45rem,1.1rem + .8vw,2rem);line-height:1.1}
+.eq small{font-size:.9rem;white-space:nowrap}
+.eq-tous{display:grid;grid-template-columns:4fr 8fr;gap:24px;border-top:1px solid var(--line);padding-top:30px}
+.eq-tous h3{font-size:clamp(1.6rem,1.3rem + .8vw,2.1rem)}
+.eq-tous ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px}
+.eq-tous li{padding:13px 0;border-bottom:1px solid var(--line)}
+.band.resa{color:var(--ink);padding:clamp(70px,11vh,130px) 0}
+.band.resa::after{background:rgba(20,18,16,.2)}
+.resa-c{margin-left:auto;width:min(560px,100%);background:var(--panel);padding:clamp(26px,3.4vw,54px);display:grid;gap:22px;box-shadow:0 30px 70px -30px rgba(20,16,12,.55)}
+.band .resa-c .eyebrow{color:var(--champ-ink);margin:0}
+.resa-c .field label{font-size:.95rem;letter-spacing:.02em;text-transform:none}
+.resa-c .form{gap:20px}
+.resa-c .btn{min-height:54px}
+@media (hover:hover){.mz:hover img,.eq:hover img{transform:scale(1.035)}}
+@media (max-width:900px){.mzs{grid-template-columns:1fr 1fr;grid-template-rows:minmax(420px,52vh) minmax(280px,34vh)}.mz-1{grid-row:auto;grid-column:1/-1}}
+@media (max-width:700px){
+  .mzs{grid-template-columns:1fr;grid-template-rows:none;grid-auto-rows:minmax(300px,54svh)}.mz-3{min-height:0}
+  .eqs{grid-template-columns:1fr 1fr}.eq{grid-column:span 1}.eq-1,.eq-2,.eq-5{grid-column:1/-1;height:auto;aspect-ratio:4/3}
+  .eq-3 figcaption,.eq-4 figcaption{display:grid;gap:2px;padding:14px}.eq-3 b,.eq-4 b{font-size:1.25rem}
+  .eq-tous{grid-template-columns:1fr;gap:12px}.eq-tous ul{grid-template-columns:1fr}
+  .band.resa{padding:46vw 0 0;align-items:flex-end}.band.resa .wrap{padding:0}.resa-c{padding:30px var(--gut) 38px;box-shadow:none}
+}
+/* Légende à gauche : le logo du photographe, en bas à droite des photos, reste visible. */
+.eq figcaption{display:grid;justify-content:start;gap:4px;padding-right:30%}
+@media (min-width:901px){.mz-d{justify-items:end;padding-right:9%}}
+@media (max-width:700px){.eq-3,.eq-4{aspect-ratio:1/1}.eq-3 figcaption,.eq-4 figcaption{padding-right:14px;padding-bottom:26px}}
+/* Petites photos claires : fond plus sombre derrière la légende. */
+.eq-3::before,.eq-4::before,.eq-5::before{background:linear-gradient(180deg,rgba(20,16,12,0) 22%,rgba(20,16,12,.62) 62%,rgba(20,16,12,.88))}
