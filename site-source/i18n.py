@@ -8,7 +8,7 @@ Une unité absente reste en français et apparaît dans le rapport.
     python3 i18n.py --manquants   -> liste les unités à traduire par langue
 """
 import json, os, re, sys, hashlib
-from urllib.parse import quote, unquote
+from urllib.parse import quote, unquote, urljoin
 from bs4 import BeautifulSoup, NavigableString, Comment
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -263,6 +263,16 @@ def finish(soup, lang, path, depth_fr, url_base, preview):
         link = soup.new_tag('link', rel='alternate', hreflang=l, href=f"{url_base}/{'' if l == 'fr' else l + '/'}{path}")
         head.append(link)
     head.append(soup.new_tag('link', rel='alternate', hreflang='x-default', href=f'{url_base}/{path}'))
+    # Fil d'Ariane pour Google, construit depuis celui de la page (donc déjà traduit)
+    nav = soup.find('nav', class_='crumbs')
+    if nav and not preview:
+        ici = f"{url_base}/{'' if lang == 'fr' else lang + '/'}{path}"
+        pas = [(norm(a.get_text()), urljoin(ici, a['href'])) for a in nav.find_all('a')]
+        pas.append((norm(nav.get_text()).split(' · ')[-1], ici))
+        sc = soup.new_tag('script', type='application/ld+json')
+        sc.string = json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(pas, 1)]}, ensure_ascii=False)
+        head.append(sc)
     return '<!doctype html>\n' + str(soup.html)
 
 def fr_page(html, path, depth_fr, url_base, preview):
