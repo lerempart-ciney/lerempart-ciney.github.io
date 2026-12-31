@@ -121,8 +121,8 @@
   /* Accueil : diaporama. Les photos suivantes sont chargées après la page ; pause au bouton et onglet caché. */
   var dia = d.querySelector('[data-diapo]'), pz = d.querySelector('[data-pause]');
   if (dia && pz && !calme && !(navigator.connection && navigator.connection.saveData)) window.addEventListener('load', function () {
-    var vues = Array.prototype.slice.call(dia.querySelectorAll('img')), n = -1, arret = false;
-    function charge(i) { var v = vues[i]; if (v && !v.getAttribute('src')) v.src = v.getAttribute('data-src'); }
+    var vues = Array.prototype.slice.call(dia.querySelectorAll('img')), n = -1, arret = false, haut = matchMedia('(max-aspect-ratio: 4/5)').matches;
+    function charge(i) { var v = vues[i]; if (v && !v.getAttribute('src')) v.src = v.getAttribute(haut ? 'data-src-p' : 'data-src'); }
     charge(0); pz.hidden = false;
     pz.addEventListener('click', function () { arret = !arret; pz.setAttribute('aria-pressed', arret ? 'true' : 'false'); });
     setInterval(function () {

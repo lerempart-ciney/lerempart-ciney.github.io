@@ -114,6 +114,13 @@ def img(p, k, sizes='100vw', eager=False, alt=None):
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
     return f'<img src="{p.rel(f"assets/img/{k}-{min(big, 1280) if not k.startswith('pro-') else big}.webp")}" srcset="{ss}" sizes="{sizes}" width="{w}" height="{h}" alt="{E(alt if alt is not None else ALT.get(k, ""))}" {load}>'
 
+def plein(p, n, alt, eager=False):
+    """Photo plein écran : cadrage en hauteur sur téléphone, grande taille sur ordinateur (voir photos_hero.py)."""
+    a = lambda f: p.rel('assets/img/' + f + '.webp')
+    load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
+    return (f'<picture><source media="(max-aspect-ratio: 4/5)" srcset="{a(f"hero-{n}-p-1000")} 1000w, {a(f"hero-{n}-p-1450")} 1450w" sizes="130vw">'
+            f'<img src="{a(f"pro-{n}-1375")}" srcset="{a(f"pro-{n}-640")} 640w, {a(f"pro-{n}-1375")} 1375w, {a(f"hero-{n}-2400")} 2400w" sizes="100vw" width="1375" height="917" alt="{E(alt)}" {load}></picture>')
+
 def todo(label='Photographie à venir', ratio='r-34', cls=''):
     return f'<div class="ph todo {ratio} {cls}" role="img" aria-label="{E(label)}"><div class="todo-in">{dessin("ferme")}<span>{E(label)}</span></div></div>'
 
@@ -244,8 +251,8 @@ def build_home():
     p = Page('')
     cards = ''.join(f'<a class="gcard rv" href="{p.rel(gite_url(g))}"><span class="roman">{g["roman"]}</span><b>{g["nom"]}</b><small>{g["personnes"]} personnes · {g["chambres"]} chambres</small></a>' for g in G)
     body = f'''<section class="hero">
- <picture><source media="(max-aspect-ratio: 4/5)" srcset="{srcset(p, 'pro-01p')[0]}" sizes="100vw">{img(p, 'pro-01', '100vw', eager=True)}</picture>
- <div class="hero-suite" data-diapo aria-hidden="true">{''.join(f'<img data-src="{grande(p, k)}" alt="" width="1375" height="917">' for k in ('pro-02', 'pro-19', 'pro-20', 'pro-74'))}</div>
+ {plein(p, '01', ALT.get('pro-01', ''), eager=True)}
+ <div class="hero-suite" data-diapo aria-hidden="true">{''.join(f'<img data-src="{p.rel(f'assets/img/hero-{n}-2400.webp')}" data-src-p="{p.rel(f'assets/img/hero-{n}-p-1450.webp')}" alt="" width="1375" height="917">' for n in ('02', '19', '20', '74'))}</div>
  <div class="wrap hero-in">
   <span class="eyebrow">Ciney · Province de Namur</span>
   <h1 class="display">Une ferme en carré, trois gîtes de caractère.</h1>
@@ -271,7 +278,7 @@ def build_home():
 </section>
 
 <section class="band pool">
- <picture>{img(p, 'pro-30', '100vw', alt="Gîte 1 : la piscine intérieure")}</picture>
+ {plein(p, '30', "Gîte 1 : la piscine intérieure")}
  <div class="wrap rv"><span class="eyebrow">Gîte 1 · Espace bien-être</span><blockquote>Une piscine intérieure et un sauna, rien que pour vous.</blockquote><a class="btn light" href="{p.rel('gites/gite-1/')}">Découvrir le gîte 1</a></div>
 </section>
 {bande(p)}
@@ -424,7 +431,7 @@ def build_gite(g):
     p = Page(gite_url(g))
     others = [x for x in G if x is not g]
     if g['hero']:
-        hero = f'<section class="ghero"><picture>{img(p, g["hero"], "100vw", eager=True)}</picture>'
+        hero = f'<section class="ghero">{plein(p, g["hero"][4:], ALT.get(g["hero"], ""), eager=True) if g["hero"].startswith("pro-") else "<picture>" + img(p, g["hero"], "100vw", eager=True) + "</picture>"}'
     else:
         hero = f'<section class="ghero todo-hero">{dessin("ferme", "hero-drawing")}'
     hero += f'''<div class="wrap"><nav class="crumbs" aria-label="Fil d'Ariane"><a href="{p.rel('')}">Accueil</a> · <a href="{p.rel('gites/')}">Nos gîtes</a> · {g['nom']}</nav><span class="eyebrow" style="color:rgba(255,255,255,.88)">{E(g['signature'])}</span><h1 class="display">{g['nom']}</h1>{'' if g['hero'] else '<p style="max-width:30em;color:rgba(247,244,238,.8)">Le gîte 3 est en travaux. Ses photographies arriveront à son ouverture.</p>'}</div></section>'''
