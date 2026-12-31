@@ -69,3 +69,9 @@ body.h{
 @media (max-width:520px){.h .acts .btn{flex:1 1 100%}.h .msg .acts .btn.ghost{flex:1 1 0;min-width:0;padding:12px 8px}.h .link{font-size:1rem;padding:13px 10px}}
 .h h1,.h h2,.h h3{font-variant-numeric:lining-nums}
 .h .msg{scroll-margin-top:14px}
+/* Suivi des envois */
+.h .envoi{display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px;font-size:.98rem}
+.h .envoi .okc{font-size:.98rem}
+.h .lien{background:none;border:0;padding:0;min-height:44px;font:400 .98rem/1.3 var(--f-body);color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--brass);cursor:pointer}
+.h .etats .env{display:block;color:inherit;font-size:inherit}
+.h .etats .env + .env{margin-top:6px}

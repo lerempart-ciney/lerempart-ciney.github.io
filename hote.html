@@ -7,7 +7,7 @@
 <title>Les Remparts · Mes séjours</title>
 <link rel="stylesheet" href="site/assets/fonts/fonts.css?v=1">
 <link rel="stylesheet" href="assets/style.css?v=20261210a">
-<link rel="stylesheet" href="assets/hote.css?v=20261231a">
+<link rel="stylesheet" href="assets/hote.css?v=20261231b">
 <meta name="theme-color" content="#F7F4EE">
 </head>
 <body class="h">
@@ -90,7 +90,7 @@
   </div>
 </div>
 <script src="assets/qrcode.js?v=20261128a"></script>
-<script src="assets/data.js?v=20261231a"></script>
+<script src="assets/data.js?v=20261231b"></script>
 <script src="assets/messages.js?v=20261229b"></script>
 <script>
 (function(){
@@ -114,6 +114,29 @@ const lienDe = s => s.court ? COURT + s.court : base + '?' + new URLSearchParams
 /* « (code : 1234) » dans la langue du message (16/12/2026). Message en 5 langues : version française. */
 const MOT_CODE = {fr:'code : ', en:'code: ', nl:'code: ', de:'Code: ', es:'código: '};
 const lienCode = (s, l) => lienDe(s) + (s.court && s.code_perso ? ' (' + (MOT_CODE[l] || MOT_CODE.fr) + s.code_perso + ')' : '');
+/* Suivi des envois : gardé sur le serveur, donc le même sur tous les appareils de l'équipe.
+   La page sait quand on appuie sur WhatsApp, e-mail ou Copier ; « Pas envoyé » corrige si le message n'est pas parti. */
+const PAR = {whatsapp:'WhatsApp', mail:'e-mail', copie:'copié', main:'noté à la main'};
+const fait = (s, id) => (s.envois || {})[id];
+const etatEnvoi = (s, id) => { const v = fait(s, id); return v
+  ? `<span class="okc">✓ ${v.par === 'copie' ? 'Copié' : 'Envoyé'} le ${E(quand(v.le))}${v.par === 'copie' ? '' : ' · ' + PAR[v.par]}</span><button type="button" class="lien" data-envoi="${id}" data-par="">Pas envoyé</button>`
+  : `<span class="muted">Pas encore envoyé</span><button type="button" class="lien" data-envoi="${id}" data-par="main">Marquer comme envoyé</button>`; };
+const attente = [];
+let enCours = false;
+function noter(s, id, par){
+  s.envois = Object.assign({}, s.envois); if (par) s.envois[id] = {le: new Date().toISOString(), par}; else delete s.envois[id];
+  attente.push({token: s.token, envoi: {id, par: par || null}});
+  const z = document.querySelector(`[data-ez="${id}"]`); if (z) z.innerHTML = etatEnvoi(s, id);
+  if (!edite) rendreListe();
+  envoyerNotes();
+}
+/* L'un après l'autre. Sans réseau (ou si WhatsApp passe devant), la note reste en attente et repart à la mise à jour suivante. */
+async function envoyerNotes(){
+  if (enCours) return; enCours = true;
+  try { while (attente.length) { await hote('sejour_maj', attente[0]); attente.shift(); } }
+  catch (e) { if (e.status === 400) attente.shift(); }
+  enCours = false;
+}
 const sel = () => sejours && sejours.find(s => s.token === choisi);
 
 async function hote(a, corps){ return RP.api(a, null, Object.assign({pin: pin()}, corps || {})); }
@@ -181,8 +204,8 @@ function rendreListe(){
     const j = jours(auj, s.arrivee), qd = fini ? 'Séjour terminé' : auj === s.depart ? 'Départ aujourd’hui' : j === 0 ? 'Arrivée aujourd’hui' : j < 0 ? 'Séjour en cours' : j === 1 ? 'Arrivée demain' : 'Arrivée dans ' + j + ' jours';
     return `<article class="card sej ${s.token===choisi?'sel':''}">
       <span class="quandj ${j <= 0 && !fini ? 'auj' : ''}">${qd}</span>
-      <div class="t"><h3>Gîte ${E(s.gite_id)}${s.nom?' · '+E(s.nom):''}</h3><span class="muted">${E(jour(s.arrivee))} → ${E(jour(s.depart))}</span></div>
-      <div class="etats"><div><span>Langue</span><span>${langue}</span></div><div><span>Portail</span><span>${code(s.code_portail)}</span></div><div><span>Porte</span><span>${code(s.code_porte)}</span></div><div><span>Codes et Wi-Fi</span><span>${arr}</span></div></div>
+      <div class="t"><h3>Gîte ${E(s.gite_id)}${s.nom?' · '+E(s.nom):''}</h3><span class="muted">${E(jour(s.arrivee))} → ${E(jour(s.depart))}</span>${s.cree_le ? `<small class="muted">Séjour créé le ${E(quand(s.cree_le))}</small>` : ''}</div>
+      <div class="etats"><div><span>Langue</span><span>${langue}</span></div><div><span>Portail</span><span>${code(s.code_portail)}</span></div><div><span>Porte</span><span>${code(s.code_porte)}</span></div><div><span>Codes et Wi-Fi</span><span>${arr}</span></div><div><span>Messages envoyés</span><span>${envoyes(s)}</span></div></div>
       <button class="btn grand" data-msg="${E(s.token)}">Lien et messages</button>
       <div class="acts"><button class="btn small ghost" data-edit="${E(s.token)}" aria-expanded="${edite===s.token}">Changer les codes ou la langue</button>
         ${fini ? '' : s.arrivee_annoncee?`<button class="btn small ghost" data-close="${E(s.token)}">Retirer les codes de l’appli</button>`
@@ -201,6 +224,13 @@ function rendreListe(){
       </div>`:''}
     </article>`;
   }).join('');
+}
+
+/* Résumé dans la carte du séjour : ce qui est déjà parti, avec la date. */
+const COURTS = {lien:'Lien seul', reservation:'1. Réservation (avec le lien)', avant:'2. Avant l’arrivée', arrivee:'3. Arrivée', portail:'4. Code du portail', porte:'5. Code de la porte', au_revoir:'6. Fin de séjour'};
+function envoyes(s){
+  const l = Object.keys(COURTS).filter(k => fait(s, k));
+  return l.length ? l.map(k => `<span class="env"><b class="v">✓ ${COURTS[k]}</b><small>${fait(s, k).par === 'copie' ? 'copié ' : ''}le ${E(quand(fait(s, k).le))}</small></span>`).join('') : '<b class="o">aucun pour l’instant</b>';
 }
 
 function valeurs(s, l){
@@ -250,7 +280,7 @@ function rendreMsgs(){
   if (!langueTouchee) $('lang').value = s.langue || 'multi';
   const l = $('lang').value, v = valeurs(s, l === 'multi' ? 'fr' : l), url = lienDe(s);
   $('msgOpts').hidden = false;
-  const cs = RP.messages.find(m => m.id === conseil(s));
+  const cs = RP.messages.find(m => m.id === conseil(s) && (!fait(s, m.id) || m.id === 'au_revoir'));
   $('msgTitre').textContent = 'Messages · Gîte ' + s.gite_id + (s.nom ? ' · ' + s.nom : '');
   $('msgInfo').innerHTML = `Du ${E(jour(s.arrivee))} au ${E(jour(s.depart)).replace(/\.$/, '')}. `
     + (s.langue ? `Langue choisie par le voyageur : <b>${E(LANG_FR[s.langue])}</b>.` : 'Le voyageur n’a pas encore choisi sa langue : les messages sont dans les 5 langues.')
@@ -258,19 +288,21 @@ function rendreMsgs(){
   $('langues').innerHTML = [...$('lang').options].map(o => `<button type="button" data-lm="${o.value}" aria-pressed="${o.value === l}">${E(o.textContent)}</button>`).join('');
   $('lienBox').innerHTML = `<div class="card" style="gap:10px"><div class="eyebrow">Lien du séjour</div><div class="link">${E(url)}</div>
     <div class="acts"><button class="btn small" data-copy="lien">Copier le lien</button><a class="btn small ghost" href="${E(url)}" target="_blank" rel="noopener">Voir l’appli du voyageur</a></div>
+    <div class="envoi" data-ez="lien">${etatEnvoi(s, 'lien')}</div>
     ${s.court && s.code_perso ? `<div class="eyebrow">Code personnel du voyageur</div><div class="codep">${E(s.code_perso)}</div><p class="muted" style="margin:0">Le voyageur tape ce code à la 1re ouverture du lien. Il est déjà écrit dans les messages ci-dessous.</p>` : ''}
     <details class="qr" data-lu="qr" ${lus.has('qr') ? 'open' : ''}><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px">Montrer le QR code du lien</summary><div class="qrbox">${RP.qrSvg(url)}</div></details><p class="muted">Ce lien est pour ce groupe seulement. Il s’arrête le lendemain du départ.</p></div>`;
   $('msgs').innerHTML = RP.messages.map((m, i) => {
     if (m.gites && !m.gites.includes(s.gite_id)) return '';
     const manque = m.champs.filter(c => !v[c]);
     const t = texte(m, s, l);
-    const now = conseil(s) === m.id;
+    const now = conseil(s) === m.id && (!fait(s, m.id) || m.id === 'au_revoir');
     return `<article id="msg-${m.id}" class="card msg${now ? ' now' : ''}">${now ? '<span class="quandj auj">Conseillé maintenant</span>' : ''}<div class="hd"><h3>${E(m.titre)}</h3><span class="muted">${E(m.quand)}</span></div>
       ${m.brouillon?'<span class="tag t-warn" style="align-self:flex-start">Brouillon : à valider par Sacha</span>':''}
       ${m.code?'<span class="tag t-no" style="align-self:flex-start">Contient un code : envoyer seulement à ce voyageur</span>':''}
       ${manque.length?`<p class="miss">À remplir (bouton « Changer les codes ou la langue ») : ${manque.map(c=>NOMS[c]||c).join(', ')}.</p>`:''}
-      <div class="acts">${manque.length?'':`<a class="btn small wa" href="${E(waLink(t))}" target="_blank" rel="noopener">Ouvrir dans WhatsApp</a>`}
-        <button class="btn small ghost" data-copy="${i}" ${manque.length?'disabled':''}>Copier</button>${manque.length?'':`<a class="btn small ghost" href="${E(mailLink(t, s))}">Envoyer par e-mail</a>`}</div>
+      <div class="acts">${manque.length?'':`<a class="btn small wa" data-note="whatsapp" href="${E(waLink(t))}" target="_blank" rel="noopener">Ouvrir dans WhatsApp</a>`}
+        <button class="btn small ghost" data-copy="${i}" ${manque.length?'disabled':''}>Copier</button>${manque.length?'':`<a class="btn small ghost" data-note="mail" href="${E(mailLink(t, s))}">Envoyer par e-mail</a>`}</div>
+      <div class="envoi" data-ez="${m.id}">${etatEnvoi(s, m.id)}</div>
       <details data-lu="${m.id}" ${lus.has(m.id) ? 'open' : ''}><summary>Lire le message</summary><pre>${E(t)}</pre></details>
     </article>`;
   }).join('');
@@ -308,7 +340,8 @@ $('pin').addEventListener('keydown', e => { if (e.key === 'Enter') charger(); })
 async function rafraichir(){
   if (!sejours || !pin() || document.hidden || edite) return;
   if (document.activeElement && document.activeElement.closest && document.activeElement.closest('#liste')) return;
-  try { sejours = (await hote('sejours')).sejours; rendreListe(); if (sel()) rendreMsgs(); } catch (e) {}
+  await envoyerNotes(); if (attente.length || enCours) return;
+  try { const r = (await hote('sejours')).sejours; if (attente.length || enCours) return; sejours = r; rendreListe(); if (sel()) rendreMsgs(); } catch (e) {}
 }
 setInterval(rafraichir, 20000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) rafraichir(); });
@@ -358,8 +391,14 @@ document.addEventListener('click', e => {
   }
   if (b.dataset.open) { majSejour(b.dataset.open, {debloquer: true}, b.closest('.sej')); return; }
   if (b.dataset.close) { majSejour(b.dataset.close, {debloquer: false}, b.closest('.sej')); return; }
-  if (b.dataset.copy === 'lien') { const s = sel(); if (s) copier(lienDe(s), b, $('lienBox').querySelector('.link')); return; }
-  const s = sel(), m = RP.messages[+b.dataset.copy]; if (s && m) { const d = b.closest('.msg').querySelector('details'); copier(texte(m, s, $('lang').value), b, b.closest('.msg').querySelector('pre'), d); }
+  if (b.dataset.copy === 'lien') { const s = sel(); if (s) noter(s, 'lien', 'copie'); if (s) copier(lienDe(s), b, $('lienBox').querySelector('.link')); return; }
+  const s = sel(), m = RP.messages[+b.dataset.copy]; if (s && m) { const d = b.closest('.msg').querySelector('details'); noter(s, m.id, 'copie'); copier(texte(m, s, $('lang').value), b, b.closest('.msg').querySelector('pre'), d); }
+});
+/* WhatsApp, e-mail, « Marquer comme envoyé », « Pas envoyé ». Le lien s'ouvre normalement. */
+$('msgZone').addEventListener('click', e => {
+  const s = sel(); if (!s) return;
+  const a = e.target.closest('[data-note]'); if (a) { noter(s, a.closest('.msg').id.slice(4), a.dataset.note); return; }
+  const b = e.target.closest('[data-envoi]'); if (b) noter(s, b.dataset.envoi, b.dataset.par);
 });
 $('langues').addEventListener('click', e => { const b = e.target.closest('[data-lm]'); if (!b) return; $('lang').value = b.dataset.lm; langueTouchee = true; rendreMsgs(); const n = $('langues').querySelector('[aria-pressed=true]'); if (n) n.focus({preventScroll:true}); });
 $('lang').addEventListener('change', () => { langueTouchee = true; rendreMsgs(); });

@@ -11,8 +11,8 @@
 <link rel="stylesheet" href="site/assets/fonts/fonts.css?v=1">
 <link rel="stylesheet" href="assets/style.css?v=20261210a">
 <link rel="stylesheet" href="assets/luxe.css?v=20261210a">
-<link rel="stylesheet" href="assets/anim.css?v=20261231a">
-<link rel="stylesheet" href="assets/simple.css?v=20261231a">
+<link rel="stylesheet" href="assets/anim.css?v=20261231b">
+<link rel="stylesheet" href="assets/simple.css?v=20261231b">
 </head>
 <body class="lux">
 <div class="splash" aria-hidden="true"><div><span class="mono">R</span><b>Les Remparts</b></div></div>
@@ -21,14 +21,14 @@
   <nav class="tabs" id="tabs" hidden><div class="tabs-in" role="tablist" id="tabsIn"></div></nav>
 </div>
 <script src="assets/qrcode.js?v=20261128a"></script>
-<script src="assets/data.js?v=20261231a"></script>
-<script src="assets/photos-gites.js?v=20261231a"></script>
+<script src="assets/data.js?v=20261231b"></script>
+<script src="assets/photos-gites.js?v=20261231b"></script>
 <script src="assets/messages.js?v=20261229b"></script>
 <script src="assets/boutique-i18n.js?v=20261216a"></script>
 <script src="assets/court.js?v=20261222a"></script>
-<script src="assets/luxe.js?v=20261231a"></script>
+<script src="assets/luxe.js?v=20261231b"></script>
 <script src="assets/dessins.js?v=20261223a"></script>
-<script src="assets/anim.js?v=20261231a"></script>
+<script src="assets/anim.js?v=20261231b"></script>
 <script>
 (function(){
 if (RP.stop) return; /* lien court : l'écran du code personnel est affiché (assets/court.js) */
@@ -166,7 +166,7 @@ function maintenant(){
     <p class="petit">${E(L('arrHint'))}</p>`);
 }
 function codes(){
-  const w = etat.wifi || {}, c = etat.codes || {}, qr = RP.wifiQr(w.reseau ? w : null);
+  const w = etat.wifi || {}, c = etat.codes || {};
   const jourDepart = depart && now().toDateString() === depart.toDateString();
   return (jourDepart ? `<button class="bandeau" data-tab="1" data-ancre="depart"><b>${E(L('depJour'))}</b><span>${E(L('depVoir'))}</span></button>` : '') +
     carteNow('key', L('nowCodes'), `${c.portail || c.porte ? `<div class="codes">
@@ -175,8 +175,9 @@ function codes(){
     ${w.reseau ? `<div class="wifi"><div class="wl">${ico('wifi')}<div><small>Wi-Fi</small><b>${E(w.reseau)}</b></div></div>
       <div class="wl2"><div><small>${E(L('pass'))}</small><b>${E(w.motDePasse || '')}</b></div><button class="copier" data-act="copie" data-txt="${E(w.motDePasse || '')}">${E(L('copier'))}</button></div>
       <p class="petit">${E(L('wifiAide'))}</p>
-      ${qr ? `<details class="qr"><summary>${E(L('wifiQr'))}</summary><div class="wifi-qr">${qr}</div></details>` : ''}</div>` : `<p>${E(L('wifiSoon'))}</p>`}
-    ${c.portail || c.porte ? `<p class="petit">${E(L('keepCodes'))}</p>` : ''}`);
+</div>` : `<p>${E(L('wifiSoon'))}</p>`}
+    ${c.portail || c.porte ? `<p class="petit">${E(L('keepCodes'))}</p>` : ''}
+    ${S ? `<div class="wifi"><button class="btn ghost" data-act="invite">${ico('chat')}${E(L('invite'))}</button><p class="petit">${E(L('inviteAide'))}</p></div>` : ''}`);
 }
 /* Le bouton d'arrivée (et donc le Wi-Fi et les codes) n'est disponible qu’à partir de 13 h le jour prévu de l'arrivée.
    Le serveur décide (heure belge) ; sans réponse du serveur, on utilise l'heure du téléphone. */
@@ -258,7 +259,7 @@ function vAccueil(){
         <div class="vbox"><video id="vAcc" src="${E(RP.videoAccueil[lang] || RP.videoAccueil.fr)}" poster="assets/accueil.jpg?v=20261128a" playsinline preload="metadata" aria-label="Sam"></video><button class="son" data-act="son" type="button" aria-label="${E(L('sound'))}" hidden>${ico('son')}</button></div>
         <div><blockquote>${E(L('intro'))}</blockquote><div class="sign">${E(L('host'))}</div></div>
       </div>
-      ${inviter()}
+      ${inviterBas()}
     </section>
     <section class="bloc"><h2>${E(L('plus'))}</h2>
       <div class="idx">${lignes.map(x => `<button ${x.act ? `data-act="${x.act}"` : `data-tab="${x.t}"`} ${x.ancre ? `data-ancre="${x.ancre}"` : ''}><span><b>${E(x.b)}</b>${x.s ? `<small>${E(x.s)}</small>` : ''}</span><span class="arrow">→</span></button>`).join('')}</div>
@@ -293,7 +294,7 @@ function vSejour(){
         <button data-page="liste"><span><b>${E(L('rList'))}</b><small>${E(L(S ? 'listShared' : 'listTxt'))}</small></span><span class="arrow">→</span></button>
         ${true ? `<button data-page="album"><span><b>${E(L('album'))}</b><small>${E(L('albumTxt'))}</small></span><span class="arrow">→</span></button>` : ''}
       </div>
-      ${inviter()}
+      ${inviterBas()}
     </section>
     <section class="sec" id="depart">
       <div class="sec-h"><h2>${E(L('rDep'))}</h2></div>
@@ -509,6 +510,8 @@ function vCourses(){
 
 /* Bouton pour envoyer le lien du séjour (avec liste et album) aux autres voyageurs. */
 const inviter = () => S ? `<button class="btn ghost small" data-act="invite" style="align-self:flex-start">${E(L('invite'))}</button>` : '';
+/* Une fois les codes affichés, le bouton est déjà dans leur carte : pas deux fois sur la même page. */
+const inviterBas = () => etat && etat.debloque && !etat.fini ? '' : inviter();
 function partagerLien(){
   /* Lien court : on partage l'adresse courte et le code personnel du groupe. */
   const url = RP.court ? location.origin + '/' + RP.court : location.href.split('#')[0].replace(/([?&])v=[^&]*&?/, '$1');

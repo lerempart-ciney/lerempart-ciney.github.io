@@ -15,7 +15,7 @@ Object.assign(RP.t, {
   copier:{fr:"Copier",en:"Copy",nl:"Kopiëren",de:"Kopieren",es:"Copiar"},
   copie:{fr:"Copié",en:"Copied",nl:"Gekopieerd",de:"Kopiert",es:"Copiado"},
   wifiAide:{fr:"Dans les réglages Wi-Fi de votre téléphone, choisissez ce réseau, puis collez le mot de passe.",en:"In your phone’s Wi-Fi settings, choose this network, then paste the password.",nl:"Kies in de wifi-instellingen van de telefoon dit netwerk en plak het wachtwoord.",de:"Wählen Sie in den WLAN-Einstellungen Ihres Handys dieses Netz und fügen Sie das Passwort ein.",es:"En los ajustes de wifi del teléfono, elegid esta red y pegad la contraseña."},
-  wifiQr:{fr:"Connecter un autre téléphone (QR code)",en:"Connect another phone (QR code)",nl:"Een andere telefoon verbinden (QR-code)",de:"Ein weiteres Handy verbinden (QR-Code)",es:"Conectar otro teléfono (código QR)"},
+  inviteAide:{fr:"Chacun aura le Wi-Fi, les codes et l’album sur son téléphone.",en:"Everyone will have the Wi-Fi, the codes and the album on their phone.",nl:"Iedereen heeft dan de wifi, de codes en het album op de eigen telefoon.",de:"So haben alle das WLAN, die Codes und das Album auf dem eigenen Handy.",es:"Todos tendrán el wifi, los códigos y el álbum en su teléfono."},
   depJour:{fr:"Départ aujourd’hui, avant 11 h",en:"Departure today, before 11 am",nl:"Vertrek vandaag, vóór 11 u",de:"Abreise heute, vor 11 Uhr",es:"Salida hoy, antes de las 11 h"},
   depVoir:{fr:"Voir la liste avant de partir",en:"See the list before you leave",nl:"Bekijk de lijst voor het vertrek",de:"Liste vor der Abreise ansehen",es:"Ver la lista antes de salir"},
   quoi:{fr:"De quoi avez-vous besoin ?",en:"What do you need?",nl:"Wat hebben jullie nodig?",de:"Was brauchen Sie?",es:"¿Qué necesitáis?"},
