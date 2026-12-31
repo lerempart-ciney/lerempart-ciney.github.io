@@ -168,7 +168,7 @@ def footer(p):
   <div class="ft-grid">
    <div class="stack"><a class="brand" href="{p.rel('')}"><span class="mono" aria-hidden="true">R</span><span class="wordmark"><b>Les Remparts</b><small>Trois gîtes · Ciney</small></span></a><p style="max-width:22em;color:rgba(247,244,238,.75)">Une ancienne ferme en carré au cœur de Ciney, en province de Namur. Trois gîtes, chacun avec ses propres équipements.</p></div>
    <div><h4>Les gîtes</h4><ul>{gl}<li><a href="{p.rel('gites/')}#domaine">Le domaine entier · {TOT} personnes</a></li></ul></div>
-   <div><h4>Le domaine</h4><ul><li><a href="{p.rel('la-demeure/')}">La demeure</a></li><li><a href="{p.rel('decouvertes/')}">Nature et découvertes</a></li><li><a href="{p.rel('localisation/')}">Comment venir</a></li><li><a href="{p.rel('livre-dor/')}">Livre d'or</a></li><li><a href="{p.rel('reserver/')}">Réservation</a></li></ul></div>
+   <div><h4>Le domaine</h4><ul><li><a href="{p.rel('la-demeure/')}">La demeure</a></li><li><a href="{p.rel('decouvertes/')}">Nature et découvertes</a></li><li><a href="{p.rel('localisation/')}">Comment venir</a></li><li><a href="{p.rel('groupes/')}">Séjour en groupe</a></li><li><a href="{p.rel('questions-frequentes/')}">Questions fréquentes</a></li><li><a href="{p.rel('livre-dor/')}">Livre d'or</a></li><li><a href="{p.rel('reserver/')}">Réservation</a></li></ul></div>
    <div><h4>Nous écrire</h4><ul><li>{E(S['rue'])}<br>{S['cp']} {S['ville']}</li><li><a href="https://wa.me/{S['whatsapp_num']}">WhatsApp {E(S['whatsapp'])}</a></li><li><a href="mailto:{S['email']}">{S['email']}</a></li><li><a href="{p.rel('contact/')}">Formulaire de contact</a></li></ul></div>
   </div>
   <div class="ft-bottom"><span>© <span id="year">2026</span> Les Remparts · <a href="{p.rel('mentions-legales/')}">Mentions légales</a> · <a href="{p.rel('confidentialite/')}">Confidentialité et cookies</a></span><span><a href="https://wa.me/{S['whatsapp_num']}?text={GUIDE_MSG}" target="_blank" rel="noopener">Vous séjournez chez nous ? Demandez votre guide du séjour</a></span></div>
@@ -228,22 +228,43 @@ def lodging_ld():
             "alternateName": "Gîtes Les Remparts à Ciney",
             "description": "Gîtes à Ciney, en Wallonie (province de Namur) : trois gîtes de caractère dans une ancienne ferme en carré, de 6 à 12 personnes, ou les trois gîtes ensemble pour un groupe de 26 personnes. Séjour minimum 2 nuits.",
             "url": S['url_base'] + '/', "numberOfRooms": 13, "checkoutTime": "11:00", "email": S['email'], "telephone": S['whatsapp'],
-            "image": S['url_base'] + '/assets/img/cour-7458-og.jpg',
+            "image": [S['url_base'] + f'/assets/img/{k}-1375.webp' for k in ('pro-01', 'pro-02', 'pro-20', 'pro-47')],
+            "hasMap": f"https://www.google.com/maps/search/?api=1&query={S['lat']},{S['lon']}",
             "address": {"@type": "PostalAddress", "streetAddress": S['rue'], "postalCode": S['cp'], "addressLocality": S['ville'], "addressRegion": "Namur", "addressCountry": S['pays']},
             "geo": {"@type": "GeoCoordinates", "latitude": S['lat'], "longitude": S['lon']},
             "checkinTime": "16:00", "petsAllowed": False,
             "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": n, "value": True} for n in ("Parking", "Borne de recharge pour véhicule électrique", "Wi-Fi", "Feu de bois", "Piscine intérieure (gîte 1)", "Sauna (gîte 1)")]}
 
+def website_ld():
+    """Nom du site affiché par Google au-dessus des résultats (page d'accueil seulement)."""
+    return {"@context": "https://schema.org", "@type": "WebSite", "name": "Les Remparts", "alternateName": ["Les Remparts Ciney", "lesremparts.be"], "url": S['url_base'] + '/'}
+
+def rental_photos(g):
+    """Photos données à Google : galerie, puis la première et la dernière photo de chaque pièce (chambres ET salles de bain).
+    Google en demande au moins 8, dont une chambre, une salle de bain et une pièce de vie."""
+    ks = list(g['galerie'])
+    for r in PH.get(g['id'], []):
+        if r['nom'] not in ('Entrée', 'Buanderie', 'Dressing'): ks += [r['photos'][0]['k'], r['photos'][-1]['k']]
+    return [S['url_base'] + f'/assets/img/{k}-{tailles(k)[-1]}.webp' for k in dict.fromkeys(ks)]
+
 def rental_ld(g):
-    eq = [x.split('|')[0] for k in g['equipements'].values() for x in k if '|' not in x]
-    return {"@context": "https://schema.org", "@type": "VacationRental", "name": f"Les Remparts · {g['nom']}",
+    """Données « Location de vacances » de Google. Les noms d'équipements (pool, wifi...) sont ceux de la documentation de Google.
+    Pas de note ni d'avis tant qu'il n'y en a pas de vrais (aggregateRating, review)."""
+    eq = ' '.join(x for v in g['equipements'].values() for x in v if '|' not in x).lower()
+    oui = [n for n, mot in [('wifi', 'wi-fi'), ('kitchen', 'cuisine'), ('ovenStove', 'four'), ('microwave', 'micro-ondes'), ('tv', 'smart tv'),
+                            ('washerDryer', 'lave-linge et sèche-linge'), ('fireplace', 'feu de bois'), ('outdoorGrill', 'barbecue'),
+                            ('patio', 'terrasse'), ('crib', 'lit bébé'), ('pool', 'piscine')] if mot in eq]
+    spec = lambda n, v: {"@type": "LocationFeatureSpecification", "name": n, "value": v}
+    return {"@context": "https://schema.org", "@type": "VacationRental", "additionalType": "Gite", "name": f"Les Remparts · {g['nom']}",
             "description": g['intro'], "url": S['url_base'] + '/' + gite_url(g),
-            "identifier": f"lerempart-{g['slug']}",
-            "image": [S['url_base'] + f'/assets/img/{k}-og.jpg' for k in (g['galerie'] or ['cour-7458']) if os.path.exists(os.path.join(HERE, '..', 'site', 'assets', 'img', k + '-og.jpg'))][:4],
-            "containsPlace": {"@type": "Accommodation", "occupancy": {"@type": "QuantitativeValue", "maxValue": g['personnes']},
+            "identifier": f"lerempart-{g['slug']}", "image": rental_photos(g),
+            "containsPlace": {"@type": "Accommodation", "additionalType": "EntirePlace",
+                              "occupancy": {"@type": "QuantitativeValue", "value": g['personnes'], "maxValue": g['personnes']},
+                              "bed": [{"@type": "BedDetails", "numberOfBeds": g['lits_doubles'], "typeOfBed": "Double"}],
                               "numberOfBedrooms": g['chambres'], "numberOfBathroomsTotal": g['sdb'],
-                              "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": n, "value": True} for n in eq]},
-            "address": {"@type": "PostalAddress", "streetAddress": S['rue'], "postalCode": S['cp'], "addressLocality": S['ville'], "addressCountry": S['pays']},
+                              "amenityFeature": [spec(n, True) for n in oui] + ([spec('poolType', 'Indoor')] if 'pool' in oui else [])
+                                                + [spec('petsAllowed', False), spec('smokingAllowed', False)]},
+            "address": {"@type": "PostalAddress", "streetAddress": S['rue'], "postalCode": S['cp'], "addressLocality": S['ville'], "addressRegion": "Namur", "addressCountry": S['pays']},
             "geo": {"@type": "GeoCoordinates", "latitude": S['lat'], "longitude": S['lon']},
             "checkinTime": "16:00", "checkoutTime": "11:00", "petsAllowed": False}
 
@@ -309,7 +330,7 @@ def build_home():
  </div>
 </section>
 {cta(p)}'''
-    page(p, 'Gîtes à Ciney, Wallonie · Les Remparts, jusqu\'à 26 personnes', f"Gîtes à Ciney, en Wallonie (province de Namur, Condroz) : trois gîtes de caractère dans une ancienne ferme en carré, de 6 à 12 personnes, ou les trois gîtes ensemble pour un groupe de {TOT} personnes. Piscine intérieure et sauna dans le gîte 1.", body, over=True, jsonld=[lodging_ld()], og='pro-01')
+    page(p, 'Gîtes à Ciney, Wallonie · Les Remparts, jusqu\'à 26 personnes', f"Gîtes à Ciney, en Wallonie (province de Namur, Condroz) : trois gîtes de caractère dans une ancienne ferme en carré, de 6 à 12 personnes, ou les trois gîtes ensemble pour un groupe de {TOT} personnes. Piscine intérieure et sauna dans le gîte 1.", body, over=True, jsonld=[website_ld(), lodging_ld()], og='pro-01')
 
 # =====================================================================
 # LA DEMEURE
@@ -425,6 +446,7 @@ def build_gites():
    <p class="muted">Les trois gîtes peuvent se louer ensemble : {CH} chambres et {SDB} salles de bain. Chaque groupe garde sa maison et ses équipements. Pour une réunion de famille, un anniversaire, un week-end entre amis.</p>
    <p class="muted">Les trois gîtes restent bien distincts : ils ne communiquent pas par l'intérieur. On passe d'un gîte à l'autre par l'extérieur. Chaque gîte a son propre espace extérieur : la cour intérieure centrale pour le gîte 1, l'arrière des garages pour les gîtes 2 (partie gauche) et 3 (partie droite).</p>
    <a class="link" href="{p.rel('reserver/')}?gite=domaine">Demander le domaine entier</a>
+   <a class="link" href="{p.rel('groupes/')}">Organiser un séjour en groupe</a>
   </div>
  </div>
 </section>
@@ -439,6 +461,10 @@ def boutons_gite(p, g, style=''):
         return f'<div style="justify-self:start;{style}">{dem}</div>'
     return f'<div style="justify-self:start;display:flex;flex-wrap:wrap;gap:12px;{style}"><a class="btn" href="{E(lien)}" target="_blank" rel="noopener">Réserver en ligne</a>{dem}</div>'
 
+# Ligne sous le nom du gîte (dans le H1) et titre Google : les mots que les voyageurs cherchent.
+SOUS_H1 = {'1': "Gîte de 12 personnes avec piscine intérieure et sauna, à Ciney", '2': "Gîte de 8 personnes avec feu de bois, à Ciney", '3': "Gîte de 6 personnes à Ciney"}
+TITRES = {'1': "Gîte 12 personnes avec piscine et sauna à Ciney · Les Remparts", '2': "Gîte 8 personnes avec feu de bois à Ciney · Les Remparts", '3': "Gîte 6 personnes à Ciney, bientôt disponible · Les Remparts"}
+
 def build_gite(g):
     p = Page(gite_url(g))
     others = [x for x in G if x is not g]
@@ -446,7 +472,7 @@ def build_gite(g):
         hero = f'<section class="ghero">{plein(p, "g2" if g["id"] == "2" else g["hero"][4:], ALT.get(g["hero"], ""), eager=True)}'
     else:
         hero = f'<section class="ghero todo-hero">{dessin("ferme", "hero-drawing")}'
-    hero += f'''<div class="wrap"><nav class="crumbs" aria-label="Fil d'Ariane"><a href="{p.rel('')}">Accueil</a> · <a href="{p.rel('gites/')}">Nos gîtes</a> · {g['nom']}</nav><span class="eyebrow" style="color:rgba(255,255,255,.88)">{E(g['signature'])}</span><h1 class="display">{g['nom']}</h1>{'' if g['hero'] else '<p style="max-width:30em;color:rgba(247,244,238,.8)">Le gîte 3 est en travaux. Ses photographies arriveront à son ouverture.</p>'}</div></section>'''
+    hero += f'''<div class="wrap"><nav class="crumbs" aria-label="Fil d'Ariane"><a href="{p.rel('')}">Accueil</a> · <a href="{p.rel('gites/')}">Nos gîtes</a> · {g['nom']}</nav><span class="eyebrow" style="color:rgba(255,255,255,.88)">{E(g['signature'])}</span><h1 class="display">{g['nom']}<span class="h1-sous">{E(SOUS_H1[g['id']])}</span></h1>{'' if g['hero'] else '<p style="max-width:30em;color:rgba(247,244,238,.8)">Le gîte 3 est en travaux. Ses photographies arriveront à son ouverture.</p>'}</div></section>'''
     # galerie : blocs de trois photos (une grande, deux petites), la grande à gauche puis à droite
     rooms = PH.get(g['id'], [])
     gal = ''
@@ -533,8 +559,7 @@ def build_gite(g):
 <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Galerie"><button class="lb-close" type="button">Fermer</button><button class="lb-prev" type="button" aria-label="Photo précédente">Préc.</button><figure class="lb-fig"><img alt=""><figcaption class="lb-leg"></figcaption></figure><button class="lb-next" type="button" aria-label="Photo suivante">Suiv.</button><span class="lb-count"></span></div>
 <div class="resa-m"><span>{g['nom']}<small>{g['personnes']} personnes</small></span><a class="btn" href="{p.rel('reserver/')}?gite={g['id']}">Demander ce gîte</a></div>'''
     extra = ' Piscine intérieure et sauna.' if g['id'] == '1' else ' Feu de bois.'
-    title = f"{g['nom']} : gîte de {g['personnes']} personnes à Ciney" + (' avec piscine et sauna' if g['id'] == '1' else '')
-    page(p, title, f"{g['nom']} aux Remparts, Ciney : {g['personnes']} personnes, {g['chambres']} chambres, {g['sdb']} salles de bain.{extra} Dans une ancienne ferme en carré, province de Namur.", body, over=True, jsonld=[rental_ld(g)], og=g['hero'] or 'cour-7458')
+    page(p, TITRES[g['id']], f"{g['nom']} aux Remparts, Ciney : {g['personnes']} personnes, {g['chambres']} chambres, {g['sdb']} salles de bain.{extra} Dans une ancienne ferme en carré, province de Namur.", body, over=True, jsonld=[rental_ld(g)] if g['galerie'] else None, og=g['hero'] or 'cour-7458')
 
 # =====================================================================
 # RÉGION
@@ -785,6 +810,90 @@ def build_livre():
 <script type="application/json" id="avis-config">{json.dumps({'api': API, 'gites': {g['id']: g['nom'] for g in G}}, ensure_ascii=False)}</script>'''
     page(p, "Livre d'or : vos avis", "Livre d'or des Remparts à Ciney : les avis et les notes laissés sur le site, et un formulaire pour laisser le vôtre.", body, jsonld=[lodging_ld()], og='cour-7458')
 
+# =====================================================================
+# SÉJOUR EN GROUPE et QUESTIONS FRÉQUENTES
+# =====================================================================
+def build_groupes():
+    p = Page('groupes/')
+    a, b, c = G
+    lien = lambda *gs: ' + '.join(f'<a href="{p.rel(gite_url(g))}">{g["nom"]}</a>' for g in gs)
+    somme = lambda k, *gs: sum(g[k] for g in gs)
+    rows = ''.join(f'<tr><th scope="row">Jusqu\'à {somme("personnes", *gs)} personnes</th><td>{lien(*gs)}</td><td>{somme("chambres", *gs)}</td><td>{somme("sdb", *gs)}</td></tr>' for gs in [(c,), (b,), (a,), (a, b), (a, b, c)])
+    L = {l['id']: l for l in R['lieux']}
+    act = ''.join(f'<li><b>{E(L[k]["nom"])}</b> <span class="muted">{L[k]["min"]} min</span></li>' for k in ('padel', 'kayak', 'bocq', 'karting', 'trot', 'chevetogne', 'han'))
+    body = f'''<section class="pagehead">
+ <div class="wrap">
+  <nav class="crumbs" aria-label="Fil d'Ariane"><a href="{p.rel('')}">Accueil</a> · Séjour en groupe</nav>
+  <span class="eyebrow">Séjour en groupe</span>
+  <h1 class="display">Un gîte pour grand groupe, à Ciney.</h1>
+  <p class="lead">Une réunion de famille, un anniversaire, un week-end entre amis : trois gîtes voisins, de 6 à 12 personnes, à louer séparément ou ensemble.</p>
+ </div>
+</section>
+<section class="sec tight" style="padding-top:0"><div class="wrap"><div class="ph r-219 rv">{img(p, 'pro-20', '100vw')}</div></div></section>
+<section class="sec">
+ <div class="wrap split">
+  <div class="c-1-4 stack rv"><span class="eyebrow">Combien serez-vous ?</span><h2 class="h3">La bonne maison pour votre groupe</h2></div>
+  <div class="c-5-8 stack rv"><div class="compare-wrap"><table class="compare"><thead><tr><th scope="col">Groupe</th><th scope="col">Maison</th><th scope="col">Chambres</th><th scope="col">Salles de bain</th></tr></thead><tbody>{rows}</tbody></table></div>
+  <p class="small muted">Le gîte 3 est en travaux. Jusqu'à son ouverture, nous accueillons 20 personnes au maximum, dans les gîtes 1 et 2.</p></div>
+ </div>
+</section>
+<section class="sec stone">
+ <div class="wrap split">
+  <div class="c-1-5 stack-l rv">
+   <span class="eyebrow">Ensemble, sans se gêner</span>
+   <h2 class="h3">Chacun sa maison</h2>
+   <p class="muted">Chaque gîte a son entrée, sa cuisine et son jardin. Il y a autant de salles de bain que de chambres. On peut veiller dans une maison pendant que les enfants dorment dans une autre.</p>
+   <p class="muted">Les gîtes ne communiquent pas par l'intérieur : on passe de l'un à l'autre par l'extérieur. La plus grande table, celle du gîte 1, compte 12 couverts.</p>
+   <p class="muted">La piscine intérieure, le sauna, le billard, le flipper et le kicker sont dans le gîte 1 et réservés à ses hôtes.</p>
+  </div>
+  <div class="c-7-6 ph r-32 rv">{img(p, 'pro-05', '(max-width:860px) 100vw, 48vw')}</div>
+ </div>
+</section>
+<section class="sec">
+ <div class="wrap split">
+  <div class="c-1-5 stack rv"><span class="eyebrow">À faire en groupe</span><h2 class="h3">Des idées pour la journée</h2><p class="muted">Durées en voiture depuis le domaine, sans trafic.</p><a class="link" href="{p.rel('decouvertes/')}">Toutes nos adresses dans la région</a></div>
+  <ul class="c-7-6 stack rv" style="list-style:none;padding:0">{act}</ul>
+ </div>
+</section>
+{cta(p, 'Parlez-nous de votre groupe.', 'Donnez-nous vos dates, le nombre de voyageurs et l’occasion. Nous vous répondons personnellement.')}'''
+    page(p, 'Gîte pour grand groupe à Ciney, province de Namur', "Gîte de groupe à Ciney, en province de Namur, aux portes de l'Ardenne : 12, 20 ou 26 personnes dans trois gîtes voisins. Piscine intérieure et sauna dans le gîte 1.", body, jsonld=[lodging_ld()], og='pro-20')
+
+def build_faq():
+    p = Page('questions-frequentes/')
+    r = p.rel
+    ae = f' Les disponibilités et les prix du gîte 1 sont aussi en direct sur <a href="{E(S["liens_reservation"]["1"])}" target="_blank" rel="noopener">Ardennes-Etape</a>.' if S['liens_reservation'].get('1') else ''
+    QR = [
+     ('Les gîtes', [
+      ("Quel gîte a une piscine et un sauna ?", f'Le <a href="{r("gites/gite-1/")}">gîte 1</a>. Sa piscine intérieure mesure 8 × 3 m. Elle est chauffée à 28 °C et ouverte toute l\'année. Le sauna accueille 4 personnes. Seuls les hôtes du gîte 1 y ont accès.'),
+      ("Combien de personnes peuvent dormir aux Remparts ?", f'12 personnes dans le gîte 1, 8 dans le <a href="{r("gites/gite-2/")}">gîte 2</a> et 6 dans le <a href="{r("gites/gite-3/")}">gîte 3</a>, qui est encore en travaux.'),
+      ("Peut-on louer plusieurs gîtes ensemble ?", f'Oui : 20 personnes dans les gîtes 1 et 2, et {TOT} avec le gîte 3 dès son ouverture. Les gîtes restent séparés : on passe de l\'un à l\'autre par l\'extérieur. <a href="{r("groupes/")}">Voir le séjour en groupe</a>.'),
+      ("Partage-t-on des équipements avec d\'autres voyageurs ?", "Non. Chaque gîte a son entrée, sa cuisine, son jardin et ses équipements. Seules les 2 bornes de recharge sont communes au domaine."),
+      ("Les gîtes conviennent-ils aux bébés ?", "Oui. Chaque gîte a un lit bébé et une chaise enfant."),
+      ("Les animaux sont-ils admis ?", "Non, les animaux ne sont pas admis. Les gîtes sont aussi non-fumeurs à l\'intérieur.")]),
+     ('La réservation', [
+      ("Quelle est la durée minimum du séjour ?", "2 nuits. Nous ne louons jamais pour une seule nuit."),
+      ("À quelle heure arrive-t-on et repart-on ?", "L\'arrivée se fait entre 16 h et 18 h. Le départ se fait avant 11 h."),
+      ("Quel est le prix ?", 'Le prix dépend du gîte, des dates et de la durée. Le nettoyage et les charges sont compris.' + ae),
+      ("Comment réserver ?", f'Envoyez votre demande avec le <a href="{r("reserver/")}">formulaire de réservation</a>, par WhatsApp ou par e-mail. Nous vous répondons avec la disponibilité et le tarif.')]),
+     ('Sur place', [
+      ("Où se trouvent Les Remparts ?", f'Avenue de Namur 6, à 5590 Ciney, dans le Condroz, en province de Namur. Le centre de Ciney est à quelques minutes à pied. Bruxelles et Luxembourg sont à environ 1 h 15 en voiture. <a href="{r("localisation/")}">Comment venir</a>.'),
+      ("Peut-on venir en train ?", "Oui. La gare de Ciney est sur la ligne Bruxelles – Namur – Luxembourg, avec des trains InterCity directs."),
+      ("Peut-on recharger une voiture électrique ?", "Oui. Le domaine a 2 bornes de recharge et un parking pour chaque groupe."),
+      ("Que visiter autour de Ciney ?", f'Dinant est à 17 minutes en voiture, Namur à 26 minutes, les grottes de Han et Durbuy à 33 minutes. Le RAVeL de la ligne 126 part de Ciney vers Huy. <a href="{r("decouvertes/")}">Voir toutes nos adresses</a>.')]),
+    ]
+    blocs = ''.join(f'<section class="split rv faq"><h2 class="h3 c-1-4">{t}</h2><div class="c-5-8 stack-l">' + ''.join(f'<div class="stack"><h3>{E(q)}</h3><p class="muted">{a}</p></div>' for q, a in qs) + '</div></section>' for t, qs in QR)
+    body = f'''<section class="pagehead">
+ <div class="wrap">
+  <nav class="crumbs" aria-label="Fil d'Ariane"><a href="{p.rel('')}">Accueil</a> · Questions fréquentes</nav>
+  <span class="eyebrow">Avant de réserver</span>
+  <h1 class="display">Questions fréquentes.</h1>
+  <p class="lead">Piscine, capacité, heures d'arrivée, réservation : les réponses aux questions les plus utiles avant un séjour aux Remparts.</p>
+ </div>
+</section>
+<section class="sec tight" style="padding-top:0"><div class="wrap stack-l" style="gap:clamp(48px,8vh,96px)">{blocs}</div></section>
+{cta(p, 'Une autre question ?', 'Écrivez-nous par WhatsApp ou par e-mail. Nous vous répondons personnellement.')}'''
+    page(p, 'Questions fréquentes sur nos gîtes à Ciney', "Piscine et sauna, nombre de personnes, durée minimum, heures d'arrivée, animaux, bornes de recharge : les réponses avant de réserver un gîte aux Remparts, à Ciney.", body, og='pro-01')
+
 def build_contact():
     p = Page('contact/')
     body = f'''<section class="pagehead"><div class="wrap"><nav class="crumbs" aria-label="Fil d'Ariane"><a href="{p.rel('')}">Accueil</a> · Contact</nav><span class="eyebrow">Contact</span><h1 class="display">Nous écrire.</h1><p class="lead">Une question sur un gîte, un séjour à préparer, un souvenir de la ferme à partager : nous vous répondons personnellement.</p></div></section>
@@ -850,11 +959,26 @@ def ardenne_langue(html, lang):
     A = S.get('ardenne_partenaire', {})
     return html.replace(A['fr'], A.get(lang, A['en'])) if A.get('fr') else html
 
+def empreintes():
+    """{page: (date du plan de site, empreinte du titre et du contenu)} pour le site déjà généré."""
+    from bs4 import BeautifulSoup
+    f = os.path.join(OUT, 'sitemap.xml')
+    dates = dict(re.findall(r'<loc>https?://[^/]+/([^<]*)</loc><lastmod>([^<]*)', open(f, encoding='utf-8').read())) if os.path.exists(f) else {}
+    out = {}
+    for u in dates or [l + q for q in PAGES if not q.endswith('.html') for l in ('', 'en/', 'nl/', 'de/', 'es/')]:
+        h = os.path.join(OUT, u, 'index.html')
+        if not os.path.exists(h): continue
+        d = BeautifulSoup(open(h, encoding='utf-8').read(), 'lxml')
+        txt = ' '.join([d.title.get_text()] + [m['content'] for m in d.find_all('meta', attrs={'name': 'description'})] + [d.main.get_text(' ')] + [i.get('src', '') for i in d.main.find_all('img')])
+        out[u] = (dates.get(u), hashlib.sha1(' '.join(txt.split()).encode()).hexdigest())
+    return out
+
 def main():
     # Les photos optimisées vivent dans site/assets/img : on les garde.
     imgs = os.path.join(HERE, '..', 'site', 'assets', 'img')
     keep = os.path.join(HERE, '..', '.img-keep')
     if os.path.exists(imgs): shutil.copytree(imgs, keep, dirs_exist_ok=True)
+    avant = empreintes()
     if os.path.exists(OUT): shutil.rmtree(OUT)
     os.makedirs(OUT)
     shutil.copytree(os.path.join(HERE, 'assets'), os.path.join(OUT, 'assets'))
@@ -863,7 +987,7 @@ def main():
         shutil.rmtree(keep)
     build_home(); build_demeure(); build_gites()
     for g in G: build_gite(g)
-    build_decouvertes(); build_localisation(); build_reserver(); build_livre(); build_contact(); build_legal(); build_404()
+    build_decouvertes(); build_localisation(); build_reserver(); build_livre(); build_groupes(); build_faq(); build_contact(); build_legal(); build_404()
     base = S['url_base'].rstrip('/')
     # Langues : la page française reçoit le sélecteur, puis chaque traduction est écrite dans <langue>/
     import i18n
@@ -882,7 +1006,11 @@ def main():
         print(f'  {lang} : {len(ks)} textes encore en français')
         if len(ks) < 20:
             for k in ks: print('     ', i18n.hid(k), k[:90])
-    urls = ''.join(f'<url><loc>{base}/{l}{u}</loc><lastmod>{TODAY}</lastmod></url>' for u in PAGES if not u.endswith('.html') for l in [''] + [x + '/' for x in i18n.LANGS])
+    apres = empreintes()
+    def modifie(u):  # la date ne change que si le contenu de la page a changé : sinon Google ignore ces dates
+        d, e = avant.get(u, (None, None))
+        return d if d and e == apres[u][1] else TODAY
+    urls = ''.join(f'<url><loc>{base}/{l}{u}</loc><lastmod>{modifie(l + u)}</lastmod></url>' for u in PAGES if not u.endswith('.html') for l in [''] + [x + '/' for x in i18n.LANGS])
     open(os.path.join(OUT, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
     open(os.path.join(OUT, 'robots.txt'), 'w').write(('User-agent: *\nAllow: /\n' if S['indexable'] else 'User-agent: *\nDisallow: /\n') + f'Sitemap: {base}/sitemap.xml\n')
     print('OK', len(PAGES), 'pages ->', os.path.abspath(OUT))

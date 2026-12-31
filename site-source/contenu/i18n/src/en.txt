@@ -757,3 +757,73 @@ c600c66c	Entrance gate of the estate
 46733fca	Car park and rear façade of the estate
 b8d984eb	Charging point for electric cars
 cf382dad	The texts and photographs on this site belong to Les Remparts, unless stated otherwise. Photo report of gîte 1 and the estate: © Ardennes-Étape. Any reproduction requires written permission.
+# 31/12/2026 : référencement, pages Séjour en groupe et Questions fréquentes
+09913ef6	Group stays
+16664684	Frequently asked questions
+8636a0a7	Plan a group stay
+0c148ed1	Gîte 1<span class="h1-sous">Holiday home for 12 with indoor pool and sauna, in Ciney</span>
+96e795bd	Holiday home for 12 with indoor pool and sauna, Ciney · Les Remparts
+e6fbc59c	Gîte 2<span class="h1-sous">Holiday home for 8 with a wood fire, in Ciney</span>
+274f7980	Holiday home for 8 with a wood fire in Ciney · Les Remparts
+63cd812f	Gîte 3<span class="h1-sous">Holiday home for 6 in Ciney</span>
+0af5ba9a	Holiday home for 6 in Ciney, available soon · Les Remparts
+38c270dd	<a href="#1">Home</a> · Group stays
+96543086	A holiday home for large groups, in Ciney.
+f9e0d312	A family reunion, a birthday, a weekend with friends: three neighbouring gîtes, for 6 to 12 guests, to rent separately or together.
+ab7fb815	How many will you be?
+007e777b	The right house for your group
+1026d22e	Group
+a21317bc	House
+9d9666f8	Up to 20 guests
+3b31a87d	Up to 26 guests
+ea2413a7	Gîte 3 is being renovated. Until it opens, we welcome up to 20 guests, in gîtes 1 and 2.
+26770db3	Together, with room to breathe
+0994b6fc	A house for each group
+8c4b050b	Each gîte has its own entrance, kitchen and garden. There are as many bathrooms as bedrooms. You can stay up late in one house while the children sleep in another.
+8daf9380	The gîtes are not connected inside: you go from one to another outdoors. The largest table, in gîte 1, seats 12.
+c358c032	The indoor pool, sauna, billiard table, pinball machine and table football are in gîte 1 and reserved for its guests.
+1499bb4e	Things to do as a group
+5e576fd0	Ideas for the day
+f4a626c7	Driving times from the estate, without traffic.
+5f050951	All our addresses in the region
+ea77a27c	Tell us about your group.
+12750ba5	Give us your dates, the number of guests and the occasion. We reply to you personally.
+a6b8e517	Large group holiday home in Ciney, Belgium · Les Remparts
+64301ab4	Group holiday homes in Ciney, in the province of Namur, at the gateway to the Ardennes: 12, 20 or 26 guests in three neighbouring gîtes. Indoor pool and sauna in gîte 1.
+55122340	<a href="#1">Home</a> · Frequently asked questions
+181e53cf	Before you book
+86201b1b	Frequently asked questions.
+b4231adf	Pool, capacity, arrival times, booking: answers to the most useful questions before a stay at Les Remparts.
+84dca5e7	Which gîte has a pool and a sauna?
+2355f138	<a href="#1">Gîte 1</a>. Its indoor pool measures 8 × 3 m. It is heated to 28 °C and open all year round. The sauna seats 4 people. Only guests of gîte 1 have access.
+af66b7d6	How many people can sleep at Les Remparts?
+7142f92d	12 guests in gîte 1, 8 in <a href="#1">gîte 2</a> and 6 in <a href="#2">gîte 3</a>, which is still being renovated.
+94433061	Can we rent several gîtes together?
+b4556fe9	Yes: 20 guests in gîtes 1 and 2, and 26 with gîte 3 once it opens. The gîtes remain separate: you go from one to another outdoors. <a href="#1">See group stays</a>.
+4758e83c	Are any facilities shared with other guests?
+ca71ee94	No. Each gîte has its own entrance, kitchen, garden and facilities. Only the 2 charging points are shared across the estate.
+92428840	Are the gîtes suitable for babies?
+99231b4c	Yes. Each gîte has a cot and a high chair.
+a03ac3e7	Are pets allowed?
+331657ae	No, pets are not allowed. The gîtes are also non-smoking indoors.
+a5214089	Booking
+acfbf81f	What is the minimum stay?
+38bbdf30	2 nights. We never rent for a single night.
+395fa0d6	What are the arrival and departure times?
+fce92874	Arrival is between 4 pm and 6 pm. Departure is before 11 am.
+9cdb05e5	What is the price?
+0a1f03ea	The price depends on the gîte, the dates and the length of stay. Cleaning and utilities are included. Availability and prices for gîte 1 are also live on <a href="#1" rel="noopener" target="_blank">Ardennes-Etape</a>.
+390450b9	How do I book?
+05b87d71	Send your request with the <a href="#1">booking form</a>, by WhatsApp or by e-mail. We reply with availability and the price.
+6452c3d9	Where is Les Remparts?
+b831d4d2	Avenue de Namur 6, 5590 Ciney, in the Condroz, province of Namur, Belgium. The centre of Ciney is a few minutes' walk away. Brussels and Luxembourg are about 1 h 15 by car. <a href="#1">Getting here</a>.
+c59e2611	Can we come by train?
+d15491d6	Yes. Ciney station is on the Brussels – Namur – Luxembourg line, with direct InterCity trains.
+fb0cefe8	Can we charge an electric car?
+d344f770	Yes. The estate has 2 charging points and parking for each group.
+d64b47cd	What is there to visit around Ciney?
+580b7fe3	Dinant is 17 minutes away by car, Namur 26 minutes, the Han caves and Durbuy 33 minutes. The RAVeL line 126 greenway runs from Ciney to Huy. <a href="#1">See all our addresses</a>.
+9170d481	Another question?
+337a229c	Write to us by WhatsApp or e-mail. We reply to you personally.
+c0fad338	Questions about our holiday homes in Ciney · Les Remparts
+de045127	Pool and sauna, number of guests, minimum stay, arrival times, pets, charging points: answers before you book a holiday home at Les Remparts, Ciney.

@@ -758,3 +758,73 @@ c600c66c	Portón de entrada de la finca
 46733fca	Aparcamiento y fachada trasera de la finca
 b8d984eb	Punto de recarga para coches eléctricos
 cf382dad	Los textos y fotografías de este sitio pertenecen a Les Remparts, salvo indicación contraria. Reportaje fotográfico del gîte 1 y de la finca: © Ardennes-Étape. Toda reproducción requiere una autorización por escrito.
+# 31/12/2026 : référencement, pages Séjour en groupe et Questions fréquentes
+09913ef6	Estancia en grupo
+16664684	Preguntas frecuentes
+8636a0a7	Organizar una estancia en grupo
+0c148ed1	Gîte 1<span class="h1-sous">Casa rural para 12 personas con piscina cubierta y sauna, en Ciney</span>
+96e795bd	Casa rural para 12 con piscina cubierta y sauna en Ciney · Les Remparts
+e6fbc59c	Gîte 2<span class="h1-sous">Casa rural para 8 personas con fuego de leña, en Ciney</span>
+274f7980	Casa rural para 8 con fuego de leña en Ciney · Les Remparts
+63cd812f	Gîte 3<span class="h1-sous">Casa rural para 6 personas en Ciney</span>
+0af5ba9a	Casa rural para 6 en Ciney, próximamente · Les Remparts
+38c270dd	<a href="#1">Inicio</a> · Estancia en grupo
+96543086	Una casa rural para grupos grandes, en Ciney.
+f9e0d312	Una reunión familiar, un cumpleaños, un fin de semana con amigos: tres gîtes vecinos, de 6 a 12 personas, para alquilar por separado o juntos.
+ab7fb815	¿Cuántos serán?
+007e777b	La casa adecuada para su grupo
+1026d22e	Grupo
+a21317bc	Casa
+9d9666f8	Hasta 20 personas
+3b31a87d	Hasta 26 personas
+ea2413a7	El gîte 3 está en obras. Hasta su apertura, acogemos a un máximo de 20 personas, en los gîtes 1 y 2.
+26770db3	Juntos, sin molestarse
+0994b6fc	Cada uno, su casa
+8c4b050b	Cada gîte tiene su entrada, su cocina y su jardín. Hay tantos cuartos de baño como dormitorios. Se puede trasnochar en una casa mientras los niños duermen en otra.
+8daf9380	Los gîtes no se comunican por el interior: se pasa de uno a otro por el exterior. La mesa más grande, la del gîte 1, tiene 12 cubiertos.
+c358c032	La piscina cubierta, la sauna, el billar, el flipper y el futbolín están en el gîte 1 y reservados a sus huéspedes.
+1499bb4e	Para hacer en grupo
+5e576fd0	Ideas para el día
+f4a626c7	Tiempos en coche desde la finca, sin tráfico.
+5f050951	Todas nuestras direcciones en la región
+ea77a27c	Háblenos de su grupo.
+12750ba5	Díganos sus fechas, el número de viajeros y la ocasión. Le respondemos personalmente.
+a6b8e517	Casa rural para grupos en Ciney, Bélgica · Les Remparts
+64301ab4	Casas rurales para grupos en Ciney, en la provincia de Namur, a las puertas de las Ardenas: 12, 20 o 26 personas en tres gîtes vecinos. Piscina cubierta y sauna en el gîte 1.
+55122340	<a href="#1">Inicio</a> · Preguntas frecuentes
+181e53cf	Antes de reservar
+86201b1b	Preguntas frecuentes.
+b4231adf	Piscina, capacidad, horas de llegada, reserva: respuestas a las preguntas más útiles antes de una estancia en Les Remparts.
+84dca5e7	¿Qué gîte tiene piscina y sauna?
+2355f138	El <a href="#1">gîte 1</a>. Su piscina cubierta mide 8 × 3 m. Está climatizada a 28 °C y abierta todo el año. La sauna tiene capacidad para 4 personas. Solo los huéspedes del gîte 1 tienen acceso.
+af66b7d6	¿Cuántas personas pueden dormir en Les Remparts?
+7142f92d	12 personas en el gîte 1, 8 en el <a href="#1">gîte 2</a> y 6 en el <a href="#2">gîte 3</a>, que todavía está en obras.
+94433061	¿Se pueden alquilar varios gîtes juntos?
+b4556fe9	Sí: 20 personas en los gîtes 1 y 2, y 26 con el gîte 3 cuando abra. Los gîtes siguen separados: se pasa de uno a otro por el exterior. <a href="#1">Ver la estancia en grupo</a>.
+4758e83c	¿Se comparten instalaciones con otros viajeros?
+ca71ee94	No. Cada gîte tiene su entrada, su cocina, su jardín y su equipamiento. Solo los 2 puntos de recarga son comunes a la finca.
+92428840	¿Son adecuados los gîtes para bebés?
+99231b4c	Sí. Cada gîte tiene una cuna y una trona.
+a03ac3e7	¿Se admiten mascotas?
+331657ae	No, no se admiten mascotas. Tampoco se permite fumar en el interior de los gîtes.
+a5214089	La reserva
+acfbf81f	¿Cuál es la estancia mínima?
+38bbdf30	2 noches. Nunca alquilamos por una sola noche.
+395fa0d6	¿Cuáles son las horas de llegada y de salida?
+fce92874	La llegada es entre las 16 y las 18 h. La salida es antes de las 11 h.
+9cdb05e5	¿Cuál es el precio?
+0a1f03ea	El precio depende del gîte, de las fechas y de la duración. La limpieza y los gastos están incluidos. La disponibilidad y los precios del gîte 1 también están en directo en <a href="#1" rel="noopener" target="_blank">Ardennes-Etape</a>.
+390450b9	¿Cómo se reserva?
+05b87d71	Envíe su solicitud con el <a href="#1">formulario de reserva</a>, por WhatsApp o por correo electrónico. Le respondemos con la disponibilidad y la tarifa.
+6452c3d9	¿Dónde está Les Remparts?
+b831d4d2	Avenue de Namur 6, 5590 Ciney, en el Condroz, provincia de Namur, Bélgica. El centro de Ciney está a pocos minutos a pie. Bruselas y Luxemburgo están a aproximadamente 1 h 15 en coche. <a href="#1">Cómo llegar</a>.
+c59e2611	¿Se puede llegar en tren?
+d15491d6	Sí. La estación de Ciney está en la línea Bruselas – Namur – Luxemburgo, con trenes InterCity directos.
+fb0cefe8	¿Se puede recargar un coche eléctrico?
+d344f770	Sí. La finca tiene 2 puntos de recarga y aparcamiento para cada grupo.
+d64b47cd	¿Qué visitar cerca de Ciney?
+580b7fe3	Dinant está a 17 minutos en coche, Namur a 26 minutos, las grutas de Han y Durbuy a 33 minutos. La vía verde RAVeL de la línea 126 va de Ciney a Huy. <a href="#1">Ver todas nuestras direcciones</a>.
+9170d481	¿Otra pregunta?
+337a229c	Escríbanos por WhatsApp o correo electrónico. Le respondemos personalmente.
+c0fad338	Preguntas sobre nuestras casas rurales en Ciney · Les Remparts
+de045127	Piscina y sauna, número de personas, estancia mínima, horas de llegada, mascotas, puntos de recarga: respuestas antes de reservar una casa rural en Les Remparts, Ciney.

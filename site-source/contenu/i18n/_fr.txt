@@ -66,6 +66,8 @@ f148edfb	Dites-nous quand vous venez et combien vous serez. Nous vous répondons
 c77e924b	Gîte 3 · 6 personnes
 71dbd1cd	Le domaine entier · 26 personnes
 0f505348	Comment venir
+09913ef6	Séjour en groupe
+16664684	Questions fréquentes
 331994f8	Nous écrire
 4c8dd1fc	Avenue de Namur 6<br/>5590 Ciney
 c314871e	WhatsApp +32 475 72 88 67
@@ -138,13 +140,15 @@ bfaa5f4c	Lave-linge
 aa12df17	Les trois gîtes peuvent se louer ensemble : 13 chambres et 13 salles de bain. Chaque groupe garde sa maison et ses équipements. Pour une réunion de famille, un anniversaire, un week-end entre amis.
 a815d298	Les trois gîtes restent bien distincts : ils ne communiquent pas par l'intérieur. On passe d'un gîte à l'autre par l'extérieur. Chaque gîte a son propre espace extérieur : la cour intérieure centrale pour le gîte 1, l'arrière des garages pour les gîtes 2 (partie gauche) et 3 (partie droite).
 cf26c588	Demander le domaine entier
+8636a0a7	Organiser un séjour en groupe
 a4a4ef81	Nos gîtes à Ciney : trois maisons de 6 à 12 personnes · Les Remparts, Ciney
 938c790b	Fil d'Ariane
 4d735918	Choisir un gîte
-c504e0dd	Gîte 2 : table ovale et chaises en bouclette devant la cheminée
+c6311579	vue table salle à manger
 3fb09f9c	La cour intérieure et ses façades de pierre
 ac109ed0	Les trois gîtes des Remparts à Ciney : gîte 1 pour 12 personnes avec piscine intérieure et sauna, gîte 2 pour 8 personnes, gîte 3 pour 6 personnes. Jusqu'à 26 personnes ensemble.
 f1b55d38	<a href="#1">Accueil</a> · <a href="#2">Nos gîtes</a> · Gîte 1
+0c148ed1	Gîte 1<span class="h1-sous">Gîte de 12 personnes avec piscine intérieure et sauna, à Ciney</span>
 b26bc680	Arrivée
 46906ffe	L'atmosphère
 4f30c5b9	Le gîte 1 est fait pour les familles qui se retrouvent et les amis qui reviennent. On vit autour de la longue table, sous les voûtains de brique, près du feu de bois. La cuisine est une pièce à part, fermée, avec son îlot.
@@ -215,7 +219,7 @@ f2105f50	Pièce par pièce
 98d53f54	Les autres maisons
 92be5b53	Préc.
 284b830f	Suiv.
-a058d8e5	Gîte 1 : gîte de 12 personnes à Ciney avec piscine et sauna · Les Remparts, Ciney
+96e795bd	Gîte 12 personnes avec piscine et sauna à Ciney · Les Remparts
 2cc815a8	sauna
 3a90eddd	piscine et escalier
 64466e14	salon et cheminée
@@ -281,6 +285,7 @@ c37fe976	canapé
 4759c411	Photo suivante
 02cac60c	Gîte 1 aux Remparts, Ciney : 12 personnes, 6 chambres, 6 salles de bain. Piscine intérieure et sauna. Dans une ancienne ferme en carré, province de Namur.
 4cd41ce0	<a href="#1">Accueil</a> · <a href="#2">Nos gîtes</a> · Gîte 2
+e6fbc59c	Gîte 2<span class="h1-sous">Gîte de 8 personnes avec feu de bois, à Ciney</span>
 89024420	Le gîte 2 réunit deux familles sans que personne ne manque de place : quatre chambres et quatre salles de bain.
 e16ba1ad	L'hiver, le feu de bois fait le reste.
 c3ebf2c5	Ces équipements sont propres au gîte 2 et réservés à ses hôtes. Rien n'est partagé avec les autres gîtes : chaque gîte est fermé, sans passage intérieur vers les autres.
@@ -297,15 +302,15 @@ d2287cc1	Bibliothèque
 40418dff	Photographies du gîte 2. Le reportage professionnel arrivera ici.
 6e27274c	Dressing
 539d478e	Réserver le gîte 2
-4c621d38	Gîte 2 : gîte de 8 personnes à Ciney · Les Remparts, Ciney
+274f7980	Gîte 8 personnes avec feu de bois à Ciney · Les Remparts
 e60be35f	Gîte 2 : salon avec canapé, poufs et cheminée
+c504e0dd	Gîte 2 : table ovale et chaises en bouclette devant la cheminée
 15d81664	Gîte 2 : cuisine en îlot face à la grande baie vitrée
 e00e2100	vue bibliothèque
 352f3958	Pièces du gîte 2
 40156f4a	vue cheminée
 c9bab685	vue meuble TV
 41e6beab	vue table salon
-c6311579	vue table salle à manger
 d842da75	vue wc
 5dc80803	vue filet
 8f706b32	vue dressing
@@ -318,6 +323,7 @@ c89316b8	salle de bain, vue entrée
 cbefbc2f	salle de bain, vue sortie
 58b94d89	Gîte 2 aux Remparts, Ciney : 8 personnes, 4 chambres, 4 salles de bain. Feu de bois. Dans une ancienne ferme en carré, province de Namur.
 3391e0bb	<a href="#1">Accueil</a> · <a href="#2">Nos gîtes</a> · Gîte 3
+63cd812f	Gîte 3<span class="h1-sous">Gîte de 6 personnes à Ciney</span>
 c075dce0	Le gîte 3 est en travaux. Ses photographies arriveront à son ouverture.
 8fd1855c	Le gîte 3 accueille une famille ou deux couples d'amis : chacun a sa chambre et sa salle de bain.
 d8d939a1	On y trouve les mêmes attentions que dans le gîte 2 : une cuisine équipée, une Smart TV et le feu de bois.
@@ -336,7 +342,7 @@ aa821f1a	Cuisine · photographie à venir
 d6fcdf08	Façade · photographie à venir
 11b89f2f	Vidéo · à venir
 3f374a0a	Réserver le gîte 3
-ed76d24b	Gîte 3 : gîte de 6 personnes à Ciney · Les Remparts, Ciney
+0af5ba9a	Gîte 6 personnes à Ciney, bientôt disponible · Les Remparts
 cf315865	Gîte 3 aux Remparts, Ciney : 6 personnes, 3 chambres, 3 salles de bain. Feu de bois. Dans une ancienne ferme en carré, province de Namur.
 d5f93417	<a href="#1">Accueil</a> · La demeure
 12976398	Une ferme en carré, au cœur de Ciney.
@@ -737,6 +743,36 @@ a97b2663	Vos droits
 589bff38	Mis à jour le 28/12/2026.
 741524ef	Confidentialité et cookies · Les Remparts, Ciney
 0c64be29	Politique de confidentialité des Remparts : aucun cookie, aucune mesure d'audience, vos données et vos droits.
+38c270dd	<a href="#1">Accueil</a> · Séjour en groupe
+96543086	Un gîte pour grand groupe, à Ciney.
+f9e0d312	Une réunion de famille, un anniversaire, un week-end entre amis : trois gîtes voisins, de 6 à 12 personnes, à louer séparément ou ensemble.
+ab7fb815	Combien serez-vous ?
+007e777b	La bonne maison pour votre groupe
+1026d22e	Groupe
+a21317bc	Maison
+9d9666f8	Jusqu'à 20 personnes
+3b31a87d	Jusqu'à 26 personnes
+ea2413a7	Le gîte 3 est en travaux. Jusqu'à son ouverture, nous accueillons 20 personnes au maximum, dans les gîtes 1 et 2.
+26770db3	Ensemble, sans se gêner
+0994b6fc	Chacun sa maison
+8c4b050b	Chaque gîte a son entrée, sa cuisine et son jardin. Il y a autant de salles de bain que de chambres. On peut veiller dans une maison pendant que les enfants dorment dans une autre.
+8daf9380	Les gîtes ne communiquent pas par l'intérieur : on passe de l'un à l'autre par l'extérieur. La plus grande table, celle du gîte 1, compte 12 couverts.
+c358c032	La piscine intérieure, le sauna, le billard, le flipper et le kicker sont dans le gîte 1 et réservés à ses hôtes.
+1499bb4e	À faire en groupe
+5e576fd0	Des idées pour la journée
+f4a626c7	Durées en voiture depuis le domaine, sans trafic.
+5f050951	Toutes nos adresses dans la région
+47742d68	2 min
+5a5aaa3d	16 min
+2ceac942	17 min
+30d9fc99	18 min
+56381903	19 min
+d9037626	22 min
+3124696c	33 min
+ea77a27c	Parlez-nous de votre groupe.
+12750ba5	Donnez-nous vos dates, le nombre de voyageurs et l’occasion. Nous vous répondons personnellement.
+a6b8e517	Gîte pour grand groupe à Ciney, province de Namur · Les Remparts, Ciney
+64301ab4	Gîte de groupe à Ciney, en province de Namur, aux portes de l'Ardenne : 12, 20 ou 26 personnes dans trois gîtes voisins. Piscine intérieure et sauna dans le gîte 1.
 844327dd	<a href="#1">Accueil</a> · Livre d'or
 d02640fb	Vous avez séjourné chez nous ? Laissez un avis et une note.
 503542a4	Tout visiteur du site peut publier un avis. Nous ne vérifions pas que son auteur a séjourné chez nous. Nous ne modifions aucun texte et nous ne masquons pas un avis parce qu'il est négatif.
@@ -788,3 +824,40 @@ c600c66c	Portail d'entrée du domaine
 46733fca	Parking et façade arrière du domaine
 b8d984eb	Borne de recharge pour voitures électriques
 891c5644	Les Remparts, Avenue de Namur 6 à Ciney : en voiture par l'E411, en train par la gare de Ciney (ligne Bruxelles – Namur – Luxembourg). Bruxelles et Luxembourg à environ 1 h 15.
+55122340	<a href="#1">Accueil</a> · Questions fréquentes
+181e53cf	Avant de réserver
+86201b1b	Questions fréquentes.
+b4231adf	Piscine, capacité, heures d'arrivée, réservation : les réponses aux questions les plus utiles avant un séjour aux Remparts.
+84dca5e7	Quel gîte a une piscine et un sauna ?
+2355f138	Le <a href="#1">gîte 1</a>. Sa piscine intérieure mesure 8 × 3 m. Elle est chauffée à 28 °C et ouverte toute l'année. Le sauna accueille 4 personnes. Seuls les hôtes du gîte 1 y ont accès.
+af66b7d6	Combien de personnes peuvent dormir aux Remparts ?
+7142f92d	12 personnes dans le gîte 1, 8 dans le <a href="#1">gîte 2</a> et 6 dans le <a href="#2">gîte 3</a>, qui est encore en travaux.
+94433061	Peut-on louer plusieurs gîtes ensemble ?
+b4556fe9	Oui : 20 personnes dans les gîtes 1 et 2, et 26 avec le gîte 3 dès son ouverture. Les gîtes restent séparés : on passe de l'un à l'autre par l'extérieur. <a href="#1">Voir le séjour en groupe</a>.
+4758e83c	Partage-t-on des équipements avec d'autres voyageurs ?
+ca71ee94	Non. Chaque gîte a son entrée, sa cuisine, son jardin et ses équipements. Seules les 2 bornes de recharge sont communes au domaine.
+92428840	Les gîtes conviennent-ils aux bébés ?
+99231b4c	Oui. Chaque gîte a un lit bébé et une chaise enfant.
+a03ac3e7	Les animaux sont-ils admis ?
+331657ae	Non, les animaux ne sont pas admis. Les gîtes sont aussi non-fumeurs à l'intérieur.
+a5214089	La réservation
+acfbf81f	Quelle est la durée minimum du séjour ?
+38bbdf30	2 nuits. Nous ne louons jamais pour une seule nuit.
+395fa0d6	À quelle heure arrive-t-on et repart-on ?
+fce92874	L'arrivée se fait entre 16 h et 18 h. Le départ se fait avant 11 h.
+9cdb05e5	Quel est le prix ?
+0a1f03ea	Le prix dépend du gîte, des dates et de la durée. Le nettoyage et les charges sont compris. Les disponibilités et les prix du gîte 1 sont aussi en direct sur <a href="#1" rel="noopener" target="_blank">Ardennes-Etape</a>.
+390450b9	Comment réserver ?
+05b87d71	Envoyez votre demande avec le <a href="#1">formulaire de réservation</a>, par WhatsApp ou par e-mail. Nous vous répondons avec la disponibilité et le tarif.
+6452c3d9	Où se trouvent Les Remparts ?
+b831d4d2	Avenue de Namur 6, à 5590 Ciney, dans le Condroz, en province de Namur. Le centre de Ciney est à quelques minutes à pied. Bruxelles et Luxembourg sont à environ 1 h 15 en voiture. <a href="#1">Comment venir</a>.
+c59e2611	Peut-on venir en train ?
+d15491d6	Oui. La gare de Ciney est sur la ligne Bruxelles – Namur – Luxembourg, avec des trains InterCity directs.
+fb0cefe8	Peut-on recharger une voiture électrique ?
+d344f770	Oui. Le domaine a 2 bornes de recharge et un parking pour chaque groupe.
+d64b47cd	Que visiter autour de Ciney ?
+580b7fe3	Dinant est à 17 minutes en voiture, Namur à 26 minutes, les grottes de Han et Durbuy à 33 minutes. Le RAVeL de la ligne 126 part de Ciney vers Huy. <a href="#1">Voir toutes nos adresses</a>.
+9170d481	Une autre question ?
+337a229c	Écrivez-nous par WhatsApp ou par e-mail. Nous vous répondons personnellement.
+c0fad338	Questions fréquentes sur nos gîtes à Ciney · Les Remparts, Ciney
+de045127	Piscine et sauna, nombre de personnes, durée minimum, heures d'arrivée, animaux, bornes de recharge : les réponses avant de réserver un gîte aux Remparts, à Ciney.

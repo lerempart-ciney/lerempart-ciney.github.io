@@ -759,3 +759,73 @@ c600c66c	Toegangspoort van het domein
 46733fca	Parking en achtergevel van het domein
 b8d984eb	Laadpaal voor elektrische auto's
 cf382dad	De teksten en foto's op deze site behoren toe aan Les Remparts, tenzij anders vermeld. Fotoreportage van gîte 1 en het domein: © Ardennes-Étape. Elke reproductie vereist een schriftelijke toestemming.
+# 31/12/2026 : référencement, pages Séjour en groupe et Questions fréquentes
+09913ef6	Groepsverblijf
+16664684	Veelgestelde vragen
+8636a0a7	Een groepsverblijf organiseren
+0c148ed1	Gîte 1<span class="h1-sous">Vakantiehuis voor 12 personen met binnenzwembad en sauna, in Ciney</span>
+96e795bd	Vakantiehuis 12 personen met binnenzwembad en sauna, Ciney · Les Remparts
+e6fbc59c	Gîte 2<span class="h1-sous">Vakantiehuis voor 8 personen met houtvuur, in Ciney</span>
+274f7980	Vakantiehuis 8 personen met houtvuur in Ciney · Les Remparts
+63cd812f	Gîte 3<span class="h1-sous">Vakantiehuis voor 6 personen in Ciney</span>
+0af5ba9a	Vakantiehuis 6 personen in Ciney, binnenkort beschikbaar · Les Remparts
+38c270dd	<a href="#1">Home</a> · Groepsverblijf
+96543086	Een vakantiehuis voor grote groepen, in Ciney.
+f9e0d312	Een familiereünie, een verjaardag, een weekend met vrienden: drie gîtes naast elkaar, voor 6 tot 12 personen, apart of samen te huren.
+ab7fb815	Met hoeveel komt u?
+007e777b	Het juiste huis voor uw groep
+1026d22e	Groep
+a21317bc	Huis
+9d9666f8	Tot 20 personen
+3b31a87d	Tot 26 personen
+ea2413a7	Gîte 3 wordt gerenoveerd. Tot de opening ontvangen wij maximaal 20 personen, in gîtes 1 en 2.
+26770db3	Samen, met ieders privacy
+0994b6fc	Ieder zijn huis
+8c4b050b	Elke gîte heeft een eigen ingang, keuken en tuin. Er zijn evenveel badkamers als slaapkamers. U kunt in het ene huis laat opblijven terwijl de kinderen in het andere slapen.
+8daf9380	De gîtes zijn binnen niet met elkaar verbonden: u gaat buitenom van de ene naar de andere. De grootste tafel, in gîte 1, biedt plaats aan 12 personen.
+c358c032	Het binnenzwembad, de sauna, het biljart, de flipperkast en het tafelvoetbal bevinden zich in gîte 1 en zijn voorbehouden aan de gasten van gîte 1.
+1499bb4e	Te doen in groep
+5e576fd0	Ideeën voor overdag
+f4a626c7	Rijtijden vanaf het domein, zonder verkeer.
+5f050951	Al onze adressen in de streek
+ea77a27c	Vertel ons over uw groep.
+12750ba5	Geef ons uw data, het aantal gasten en de gelegenheid. Wij antwoorden u persoonlijk.
+a6b8e517	Groepsaccommodatie in Ciney, provincie Namen · Les Remparts
+64301ab4	Groepsaccommodatie in Ciney, in de provincie Namen, aan de poort van de Ardennen: 12, 20 of 26 personen in drie gîtes naast elkaar. Binnenzwembad en sauna in gîte 1.
+55122340	<a href="#1">Home</a> · Veelgestelde vragen
+181e53cf	Voor u boekt
+86201b1b	Veelgestelde vragen.
+b4231adf	Zwembad, capaciteit, aankomsttijden, reservatie: antwoorden op de nuttigste vragen voor een verblijf in Les Remparts.
+84dca5e7	Welke gîte heeft een zwembad en een sauna?
+2355f138	<a href="#1">Gîte 1</a>. Het binnenzwembad meet 8 × 3 m. Het is verwarmd tot 28 °C en het hele jaar open. De sauna is geschikt voor 4 personen. Alleen de gasten van gîte 1 hebben toegang.
+af66b7d6	Hoeveel personen kunnen in Les Remparts slapen?
+7142f92d	12 personen in gîte 1, 8 in <a href="#1">gîte 2</a> en 6 in <a href="#2">gîte 3</a>, die nog wordt gerenoveerd.
+94433061	Kunnen we meerdere gîtes samen huren?
+b4556fe9	Ja: 20 personen in gîtes 1 en 2, en 26 met gîte 3 zodra die opent. De gîtes blijven gescheiden: u gaat buitenom van de ene naar de andere. <a href="#1">Meer over een groepsverblijf</a>.
+4758e83c	Worden voorzieningen gedeeld met andere gasten?
+ca71ee94	Nee. Elke gîte heeft een eigen ingang, keuken, tuin en voorzieningen. Alleen de 2 laadpalen zijn gemeenschappelijk voor het domein.
+92428840	Zijn de gîtes geschikt voor baby's?
+99231b4c	Ja. Elke gîte heeft een babybed en een kinderstoel.
+a03ac3e7	Zijn huisdieren toegelaten?
+331657ae	Nee, huisdieren zijn niet toegelaten. Binnen in de gîtes wordt ook niet gerookt.
+a5214089	Reserveren
+acfbf81f	Wat is de minimale verblijfsduur?
+38bbdf30	2 nachten. Wij verhuren nooit voor één nacht.
+395fa0d6	Wat zijn de aankomst- en vertrektijden?
+fce92874	De aankomst is tussen 16 en 18 uur. Het vertrek is vóór 11 uur.
+9cdb05e5	Wat is de prijs?
+0a1f03ea	De prijs hangt af van de gîte, de data en de duur. Schoonmaak en verbruikskosten zijn inbegrepen. De beschikbaarheid en prijzen van gîte 1 staan ook live op <a href="#1" rel="noopener" target="_blank">Ardennes-Etape</a>.
+390450b9	Hoe reserveer ik?
+05b87d71	Stuur uw aanvraag via het <a href="#1">reservatieformulier</a>, via WhatsApp of per e-mail. Wij antwoorden met de beschikbaarheid en de prijs.
+6452c3d9	Waar ligt Les Remparts?
+b831d4d2	Avenue de Namur 6, 5590 Ciney, in de Condroz, provincie Namen. Het centrum van Ciney ligt op enkele minuten wandelen. Brussel en Luxemburg liggen op ongeveer 1 u 15 rijden. <a href="#1">Routebeschrijving</a>.
+c59e2611	Kunnen we met de trein komen?
+d15491d6	Ja. Het station van Ciney ligt op de lijn Brussel – Namen – Luxemburg, met rechtstreekse InterCity-treinen.
+fb0cefe8	Kunnen we een elektrische auto opladen?
+d344f770	Ja. Het domein heeft 2 laadpalen en parking voor elke groep.
+d64b47cd	Wat is er te bezoeken rond Ciney?
+580b7fe3	Dinant ligt op 17 minuten rijden, Namen op 26 minuten, de grotten van Han en Durbuy op 33 minuten. De RAVeL van lijn 126 loopt van Ciney naar Hoei. <a href="#1">Bekijk al onze adressen</a>.
+9170d481	Nog een vraag?
+337a229c	Schrijf ons via WhatsApp of e-mail. Wij antwoorden u persoonlijk.
+c0fad338	Vragen over onze vakantiewoningen in Ciney · Les Remparts
+de045127	Zwembad en sauna, aantal personen, minimumverblijf, aankomsttijden, huisdieren, laadpalen: antwoorden voor u een vakantiehuis boekt in Les Remparts, Ciney.

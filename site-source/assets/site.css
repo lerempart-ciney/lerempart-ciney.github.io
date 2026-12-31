@@ -684,3 +684,8 @@ article.rv.in > a.ph{opacity:1}
 .btn.light::before,.hd.over:not(.solid) .btn.book::before{background:#fff}
 .btn.light:hover,.hd.over:not(.solid) .btn.book:hover{border-color:#fff}
 .status.ok{color:var(--champ-ink)}
+
+/* Référencement (31/12/2026) : ligne descriptive dans le titre des pages gîte, page Questions fréquentes */
+.h1-sous{display:block;font-family:Jost,sans-serif;font-size:clamp(1.02rem,.95rem + .5vw,1.4rem);line-height:1.35;letter-spacing:.01em;margin-top:.7em}
+.faq h3{font-size:clamp(1.25rem,1.1rem + .6vw,1.6rem);line-height:1.2}
+.faq p a{text-decoration:underline;text-underline-offset:3px}
