@@ -605,3 +605,65 @@ article.rv.in > a.ph{opacity:1}
   @view-transition{navigation:none}
   .hero .hero-suite,.hero-pause{display:none}
 }
+
+/* iPhone (encoche) et appli qui affiche sa propre barre en haut : l'en-tête descend sous cette zone. */
+.hd,.menu-top{padding-top:env(safe-area-inset-top,0px)}
+.menu-top{height:auto;min-height:calc(84px + env(safe-area-inset-top,0px));flex:none}
+.hero-pause{top:calc(clamp(92px,14vh,130px) + env(safe-area-inset-top,0px))}
+.lb-close{top:calc(10px + env(safe-area-inset-top,0px))}
+
+/* ===== Téléphone : lisibilité, longueur, gestes (31/12) ===== */
+.resa-m{display:none}
+@media (max-width:700px){
+  /* textes : rien sous 11,5 px, sauf la signature du logo */
+  .eyebrow,.crumbs,.link,.btn,.burger,.gcard small,.place .meta,.place .tag,.place .more dt,.keyfacts span,.figs span,.moments .where,.chip,.house dl,.amen .soon,.facts dt,.field > label,.field legend,.ft h4,.compare tbody th,.tabs a,.tabs small,.todo .todo-in,.todo .todo-in *{font-size:.74rem;letter-spacing:.13em}
+  .tabs small,.subnav small{letter-spacing:.02em}
+  .eyebrow{letter-spacing:.2em}
+  .compare tbody th{letter-spacing:.04em}
+  .wordmark small{font-size:.6rem;letter-spacing:.12em}
+  .ft-bottom{font-size:.8rem}
+  .small{font-size:.9rem}
+  .field input,.field select,.field textarea{font-size:16px;padding:12px 0}
+  /* moins de vide entre les parties */
+  .sec{padding:56px 0}
+  .sec.tight{padding:40px 0}
+  .stack-l{gap:26px}
+  .house + .house{margin-top:64px}
+  .band{min-height:72svh}
+  .hero-in{gap:20px}
+  /* zones faciles à toucher */
+  .btn{min-height:50px;padding:16px 22px}
+  .link{min-height:44px}
+  .chip{padding:13px 16px;white-space:nowrap}
+  .burger{min-height:44px}
+  .ft ul{gap:0}
+  .ft li a{display:inline-block;padding:7px 0}
+  .ft-grid > :last-child{grid-column:1 / -1}
+  form .btn,.sec .split .btn,.sec .stack > .btn{width:100%}
+  .split [style*="justify-self:start"]{justify-self:stretch !important}
+  /* pièce par pièce : on glisse du doigt */
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--gut) * -1);padding-inline:var(--gut);scrollbar-width:none}
+  .chips::-webkit-scrollbar,.pieces::-webkit-scrollbar{display:none}
+  .pieces{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--gut) * -1);padding-inline:var(--gut);scroll-padding-inline:var(--gut);scrollbar-width:none}
+  .pieces button{flex:0 0 78vw;scroll-snap-align:start}
+  .pieces button:only-child{flex-basis:100%}
+  .piece{scroll-margin-top:calc(84px + env(safe-area-inset-top,0px));min-width:0}
+  .stack-l > *{min-width:0}
+  /* équipements et informations plus serrés */
+  .amen section{padding:22px 0;gap:10px}
+  .amen h3{font-size:1.4rem}
+  .amen h3 svg{width:32px;height:32px}
+  .facts > div{padding:14px 0}
+  .keyfacts > div{padding-top:20px;padding-bottom:20px}
+  .r-219{aspect-ratio:3/2}
+  /* une colonne quand deux sont trop étroites */
+  .seasons{grid-template-columns:1fr}
+  .seasons > div,.seasons > div + div{padding:22px 0;border-left:0}
+  .seasons > div + div{border-top:1px solid var(--line)}
+  /* barre de demande, toujours sous le pouce */
+  .resa-m{position:sticky;bottom:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
+  .resa-m span{display:grid;font-family:var(--f-display);font-size:1.25rem;line-height:1.15}
+  .resa-m small{font-family:var(--f-body);font-size:.8rem;color:var(--muted)}
+  .resa-m .btn{min-height:46px;padding:12px 18px}
+}
+@media (max-width:340px){.wordmark small{display:none}.wordmark b{font-size:.82rem;letter-spacing:.12em}}

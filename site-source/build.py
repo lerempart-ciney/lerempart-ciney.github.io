@@ -446,7 +446,7 @@ def build_gite(g):
         nav = ''.join(f'<a class="chip" href="#piece-{r["slug"]}">{E(r["nom"])}</a>' for r in rooms)
         blocs = ''
         for r in rooms:
-            vign = ''.join(f'<button type="button" data-full="{grande(p, x["k"])}" aria-label="Agrandir : {E(x["alt"])}">{img(p, x["k"], "(max-width:700px) 50vw, 25vw")}</button>' for x in r['photos'])
+            vign = ''.join(f'<button type="button" data-full="{grande(p, x["k"])}" aria-label="Agrandir : {E(x["alt"])}">{img(p, x["k"], "(max-width:700px) 78vw, 25vw")}</button>' for x in r['photos'])
             n = len(r['photos'])
             blocs += f'<section class="piece rv" id="piece-{r["slug"]}"><div class="piece-h"><h3>{E(r["nom"])}</h3><span class="small muted">{n} photo{"s" if n > 1 else ""}</span></div><div class="pieces">{vign}</div></section>'
         pieces = f'''<section class="sec tight" aria-labelledby="pieces-t">
@@ -511,7 +511,8 @@ def build_gite(g):
   <div class="c-8-5 stack rv" style="align-self:end"><span class="eyebrow">Les autres maisons</span>{other}<a class="link" href="{p.rel('reserver/')}?gite=domaine">Le domaine entier · {TOT} personnes</a></div>
  </div>
 </section>
-<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Galerie"><button class="lb-close" type="button">Fermer</button><button class="lb-prev" type="button" aria-label="Photo précédente">Préc.</button><figure class="lb-fig"><img alt=""><figcaption class="lb-leg"></figcaption></figure><button class="lb-next" type="button" aria-label="Photo suivante">Suiv.</button><span class="lb-count"></span></div>'''
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Galerie"><button class="lb-close" type="button">Fermer</button><button class="lb-prev" type="button" aria-label="Photo précédente">Préc.</button><figure class="lb-fig"><img alt=""><figcaption class="lb-leg"></figcaption></figure><button class="lb-next" type="button" aria-label="Photo suivante">Suiv.</button><span class="lb-count"></span></div>
+<div class="resa-m"><span>{g['nom']}<small>{g['personnes']} personnes</small></span><a class="btn" href="{p.rel('reserver/')}?gite={g['id']}">Demander ce gîte</a></div>'''
     extra = ' Piscine intérieure et sauna.' if g['id'] == '1' else ' Feu de bois.'
     title = f"{g['nom']} : gîte de {g['personnes']} personnes à Ciney" + (' avec piscine et sauna' if g['id'] == '1' else '')
     page(p, title, f"{g['nom']} aux Remparts, Ciney : {g['personnes']} personnes, {g['chambres']} chambres, {g['sdb']} salles de bain.{extra} Dans une ancienne ferme en carré, province de Namur.", body, over=True, jsonld=[rental_ld(g)], og=g['hero'] or 'cour-7458')
