@@ -242,7 +242,7 @@ def translate(html, lang, path, depth_fr, url_base, preview, missing):
             if v: a['href'] = pre + quote(v)
     # adresses des fichiers communs : un dossier plus haut
     for el in soup.find_all(True):
-        for at in ('href', 'src', 'data-full'):
+        for at in ('href', 'src', 'data-full', 'data-src'):
             if el.get(at): el[at] = fix_url(el[at], '../')
         if el.get('srcset'):
             el['srcset'] = ', '.join(fix_url(p.strip(), '../') for p in el['srcset'].split(','))

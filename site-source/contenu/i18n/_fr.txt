@@ -34,6 +34,14 @@ b5331e43	Salles de bain
 45dc63ba	Gîte 1 · Espace bien-être
 6ce3d482	Une piscine intérieure et un sauna, rien que pour vous.
 4214a06b	Découvrir le gîte 1
+84f15cac	Gîte 1 · Visite
+559b61e4	Entrez, pièce par pièce.
+87a552cb	Jardin et terrasse
+d8ffda54	Séjour et salle à manger
+6d00f9fe	Piscine et sauna
+47ad95a8	Bibliothèque et billard
+acef9c91	Cuisine
+f1129040	Salle de jeux
 03811378	Choisissez votre maison.
 2165eace	Gîte 1
 8ae6d14c	12 personnes · 6 chambres
@@ -70,8 +78,23 @@ f7fe8c4d	Gîtes à Ciney, Wallonie · Les Remparts, jusqu'à 26 personnes
 aa3ac56e	Navigation principale
 6619264a	Langue
 57f5f5ef	Menu
-4af93ab4	La ferme en carré : façades de pierre, portes en arc de briques et toits d'ardoise
+00be8c6d	cour intérieure, pelouse et façades de pierre
+4e78b763	Mettre le diaporama en pause
 176c2bbe	Gîte 1 : la piscine intérieure
+e18c3a5e	Photos précédentes
+194191cc	Photos suivantes
+59d8fa1c	transats et parasol sur la pelouse
+bfedeae8	grand salon sous les voûtains de brique
+20e62981	table dressée pour douze
+835a6c92	piscine intérieure
+31f4fb1a	billard et grande bibliothèque
+e8c39869	Chambre 6
+2d22af53	charpente apparente et grand volume
+7bb1ef18	îlot et voûtains de brique
+201ee05f	flipper et kicker
+6e45d2e0	Chambre 4
+256f9e5a	lit double et mur de pierre
+73810595	grandes tables devant la façade
 4aa463d1	Nos trois gîtes
 16fe1eca	Gîtes à Ciney, en Wallonie (province de Namur, Condroz) : trois gîtes de caractère dans une ancienne ferme en carré, de 6 à 12 personnes, ou les trois gîtes ensemble pour un groupe de 26 personnes. Piscine intérieure et sauna dans le gîte 1.
 0f59426a	Gîtes à Ciney, en Wallonie (province de Namur) : trois gîtes de caractère dans une ancienne ferme en carré, de 6 à 12 personnes, ou les trois gîtes ensemble pour un groupe de 26 personnes. Séjour minimum 2 nuits.
@@ -104,7 +127,6 @@ c94d7a11	Une maison pour six : trois chambres, trois salles de bain et un séjou
 eaa02f3f	Oui
 e1e0ea65	Sauna
 36f9e7ae	Feu de bois
-f1129040	Salle de jeux
 f542cf27	Billard
 bfaa5f4c	Lave-linge
 749346ef	Extérieur
@@ -119,10 +141,8 @@ cf26c588	Demander le domaine entier
 a4a4ef81	Nos gîtes à Ciney : trois maisons de 6 à 12 personnes · Les Remparts, Ciney
 938c790b	Fil d'Ariane
 4d735918	Choisir un gîte
-42f9f15e	Piscine
-da67ca53	vue d'ensemble
 c504e0dd	Gîte 2 : table ovale et chaises en bouclette devant la cheminée
-169eeadf	Les Remparts : allée pavée et façades de pierre
+3fb09f9c	La cour intérieure et ses façades de pierre
 ac109ed0	Les trois gîtes des Remparts à Ciney : gîte 1 pour 12 personnes avec piscine intérieure et sauna, gîte 2 pour 8 personnes, gîte 3 pour 6 personnes. Jusqu'à 26 personnes ensemble.
 f1b55d38	<a href="#1">Accueil</a> · <a href="#2">Nos gîtes</a> · Gîte 1
 b26bc680	Arrivée
@@ -139,7 +159,6 @@ f1cb8988	Équipements
 4f20654a	Jusqu'à 12 personnes
 4ee61f36	Lit bébé et chaise enfant
 6c123bd5	6 salles de bain
-acef9c91	Cuisine
 ab6200ce	Cuisine fermée, équipée, avec îlot
 af458434	Four et four vapeur
 0a1ba2a6	Micro-ondes combiné
@@ -184,13 +203,12 @@ b8e3be7a	Tarifs
 f8ddad23	Sur demande, selon les dates et la durée du séjour
 1e88ec32	Galerie
 e1daed04	En images
-0eccd652	Photographies du gîte. Les reportages professionnels et les vidéos arriveront ici.
+29bfd2c9	Reportage photographique du gîte 1 : © Ardennes-Étape. Touchez une photo pour l’agrandir.
 f058f389	Visite
 f2105f50	Pièce par pièce
 60fbbeb8	Chaque chambre avec sa salle de bain, puis les pièces à vivre. Touchez une photo pour l'agrandir.
 0ab59cb9	Entrée
-d8ffda54	Séjour et salle à manger
-47ad95a8	Bibliothèque et billard
+3a758b0e	Buanderie
 04c581f2	Réserver le gîte 1
 595e2bfd	Vos dates, vos invités.
 331c1d56	Indiquez vos dates et le nombre de voyageurs. Nous vous répondons personnellement, avec la disponibilité et le tarif exacts.
@@ -198,49 +216,67 @@ d8ffda54	Séjour et salle à manger
 92be5b53	Préc.
 284b830f	Suiv.
 a058d8e5	Gîte 1 : gîte de 12 personnes à Ciney avec piscine et sauna · Les Remparts, Ciney
-b4a59b93	Gîte 1 : salle de jeux voûtée avec flipper et kicker
-fb7ad8d9	Gîte 1 : longue table dressée pour douze sous les voûtains de brique
-bc30d036	Gîte 1 : table dressée devant la cuisine, sous les poutres
-2a7cb644	Gîte 1 : piscine intérieure et fauteuils
-5465b80f	Gîte 1 : sauna en bois clair
-00f41e53	Gîte 1 : vitrine éclairée de verres et de tasses
-abdffac0	vue entrée
+2cc815a8	sauna
+3a90eddd	piscine et escalier
+64466e14	salon et cheminée
 3b01da0f	Pièces du gîte 1
+eb9eab16	transats face à la ferme
+89fcd0ee	table, parasol et coin barbecue
+a22f2b12	terrasse et coin barbecue
+de3a9d94	table sur l'allée pavée
+1d0f4c78	transats le long du mur fleuri
+b5e1b3a7	escalier de pierre et massifs fleuris
+55787a62	passage de pierre vers le séjour
+abdffac0	vue entrée
 d5fd1612	vue sortie
 27c93444	wc en bas
-c81070ac	vue table et salon
-40156f4a	vue cheminée
-b15c8c47	vue TV et salle à manger
-c9bab685	vue meuble TV
+e841870b	canapés et mur de pierre
+d43a52e3	salon et coin TV
+a372fbab	table et mur de pierre
+0215007a	salle à manger
+ce54895b	jeu d'échecs et verres sur la table basse
+88a12802	coin lecture près de la fenêtre
 948209e0	vue réserve bois
-afd313dc	vue table basse
+b23c7547	îlot dressé pour le petit-déjeuner
+508cf466	îlot et fours encastrés
+50dbb7d8	plan de travail
+90fd7c38	machine à café à grains
 5f177723	vue fours
-2396ed7c	panneau « La vie »
-3099ee20	vue d'en haut
-afe7230d	vue depuis l'escalier
-f54a700e	vue escalier
-094fd1c3	vue kicker et flipper
-75a64989	bibliothèque côté droite
-16f86758	bibliothèque côté gauche
-25d1150f	bibliothèque et billard
-12e94975	vue billard
-b7adcabd	vue vers les marches
+1668a851	volume ouvert et escalier
+1e25b084	kicker et tabourets
+c58a8561	flipper et kicker, détail
+5e078092	billard et tableau
+33b299bb	bibliothèque et canapé
+f8837442	bassin vu depuis les fauteuils
+f14cac60	fauteuils au bord de l'eau
 59ecc127	Chambre 1
-519df5e5	baignoire
-c382faae	vue douche
-df77b285	vue évier et fenêtre
+47f7b732	lit double et niche murale
+2ebd6c8c	lit double et rangements
+263c19b0	armoire et TV
+3b9b2922	penderie avec fer et planche à repasser
+351bd4bb	salle de bain, baignoire et vasque
+a24f29e3	salle de bain, douche et baignoire
 8354659a	Chambre 2
-379e0f69	douche
-abbae6b1	mur douche
-146b5dae	wc
+d16f7289	lit double
+730c6858	bureau et TV
+c652e16d	lit et fenêtre
+b8b80190	salle de bain, douche
+1e38b2fe	salle de bain, vasque
 372b3a51	Chambre 3
-6742449f	salle de bain entrée
-e1e2e6e4	salle de bain sortie
-6e45d2e0	Chambre 4
-2d6a049e	vue bureau
+868547b2	lit double et décoration murale
+ea2ef449	lit double et bureau
+317b88a7	lit et fenêtre cintrée
+17f14da6	salle de bain, douche et vasque
+016caa70	chambre sous les toits
+5fb6f2db	miroir et console
+760a376d	salle de bain, baignoire
 63aafff4	Chambre 5
-e8c39869	Chambre 6
-9f60b3a4	vue meuble café
+e57169bf	miroir et accès à la salle de bain
+b57a6806	lit double sous la charpente
+87ea8d81	coin salon
+c37fe976	canapé
+2425cb2b	lit et coin café
+922249cd	lave-linge et sèche-linge
 8addcb57	Photo précédente
 4759c411	Photo suivante
 02cac60c	Gîte 1 aux Remparts, Ciney : 12 personnes, 6 chambres, 6 salles de bain. Piscine intérieure et sauna. Dans une ancienne ferme en carré, province de Namur.
@@ -258,16 +294,19 @@ f503676a	Four et micro-ondes combinés
 d2287cc1	Bibliothèque
 5ae8ae98	Jardin et terrasse privés à l'arrière, derrière les garages (partie gauche), réservés aux hôtes du gîte 2
 7f4fba9e	8 personnes · 4 chambres · 4 salles de bain
+40418dff	Photographies du gîte 2. Le reportage professionnel arrivera ici.
 6e27274c	Dressing
 539d478e	Réserver le gîte 2
 4c621d38	Gîte 2 : gîte de 8 personnes à Ciney · Les Remparts, Ciney
 e60be35f	Gîte 2 : salon avec canapé, poufs et cheminée
 15d81664	Gîte 2 : cuisine en îlot face à la grande baie vitrée
+e00e2100	vue bibliothèque
 352f3958	Pièces du gîte 2
+40156f4a	vue cheminée
+c9bab685	vue meuble TV
 41e6beab	vue table salon
 c6311579	vue table salle à manger
 d842da75	vue wc
-e00e2100	vue bibliothèque
 5dc80803	vue filet
 8f706b32	vue dressing
 dab81eba	vue sortie 2
@@ -323,8 +362,7 @@ e66ba995	Liste du patrimoine immobilier classé de Ciney (d'après l'Agence wall
 7f4f6b7d	Séjourner dans l'histoire.
 86054417	Trois gîtes de six à douze personnes, dans l'ancienne ferme Delvaux.
 254fd758	La demeure, une ferme en carré au cœur de Ciney · Les Remparts, Ciney
-9159b86e	La ferme en carré, vue d'ensemble des façades de pierre
-c342beb6	Façade de pierre aux fenêtres cintrées de brique, le long de l'allée pavée
+a3952e18	Allée pavée entre les bâtiments de pierre de la ferme
 250a366d	L'histoire des Remparts à Ciney : une ferme en carré du Condroz, l'ancienne ferme Delvaux, devenue la maison de l'écrivain Martin Gray. Faits sourcés.
 6d88d26d	<a href="#1">Accueil</a> · Mentions légales
 414291e0	Mentions légales
@@ -335,7 +373,7 @@ caa02b8d	Numéro d'enregistrement auprès de Tourisme Wallonie (Les Remparts) : 
 5c079078	Hébergement du site
 b8a210f0	Cloudflare Pages, service de Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis. Copie de secours : GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.
 1050b2f5	Propriété intellectuelle
-d9c2a9af	Les textes et photographies de ce site appartiennent aux Remparts, sauf mention contraire. Toute reproduction demande une autorisation écrite.
+cf382dad	Les textes et photographies de ce site appartiennent aux Remparts, sauf mention contraire. Reportage photographique du gîte 1 et du domaine : © Ardennes-Étape. Toute reproduction demande une autorisation écrite.
 0f450a80	Sources et histoire
 9f7c405a	Les informations historiques de la page « La demeure » citent leurs sources. Seuls les faits vérifiables sont présentés. Toute correction est la bienvenue.
 58e78d4a	Les informations sur les lieux de la région (adresses, durées de trajet) sont données à titre indicatif. Les horaires et tarifs des lieux cités ne sont pas reproduits : consultez leur site officiel.
@@ -732,6 +770,11 @@ b58f5927	Bruxelles
 3439d576	Champagne
 81b5fb39	Côte belge
 56857519	Durées indicatives, sans trafic.
+1bbb6100	Repères
+626d0d82	Ce que vous verrez en arrivant
+91a580ab	Le portail d'entrée
+21fa850b	Le parking
+8766af37	Une borne de recharge
 9f4ac499	En voiture
 c2533147	Par l'autoroute E411 (Bruxelles – Namur – Luxembourg), puis suivez la direction de Ciney. Un parking est prévu pour chaque groupe. Le domaine compte 2 bornes de recharge pour voitures électriques.
 99c2c8c9	En train
@@ -741,4 +784,7 @@ a84af2e7	En avion
 40f4d01e	Sur place
 acf101c4	Le centre de Ciney, ses commerces et ses restaurants sont accessibles à pied. Pour visiter la région, une voiture reste le plus pratique.
 00c50d4a	Localisation : comment venir aux Remparts · Les Remparts, Ciney
+c600c66c	Portail d'entrée du domaine
+46733fca	Parking et façade arrière du domaine
+b8d984eb	Borne de recharge pour voitures électriques
 891c5644	Les Remparts, Avenue de Namur 6 à Ciney : en voiture par l'E411, en train par la gare de Ciney (ligne Bruxelles – Namur – Luxembourg). Bruxelles et Luxembourg à environ 1 h 15.

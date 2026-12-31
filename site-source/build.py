@@ -68,9 +68,16 @@ ALT = {
 # Photos des pièces (générées par photos_pieces.py) : légendes et pièces par gîte.
 _ph = os.path.join(HERE, 'contenu', 'photos.json')
 PH = json.load(open(_ph, encoding='utf-8')) if os.path.exists(_ph) else {}
+# Photos professionnelles (générées par photos_pro.py) : elles remplacent la liste du site, pas celle de l'appli.
+_pro = os.path.join(HERE, 'contenu', 'photos-pro.json')
+if os.path.exists(_pro):
+    _d = json.load(open(_pro, encoding='utf-8'))
+    PH['1'], PH['2'] = _d['1'], _d['2']
+    ALT.update(_d['domaine'])
 for _g in PH.values():
     for _r in _g:
         for _p in _r['photos']: ALT[_p['k']] = _p['alt']
+for _k in ('gite-2-01', 'gite-2-02', 'gite-2-03'): ALT[_k + '-r'] = ALT[_k]
 
 # ---------- liens et images ----------
 class Page:
@@ -86,16 +93,26 @@ class Page:
             return t or './'
         return up + target
 
+def tailles(k):
+    """Largeurs disponibles d'une photo. Photos professionnelles : 640 et taille d'origine (1375)."""
+    w = IMG[k][0]
+    if k == 'pro-01p': return [640, 917]
+    if k.startswith('pro-'): return [640, 1375]
+    return [x for x in (640, 1280, 2000) if x == 640 or x <= w]
+
+def grande(p, k): return p.rel(f'assets/img/{k}-{tailles(k)[-1]}.webp')
+
 def srcset(p, k):
     w, h = IMG[k]
-    sizes = [x for x in (640, 1280, 2000) if x == 640 or x <= w]
-    return ', '.join(f"{p.rel(f'assets/img/{k}-{x}.webp')} {min(x, w)}w" for x in sizes), sizes[-1]
+    sizes = tailles(k)
+    larg = lambda x: min(x, w) if w >= h else max(1, round(min(x, h) * w / h))  # largeur réelle : le plus grand côté fait x
+    return ', '.join(f"{p.rel(f'assets/img/{k}-{x}.webp')} {larg(x)}w" for x in sizes), sizes[-1]
 
 def img(p, k, sizes='100vw', eager=False, alt=None):
     ss, big = srcset(p, k)
     w, h = IMG[k]
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
-    return f'<img src="{p.rel(f"assets/img/{k}-1280.webp" if big >= 1280 else f"assets/img/{k}-640.webp")}" srcset="{ss}" sizes="{sizes}" width="{w}" height="{h}" alt="{E(alt if alt is not None else ALT.get(k, ""))}" {load}>'
+    return f'<img src="{p.rel(f"assets/img/{k}-{min(big, 1280) if not k.startswith('pro-') else big}.webp")}" srcset="{ss}" sizes="{sizes}" width="{w}" height="{h}" alt="{E(alt if alt is not None else ALT.get(k, ""))}" {load}>'
 
 def todo(label='Photographie à venir', ratio='r-34', cls=''):
     return f'<div class="ph todo {ratio} {cls}" role="img" aria-label="{E(label)}"><div class="todo-in">{dessin("ferme")}<span>{E(label)}</span></div></div>'
@@ -214,16 +231,27 @@ def rental_ld(g):
 # =====================================================================
 # ACCUEIL
 # =====================================================================
+BANDE = ['pro-72', 'pro-19', 'pro-20', 'pro-02', 'pro-05', 'pro-47', 'pro-23', 'pro-06', 'pro-61', 'pro-75']
+def bande(p):
+    """Accueil : bande de photos du gîte 1, à faire glisser au doigt ou avec les flèches."""
+    vues = ''.join(f'<a class="vue" href="{p.rel("gites/gite-1/")}#piece-{next(r["slug"] for r in PH["1"] if any(x["k"] == k for x in r["photos"]))}"><span class="vue-ph">{img(p, k, "(max-width:700px) 82vw, 46vw")}</span><span class="vue-t">{E(next(r["nom"] for r in PH["1"] if any(x["k"] == k for x in r["photos"])))}</span></a>' for k in BANDE)
+    return f'''<section class="sec visite" aria-labelledby="visite-t">
+ <div class="wrap visite-h rv"><div class="stack"><span class="eyebrow">Gîte 1 · Visite</span><h2 class="h2" id="visite-t">Entrez, pièce par pièce.</h2></div><div class="visite-nav"><button type="button" data-vers="-1" aria-label="Photos précédentes">←</button><button type="button" data-vers="1" aria-label="Photos suivantes">→</button></div></div>
+ <div class="bande" tabindex="0" role="region" aria-labelledby="visite-t">{vues}</div>
+</section>'''
+
 def build_home():
     p = Page('')
     cards = ''.join(f'<a class="gcard rv" href="{p.rel(gite_url(g))}"><span class="roman">{g["roman"]}</span><b>{g["nom"]}</b><small>{g["personnes"]} personnes · {g["chambres"]} chambres</small></a>' for g in G)
     body = f'''<section class="hero">
- <picture><source media="(max-aspect-ratio: 4/5)" srcset="{srcset(p, 'facade-cour-p')[0]}" sizes="100vw">{img(p, 'facade-cour', '100vw', eager=True)}</picture>
+ <picture><source media="(max-aspect-ratio: 4/5)" srcset="{srcset(p, 'pro-01p')[0]}" sizes="100vw">{img(p, 'pro-01', '100vw', eager=True)}</picture>
+ <div class="hero-suite" data-diapo aria-hidden="true">{''.join(f'<img data-src="{grande(p, k)}" alt="" width="1375" height="917">' for k in ('pro-02', 'pro-19', 'pro-20', 'pro-74'))}</div>
  <div class="wrap hero-in">
   <span class="eyebrow">Ciney · Province de Namur</span>
   <h1 class="display">Une ferme en carré, trois gîtes de caractère.</h1>
   <div class="hero-cta"><a class="btn light" href="{p.rel('gites/')}">Découvrir nos gîtes</a><a class="link" href="{p.rel('reserver/')}">Demander un séjour</a></div>
  </div>
+ <button type="button" class="hero-pause" data-pause aria-pressed="false" aria-label="Mettre le diaporama en pause" hidden><span aria-hidden="true"></span></button>
  <span class="hero-scroll" aria-hidden="true">Défiler</span>
 </section>
 
@@ -243,9 +271,10 @@ def build_home():
 </section>
 
 <section class="band pool">
- <picture>{img(p, 'g1-piscine-01', '100vw', alt="Gîte 1 : la piscine intérieure")}</picture>
+ <picture>{img(p, 'pro-30', '100vw', alt="Gîte 1 : la piscine intérieure")}</picture>
  <div class="wrap rv"><span class="eyebrow">Gîte 1 · Espace bien-être</span><blockquote>Une piscine intérieure et un sauna, rien que pour vous.</blockquote><a class="btn light" href="{p.rel('gites/gite-1/')}">Découvrir le gîte 1</a></div>
 </section>
+{bande(p)}
 
 <section class="sec">
  <div class="wrap stack-l">
@@ -261,7 +290,7 @@ def build_home():
  </div>
 </section>
 {cta(p)}'''
-    page(p, 'Gîtes à Ciney, Wallonie · Les Remparts, jusqu\'à 26 personnes', f"Gîtes à Ciney, en Wallonie (province de Namur, Condroz) : trois gîtes de caractère dans une ancienne ferme en carré, de 6 à 12 personnes, ou les trois gîtes ensemble pour un groupe de {TOT} personnes. Piscine intérieure et sauna dans le gîte 1.", body, over=True, jsonld=[lodging_ld()])
+    page(p, 'Gîtes à Ciney, Wallonie · Les Remparts, jusqu\'à 26 personnes', f"Gîtes à Ciney, en Wallonie (province de Namur, Condroz) : trois gîtes de caractère dans une ancienne ferme en carré, de 6 à 12 personnes, ou les trois gîtes ensemble pour un groupe de {TOT} personnes. Piscine intérieure et sauna dans le gîte 1.", body, over=True, jsonld=[lodging_ld()], og='pro-01')
 
 # =====================================================================
 # LA DEMEURE
@@ -289,7 +318,7 @@ def build_demeure():
 
 <section class="sec tight">
  <div class="wrap">
-  <div class="ph r-219 rv">{img(p, 'cour-7456', '100vw')}</div>
+  <div class="ph r-219 rv">{img(p, 'pro-74', '100vw')}</div>
  </div>
 </section>
 
@@ -312,7 +341,7 @@ def build_demeure():
    <p class="muted">Avant de devenir une maison, la ferme vivait de ses bêtes et de ses produits. Un habitant de Ciney se souvient d'y être venu enfant chercher du lait, des œufs et du beurre : c'était alors « la ferme Delvaux » {src('libre2025')}.</p>
    <p class="muted">Vous avez connu la ferme, ou vous possédez une photographie ancienne ? <a href="{p.rel('contact/')}">Écrivez-nous</a> : nous serions heureux de compléter cette page.</p>
   </div>
-  <div class="c-7-6 ph r-45 rv">{img(p, 'cour-7455', '(max-width:860px) 100vw, 48vw')}</div>
+  <div class="c-7-6 ph r-45 rv">{img(p, 'pro-69', '(max-width:860px) 100vw, 48vw')}</div>
  </div>
 </section>
 
@@ -333,7 +362,7 @@ def build_demeure():
  </div>
 </section>
 {cta(p, "Séjourner dans l'histoire.", "Trois gîtes de six à douze personnes, dans l'ancienne ferme Delvaux.")}'''
-    page(p, 'La demeure, une ferme en carré au cœur de Ciney', "L'histoire des Remparts à Ciney : une ferme en carré du Condroz, l'ancienne ferme Delvaux, devenue la maison de l'écrivain Martin Gray. Faits sourcés.", body, jsonld=[lodging_ld()], og='cour-7456')
+    page(p, 'La demeure, une ferme en carré au cœur de Ciney', "L'histoire des Remparts à Ciney : une ferme en carré du Condroz, l'ancienne ferme Delvaux, devenue la maison de l'écrivain Martin Gray. Faits sourcés.", body, jsonld=[lodging_ld()], og='pro-74')
 
 # =====================================================================
 # NOS GÎTES
@@ -370,7 +399,7 @@ def build_gites():
 </section>
 <section class="sec" id="domaine">
  <div class="wrap split">
-  <div class="c-1-6 ph r-32 rv">{img(p, 'cour-7458', '(max-width:860px) 100vw, 50vw')}</div>
+  <div class="c-1-6 ph r-32 rv">{img(p, 'pro-70', '(max-width:860px) 100vw, 50vw')}</div>
   <div class="c-8-5 stack-l rv" style="align-self:center">
    <span class="eyebrow">Le domaine entier</span>
    <h2 class="h3">{TOT} personnes, un seul séjour.</h2>
@@ -381,7 +410,7 @@ def build_gites():
  </div>
 </section>
 {cta(p)}'''
-    page(p, 'Nos gîtes à Ciney : trois maisons de 6 à 12 personnes', f"Les trois gîtes des Remparts à Ciney : gîte 1 pour 12 personnes avec piscine intérieure et sauna, gîte 2 pour 8 personnes, gîte 3 pour 6 personnes. Jusqu'à {TOT} personnes ensemble.", body, jsonld=[lodging_ld()], og='gite-1-02')
+    page(p, 'Nos gîtes à Ciney : trois maisons de 6 à 12 personnes', f"Les trois gîtes des Remparts à Ciney : gîte 1 pour 12 personnes avec piscine intérieure et sauna, gîte 2 pour 8 personnes, gîte 3 pour 6 personnes. Jusqu'à {TOT} personnes ensemble.", body, jsonld=[lodging_ld()], og='pro-20')
 
 def boutons_gite(p, g, style=''):
     """« Réserver en ligne » (Ardenne Étape, si le gîte y est publié) puis « Demander ce gîte »."""
@@ -399,29 +428,13 @@ def build_gite(g):
     else:
         hero = f'<section class="ghero todo-hero">{dessin("ferme", "hero-drawing")}'
     hero += f'''<div class="wrap"><nav class="crumbs" aria-label="Fil d'Ariane"><a href="{p.rel('')}">Accueil</a> · <a href="{p.rel('gites/')}">Nos gîtes</a> · {g['nom']}</nav><span class="eyebrow" style="color:rgba(255,255,255,.88)">{E(g['signature'])}</span><h1 class="display">{g['nom']}</h1>{'' if g['hero'] else '<p style="max-width:30em;color:rgba(247,244,238,.8)">Le gîte 3 est en travaux. Ses photographies arriveront à son ouverture.</p>'}</div></section>'''
-    # galerie
-    gal = ''
-    cols = 0
-    for k in g['galerie']:
-        w, h = IMG[k]
-        cls = 'g-w' if w > h else 'g-t'
-        cols += 4 if cls == 'g-w' else 2
-        big = 2000 if w >= 2000 else (1280 if w >= 1280 else 640)
-        gal += f'<button type="button" class="{cls}" data-full="{p.rel(f"assets/img/{k}-{big}.webp")}" aria-label="Agrandir : {E(ALT.get(k, ""))}">{img(p, k, "(max-width:700px) 50vw, 33vw")}</button>'
+    # galerie : blocs de trois photos (une grande, deux petites), la grande à gauche puis à droite
     rooms = PH.get(g['id'], [])
-    pool = [r['photos'][0]['k'] for r in rooms if r['photos'] and r['photos'][0]['k'] not in g['galerie']]
-    def bouton(k):
-        w, h = IMG[k]
-        cls = 'g-w' if w > h else 'g-t'
-        big = 2000 if w >= 2000 else (1280 if w >= 1280 else 640)
-        return cls, f'<button type="button" class="{cls}" data-full="{p.rel(f"assets/img/{k}-{big}.webp")}" aria-label="Agrandir : {E(ALT.get(k, ""))}">{img(p, k, "(max-width:700px) 50vw, 33vw")}</button>'
-    while pool and (cols % 6 or cols < 18):
-        k = pool.pop(0)
-        cls, b = bouton(k)
-        if cols % 6 == 4 and cls == 'g-w':
-            alt = next((x for x in pool if IMG[x][0] <= IMG[x][1]), None)
-            if alt: pool.remove(alt); pool.insert(0, k); k = alt; cls, b = bouton(k)
-        gal += b; cols += 4 if cls == 'g-w' else 2
+    gal = ''
+    cols = 12 if g['galerie'] else 0
+    for i, k in enumerate(g['galerie']):
+        cls = ('g-w', 'g-s', 'g-s', 'g-w g-d', 'g-s', 'g-s')[i % 6]
+        gal += f'<button type="button" class="{cls} rv" data-full="{grande(p, k)}" aria-label="Agrandir : {E(ALT.get(k, ""))}">{img(p, k, "(max-width:700px) 100vw, 66vw" if "g-w" in cls else "(max-width:700px) 50vw, 33vw")}</button>'
     labels = ['Chambres · photographie à venir', 'Salles de bain · photographie à venir', 'Séjour · photographie à venir', 'Cuisine · photographie à venir', 'Façade · photographie à venir', 'Vidéo · à venir']
     i = 0
     while cols % 6 or cols < 12:
@@ -433,7 +446,7 @@ def build_gite(g):
         nav = ''.join(f'<a class="chip" href="#piece-{r["slug"]}">{E(r["nom"])}</a>' for r in rooms)
         blocs = ''
         for r in rooms:
-            vign = ''.join(f'<button type="button" data-full="{p.rel(f"assets/img/{x["k"]}-2000.webp")}" aria-label="Agrandir : {E(x["alt"])}">{img(p, x["k"], "(max-width:700px) 50vw, 25vw")}</button>' for x in r['photos'])
+            vign = ''.join(f'<button type="button" data-full="{grande(p, x["k"])}" aria-label="Agrandir : {E(x["alt"])}">{img(p, x["k"], "(max-width:700px) 50vw, 25vw")}</button>' for x in r['photos'])
             n = len(r['photos'])
             blocs += f'<section class="piece rv" id="piece-{r["slug"]}"><div class="piece-h"><h3>{E(r["nom"])}</h3><span class="small muted">{n} photo{"s" if n > 1 else ""}</span></div><div class="pieces">{vign}</div></section>'
         pieces = f'''<section class="sec tight" aria-labelledby="pieces-t">
@@ -487,7 +500,7 @@ def build_gite(g):
 </section>
 <section class="sec tight" aria-labelledby="galerie-t">
  <div class="wrap stack-l">
-  <div class="split rv"><div class="c-1-6 stack"><span class="eyebrow" id="galerie-t">Galerie</span><h2 class="h3">En images</h2></div><p class="c-8-5 muted small" style="align-self:end">{'Photographies du gîte. Les reportages professionnels et les vidéos arriveront ici.' if g['hero'] else 'Le gîte 3 est en travaux : en attendant ses photographies, ces cadres restent vides plutôt que de montrer une autre maison.'}</p></div>
+  <div class="split rv"><div class="c-1-6 stack"><span class="eyebrow" id="galerie-t">Galerie</span><h2 class="h3">En images</h2></div><p class="c-8-5 muted small" style="align-self:end">{'Reportage photographique du gîte 1 : © Ardennes-Étape. Touchez une photo pour l’agrandir.' if g['id'] == '1' else 'Photographies du gîte 2. Le reportage professionnel arrivera ici.' if g['hero'] else 'Le gîte 3 est en travaux : en attendant ses photographies, ces cadres restent vides plutôt que de montrer une autre maison.'}</p></div>
   <div class="gallery">{gal}</div>
  </div>
 </section>
@@ -498,7 +511,7 @@ def build_gite(g):
   <div class="c-8-5 stack rv" style="align-self:end"><span class="eyebrow">Les autres maisons</span>{other}<a class="link" href="{p.rel('reserver/')}?gite=domaine">Le domaine entier · {TOT} personnes</a></div>
  </div>
 </section>
-<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Galerie"><button class="lb-close" type="button">Fermer</button><button class="lb-prev" type="button" aria-label="Photo précédente">Préc.</button><img alt=""><button class="lb-next" type="button" aria-label="Photo suivante">Suiv.</button><span class="lb-count"></span></div>'''
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Galerie"><button class="lb-close" type="button">Fermer</button><button class="lb-prev" type="button" aria-label="Photo précédente">Préc.</button><figure class="lb-fig"><img alt=""><figcaption class="lb-leg"></figcaption></figure><button class="lb-next" type="button" aria-label="Photo suivante">Suiv.</button><span class="lb-count"></span></div>'''
     extra = ' Piscine intérieure et sauna.' if g['id'] == '1' else ' Feu de bois.'
     title = f"{g['nom']} : gîte de {g['personnes']} personnes à Ciney" + (' avec piscine et sauna' if g['id'] == '1' else '')
     page(p, title, f"{g['nom']} aux Remparts, Ciney : {g['personnes']} personnes, {g['chambres']} chambres, {g['sdb']} salles de bain.{extra} Dans une ancienne ferme en carré, province de Namur.", body, over=True, jsonld=[rental_ld(g)], og=g['hero'] or 'cour-7458')
@@ -627,6 +640,12 @@ def build_localisation():
    <div class="compare-wrap"><table class="compare"><thead><tr><th scope="col">Depuis</th><th scope="col">En voiture, environ</th></tr></thead><tbody>{rows}</tbody></table></div>
    <p class="small muted">Durées indicatives, sans trafic.</p>
   </div>
+ </div>
+</section>
+<section class="sec tight" aria-labelledby="arrivee-t" style="padding-top:0">
+ <div class="wrap stack-l">
+  <div class="stack rv"><span class="eyebrow">Repères</span><h2 class="h3" id="arrivee-t">Ce que vous verrez en arrivant</h2></div>
+  <div class="reperes">{''.join(f'<figure class="rv"><span class="ph r-32">{img(p, k, "(max-width:700px) 100vw, 33vw")}</span><figcaption class="small muted">{t}</figcaption></figure>' for k, t in [('pro-80', "Le portail d'entrée"), ('pro-76', 'Le parking'), ('pro-79', 'Une borne de recharge')])}</div>
  </div>
 </section>
 <section class="sec stone">
@@ -775,7 +794,7 @@ def build_legal():
 <h2>Éditeur du site</h2><p>Le domaine Les Remparts est exploité par {E(ex['nom'])}.{siege}<br>Numéro d'entreprise (BCE) : {E(bce)}{tva}{rpm}<br>Adresse des gîtes : {E(S['adresse'])}<br>E-mail : <a href="mailto:{S['email']}">{S['email']}</a> · Téléphone et WhatsApp : {E(S['whatsapp'])}</p>
 {enreg}
 <h2>Hébergement du site</h2><p>Cloudflare Pages, service de Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis. Copie de secours : GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
-<h2>Propriété intellectuelle</h2><p>Les textes et photographies de ce site appartiennent aux Remparts, sauf mention contraire. Toute reproduction demande une autorisation écrite.</p>
+<h2>Propriété intellectuelle</h2><p>Les textes et photographies de ce site appartiennent aux Remparts, sauf mention contraire. Reportage photographique du gîte 1 et du domaine : © Ardennes-Étape. Toute reproduction demande une autorisation écrite.</p>
 <h2>Sources et histoire</h2><p>Les informations historiques de la page « La demeure » citent leurs sources. Seuls les faits vérifiables sont présentés. Toute correction est la bienvenue.</p>
 <h2>Informations pratiques</h2><p>Les informations sur les lieux de la région (adresses, durées de trajet) sont données à titre indicatif. Les horaires et tarifs des lieux cités ne sont pas reproduits : consultez leur site officiel.</p>
 <h2>Réservations</h2><p>Les demandes de séjour sont confirmées par écrit par le domaine. Aucune réservation n'est conclue par ce site.</p>

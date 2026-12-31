@@ -14,14 +14,20 @@
    "Le gîte 1 est fait pour les familles qui se retrouvent et les amis qui reviennent. On vit autour de la longue table, sous les voûtains de brique, près du feu de bois. La cuisine est une pièce à part, fermée, avec son îlot.",
    "Le soir, l'espace bien-être prend le relais : une piscine intérieure à la lumière douce, un sauna de bois clair. Plus loin, la salle de jeux avec flipper et kicker, et la bibliothèque avec son billard. Ces équipements sont réservés aux hôtes du gîte 1."
   ],
-  "hero": "g1-piscine-01",
+  "hero": "pro-02",
   "galerie": [
-   "gite-1-03",
-   "gite-1-02",
-   "gite-1-01",
-   "gite-1-04",
-   "gite-1-05",
-   "gite-1-06"
+   "pro-01",
+   "pro-19",
+   "pro-20",
+   "pro-47",
+   "pro-05",
+   "pro-06",
+   "pro-72",
+   "pro-23",
+   "pro-03",
+   "pro-30",
+   "pro-61",
+   "pro-04"
   ],
   "equipements": {
    "couchages": [
@@ -78,11 +84,14 @@
    "Le gîte 2 réunit deux familles sans que personne ne manque de place : quatre chambres et quatre salles de bain.",
    "L'hiver, le feu de bois fait le reste."
   ],
-  "hero": "gite-2-01",
+  "hero": "gite-2-01-r",
   "galerie": [
-   "gite-2-02",
-   "gite-2-03",
-   "gite-2-01"
+   "gite-2-02-r",
+   "gite-2-01-r",
+   "gite-2-03-r",
+   "g2-chambre-1-03-r",
+   "g2-bibliotheque-01-r",
+   "g2-chambre-3-02-r"
   ],
   "equipements": {
    "couchages": [

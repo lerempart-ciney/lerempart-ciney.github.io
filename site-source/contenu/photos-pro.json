@@ -1,0 +1,562 @@
+{
+ "1": [
+  {
+   "nom": "Jardin et terrasse",
+   "slug": "jardin-et-terrasse",
+   "photos": [
+    {
+     "k": "pro-01",
+     "alt": "Gîte 1 · Jardin et terrasse : cour intérieure, pelouse et façades de pierre"
+    },
+    {
+     "k": "pro-72",
+     "alt": "Gîte 1 · Jardin et terrasse : transats et parasol sur la pelouse"
+    },
+    {
+     "k": "pro-74",
+     "alt": "Gîte 1 · Jardin et terrasse : transats face à la ferme"
+    },
+    {
+     "k": "pro-75",
+     "alt": "Gîte 1 · Jardin et terrasse : grandes tables devant la façade"
+    },
+    {
+     "k": "pro-09",
+     "alt": "Gîte 1 · Jardin et terrasse : table, parasol et coin barbecue"
+    },
+    {
+     "k": "pro-73",
+     "alt": "Gîte 1 · Jardin et terrasse : terrasse et coin barbecue"
+    },
+    {
+     "k": "pro-08",
+     "alt": "Gîte 1 · Jardin et terrasse : table sur l'allée pavée"
+    },
+    {
+     "k": "pro-10",
+     "alt": "Gîte 1 · Jardin et terrasse : transats le long du mur fleuri"
+    },
+    {
+     "k": "pro-71",
+     "alt": "Gîte 1 · Jardin et terrasse : escalier de pierre et massifs fleuris"
+    }
+   ]
+  },
+  {
+   "nom": "Entrée",
+   "slug": "entree",
+   "photos": [
+    {
+     "k": "pro-14",
+     "alt": "Gîte 1 · Entrée : passage de pierre vers le séjour"
+    },
+    {
+     "k": "g1-entree-01-r",
+     "alt": "Gîte 1 · Entrée : vue entrée"
+    },
+    {
+     "k": "g1-entree-02-r",
+     "alt": "Gîte 1 · Entrée : vue sortie"
+    },
+    {
+     "k": "g1-entree-03-r",
+     "alt": "Gîte 1 · Entrée : wc en bas"
+    }
+   ]
+  },
+  {
+   "nom": "Séjour et salle à manger",
+   "slug": "sejour-et-salle-a-manger",
+   "photos": [
+    {
+     "k": "pro-19",
+     "alt": "Gîte 1 · Séjour et salle à manger : grand salon sous les voûtains de brique"
+    },
+    {
+     "k": "pro-04",
+     "alt": "Gîte 1 · Séjour et salle à manger : salon et cheminée"
+    },
+    {
+     "k": "pro-15",
+     "alt": "Gîte 1 · Séjour et salle à manger : canapés et mur de pierre"
+    },
+    {
+     "k": "pro-17",
+     "alt": "Gîte 1 · Séjour et salle à manger : salon et coin TV"
+    },
+    {
+     "k": "pro-20",
+     "alt": "Gîte 1 · Séjour et salle à manger : table dressée pour douze"
+    },
+    {
+     "k": "pro-21",
+     "alt": "Gîte 1 · Séjour et salle à manger : table et mur de pierre"
+    },
+    {
+     "k": "pro-22",
+     "alt": "Gîte 1 · Séjour et salle à manger : salle à manger"
+    },
+    {
+     "k": "pro-16",
+     "alt": "Gîte 1 · Séjour et salle à manger : jeu d'échecs et verres sur la table basse"
+    },
+    {
+     "k": "pro-18",
+     "alt": "Gîte 1 · Séjour et salle à manger : coin lecture près de la fenêtre"
+    },
+    {
+     "k": "g1-salle-a-manger-et-salon-06-r",
+     "alt": "Gîte 1 · Séjour et salle à manger : vue réserve bois"
+    }
+   ]
+  },
+  {
+   "nom": "Cuisine",
+   "slug": "cuisine",
+   "photos": [
+    {
+     "k": "pro-23",
+     "alt": "Gîte 1 · Cuisine : îlot et voûtains de brique"
+    },
+    {
+     "k": "pro-27",
+     "alt": "Gîte 1 · Cuisine : îlot dressé pour le petit-déjeuner"
+    },
+    {
+     "k": "pro-26",
+     "alt": "Gîte 1 · Cuisine : îlot et fours encastrés"
+    },
+    {
+     "k": "pro-24",
+     "alt": "Gîte 1 · Cuisine : plan de travail"
+    },
+    {
+     "k": "pro-25",
+     "alt": "Gîte 1 · Cuisine : machine à café à grains"
+    },
+    {
+     "k": "g1-cuisine-02-r",
+     "alt": "Gîte 1 · Cuisine : vue fours"
+    }
+   ]
+  },
+  {
+   "nom": "Salle de jeux",
+   "slug": "salle-de-jeux",
+   "photos": [
+    {
+     "k": "pro-11",
+     "alt": "Gîte 1 · Salle de jeux : volume ouvert et escalier"
+    },
+    {
+     "k": "pro-06",
+     "alt": "Gîte 1 · Salle de jeux : flipper et kicker"
+    },
+    {
+     "k": "pro-12",
+     "alt": "Gîte 1 · Salle de jeux : kicker et tabourets"
+    },
+    {
+     "k": "pro-13",
+     "alt": "Gîte 1 · Salle de jeux : flipper et kicker, détail"
+    }
+   ]
+  },
+  {
+   "nom": "Bibliothèque et billard",
+   "slug": "bibliotheque-et-billard",
+   "photos": [
+    {
+     "k": "pro-05",
+     "alt": "Gîte 1 · Bibliothèque et billard : billard et grande bibliothèque"
+    },
+    {
+     "k": "pro-45",
+     "alt": "Gîte 1 · Bibliothèque et billard : billard et tableau"
+    },
+    {
+     "k": "pro-46",
+     "alt": "Gîte 1 · Bibliothèque et billard : bibliothèque et canapé"
+    }
+   ]
+  },
+  {
+   "nom": "Piscine et sauna",
+   "slug": "piscine-et-sauna",
+   "photos": [
+    {
+     "k": "pro-02",
+     "alt": "Gîte 1 · Piscine et sauna : piscine intérieure"
+    },
+    {
+     "k": "pro-30",
+     "alt": "Gîte 1 · Piscine et sauna : piscine et escalier"
+    },
+    {
+     "k": "pro-29",
+     "alt": "Gîte 1 · Piscine et sauna : bassin vu depuis les fauteuils"
+    },
+    {
+     "k": "pro-31",
+     "alt": "Gîte 1 · Piscine et sauna : fauteuils au bord de l'eau"
+    },
+    {
+     "k": "pro-03",
+     "alt": "Gîte 1 · Piscine et sauna : sauna"
+    }
+   ]
+  },
+  {
+   "nom": "Chambre 1",
+   "slug": "chambre-1",
+   "photos": [
+    {
+     "k": "pro-34",
+     "alt": "Gîte 1 · Chambre 1 : lit double et niche murale"
+    },
+    {
+     "k": "pro-33",
+     "alt": "Gîte 1 · Chambre 1 : lit double et rangements"
+    },
+    {
+     "k": "pro-37",
+     "alt": "Gîte 1 · Chambre 1 : armoire et TV"
+    },
+    {
+     "k": "pro-38",
+     "alt": "Gîte 1 · Chambre 1 : penderie avec fer et planche à repasser"
+    },
+    {
+     "k": "pro-35",
+     "alt": "Gîte 1 · Chambre 1 : salle de bain, baignoire et vasque"
+    },
+    {
+     "k": "pro-36",
+     "alt": "Gîte 1 · Chambre 1 : salle de bain, douche et baignoire"
+    }
+   ]
+  },
+  {
+   "nom": "Chambre 2",
+   "slug": "chambre-2",
+   "photos": [
+    {
+     "k": "pro-39",
+     "alt": "Gîte 1 · Chambre 2 : lit double"
+    },
+    {
+     "k": "pro-41",
+     "alt": "Gîte 1 · Chambre 2 : bureau et TV"
+    },
+    {
+     "k": "pro-40",
+     "alt": "Gîte 1 · Chambre 2 : lit et fenêtre"
+    },
+    {
+     "k": "pro-43",
+     "alt": "Gîte 1 · Chambre 2 : salle de bain, douche"
+    },
+    {
+     "k": "pro-42",
+     "alt": "Gîte 1 · Chambre 2 : salle de bain, vasque"
+    }
+   ]
+  },
+  {
+   "nom": "Chambre 3",
+   "slug": "chambre-3",
+   "photos": [
+    {
+     "k": "pro-57",
+     "alt": "Gîte 1 · Chambre 3 : lit double et décoration murale"
+    },
+    {
+     "k": "pro-53",
+     "alt": "Gîte 1 · Chambre 3 : lit double et bureau"
+    },
+    {
+     "k": "pro-55",
+     "alt": "Gîte 1 · Chambre 3 : bureau et TV"
+    },
+    {
+     "k": "pro-54",
+     "alt": "Gîte 1 · Chambre 3 : lit et fenêtre cintrée"
+    },
+    {
+     "k": "pro-56",
+     "alt": "Gîte 1 · Chambre 3 : salle de bain, douche et vasque"
+    }
+   ]
+  },
+  {
+   "nom": "Chambre 4",
+   "slug": "chambre-4",
+   "photos": [
+    {
+     "k": "pro-61",
+     "alt": "Gîte 1 · Chambre 4 : lit double et mur de pierre"
+    },
+    {
+     "k": "pro-60",
+     "alt": "Gîte 1 · Chambre 4 : chambre sous les toits"
+    },
+    {
+     "k": "pro-64",
+     "alt": "Gîte 1 · Chambre 4 : miroir et console"
+    },
+    {
+     "k": "pro-63",
+     "alt": "Gîte 1 · Chambre 4 : salle de bain, vasque"
+    },
+    {
+     "k": "pro-62",
+     "alt": "Gîte 1 · Chambre 4 : salle de bain, baignoire"
+    }
+   ]
+  },
+  {
+   "nom": "Chambre 5",
+   "slug": "chambre-5",
+   "photos": [
+    {
+     "k": "pro-65",
+     "alt": "Gîte 1 · Chambre 5 : chambre sous les toits"
+    },
+    {
+     "k": "pro-66",
+     "alt": "Gîte 1 · Chambre 5 : lit double"
+    },
+    {
+     "k": "pro-67",
+     "alt": "Gîte 1 · Chambre 5 : miroir et accès à la salle de bain"
+    },
+    {
+     "k": "pro-68",
+     "alt": "Gîte 1 · Chambre 5 : salle de bain, douche et vasque"
+    }
+   ]
+  },
+  {
+   "nom": "Chambre 6",
+   "slug": "chambre-6",
+   "photos": [
+    {
+     "k": "pro-47",
+     "alt": "Gîte 1 · Chambre 6 : charpente apparente et grand volume"
+    },
+    {
+     "k": "pro-07",
+     "alt": "Gîte 1 · Chambre 6 : lit double sous la charpente"
+    },
+    {
+     "k": "pro-52",
+     "alt": "Gîte 1 · Chambre 6 : coin salon"
+    },
+    {
+     "k": "pro-49",
+     "alt": "Gîte 1 · Chambre 6 : canapé"
+    },
+    {
+     "k": "pro-48",
+     "alt": "Gîte 1 · Chambre 6 : lit et coin café"
+    },
+    {
+     "k": "pro-50",
+     "alt": "Gîte 1 · Chambre 6 : salle de bain, vasque"
+    },
+    {
+     "k": "pro-51",
+     "alt": "Gîte 1 · Chambre 6 : salle de bain, douche"
+    }
+   ]
+  },
+  {
+   "nom": "Buanderie",
+   "slug": "buanderie",
+   "photos": [
+    {
+     "k": "pro-28",
+     "alt": "Gîte 1 · Buanderie : lave-linge et sèche-linge"
+    }
+   ]
+  }
+ ],
+ "2": [
+  {
+   "nom": "Séjour et salle à manger",
+   "slug": "salle-a-manger-et-salon",
+   "photos": [
+    {
+     "k": "g2-salle-a-manger-et-salon-01-r",
+     "alt": "Gîte 2 · Séjour et salle à manger : vue cheminée"
+    },
+    {
+     "k": "g2-salle-a-manger-et-salon-02-r",
+     "alt": "Gîte 2 · Séjour et salle à manger : vue meuble TV"
+    },
+    {
+     "k": "g2-salle-a-manger-et-salon-03-r",
+     "alt": "Gîte 2 · Séjour et salle à manger : vue table salon"
+    },
+    {
+     "k": "g2-salle-a-manger-et-salon-04-r",
+     "alt": "Gîte 2 · Séjour et salle à manger : vue table salle à manger"
+    }
+   ]
+  },
+  {
+   "nom": "Cuisine",
+   "slug": "cuisine",
+   "photos": [
+    {
+     "k": "g2-cuisine-01-r",
+     "alt": "Gîte 2 · Cuisine : vue entrée"
+    },
+    {
+     "k": "g2-cuisine-02-r",
+     "alt": "Gîte 2 · Cuisine : vue sortie"
+    },
+    {
+     "k": "g2-cuisine-03-r",
+     "alt": "Gîte 2 · Cuisine : vue wc"
+    }
+   ]
+  },
+  {
+   "nom": "Bibliothèque",
+   "slug": "bibliotheque",
+   "photos": [
+    {
+     "k": "g2-bibliotheque-01-r",
+     "alt": "Gîte 2 · Bibliothèque : vue bibliothèque"
+    }
+   ]
+  },
+  {
+   "nom": "Dressing",
+   "slug": "dressing",
+   "photos": [
+    {
+     "k": "g2-dressing-01-r",
+     "alt": "Gîte 2 · Dressing : vue entrée"
+    },
+    {
+     "k": "g2-dressing-02-r",
+     "alt": "Gîte 2 · Dressing : vue filet"
+    }
+   ]
+  },
+  {
+   "nom": "Chambre 1",
+   "slug": "chambre-1",
+   "photos": [
+    {
+     "k": "g2-chambre-1-01-r",
+     "alt": "Gîte 2 · Chambre 1 : vue entrée"
+    },
+    {
+     "k": "g2-chambre-1-02-r",
+     "alt": "Gîte 2 · Chambre 1 : vue dressing"
+    },
+    {
+     "k": "g2-chambre-1-03-r",
+     "alt": "Gîte 2 · Chambre 1 : vue sortie"
+    },
+    {
+     "k": "g2-chambre-1-04-r",
+     "alt": "Gîte 2 · Chambre 1 : vue sortie 2"
+    },
+    {
+     "k": "g2-chambre-1-05-r",
+     "alt": "Gîte 2 · Chambre 1 : vue salle de bain douche"
+    },
+    {
+     "k": "g2-chambre-1-06-r",
+     "alt": "Gîte 2 · Chambre 1 : vue salle de bain entrée"
+    },
+    {
+     "k": "g2-chambre-1-07-r",
+     "alt": "Gîte 2 · Chambre 1 : vue salle de bain sortie"
+    },
+    {
+     "k": "g2-chambre-1-08-r",
+     "alt": "Gîte 2 · Chambre 1 : vue wc"
+    }
+   ]
+  },
+  {
+   "nom": "Chambre 2",
+   "slug": "chambre-2",
+   "photos": [
+    {
+     "k": "g2-chambre-2-01-r",
+     "alt": "Gîte 2 · Chambre 2 : vue entrée"
+    },
+    {
+     "k": "g2-chambre-2-02-r",
+     "alt": "Gîte 2 · Chambre 2 : vue sortie"
+    },
+    {
+     "k": "g2-chambre-2-03-r",
+     "alt": "Gîte 2 · Chambre 2 : salle de bain, vue douche"
+    },
+    {
+     "k": "g2-chambre-2-04-r",
+     "alt": "Gîte 2 · Chambre 2 : salle de bain, vue entrée"
+    }
+   ]
+  },
+  {
+   "nom": "Chambre 3",
+   "slug": "chambre-3",
+   "photos": [
+    {
+     "k": "g2-chambre-3-01-r",
+     "alt": "Gîte 2 · Chambre 3 : vue entrée"
+    },
+    {
+     "k": "g2-chambre-3-02-r",
+     "alt": "Gîte 2 · Chambre 3 : vue sortie"
+    },
+    {
+     "k": "g2-chambre-3-03-r",
+     "alt": "Gîte 2 · Chambre 3 : salle de bain, vue entrée"
+    },
+    {
+     "k": "g2-chambre-3-04-r",
+     "alt": "Gîte 2 · Chambre 3 : salle de bain, vue sortie"
+    }
+   ]
+  },
+  {
+   "nom": "Chambre 4",
+   "slug": "chambre-4",
+   "photos": [
+    {
+     "k": "g2-chambre-4-01-r",
+     "alt": "Gîte 2 · Chambre 4 : vue entrée"
+    },
+    {
+     "k": "g2-chambre-4-02-r",
+     "alt": "Gîte 2 · Chambre 4 : vue sortie"
+    },
+    {
+     "k": "g2-chambre-4-03-r",
+     "alt": "Gîte 2 · Chambre 4 : salle de bain, vue entrée"
+    },
+    {
+     "k": "g2-chambre-4-04-r",
+     "alt": "Gîte 2 · Chambre 4 : salle de bain, vue sortie"
+    }
+   ]
+  }
+ ],
+ "domaine": {
+  "pro-69": "Allée pavée entre les bâtiments de pierre de la ferme",
+  "pro-70": "La cour intérieure et ses façades de pierre",
+  "pro-76": "Parking et façade arrière du domaine",
+  "pro-78": "Emplacements de parking le long de la haie",
+  "pro-79": "Borne de recharge pour voitures électriques",
+  "pro-80": "Portail d'entrée du domaine"
+ }
+}

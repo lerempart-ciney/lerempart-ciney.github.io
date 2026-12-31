@@ -675,3 +675,86 @@ d02640fb	¿Se ha alojado con nosotros? Deje una opinión y una nota.
 f00d474e	Su nombre, su nota y su opinión son visibles para todos. Sin enlaces ni datos personales, por favor. Para retirar su opinión, escríbanos. <a href="#1">Privacidad</a>
 2cc1c294	Libro de visitas: sus opiniones · Les Remparts, Ciney
 3ed9963a	Libro de visitas de Les Remparts en Ciney: las opiniones y notas dejadas en el sitio, y un formulario para dejar la suya.
+84f15cac	Gîte 1 · Visita
+559b61e4	Entre, habitación por habitación.
+87a552cb	Jardín y terraza
+6d00f9fe	Piscina y sauna
+00be8c6d	patio interior, césped y fachadas de piedra
+4e78b763	Pausar la presentación
+e18c3a5e	Fotos anteriores
+194191cc	Fotos siguientes
+59d8fa1c	tumbonas y sombrilla en el césped
+bfedeae8	gran salón bajo las bóvedas de ladrillo
+20e62981	mesa puesta para doce
+835a6c92	piscina interior
+31f4fb1a	billar y gran biblioteca
+2d22af53	vigas vistas y gran espacio
+7bb1ef18	isla y bóvedas de ladrillo
+201ee05f	pinball y futbolín
+256f9e5a	cama doble y muro de piedra
+73810595	grandes mesas delante de la fachada
+3fb09f9c	El patio interior y sus fachadas de piedra
+29bfd2c9	Reportaje fotográfico del gîte 1: © Ardennes-Étape. Toque una foto para ampliarla.
+3a758b0e	Lavandería
+2cc815a8	sauna
+3a90eddd	piscina y escalera
+64466e14	salón y chimenea
+eb9eab16	tumbonas frente a la granja
+89fcd0ee	mesa, sombrilla y zona de barbacoa
+a22f2b12	terraza y zona de barbacoa
+de3a9d94	mesa en el camino empedrado
+1d0f4c78	tumbonas junto al muro con flores
+b5e1b3a7	escalera de piedra y macizos de flores
+55787a62	paso de piedra hacia el salón
+e841870b	sofás y muro de piedra
+d43a52e3	salón y rincón de TV
+a372fbab	mesa y muro de piedra
+0215007a	comedor
+ce54895b	ajedrez y copas en la mesa de centro
+88a12802	rincón de lectura junto a la ventana
+b23c7547	isla preparada para el desayuno
+508cf466	isla y hornos empotrados
+50dbb7d8	encimera
+90fd7c38	cafetera de grano
+1668a851	espacio abierto y escalera
+1e25b084	futbolín y taburetes
+c58a8561	pinball y futbolín, detalle
+5e078092	billar y cuadro
+33b299bb	biblioteca y sofá
+f8837442	piscina vista desde los sillones
+f14cac60	sillones junto al agua
+47f7b732	cama doble y hornacina
+2ebd6c8c	cama doble y armarios
+263c19b0	armario y TV
+3b9b2922	armario con plancha y tabla de planchar
+351bd4bb	baño, bañera y lavabo
+a24f29e3	baño, ducha y bañera
+d16f7289	cama doble
+730c6858	escritorio y TV
+c652e16d	cama y ventana
+b8b80190	baño, ducha
+1e38b2fe	baño, lavabo
+868547b2	cama doble y decoración mural
+ea2ef449	cama doble y escritorio
+317b88a7	cama y ventana en arco
+17f14da6	baño, ducha y lavabo
+016caa70	habitación abuhardillada
+5fb6f2db	espejo y consola
+760a376d	baño, bañera
+e57169bf	espejo y acceso al baño
+b57a6806	cama doble bajo las vigas
+87ea8d81	zona de estar
+c37fe976	sofá
+2425cb2b	cama y rincón de café
+922249cd	lavadora y secadora
+40418dff	Fotografías del gîte 2. El reportaje profesional llegará aquí.
+a3952e18	Camino empedrado entre los edificios de piedra de la granja
+1bbb6100	Puntos de referencia
+626d0d82	Lo que verá al llegar
+91a580ab	El portón de entrada
+21fa850b	El aparcamiento
+8766af37	Un punto de recarga
+c600c66c	Portón de entrada de la finca
+46733fca	Aparcamiento y fachada trasera de la finca
+b8d984eb	Punto de recarga para coches eléctricos
+cf382dad	Los textos y fotografías de este sitio pertenecen a Les Remparts, salvo indicación contraria. Reportaje fotográfico del gîte 1 y de la finca: © Ardennes-Étape. Toda reproducción requiere una autorización por escrito.
