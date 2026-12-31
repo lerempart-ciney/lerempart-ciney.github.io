@@ -4,7 +4,7 @@
 
 :root{
   --bg:#F7F4EE; --panel:#FCFAF6; --ink:#171717; --muted:#6f655a; --line:#E3DCD0; --stone:#D8D0C3;
-  --champ:#C6AD83; --champ-ink:#7a6340; --taupe:#8C8174; --forest:#26352D; --on-dark:#F7F4EE;
+  --champ:#C6AD83; --champ-ink:#7a6340; --taupe:#8C8174; --forest:#1F1A17; --on-dark:#F7F4EE;
   --f-display:"Cormorant Garamond","Cormorant",Didot,"Bodoni 72",Georgia,serif;
   --f-body:"Jost","Avenir Next","Avenir","Helvetica Neue",system-ui,sans-serif;
   --ease:cubic-bezier(.22,.61,.36,1);
@@ -15,12 +15,12 @@
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#141414; --panel:#1B1B1A; --ink:#F2EEE6; --muted:#ADA394; --line:#2E2C28; --stone:#3A3631;
-    --champ:#C6AD83; --champ-ink:#D4BD93; --taupe:#9C9183; --forest:#1E2A23; color-scheme:dark;
+    --champ:#C6AD83; --champ-ink:#D4BD93; --taupe:#9C9183; --forest:#1F1A17; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#141414; --panel:#1B1B1A; --ink:#F2EEE6; --muted:#ADA394; --line:#2E2C28; --stone:#3A3631;
-  --champ:#C6AD83; --champ-ink:#D4BD93; --taupe:#9C9183; --forest:#1E2A23; color-scheme:dark;
+  --champ:#C6AD83; --champ-ink:#D4BD93; --taupe:#9C9183; --forest:#1F1A17; color-scheme:dark;
 }
 
 *,*::before,*::after{box-sizing:border-box}
@@ -311,7 +311,7 @@ a.ph:hover img,.ph a:hover img{transform:scale(1.025)}
 .mapbox .map-consent > div{display:grid;gap:18px;justify-items:center;max-width:30em}
 .mapbox svg.static{position:absolute;inset:0;width:100%;height:100%;color:var(--taupe)}
 #map{position:absolute;inset:0}
-.mapbox .map-hint{position:absolute;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;text-align:center;background:rgba(20,26,22,.55);color:#F7F4EE;font:500 .72rem/1.6 var(--f-body);letter-spacing:.2em;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .35s var(--ease)}
+.mapbox .map-hint{position:absolute;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;text-align:center;background:rgba(26,22,19,.55);color:#F7F4EE;font:500 .72rem/1.6 var(--f-body);letter-spacing:.2em;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .35s var(--ease)}
 .mapbox .map-hint.on{opacity:1}
 .places{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .place{border-bottom:1px solid var(--line)}
@@ -667,3 +667,21 @@ article.rv.in > a.ph{opacity:1}
   .resa-m .btn{min-height:46px;padding:12px 18px}
 }
 @media (max-width:340px){.wordmark small{display:none}.wordmark b{font-size:.82rem;letter-spacing:.12em}}
+
+/* Menu : il défile seul s'il est plus haut que l'écran, la page derrière ne bouge pas */
+.menu{overflow-y:auto;overscroll-behavior:contain}
+.menu ol{flex:none}
+.lightbox{overscroll-behavior:contain;touch-action:pan-x pinch-zoom}
+/* Langues : visibles dès la tablette en haut de page, plus grandes dans le menu du téléphone */
+@media (min-width:701px) and (max-width:1280px){.hd .langs{display:flex}}
+.menu-foot .langs{justify-content:space-between;margin:0}
+.menu-foot .langs a{font-size:.95rem;padding:12px 10px;opacity:.75}
+.menu-foot .langs a[aria-current]{opacity:1}
+.ft li a[href*="wa.me"]{white-space:nowrap}
+.btn::before{background:#4A3E33}
+.btn:hover{border-color:#4A3E33}
+.btn.ghost::before{background:var(--ink)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn.light::before,.hd.over:not(.solid) .btn.book::before{background:#fff}
+.btn.light:hover,.hd.over:not(.solid) .btn.book:hover{border-color:#fff}
+.status.ok{color:var(--champ-ink)}

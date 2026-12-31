@@ -30,7 +30,15 @@
 
   /* En-tête : fond au défilement, se cache en descendant, revient en remontant */
   var hd = d.querySelector('.hd'), lastY = 0;
+  /* Page bloquée derrière le menu ou la visionneuse. « overflow: hidden » seul ne suffit pas sur iPhone. */
+  var fige = null;
+  function figer(oui) {
+    var s = d.body.style;
+    if (oui && fige === null) { fige = window.scrollY || 0; s.position = 'fixed'; s.top = -fige + 'px'; s.left = s.right = '0'; s.overflow = 'hidden'; }
+    else if (!oui && fige !== null) { var y = fige; s.position = s.top = s.left = s.right = s.overflow = ''; window.scrollTo({ top: y, left: 0, behavior: 'instant' }); fige = null; }
+  }
   function onScroll() {
+    if (fige !== null) return;
     var y = window.scrollY || 0;
     if (hd) {
       hd.classList.toggle('solid', y > 40);
@@ -50,9 +58,13 @@
     menu.setAttribute('aria-hidden', open ? 'false' : 'true');
     if (opener) opener.setAttribute('aria-expanded', open ? 'true' : 'false');
     d.body.classList.toggle('menu-open', open);
-    d.body.style.overflow = open ? 'hidden' : '';
-    if (open) { var f = menu.querySelector('a,button'); if (f) f.focus(); } else if (opener) opener.focus();
+    figer(open);
+    if (open) { var f = menu.querySelector('a,button'); if (f) f.focus({ preventScroll: true }); } else if (opener) opener.focus({ preventScroll: true });
   }
+  /* Retour arrière du navigateur : la page revient avec le menu fermé */
+  window.addEventListener('pageshow', function (e) { if (e.persisted && fige !== null) setMenu(false); });
+  /* Écran élargi pendant que le menu est ouvert (rotation d'une tablette) */
+  window.addEventListener('resize', function () { if (menu && menu.classList.contains('open') && opener && !opener.offsetWidth) setMenu(false); });
   if (opener) opener.addEventListener('click', function () { setMenu(true); });
   d.querySelectorAll('[data-close-menu]').forEach(function (b) { b.addEventListener('click', function () { setMenu(false); }); });
   d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu && menu.classList.contains('open')) setMenu(false); });
@@ -93,8 +105,8 @@
       [1, -1].forEach(function (n) { new Image().src = items[(cur + n + items.length) % items.length].getAttribute('data-full'); });
       cnt.textContent = (cur + 1) + ' / ' + items.length;
     }
-    function open(i) { back = d.activeElement; show(i); lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); d.body.style.overflow = 'hidden'; lb.querySelector('.lb-close').focus(); }
-    function close() { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); d.body.style.overflow = ''; if (back) back.focus(); }
+    function open(i) { back = d.activeElement; show(i); lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); figer(true); lb.querySelector('.lb-close').focus({ preventScroll: true }); }
+    function close() { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); figer(false); if (back) back.focus({ preventScroll: true }); }
     items.forEach(function (b, i) { b.addEventListener('click', function () { open(i); }); });
     lb.querySelector('.lb-close').addEventListener('click', close);
     lb.querySelector('.lb-prev').addEventListener('click', function () { show(cur - 1); });
@@ -232,7 +244,7 @@
       L.control.layers(null, (function () { var o = {}; o[T.cyc] = cyc; o[T.hik] = hik; return o; })(), { collapsed: false }).addTo(m);
       tiles.once('tileload', function () { clearTimeout(timer); holder.style.opacity = '1'; var c = box.querySelector('.map-consent'); if (c) c.remove(); var sv = box.querySelector('svg.static'); if (sv) sv.remove(); });
       var icon = function (c) { return L.divIcon({ className: '', html: '<span style="display:block;width:12px;height:12px;border-radius:50%;background:' + c + ';border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)"></span>', iconSize: [12, 12], iconAnchor: [6, 6] }); };
-      L.marker([data.home.lat, data.home.lon], { icon: icon('#26352D') }).addTo(m).bindPopup('<b>Les Remparts</b><br>Avenue de Namur 6, Ciney');
+      L.marker([data.home.lat, data.home.lon], { icon: icon('#1F1A17') }).addTo(m).bindPopup('<b>Les Remparts</b><br>Avenue de Namur 6, Ciney');
       /* Cercle de 50 km : seulement en vue large. De près, ce cercle en pointillés devient énorme et bloque le téléphone. */
       var ring = L.circle([data.home.lat, data.home.lon], { radius: 50000, color: '#C6AD83', weight: 1, fill: false, dashArray: '4 6', interactive: false }).addTo(m);
       m.on('zoomstart', function () { if (m.hasLayer(ring)) m.removeLayer(ring); });
