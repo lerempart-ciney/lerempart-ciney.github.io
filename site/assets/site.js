@@ -30,7 +30,15 @@
 
   /* En-tête : fond au défilement, se cache en descendant, revient en remontant */
   var hd = d.querySelector('.hd'), lastY = 0;
+  /* Page bloquée derrière le menu ou la visionneuse. « overflow: hidden » seul ne suffit pas sur iPhone. */
+  var fige = null;
+  function figer(oui) {
+    var s = d.body.style;
+    if (oui && fige === null) { fige = window.scrollY || 0; s.position = 'fixed'; s.top = -fige + 'px'; s.left = s.right = '0'; s.overflow = 'hidden'; }
+    else if (!oui && fige !== null) { var y = fige; s.position = s.top = s.left = s.right = s.overflow = ''; window.scrollTo({ top: y, left: 0, behavior: 'instant' }); fige = null; }
+  }
   function onScroll() {
+    if (fige !== null) return;
     var y = window.scrollY || 0;
     if (hd) {
       hd.classList.toggle('solid', y > 40);
@@ -50,9 +58,13 @@
     menu.setAttribute('aria-hidden', open ? 'false' : 'true');
     if (opener) opener.setAttribute('aria-expanded', open ? 'true' : 'false');
     d.body.classList.toggle('menu-open', open);
-    d.body.style.overflow = open ? 'hidden' : '';
-    if (open) { var f = menu.querySelector('a,button'); if (f) f.focus(); } else if (opener) opener.focus();
+    figer(open);
+    if (open) { var f = menu.querySelector('a,button'); if (f) f.focus({ preventScroll: true }); } else if (opener) opener.focus({ preventScroll: true });
   }
+  /* Retour arrière du navigateur : la page revient avec le menu fermé */
+  window.addEventListener('pageshow', function (e) { if (e.persisted && fige !== null) setMenu(false); });
+  /* Écran élargi pendant que le menu est ouvert (rotation d'une tablette) */
+  window.addEventListener('resize', function () { if (menu && menu.classList.contains('open') && opener && !opener.offsetWidth) setMenu(false); });
   if (opener) opener.addEventListener('click', function () { setMenu(true); });
   d.querySelectorAll('[data-close-menu]').forEach(function (b) { b.addEventListener('click', function () { setMenu(false); }); });
   d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu && menu.classList.contains('open')) setMenu(false); });
@@ -77,30 +89,90 @@
   /* Galerie plein écran */
   var lb = d.getElementById('lightbox');
   if (lb) {
-    var items = Array.prototype.slice.call(d.querySelectorAll('.gallery [data-full], .pieces [data-full]')), cur = 0, img = lb.querySelector('img'), cnt = lb.querySelector('.lb-count'), back = null;
+    var items = Array.prototype.slice.call(d.querySelectorAll('.gallery [data-full], .pieces [data-full]')), cur = 0, img = lb.querySelector('img'), cnt = lb.querySelector('.lb-count'), leg = lb.querySelector('.lb-leg'), back = null;
     function show(i) {
       cur = (i + items.length) % items.length;
       var b = items[cur];
-      img.src = b.getAttribute('data-full');
+      var src = b.getAttribute('data-full');
+      if (img.getAttribute('src') !== src) {
+        img.classList.add('charge');
+        img.onload = img.onerror = function () { img.classList.remove('charge'); };
+        img.src = src;
+      }
       img.alt = b.querySelector('img').alt;
+      if (leg) leg.textContent = img.alt;
+      /* Photos voisines chargées d'avance : le passage de l'une à l'autre est immédiat. */
+      [1, -1].forEach(function (n) { new Image().src = items[(cur + n + items.length) % items.length].getAttribute('data-full'); });
       cnt.textContent = (cur + 1) + ' / ' + items.length;
     }
-    function open(i) { back = d.activeElement; show(i); lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); d.body.style.overflow = 'hidden'; lb.querySelector('.lb-close').focus(); }
-    function close() { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); d.body.style.overflow = ''; if (back) back.focus(); }
+    function open(i) { back = d.activeElement; show(i); lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); figer(true); lb.querySelector('.lb-close').focus({ preventScroll: true }); }
+    function close() { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); figer(false); if (back) back.focus({ preventScroll: true }); }
     items.forEach(function (b, i) { b.addEventListener('click', function () { open(i); }); });
     lb.querySelector('.lb-close').addEventListener('click', close);
     lb.querySelector('.lb-prev').addEventListener('click', function () { show(cur - 1); });
     lb.querySelector('.lb-next').addEventListener('click', function () { show(cur + 1); });
-    lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+    lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('lb-fig')) close(); });
     d.addEventListener('keydown', function (e) {
       if (!lb.classList.contains('open')) return;
       if (e.key === 'Escape') close();
       if (e.key === 'ArrowLeft') show(cur - 1);
       if (e.key === 'ArrowRight') show(cur + 1);
+      /* Le clavier reste dans la visionneuse tant qu'elle est ouverte. */
+      if (e.key === 'Tab') {
+        var bs = Array.prototype.slice.call(lb.querySelectorAll('button')), n = bs.indexOf(d.activeElement);
+        e.preventDefault(); bs[(n + (e.shiftKey ? -1 : 1) + bs.length) % bs.length].focus();
+      }
     });
     var sx = null;
     lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
     lb.addEventListener('touchend', function (e) { if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); sx = null; });
+  }
+
+  var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Accueil : diaporama. Les photos suivantes sont chargées après la page ; pause au bouton et onglet caché. */
+  var dia = d.querySelector('[data-diapo]'), pz = d.querySelector('[data-pause]');
+  if (dia && pz && !calme && !(navigator.connection && navigator.connection.saveData)) window.addEventListener('load', function () {
+    var vues = Array.prototype.slice.call(dia.querySelectorAll('img')), n = -1, arret = false, haut = matchMedia('(max-aspect-ratio: 4/5)').matches;
+    function charge(i) { var v = vues[i]; if (v && !v.getAttribute('src')) v.src = v.getAttribute(haut ? 'data-src-p' : 'data-src'); }
+    charge(0); pz.hidden = false;
+    pz.addEventListener('click', function () { arret = !arret; pz.setAttribute('aria-pressed', arret ? 'true' : 'false'); });
+    setInterval(function () {
+      if (arret || d.hidden || window.scrollY > window.innerHeight) return;
+      var i = n + 1 >= vues.length ? -1 : n + 1;
+      if (i >= 0 && !(vues[i].complete && vues[i].naturalWidth)) { charge(i); return; }
+      vues.forEach(function (v, j) { v.classList.toggle('on', j === i); });
+      n = i; charge(i + 1);
+    }, 6000);
+  });
+
+  /* Bande de photos : flèches */
+  var bd = d.querySelector('.bande');
+  if (bd) {
+    var fl = d.querySelectorAll('[data-vers]');
+    var etat = function () { fl[0].disabled = bd.scrollLeft < 8; fl[1].disabled = bd.scrollLeft > bd.scrollWidth - bd.clientWidth - 8; };
+    var va = function (sens) { bd.scrollBy({ left: sens * bd.querySelector('.vue').offsetWidth, behavior: calme ? 'auto' : 'smooth' }); };
+    fl.forEach(function (b) { b.addEventListener('click', function () { va(+b.getAttribute('data-vers')); }); });
+    bd.addEventListener('keydown', function (e) { if (e.target === bd && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); va(e.key === 'ArrowLeft' ? -1 : 1); } });
+    bd.addEventListener('scroll', etat, { passive: true }); etat();
+  }
+
+  /* Chiffres clés qui montent (le vrai chiffre est dans la page : rien à charger) */
+  if (!calme && 'IntersectionObserver' in window) {
+    var ioC = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        ioC.unobserve(e.target);
+        var b = e.target, fin = +b.textContent, t0 = null;
+        requestAnimationFrame(function pas(ts) {
+          if (t0 === null) t0 = ts;
+          var x = Math.min((ts - t0) / 1100, 1);
+          b.textContent = Math.round(fin * (1 - Math.pow(1 - x, 3)));
+          if (x < 1) requestAnimationFrame(pas);
+        });
+      });
+    }, { threshold: .6 });
+    d.querySelectorAll('.figs b').forEach(function (b) { if (/^\d+$/.test(b.textContent)) ioC.observe(b); });
   }
 
   /* Région : filtres par catégorie et fiches dépliables */
@@ -172,7 +244,7 @@
       L.control.layers(null, (function () { var o = {}; o[T.cyc] = cyc; o[T.hik] = hik; return o; })(), { collapsed: false }).addTo(m);
       tiles.once('tileload', function () { clearTimeout(timer); holder.style.opacity = '1'; var c = box.querySelector('.map-consent'); if (c) c.remove(); var sv = box.querySelector('svg.static'); if (sv) sv.remove(); });
       var icon = function (c) { return L.divIcon({ className: '', html: '<span style="display:block;width:12px;height:12px;border-radius:50%;background:' + c + ';border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)"></span>', iconSize: [12, 12], iconAnchor: [6, 6] }); };
-      L.marker([data.home.lat, data.home.lon], { icon: icon('#26352D') }).addTo(m).bindPopup('<b>Les Remparts</b><br>Avenue de Namur 6, Ciney');
+      L.marker([data.home.lat, data.home.lon], { icon: icon('#1F1A17') }).addTo(m).bindPopup('<b>Les Remparts</b><br>Avenue de Namur 6, Ciney');
       /* Cercle de 50 km : seulement en vue large. De près, ce cercle en pointillés devient énorme et bloque le téléphone. */
       var ring = L.circle([data.home.lat, data.home.lon], { radius: 50000, color: '#C6AD83', weight: 1, fill: false, dashArray: '4 6', interactive: false }).addTo(m);
       m.on('zoomstart', function () { if (m.hasLayer(ring)) m.removeLayer(ring); });

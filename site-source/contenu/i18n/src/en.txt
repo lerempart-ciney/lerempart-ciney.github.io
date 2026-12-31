@@ -674,3 +674,86 @@ d02640fb	Have you stayed with us? Leave a review and a rating.
 f00d474e	Your first name, your rating and your review are visible to everyone. No links or personal data, please. To have your review removed, write to us. <a href="#1">Privacy</a>
 2cc1c294	Guestbook: your reviews · Les Remparts, Ciney
 3ed9963a	Guestbook of Les Remparts in Ciney: the reviews and ratings left on the site, and a form to leave your own.
+84f15cac	Gîte 1 · Tour
+559b61e4	Come in, room by room.
+87a552cb	Garden and terrace
+6d00f9fe	Pool and sauna
+00be8c6d	inner courtyard, lawn and stone façades
+4e78b763	Pause the slideshow
+e18c3a5e	Previous photos
+194191cc	Next photos
+59d8fa1c	sun loungers and parasol on the lawn
+bfedeae8	large living room under the brick vaults
+20e62981	table set for twelve
+835a6c92	indoor pool
+31f4fb1a	billiard table and large bookcase
+2d22af53	exposed timber frame and open space
+7bb1ef18	island and brick vaults
+201ee05f	pinball machine and table football
+256f9e5a	double bed and stone wall
+73810595	large tables in front of the façade
+3fb09f9c	The inner courtyard and its stone façades
+29bfd2c9	Photo report of gîte 1: © Ardennes-Étape. Tap a photo to enlarge it.
+3a758b0e	Laundry room
+2cc815a8	sauna
+3a90eddd	pool and staircase
+64466e14	living room and fireplace
+eb9eab16	sun loungers facing the farmhouse
+89fcd0ee	table, parasol and barbecue area
+a22f2b12	terrace and barbecue area
+de3a9d94	table on the cobbled lane
+1d0f4c78	sun loungers along the flowered wall
+b5e1b3a7	stone steps and flower beds
+55787a62	stone doorway to the living room
+e841870b	sofas and stone wall
+d43a52e3	living room and TV corner
+a372fbab	table and stone wall
+0215007a	dining room
+ce54895b	chess set and glasses on the coffee table
+88a12802	reading corner by the window
+b23c7547	island set for breakfast
+508cf466	island and built-in ovens
+50dbb7d8	worktop
+90fd7c38	bean-to-cup coffee machine
+1668a851	open space and staircase
+1e25b084	table football and stools
+c58a8561	pinball machine and table football, detail
+5e078092	billiard table and painting
+33b299bb	bookcase and sofa
+f8837442	pool seen from the armchairs
+f14cac60	armchairs by the water
+47f7b732	double bed and wall niche
+2ebd6c8c	double bed and storage
+263c19b0	wardrobe and TV
+3b9b2922	wardrobe with iron and ironing board
+351bd4bb	bathroom, bathtub and washbasin
+a24f29e3	bathroom, shower and bathtub
+d16f7289	double bed
+730c6858	desk and TV
+c652e16d	bed and window
+b8b80190	bathroom, shower
+1e38b2fe	bathroom, washbasin
+868547b2	double bed and wall decoration
+ea2ef449	double bed and desk
+317b88a7	bed and arched window
+17f14da6	bathroom, shower and washbasin
+016caa70	attic bedroom
+5fb6f2db	mirror and console
+760a376d	bathroom, bathtub
+e57169bf	mirror and door to the bathroom
+b57a6806	double bed under the timber frame
+87ea8d81	sitting area
+c37fe976	sofa
+2425cb2b	bed and coffee corner
+922249cd	washing machine and tumble dryer
+40418dff	Photographs of gîte 2. The professional photo report will appear here.
+a3952e18	Cobbled lane between the farm's stone buildings
+1bbb6100	Landmarks
+626d0d82	What you will see on arrival
+91a580ab	The entrance gate
+21fa850b	The car park
+8766af37	A charging point
+c600c66c	Entrance gate of the estate
+46733fca	Car park and rear façade of the estate
+b8d984eb	Charging point for electric cars
+cf382dad	The texts and photographs on this site belong to Les Remparts, unless stated otherwise. Photo report of gîte 1 and the estate: © Ardennes-Étape. Any reproduction requires written permission.

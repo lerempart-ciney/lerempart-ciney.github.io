@@ -676,3 +676,86 @@ d02640fb	Hebt u bij ons verbleven? Laat een beoordeling en een score achter.
 f00d474e	Uw voornaam, uw score en uw beoordeling zijn voor iedereen zichtbaar. Geen links of persoonsgegevens, alstublieft. Wilt u uw beoordeling laten verwijderen? Schrijf ons. <a href="#1">Privacy</a>
 2cc1c294	Gastenboek: uw beoordelingen · Les Remparts, Ciney
 3ed9963a	Gastenboek van Les Remparts in Ciney: de beoordelingen en scores op de site, en een formulier om er zelf een achter te laten.
+84f15cac	Gîte 1 · Rondleiding
+559b61e4	Kom binnen, kamer per kamer.
+87a552cb	Tuin en terras
+6d00f9fe	Zwembad en sauna
+00be8c6d	binnenplaats, gazon en stenen gevels
+4e78b763	Diavoorstelling pauzeren
+e18c3a5e	Vorige foto's
+194191cc	Volgende foto's
+59d8fa1c	ligstoelen en parasol op het gazon
+bfedeae8	grote woonkamer onder de bakstenen gewelven
+20e62981	tafel gedekt voor twaalf
+835a6c92	binnenzwembad
+31f4fb1a	biljart en grote boekenkast
+2d22af53	zichtbaar gebinte en grote ruimte
+7bb1ef18	kookeiland en bakstenen gewelven
+201ee05f	flipperkast en tafelvoetbal
+256f9e5a	tweepersoonsbed en stenen muur
+73810595	grote tafels voor de gevel
+3fb09f9c	De binnenplaats en haar stenen gevels
+29bfd2c9	Fotoreportage van gîte 1: © Ardennes-Étape. Tik op een foto om ze te vergroten.
+3a758b0e	Wasruimte
+2cc815a8	sauna
+3a90eddd	zwembad en trap
+64466e14	woonkamer en haard
+eb9eab16	ligstoelen tegenover de hoeve
+89fcd0ee	tafel, parasol en barbecuehoek
+a22f2b12	terras en barbecuehoek
+de3a9d94	tafel op de kasseien
+1d0f4c78	ligstoelen langs de bloeiende muur
+b5e1b3a7	stenen trap en bloemperken
+55787a62	stenen doorgang naar de woonkamer
+e841870b	zetels en stenen muur
+d43a52e3	woonkamer en tv-hoek
+a372fbab	tafel en stenen muur
+0215007a	eetkamer
+ce54895b	schaakspel en glazen op de salontafel
+88a12802	leeshoek bij het raam
+b23c7547	kookeiland gedekt voor het ontbijt
+508cf466	kookeiland en inbouwovens
+50dbb7d8	werkblad
+90fd7c38	koffiemachine met bonen
+1668a851	open ruimte en trap
+1e25b084	tafelvoetbal en krukken
+c58a8561	flipperkast en tafelvoetbal, detail
+5e078092	biljart en schilderij
+33b299bb	boekenkast en zetel
+f8837442	bad gezien vanuit de fauteuils
+f14cac60	fauteuils aan het water
+47f7b732	tweepersoonsbed en wandnis
+2ebd6c8c	tweepersoonsbed en kasten
+263c19b0	kleerkast en tv
+3b9b2922	kleerkast met strijkijzer en strijkplank
+351bd4bb	badkamer, bad en wastafel
+a24f29e3	badkamer, douche en bad
+d16f7289	tweepersoonsbed
+730c6858	bureau en tv
+c652e16d	bed en raam
+b8b80190	badkamer, douche
+1e38b2fe	badkamer, wastafel
+868547b2	tweepersoonsbed en wanddecoratie
+ea2ef449	tweepersoonsbed en bureau
+317b88a7	bed en boograam
+17f14da6	badkamer, douche en wastafel
+016caa70	kamer onder het dak
+5fb6f2db	spiegel en console
+760a376d	badkamer, bad
+e57169bf	spiegel en toegang tot de badkamer
+b57a6806	tweepersoonsbed onder het gebinte
+87ea8d81	zithoek
+c37fe976	zetel
+2425cb2b	bed en koffiehoek
+922249cd	wasmachine en droogkast
+40418dff	Foto's van gîte 2. De professionele fotoreportage komt hier.
+a3952e18	Kasseiweg tussen de stenen gebouwen van de hoeve
+1bbb6100	Herkenningspunten
+626d0d82	Wat u bij aankomst ziet
+91a580ab	De toegangspoort
+21fa850b	De parking
+8766af37	Een laadpaal
+c600c66c	Toegangspoort van het domein
+46733fca	Parking en achtergevel van het domein
+b8d984eb	Laadpaal voor elektrische auto's
+cf382dad	De teksten en foto's op deze site behoren toe aan Les Remparts, tenzij anders vermeld. Fotoreportage van gîte 1 en het domein: © Ardennes-Étape. Elke reproductie vereist een schriftelijke toestemming.
