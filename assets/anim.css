@@ -7,18 +7,6 @@ body.lux{--lent:cubic-bezier(.16,1,.3,1)} /* même courbe que le site officiel (
 .lux .rv{opacity:0;transform:translate3d(0,22px,0)}
 .lux .rv.in{opacity:1;transform:none;transition:opacity 1.2s var(--lent) var(--d,0s),transform 1.4s var(--lent) var(--d,0s)}
 
-/* Images dévoilées de bas en haut, avec un léger recul. */
-/* Le clip-path va sur l'enfant, jamais sur l'élément observé : sinon il a une surface nulle et ne s'affiche jamais. */
-.lux .rv .ph,.lux .pgrid .rv img{clip-path:inset(0 0 100% 0)}
-.lux .rv.in .ph{clip-path:inset(0 0 0 0);transition:clip-path 1.5s var(--lent) calc(var(--d,0s) + .1s)}
-.lux .rv .ph img,.lux .rv .ph svg,.lux .pgrid .rv img{transform:scale(1.08)}
-.lux .rv.in .ph img,.lux .rv.in .ph svg,.lux .pgrid .rv.in img{transform:none;transition:transform 2.2s var(--lent) var(--d,0s)}
-.lux .pgrid .rv.in img{clip-path:inset(0 0 0 0);transition:clip-path 1.5s var(--lent) calc(var(--d,0s) + .1s),transform 2.2s var(--lent) var(--d,0s)}
-
-/* Titres de page : montent avec un léger flou qui disparaît. */
-.lux .rv .title,.lux .rv h1,.lux .rv .sec-h h2{filter:blur(5px)}
-.lux .rv.in .title,.lux .rv.in h1,.lux .rv.in .sec-h h2{filter:none;transition:filter 1.4s var(--lent) var(--d,0s)}
-
 /* Petite arche (coins du haut arrondis) sur les cadres de l'accueil, comme sur le site officiel. */
 .tile .ph{border-radius:999px 999px 0 0}
 
@@ -28,12 +16,9 @@ body.lux{--lent:cubic-bezier(.16,1,.3,1)} /* même courbe que le site officiel (
 .lux .rv.in .rule,.lux .rv.in.rule{transform:none;transition:transform 1.6s var(--lent) calc(var(--d,0s) + .35s)}
 
 /* Accueil : titre qui monte doucement sous la grande photo, photo qui recule lentement. */
-.hero-in > *{animation:luxRise 1.6s var(--lent) both}
-.hero-in > :nth-child(2){animation-delay:.15s}.hero-in > :nth-child(3){animation-delay:.3s}
-.hero-in > :nth-child(4){animation-delay:.45s}.hero-in > :nth-child(5){animation-delay:.6s}.hero-in > :nth-child(6){animation-delay:.75s}
-@keyframes luxRise{from{opacity:0;transform:translate3d(0,26px,0);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
-.hero img{animation:heroIn 2.4s var(--ease) both,heroLent 26s linear 2.4s infinite alternate}
-@keyframes heroLent{from{transform:scale(1)}to{transform:scale(1.06)}}
+.hero-in > *{animation:luxRise .9s var(--lent) both}
+.hero-in > :nth-child(2){animation-delay:.12s}
+@keyframes luxRise{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
 
 /* Typographie : titres plus légers et plus amples, petites capitales plus aérées. */
 body.lux .title,body.lux .sec-h h2,body.lux .pagehead h1{font-weight:300;letter-spacing:-.005em}

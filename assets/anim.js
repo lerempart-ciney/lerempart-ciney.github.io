@@ -8,7 +8,7 @@
   /* threshold 0 (01/12) : avec 0.08, un bloc très haut (ex. le carnet d'adresses de « Découvrir »,
      plus de 10 000 px sur téléphone) n'atteignait jamais 8 % visible et restait invisible.
      La marge de 10 % fait aussi apparaître les blocs un peu avant qu'ils entrent à l'écran. */
-  const CIBLES = '.view > header, .view > section, .view > div:not(.zoom), .view > p, .tiles > .tile, .idx > *, .eqs > *, .pgrid > button, .piece-h, .stay-dates';
+  const CIBLES = '.view > header:not(.hero), .view > section:not(.now), .view > p, .eqs > *';
   RP.anim = nouvellePage => {
     const v = document.getElementById('view');
     if (!v || !io || matchMedia('(prefers-reduced-motion: reduce)').matches) return;

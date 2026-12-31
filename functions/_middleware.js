@@ -93,6 +93,8 @@ async function servir(ctx, url) {
 
   const p = url.pathname;
   // Liens de séjour et pages de l'appli → sejour.lesremparts.be (même chemin, mêmes paramètres)
+  // Aperçu de branche : l'appli voyageurs s'essaie sur la même adresse (/hote, /DEMO11, lien avec s=…), sans toucher aux vraies pages.
+  if (url.hostname.endsWith('.lerempart.pages.dev') && (LIEN_COURT.test(p) || APPLI_PAGES.test(p) || url.searchParams.has('s'))) return appli(ctx, url);
   const lienSejour = (p === '/' || p === '/index.html') && PARAMS_SEJOUR.some(k => url.searchParams.has(k));
   if (lienSejour || APPLI_PAGES.test(p)) {
     return Response.redirect(APPLI + p + url.search, 302);
